@@ -213,7 +213,13 @@ for (const calc of allCalcs as Array<{ slug: string; name: string; category_slug
       const cached = titleCache[r.url];
       if (cached && cached.title) {
         cachedRefsChecked++;
-        const combined = `${cached.title} ${r.name || ''}`;
+        let referencePath = '';
+        try {
+          referencePath = decodeURIComponent(new URL(r.url).pathname.replace(/[-_/]+/g, ' '));
+        } catch {
+          referencePath = '';
+        }
+        const combined = `${cached.title} ${referencePath} ${r.name || ''} ${r.note || ''}`;
         if (!catRe.test(combined)) {
           topicalMismatches.push({ slug: calc.slug, category: calc.category_slug, url: r.url, title: cached.title });
         }
