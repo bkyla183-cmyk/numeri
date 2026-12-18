@@ -1093,7 +1093,7 @@ export async function runPrerender() {
           </section>
           <section class="space-y-2">
             <h2 class="text-xl font-bold text-slate-900">4. International Privacy Rights (GDPR, CCPA/CPRA, PIPEDA)</h2>
-            <p>Numeriq does not sell personal data. Visitors in the EEA, UK, California and other US states, Canada, Australia, and New Zealand retain consent, access, and opt-out controls. Contact <code>privacy@numeriq-h5-dryrun.org</code> or use our <a href="/contact" class="text-indigo-600 underline font-medium">Contact page</a>.</p>
+            <p>Numeriq does not sell personal data. Visitors in the EEA, UK, California and other US states, Canada, Australia, and New Zealand retain consent, access, and opt-out controls. Prepare a local report through our <a href="/contact" class="text-indigo-600 underline font-medium">Contact page</a>. The form does not transmit submissions; a verified privacy contact channel must be added before public launch.</p>
           </section>
         </div>
       `,
