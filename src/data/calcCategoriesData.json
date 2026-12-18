@@ -26,7 +26,7 @@
     "description": "Scientific math, percentages, fractions, discounts, tips, linear/quadratic equations, and logarithms.",
     "icon": "➗",
     "color": "blue",
-    "calculator_count": 109,
+    "calculator_count": 110,
     "sort_order": 3
   },
   {
@@ -36,7 +36,7 @@
     "description": "Standard deviation, z-scores, confidence intervals, permutations, and combinations.",
     "icon": "📊",
     "color": "violet",
-    "calculator_count": 65,
+    "calculator_count": 68,
     "sort_order": 4
   },
   {
@@ -106,7 +106,7 @@
     "description": "Concrete volume, wall paint coverage, electricity cost, solar sizing, and IPv4 CIDR subnets.",
     "icon": "🏠",
     "color": "orange",
-    "calculator_count": 85,
+    "calculator_count": 86,
     "sort_order": 11
   }
 ]
