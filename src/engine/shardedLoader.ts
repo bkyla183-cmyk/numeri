@@ -31,6 +31,30 @@ function registerSpecs(list: CalculatorSpec[]) {
   }
 }
 
+const launch1000CategoryBySlug = new Map(
+  launch1000MathSpecs.map((spec) => [spec.slug, spec.category])
+);
+
+function belongsToLaunch1000Shard(slug: string, shard: CategoryShardId): boolean {
+  const category = launch1000CategoryBySlug.get(slug);
+  return Boolean(category && getShardForCategory(category) === shard);
+}
+
+function registerLaunch1000Specs(shard: CategoryShardId): void {
+  registerSpecs(
+    launch1000MathSpecs.filter((spec) => getShardForCategory(spec.category) === shard)
+  );
+}
+
+function filterLaunch1000Map<T>(
+  source: Record<string, T>,
+  shard: CategoryShardId
+): Record<string, T> {
+  return Object.fromEntries(
+    Object.entries(source).filter(([slug]) => belongsToLaunch1000Shard(slug, shard))
+  );
+}
+
 async function loadSpecShard(shard: CategoryShardId): Promise<void> {
   if (loadedSpecShards.has(shard)) return;
   const inflight = pendingSpecShards.get(shard);
@@ -105,7 +129,7 @@ async function loadSpecShard(shard: CategoryShardId): Promise<void> {
       registerSpecs(s4m.stage4MathSpecs);
       registerSpecs(s4s.stage4StatsSpecs);
       registerSpecs(s4g.stage4GeoSpecs);
-      registerSpecs(launch1000MathSpecs);
+      registerLaunch1000Specs(shard);
     } else if (shard === 'health-fitness') {
       const [m1, m2, m3, s1h, s2h, s3h, s4h] = await Promise.all([
         import('../data/calculatorRegistry/activeHealthSpecs'),
@@ -244,7 +268,7 @@ async function loadEditorialShard(shard: CategoryShardId): Promise<void> {
       registerMap(s2.default.editorials as unknown as Record<string, EditorialSection>);
       registerMap(s3.default.editorials as unknown as Record<string, EditorialSection>);
       registerMap(s4.default.editorials as unknown as Record<string, EditorialSection>);
-      registerMap(launch1000Editorial);
+      registerMap(filterLaunch1000Map(launch1000Editorial, shard));
     } else if (shard === 'health-fitness') {
       const [e1, e2, e3, s1, s2, s3, s4] = await Promise.all([
         import('../data/editorial/healthScienceEditorial'),
@@ -354,7 +378,7 @@ async function loadFaqShard(shard: CategoryShardId): Promise<void> {
       registerFaqs(s2.default.faqs as Record<string, FAQItem[]>);
       registerFaqs(s3.default.faqs as Record<string, FAQItem[]>);
       registerFaqs(s4.default.faqs as Record<string, FAQItem[]>);
-      registerFaqs(launch1000Faqs);
+      registerFaqs(filterLaunch1000Map(launch1000Faqs, shard));
     } else if (shard === 'health-fitness') {
       const [f1, f2, f3, s1, s2, s3, s4] = await Promise.all([
         import('../data/editorial/calculatorFaqsPart2'),
