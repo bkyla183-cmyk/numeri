@@ -46,11 +46,16 @@ function resolveSitemapBaseUrl() {
   }
 
   const host = parsed.hostname.toLowerCase();
+  // Allow the reserved numeriq.test origin only for CI validation; never for a deployed sitemap.
+  const allowCiReservedTestHost =
+    host === 'numeriq.test' &&
+    process.env.CI === 'true' &&
+    process.env.ALLOW_RESERVED_TEST_SITE_URL === '1';
   if (
     PLACEHOLDER_HOSTS.has(host) ||
     host.endsWith('.example') ||
     host.endsWith('.invalid') ||
-    host.endsWith('.test') ||
+    (host.endsWith('.test') && !allowCiReservedTestHost) ||
     host.endsWith('.local') ||
     host.includes('calcuniverse') ||
     host.includes('ais-dev-')
