@@ -1502,5 +1502,9 @@
   "https://www.morningstar.com/retirement/morningstars-retirement-income-research-finding-your-safe-withdrawal-rate": {
     "code": 200,
     "title": "Morningstar’s Retirement-Income Research: Finding Your Safe Withdrawal Rate"
+  },
+  "https://www.investor.gov/introduction-investing": {
+    "code": 200,
+    "title": "Introduction to Investing | Investor.gov"
   }
 }
