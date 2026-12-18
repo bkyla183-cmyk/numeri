@@ -1135,6 +1135,34 @@ export const EXACT_SLUG_REFERENCES: Record<string, EditorialReference[]> = {
       note: 'ECB daily euro reference rates; published for information and not as transaction execution rates.',
     },
   ],
+  'investment-calculator': [
+    {
+      name: 'Compound Interest Glossary — SEC Investor.gov',
+      organization: 'U.S. Securities and Exchange Commission (SEC)',
+      url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest',
+      note: 'SEC investor education reference for compounding returns on principal and accumulated interest.',
+    },
+    {
+      name: 'CPI Inflation Calculator — U.S. Bureau of Labor Statistics',
+      organization: 'U.S. Bureau of Labor Statistics (BLS)',
+      url: 'https://www.bls.gov/data/inflation_calculator.htm',
+      note: 'Official CPI-U reference for converting nominal investment values into inflation-adjusted purchasing power.',
+    },
+  ],
+  'roi-calculator': [
+    {
+      name: 'Return on Investment: Formula, Meaning, and How to Calculate It',
+      organization: 'Corporate Finance Institute (CFI)',
+      url: 'https://corporatefinanceinstitute.com/resources/accounting/return-on-investment-roi-formula/',
+      note: 'Explains net income divided by investment cost, alternative ROI bases, annualization, and limitations of the simple ratio.',
+    },
+    {
+      name: 'Manage your business',
+      organization: 'U.S. Small Business Administration (SBA)',
+      url: 'https://www.sba.gov/counseling/manage-your-business/',
+      note: 'SBA guidance on reviewing financial statements, revenue, expenses, capital, and cost-benefit decisions for business performance.',
+    },
+  ],
 };
 
 interface KeywordRefRule {
