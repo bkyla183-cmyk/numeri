@@ -1550,5 +1550,13 @@
   "https://dlmf.nist.gov/4": {
     "code": 200,
     "title": "Elementary Functions"
+  },
+  "https://corporatefinanceinstitute.com/resources/accounting/return-on-investment-roi-formula/": {
+    "code": 200,
+    "title": "Return on Investment: Formula, Meaning, and How to Calculate It"
+  },
+  "https://www.sba.gov/counseling/manage-your-business/": {
+    "code": 200,
+    "title": "Manage your business"
   }
 }
