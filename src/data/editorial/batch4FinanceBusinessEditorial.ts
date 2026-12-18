@@ -4003,18 +4003,18 @@ export const batch4FinanceBusinessEditorial: Record<string, EditorialSection> = 
     },
     "references": [
       {
-        "name": "Consumer Financial Protection Bureau (CFPB) Mortgage & Credit Disclosure Standards",
-        "organization": "CFPB / U.S. Government",
-        "url": "https://www.consumerfinance.gov/",
-        "effectiveDate": "2026 Active Regulation Z",
-        "note": "Truth in Lending Act (TILA) APR, amortization, and credit math conventions."
+        "name": "What fees or charges are paid when closing on a mortgage and who pays them?",
+        "organization": "Consumer Financial Protection Bureau (CFPB)",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-fees-or-charges-are-paid-when-closing-on-a-mortgage-and-who-pays-them-en-1845/",
+        "effectiveDate": "Reviewed September 11, 2024",
+        "note": "CFPB explanation of typical buyer and seller closing charges, prepaid expenses, and loan-related fees."
       },
       {
-        "name": "Federal Reserve Economic Data & Household Financial Benchmarks",
-        "organization": "Board of Governors of the Federal Reserve System",
-        "url": "https://www.federalreserve.gov/",
-        "effectiveDate": "2026 Reference",
-        "note": "Monetary policy, treasury discount yield, and consumer rate methodology."
+        "name": "Figure out how much you want to spend",
+        "organization": "Consumer Financial Protection Bureau (CFPB)",
+        "url": "https://www.consumerfinance.gov/owning-a-home/prepare/figure-out-how-much-you-want-to-spend/",
+        "effectiveDate": "Current CFPB home-buying guidance",
+        "note": "CFPB guidance on estimating cash available for closing and typical closing-cost ranges; actual costs vary by loan and location."
       }
     ],
     "commonMistakes": [
@@ -4948,18 +4948,18 @@ export const batch4FinanceBusinessEditorial: Record<string, EditorialSection> = 
     },
     "references": [
       {
-        "name": "Consumer Financial Protection Bureau (CFPB) Mortgage & Credit Disclosure Standards",
-        "organization": "CFPB / U.S. Government",
-        "url": "https://www.consumerfinance.gov/",
-        "effectiveDate": "2026 Active Regulation Z",
-        "note": "Truth in Lending Act (TILA) APR, amortization, and credit math conventions."
+        "name": "How to Beat Car Depreciation",
+        "organization": "Kelley Blue Book",
+        "url": "https://www.kbb.com/car-advice/how-to-beat-car-depreciation/",
+        "effectiveDate": "Published July 24, 2025",
+        "note": "Explains vehicle depreciation and the effects of age, mileage, condition, and market demand on resale value."
       },
       {
-        "name": "Federal Reserve Economic Data & Household Financial Benchmarks",
-        "organization": "Board of Governors of the Federal Reserve System",
-        "url": "https://www.federalreserve.gov/",
-        "effectiveDate": "2026 Reference",
-        "note": "Monetary policy, treasury discount yield, and consumer rate methodology."
+        "name": "Car Resale Value",
+        "organization": "AAA Exchange",
+        "url": "https://exchange.aaa.com/automotive/car-buying-and-selling/car-resale-value/",
+        "effectiveDate": "Current consumer guidance",
+        "note": "Consumer guidance on factors that influence resale value, including condition, vehicle history, and market demand."
       }
     ],
     "commonMistakes": [
@@ -5239,18 +5239,18 @@ export const batch4FinanceBusinessEditorial: Record<string, EditorialSection> = 
     },
     "references": [
       {
-        "name": "Consumer Financial Protection Bureau (CFPB) Mortgage & Credit Disclosure Standards",
-        "organization": "CFPB / U.S. Government",
-        "url": "https://www.consumerfinance.gov/",
-        "effectiveDate": "2026 Active Regulation Z",
-        "note": "Truth in Lending Act (TILA) APR, amortization, and credit math conventions."
+        "name": "Vehicle Cost Calculator",
+        "organization": "U.S. Department of Energy — Alternative Fuels Data Center",
+        "url": "https://afdc.energy.gov/calc/",
+        "effectiveDate": "Current AFDC tool",
+        "note": "Government tool comparing total vehicle ownership costs, fuel or electricity use, operating expenses, and emissions."
       },
       {
-        "name": "Federal Reserve Economic Data & Household Financial Benchmarks",
-        "organization": "Board of Governors of the Federal Reserve System",
-        "url": "https://www.federalreserve.gov/",
-        "effectiveDate": "2026 Reference",
-        "note": "Monetary policy, treasury discount yield, and consumer rate methodology."
+        "name": "Electric Vehicles for Consumers",
+        "organization": "U.S. Department of Energy — Alternative Fuels Data Center",
+        "url": "https://afdc.energy.gov/vehicles/electric-consumers",
+        "effectiveDate": "Current AFDC guidance",
+        "note": "Explains EV purchase, charging, fuel, maintenance, and operating-cost considerations."
       }
     ],
     "commonMistakes": [
@@ -5384,18 +5384,18 @@ export const batch4FinanceBusinessEditorial: Record<string, EditorialSection> = 
     },
     "references": [
       {
-        "name": "HM Revenue & Customs (HMRC) Tax Rates, Allowances & Guidance (2026–27)",
-        "organization": "GOV.UK / HMRC",
-        "url": "https://www.gov.uk/government/organisations/hm-revenue-customs",
-        "effectiveDate": "2026–27 UK Tax Year",
-        "note": "Official UK statutory thresholds, reliefs, and PAYE/NIC rules."
+        "name": "Individual Savings Accounts (ISAs): Overview",
+        "organization": "GOV.UK / HM Revenue & Customs",
+        "url": "https://www.gov.uk/individual-savings-accounts",
+        "effectiveDate": "2026–2027 UK tax year",
+        "note": "Official overview of ISA types, eligibility, and annual subscription limits; verify current tax-year rules."
       },
       {
-        "name": "MoneyHelper UK Financial Planning Guidance",
-        "organization": "Money and Pensions Service (UK)",
-        "url": "https://www.moneyhelper.org.uk/",
-        "effectiveDate": "2026 Active Guidance",
-        "note": "Independent UK consumer benchmarks on pensions, mortgages, and savings."
+        "name": "Cash ISAs",
+        "organization": "MoneyHelper — Money and Pensions Service",
+        "url": "https://www.moneyhelper.org.uk/en/savings/types-of-savings/cash-isas",
+        "effectiveDate": "Current UK consumer guidance",
+        "note": "Explains cash ISA tax treatment, eligibility, and account features for UK savers."
       }
     ],
     "commonMistakes": [
@@ -5934,18 +5934,18 @@ export const batch4FinanceBusinessEditorial: Record<string, EditorialSection> = 
     },
     "references": [
       {
-        "name": "Australian Taxation Office (ATO) Tax & Super Thresholds (FY 2026–27)",
-        "organization": "Australian Taxation Office",
-        "url": "https://www.ato.gov.au/",
-        "effectiveDate": "FY 2026–27",
-        "note": "Statutory Stage 3 tax brackets, Medicare levy, SG 12% cap, and HELP repayment tiers."
+        "name": "About the FHSS Scheme",
+        "organization": "Australian Taxation Office (ATO)",
+        "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme",
+        "effectiveDate": "Current ATO guidance",
+        "note": "Official rules for voluntary super contributions, eligible FHSS releases, and the scheme's contribution and withdrawal limits."
       },
       {
-        "name": "ASIC Moneysmart Financial Reference Tools",
-        "organization": "Australian Securities & Investments Commission",
-        "url": "https://moneysmart.gov.au/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Australian lending, superannuation, and compounding disclosures."
+        "name": "First Home Super Saver Scheme",
+        "organization": "Australian Government — First Home Buyers",
+        "url": "https://firsthomebuyers.gov.au/first-home-super-saver-scheme",
+        "effectiveDate": "Current Australian Government guidance",
+        "note": "Government overview of FHSS eligibility, voluntary contributions, and using released savings toward a first-home deposit."
       }
     ],
     "commonMistakes": [
