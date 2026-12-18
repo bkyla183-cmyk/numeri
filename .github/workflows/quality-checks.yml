@@ -47,5 +47,10 @@ jobs:
       - name: Formula, regression, and pre-launch QA
         run: npm run qa:prelaunch
 
-      - name: Static build (without domain publication)
-        run: npm run build
+      - name: Content, reference, and claim-quality gates
+        run: npm run check:content-integrity && npm run check:references && npm run check:claim-words
+
+      - name: Static production-mode render and SEO verification (reserved test hostname only)
+        env:
+          SITE_URL: https://numeriq.test
+        run: npm run build:production && npx tsx scripts/verify-seo-infrastructure.ts
