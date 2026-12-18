@@ -163,15 +163,15 @@ const YMYL_CATS = new Set(['finance', 'business-tax', 'health-fitness']);
 const AUTH_RE = /\.(gov|edu|gc\.ca|gov\.uk|gov\.au|gov\.sg|govt\.nz|gov\.hk|gov\.br|gov\.ie|go\.jp|go\.kr|admin\.ch|europa\.eu)|who\.int|cdc\.gov|nih\.gov|nhs\.uk|nist\.gov|revenue\.ie|irs\.gov|sec\.gov|investor\.gov|consumerfinance\.gov|fdic\.gov|sba\.gov|treasurydirect\.gov|medlineplus\.gov|gesetze-im-internet\.de|belastingdienst\.nl|law\.cornell\.edu|nal\.usda\.gov|epa\.gov|afdc\.energy\.gov/i;
 
 const DOMAIN_TOPICAL_TOKENS: Record<string, RegExp> = {
-  'health-fitness': /health|medical|clinical|bmi|body|weight|blood|glucose|a1c|gfr|kidney|cholesterol|protein|nutrition|dri|diet|exercise|fitness|pregnan|apgar|child|medicine|fluid|electrolyte|calcium|anion|osmol|metabolic|vo2|heart|pressure|sleep|alcohol|nhlbi|nih|medlineplus|nhs|niddk|cdc/i,
-  finance: /tax|irs|investor|sec|bond|treasury|tips|fdic|deposit|mortgage|pmi|4902|annuit|option|margin|asset|allocation|yield|capital|inflation|interest|amortiz|loan|sba|reit|present value|diversif|dollar cost|retirement|pension|stamp duty|land transfer|kiwisaver|lisa|\bisas?\b|\biras?\b|lump[\s-]sum|savings|superannuat|fhsa|529|1031|bank|credit|currency|exchange|foreign|fx/i,
+  'health-fitness': /health|medical|clinical|bmi|body|weight|blood|glucose|a1c|gfr|kidney|cholesterol|protein|nutrition|dri|diet|exercise|fitness|running|pace|pregnan|apgar|child|medicine|fluid|electrolyte|calcium|anion|osmol|metabolic|vo2|heart|pressure|sleep|alcohol|nhlbi|nih|medlineplus|nhs|niddk|cdc/i,
+  finance: /tax|irs|investor|sec|bond|treasury|tips|fdic|deposit|mortgage|pmi|4902|annuit|option|margin|asset|allocation|yield|capital|inflation|interest|amortiz|loan|sba|reit|present value|diversif|dollar cost|retirement|pension|stamp duty|land transfer|kiwisaver|lisa|\bisas?\b|\biras?\b|lump[\s-]sum|savings|superannuat|fhsa|529|1031|bank|credit|currency|exchange|foreign|fx|budget|spending|expense|cash|compound|annual growth|cagr|debt|income|dti|apr|percentage rate/i,
   'business-tax': /tax|irs|sba|business|finance|vat|gst|corporation|payroll|employment|hourly|salary|wage|overtime|\bpay\b|dividend|depreciat|p946|estg|solzg|gewstg|sgb|iras|nta|nts|ird|revenue|gov\.uk|belastingdienst|receita|margin|profit|return|marketing|startup|structure|treat|compa-ratio|gratuity|end[\s-]of[\s-]service|bond|lump[\s-]sum|r&d|research|940|w-4|p15|p538|estimated/i,
   'home-tech': /nist|si|unit|conversion|energy|ev|charg|epa|water|greenhouse|electric|solar|hvac|wire|concrete|stair|roof|illumin|rf|antenna|network|subnet|cidr|bandwidth|battery/i,
   math: /math|wolfram|nist|dlmf|matrix|quadratic|polynomial|prime|complex|vector|derivative|integral|triangle|circle|algebra|calculus|equation|function|sequence|number|set|logic|graph|trigonometr|gratuity|percentage/i,
   geometry: /math|wolfram|nist|dlmf|triangle|circle|polyhedr|polygon|sphere|cylinder|cone|ellipse|geometry|area|volume|angle|trigonometr|coordinate|pythagor|euclidean/i,
   statistics: /nist|statist|handbook|probabil|distribut|regression|test|variance|normal|binomial|poisson|bayes|chi-square|anova|wolfram|dlmf|quantitative|confidence|sample/i,
-  'statistics-probability': /nist|statist|handbook|probabil|distribut|regression|test|variance|normal|binomial|poisson|bayes|chi-square|anova|wolfram|dlmf|quantitative|confidence|sample|mean|error/i,
-  science: /nist|codata|constant|physics|chem|si|unit|dlmf|math|iupac|nasa|energy|epa|thermo|optic|wave|quantum|nuclear|fluid|electric/i,
+  'statistics-probability': /nist|statist|handbook|probabil|distribut|regression|test|variance|normal|binomial|poisson|bayes|chi-square|anova|wolfram|dlmf|quantitative|confidence|sample|mean|error|standard score|z-score|permutation|combination/i,
+  science: /nist|codata|constant|physics|chem|ph|acidity|acid|base|si|unit|dlmf|math|iupac|nasa|energy|epa|thermo|optic|wave|quantum|nuclear|fluid|electric/i,
   'unit-converters': /nist|si|unit|conversion|sp 811|metric|customary|measure|temperature|pressure|length|mass|energy/i,
 };
 
@@ -185,6 +185,7 @@ let lt2RefsIndexableAllowlisted = 0;
 const lt2RefsIndexableViolations: Array<{ slug: string; category: string; count: number }> = [];
 let ymylNoAuthCount = 0;
 let ymylIndexableNoAuthCount = 0;
+const ymylLackingAuthorityIndexableSlugs: string[] = [];
 let cachedRefsChecked = 0;
 const topicalMismatches: Array<{ slug: string; category: string; url: string; title: string }> = [];
 
@@ -205,7 +206,10 @@ for (const calc of allCalcs as Array<{ slug: string; name: string; category_slug
   }
   if (YMYL_CATS.has(calc.category_slug) && !refs.some((r) => AUTH_RE.test(r.url))) {
     ymylNoAuthCount++;
-    if (indexable) ymylIndexableNoAuthCount++;
+    if (indexable) {
+      ymylIndexableNoAuthCount++;
+      ymylLackingAuthorityIndexableSlugs.push(calc.slug);
+    }
   }
   const catRe = DOMAIN_TOPICAL_TOKENS[calc.category_slug];
   if (catRe) {
@@ -495,6 +499,7 @@ console.log(
       lt2RefsIndexableViolations: lt2RefsIndexableViolations.slice(0, 20),
       ymylLackingAuthorityAllCount: ymylNoAuthCount,
       ymylLackingAuthorityIndexableCount: ymylIndexableNoAuthCount,
+      ymylLackingAuthorityIndexableSlugs,
       cachedTitlesTopicalChecked: cachedRefsChecked,
       topicalMismatchesCount: topicalMismatches.length,
       topicalMismatchSamples: topicalMismatches.slice(0, 10),
