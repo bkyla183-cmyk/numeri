@@ -6,6 +6,7 @@ import slugCategoryMapRaw from '../catalog/slugCategoryMap.json';
 const COMPLETED_CATEGORIES = new Set([
   'finance',
   'math',
+  'statistics-probability',
   'health-fitness',
   'unit-converters',
   'business-tax',
