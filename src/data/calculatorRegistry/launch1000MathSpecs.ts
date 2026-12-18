@@ -7,7 +7,7 @@ const number = (value: unknown): number => {
 };
 const finite = (...values: number[]) => values.every(Number.isFinite);
 const rounded = (value: number, places = 6) => Number(value.toFixed(places));
-const fail = (error: string) => ({ isError: true, error, errorMessage: error, primaryLabel: 'Input error' });
+const fail = (error: string) => ({ primaryValue: 'Invalid input', primaryUnit: '', primaryLabel: 'Input error', isError: true, error, errorMessage: error });
 
 export const launch1000MathSpecs: CalculatorSpec[] = [
   {
