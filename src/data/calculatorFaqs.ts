@@ -27,6 +27,7 @@ import stage4HealthFaq from './editorial/shards/stage4-health-fitness.json';
 import stage4DateEduFaq from './editorial/shards/stage4-date-edu.json';
 import stage4ScienceFaq from './editorial/shards/stage4-science-utilities.json';
 import p3FaqOverrides from './editorial/p3FaqOverrides.json';
+import { launch1000Faqs } from './editorial/launch1000Faqs.ts';
 
 export interface FAQItem {
   question: string;
@@ -61,6 +62,7 @@ export const bespokeCalculatorFaqs: Record<string, FAQItem[]> = {
   ...(stage4DateEduFaq.faqs as Record<string, FAQItem[]>),
   ...(stage4ScienceFaq.faqs as Record<string, FAQItem[]>),
   ...(p3FaqOverrides as Record<string, FAQItem[]>),
+  ...launch1000Faqs,
 };
 
 export function getFaqsForCalculator(slug: string, name: string, _category: string, formula?: string): FAQItem[] {
