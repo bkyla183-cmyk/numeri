@@ -154,12 +154,12 @@ export function applyP2TopicEnrichment(
   if (!hasAuth && !isForeignNonUs) {
     if (categorySlug === 'health-fitness') {
       add(P2_HEALTH_FALLBACK);
-    } else if (categorySlug === 'finance') {
+    } else if (categorySlug === 'finance' && result.length > 0) {
       add({
-        name: 'Asset Allocation & Investing Basics | Investor.gov',
+        name: 'Investing Basics | Investor.gov',
         organization: 'U.S. Securities and Exchange Commission (SEC)',
-        url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/diversification',
-        note: 'SEC investor education glossary covering financial risk, return, and planning terms.',
+        url: 'https://www.investor.gov/introduction-investing/investing-basics',
+        note: 'General SEC investor education companion; calculator-specific sources remain the primary formula references.',
       });
     } else if (categorySlug === 'business-tax') {
       add({
@@ -191,12 +191,12 @@ export function applyP2TopicEnrichment(
       });
     } else if (categorySlug === 'health-fitness') {
       add(P2_HEALTH_FALLBACK);
-    } else if (categorySlug === 'finance') {
+    } else if (categorySlug === 'finance' && result.length > 0) {
       add({
-        name: 'Yield & Return Basics | Investor.gov',
+        name: 'Investing Basics | Investor.gov',
         organization: 'U.S. Securities and Exchange Commission (SEC)',
-        url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/yield',
-        note: 'SEC investor education reference for interest, yield, and return calculations.',
+        url: 'https://www.investor.gov/introduction-investing/investing-basics',
+        note: 'General SEC investor education companion; calculator-specific sources remain the primary formula references.',
       });
     } else if (categorySlug === 'business-tax') {
       add({
