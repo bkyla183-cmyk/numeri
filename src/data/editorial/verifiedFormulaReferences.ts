@@ -1145,6 +1145,7 @@ interface KeywordRefRule {
 const GENERIC_OR_BLOCKED_URLS = new Set<string>([
   'https://www.iso.org/',
   'https://www.iso.org',
+  'https://standards.ieee.org/',
   'https://mathworld.wolfram.com/topics/Geometry.html',
   'https://dlmf.nist.gov/',
   'https://dlmf.nist.gov',
@@ -1215,6 +1216,7 @@ const KEYWORD_RULES: Record<string, KeywordRefRule[]> = {
     { pattern: /polyhedr|archimedean|platonic|solid|volume|surface/, ref: { name: 'Polyhedron — Wolfram MathWorld', organization: 'Wolfram Research', url: 'https://mathworld.wolfram.com/Polyhedron.html', note: 'Euler characteristic, polyhedral volume, and surface area equations.' } },
   ],
   math: [
+    { pattern: /scientific-calculator/, ref: { name: 'Elementary Functions — NIST Digital Library of Mathematical Functions', organization: 'National Institute of Standards and Technology (NIST)', url: 'https://dlmf.nist.gov/4', note: 'NIST reference for exponential, logarithmic, and elementary mathematical functions commonly exposed by scientific calculators.' } },
     { pattern: /percent/, ref: { name: 'Percent — Wolfram MathWorld', organization: 'Wolfram Research', url: 'https://mathworld.wolfram.com/Percent.html', note: 'Percentage ratio, relative change, and proportion definitions.' } },
     { pattern: /fraction|mixed-number|simplif/, ref: { name: 'Fraction — Wolfram MathWorld', organization: 'Wolfram Research', url: 'https://mathworld.wolfram.com/Fraction.html', note: 'Rational fraction arithmetic and lowest-terms reduction.' } },
     { pattern: /quadratic|discriminant/, ref: { name: 'Quadratic Equation — Wolfram MathWorld', organization: 'Wolfram Research', url: 'https://mathworld.wolfram.com/QuadraticEquation.html', note: 'Quadratic formula x = (−b ± √(b²−4ac))/(2a) and discriminant analysis.' } },
