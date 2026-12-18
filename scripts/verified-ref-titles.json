@@ -1558,5 +1558,33 @@
   "https://www.sba.gov/counseling/manage-your-business/": {
     "code": 200,
     "title": "Manage your business"
+  },
+  "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/laboratory-evaluation/estimated-gfr-calculators/adults-pediatrics": {
+    "code": 200,
+    "title": "eGFR Calculators for Adults & Pediatrics"
+  },
+  "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations": {
+    "code": 200,
+    "title": "Glomerular Filtration Rate Equations"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/7235349/": {
+    "code": 200,
+    "title": "Athletic records and human endurance"
+  },
+  "https://worldathletics.org/disciplines/road-running/marathon": {
+    "code": 200,
+    "title": "Marathon | What is it, Rules, Records & Athletes | World Athletics"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/16937972/": {
+    "code": 200,
+    "title": "Prediction of one repetition maximum strength from multiple repetition maximum testing and anthropometry"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/12741856/": {
+    "code": 200,
+    "title": "Validation of submaximal prediction equations for the 1 repetition maximum bench press test on a group of collegiate football players"
+  },
+  "https://www.canada.ca/en/employment-social-development/programs/canada-education-savings.html": {
+    "code": 200,
+    "title": "About the Canada Education Savings Program"
   }
 }
