@@ -36,11 +36,17 @@ export function validateProductionSiteUrl(raw: string): string {
   }
 
   const host = parsed.hostname.toLowerCase();
+  // CI may use the reserved .test domain only for a non-deploying validation build.
+  // This exception is disabled outside GitHub Actions and never permits a public/production hostname.
+  const allowCiReservedTestHost =
+    host === 'numeriq.test' &&
+    process.env.CI === 'true' &&
+    process.env.ALLOW_RESERVED_TEST_SITE_URL === '1';
   if (
     PLACEHOLDER_HOSTS.has(host) ||
     host.endsWith('.example') ||
     host.endsWith('.invalid') ||
-    host.endsWith('.test') ||
+    (host.endsWith('.test') && !allowCiReservedTestHost) ||
     host.endsWith('.local') ||
     host.includes('calcuniverse') ||
     host.includes('ais-dev-') ||
