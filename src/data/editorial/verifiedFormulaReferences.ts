@@ -1219,6 +1219,20 @@ export const EXACT_SLUG_REFERENCES: Record<string, EditorialReference[]> = {
       note: 'Official overview of RESPs, the Canada Education Savings Grant, and the Canada Learning Bond.',
     },
   ],
+  'tile-flooring-calculator': [
+    {
+      name: 'How many tiles will you need? — Fixing Guide',
+      organization: 'Original Style',
+      url: 'https://www.originalstyle.com/media/Advice-guides/Odyssey_Fixing_Guide_V1_04_23_1.pdf',
+      note: 'Manufacturer guidance for measuring floor or wall area, dividing by tile coverage, and allowing for cuts and waste.',
+    },
+    {
+      name: 'Plumbworld Tile Installation Guide',
+      organization: 'Plumbworld',
+      url: 'https://www.plumbworld.co.uk/documents/plumbworld-tile-installation-guide.pdf',
+      note: 'Installation guide explaining surface-area measurement, irregular areas, tile coverage, and practical waste allowances.',
+    },
+  ],
 };
 
 interface KeywordRefRule {
