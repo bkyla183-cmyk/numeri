@@ -1163,6 +1163,62 @@ export const EXACT_SLUG_REFERENCES: Record<string, EditorialReference[]> = {
       note: 'SBA guidance on reviewing financial statements, revenue, expenses, capital, and cost-benefit decisions for business performance.',
     },
   ],
+  'egfr-creatinine-clearance-calculator': [
+    {
+      name: 'eGFR Calculators for Adults & Pediatrics',
+      organization: 'National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)',
+      url: 'https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/laboratory-evaluation/estimated-gfr-calculators/adults-pediatrics',
+      note: 'Official race-free CKD-EPI equation guidance and limits of eGFR estimation; the output is an estimate, not a direct measurement of kidney function.',
+    },
+    {
+      name: 'Glomerular Filtration Rate Equations',
+      organization: 'National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)',
+      url: 'https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations',
+      note: 'Official adult and pediatric eGFR equation references and laboratory measurement context.',
+    },
+  ],
+  'race-time-predictor-calculator': [
+    {
+      name: 'Athletic Records and Human Endurance',
+      organization: 'PubMed / American Scientist',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/7235349/',
+      note: 'P. S. Riegel’s 1981 peer-reviewed discussion of endurance performance and race-time prediction relationships.',
+    },
+    {
+      name: 'Marathon — Road Running',
+      organization: 'World Athletics',
+      url: 'https://worldathletics.org/disciplines/road-running/marathon',
+      note: 'Official event and distance reference; predicted times remain estimates and depend on training, course, conditions, and athlete-specific factors.',
+    },
+  ],
+  'one-rep-max-calculator': [
+    {
+      name: 'Prediction of One Repetition Maximum Strength from Multiple Repetition Maximum Testing and Anthropometry',
+      organization: 'PubMed / Journal of Strength and Conditioning Research',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/16937972/',
+      note: 'Peer-reviewed study evaluating prediction equations for estimating 1RM from multiple-repetition tests.',
+    },
+    {
+      name: 'Validation of Submaximal Prediction Equations for the 1 Repetition Maximum Bench Press Test',
+      organization: 'PubMed / Journal of Strength and Conditioning Research',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/12741856/',
+      note: 'Peer-reviewed comparison of 1RM prediction equations and their dependence on the number of repetitions performed.',
+    },
+  ],
+  'resp-canada-cesg-grant-calculator': [
+    {
+      name: 'Canada Education Savings Grant (CESG)',
+      organization: 'Employment and Social Development Canada / Canada Revenue Agency',
+      url: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/canada-education-savings-programs-cesp/canada-education-savings-grant-cesg.html',
+      note: 'Official CESG contribution rates, income-based additions, annual limits, and lifetime grant maximums.',
+    },
+    {
+      name: 'About the Canada Education Savings Program',
+      organization: 'Employment and Social Development Canada (ESDC)',
+      url: 'https://www.canada.ca/en/employment-social-development/programs/canada-education-savings.html',
+      note: 'Official overview of RESPs, the Canada Education Savings Grant, and the Canada Learning Bond.',
+    },
+  ],
 };
 
 interface KeywordRefRule {
