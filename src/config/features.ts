@@ -12,7 +12,7 @@ interface LaunchTierConfig {
 const parsedLaunchTier = launchTierConfig as LaunchTierConfig;
 
 /**
- * Completed calculator categories (Templates 1–9 = 890 calculators before holds).
+ * Completed calculator categories (Templates 1–9 = 895 calculators before holds, including five newly completed tools).
  * Unfinished categories (`date-time` and `education`, 105 calculators), slugs listed
  * in `holdSlugs.json` (configurable via `holdSlugs` in launch.config.json), and—when
  * `launchIndexSet.json` has `enabled: true`—slugs outside `launchIndexSet` + open
@@ -52,7 +52,7 @@ export const ACTIVE_LAUNCH_INDEX_SET: ReadonlySet<string> | null = LAUNCH_TIER_E
   : null;
 
 export const INDEXABLE_CATEGORY_COUNT = COMPLETED_CATEGORY_SLUGS_LIST.length;
-export const COMPLETED_CALCULATOR_COUNT = 890;
+export const COMPLETED_CALCULATOR_COUNT = 895;
 export const INDEXABLE_CALCULATOR_COUNT = ACTIVE_LAUNCH_INDEX_SET
   ? [...ACTIVE_LAUNCH_INDEX_SET].filter((s) => !HELD_CALCULATOR_SLUGS.has(s)).length
   : COMPLETED_CALCULATOR_COUNT - HELD_CALCULATOR_SLUGS.size;
