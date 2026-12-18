@@ -77,6 +77,9 @@ export const P2_HOMETECH_RULES: TopicRule[] = [
 ];
 
 export const P2_MATH_STATS_RULES: TopicRule[] = [
+  { pattern: /geometric-mean/i, ref: { name: 'Geometric Mean — NIST Dataplot Reference', organization: 'National Institute of Standards and Technology (NIST)', url: 'https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/geommean.htm', note: 'NIST definition and computation of the geometric mean for positive observations.' } },
+  { pattern: /harmonic-mean/i, ref: { name: 'Harmonic Mean — NIST Dataplot Reference', organization: 'National Institute of Standards and Technology (NIST)', url: 'https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/harmmean.htm', note: 'NIST definition and computation of the harmonic mean for positive observations.' } },
+  { pattern: /relative-error/i, ref: { name: 'NIST TN 1297 — Measurement Error Terminology', organization: 'National Institute of Standards and Technology (NIST)', url: 'https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology', note: 'NIST metrology terminology distinguishing measurement error and relative error.' } },
   { pattern: /z-score|t-test|chi-square|anova|p-value|confidence|normal|binomial|poisson|regression|correlation|standard-dev|variance|bayes|sample-size|ab-test|mean-median|percentile|quartile|skew|kurtosis|histogram|hypergeometric|beta-dist|gamma-dist|weibull|markov|monte-carlo|cohen|effect-size|mann-whitney|wilcoxon|kruskal|fisher|odds-ratio|roc|auc|entropy|hhi|gini/i, ref: { name: 'NIST/SEMATECH e-Handbook of Statistical Methods', organization: 'National Institute of Standards and Technology (NIST)', url: 'https://www.itl.nist.gov/div898/handbook/', note: 'Authoritative NIST engineering statistics reference handbook.' } },
   { pattern: /matrix|determinant|eigen|cramer|gaussian|svd|rank|lu-decomp|transpose/i, ref: { name: 'Matrix — Wolfram MathWorld', organization: 'Wolfram Research', url: 'https://mathworld.wolfram.com/Matrix.html', note: 'Linear algebra matrix operations, determinants, and eigenvalues.' } },
   { pattern: /quadratic|parabola|discriminant|vertex/i, ref: { name: 'Quadratic Equation — Wolfram MathWorld', organization: 'Wolfram Research', url: 'https://mathworld.wolfram.com/QuadraticEquation.html', note: 'Quadratic formula, discriminant analysis, and vertex form.' } },
@@ -136,7 +139,7 @@ export function applyP2TopicEnrichment(
     : categorySlug === 'finance' ? P2_FINANCE_RULES
     : categorySlug === 'business-tax' ? (isForeignNonUs ? [] : P2_BUSINESS_RULES)
     : categorySlug === 'home-tech' ? P2_HOMETECH_RULES
-    : (categorySlug === 'math' || categorySlug === 'geometry' || categorySlug === 'statistics') ? P2_MATH_STATS_RULES
+    : (categorySlug === 'math' || categorySlug === 'geometry' || categorySlug === 'statistics' || categorySlug === 'statistics-probability') ? P2_MATH_STATS_RULES
     : [];
 
   for (const rule of ruleList) {
@@ -172,7 +175,7 @@ export function applyP2TopicEnrichment(
   if (result.length < 2 && !isForeignNonUs) {
     if (categorySlug === 'math' || categorySlug === 'geometry') {
       add(P2_DLMF_REF);
-    } else if (categorySlug === 'statistics') {
+    } else if (categorySlug === 'statistics' || categorySlug === 'statistics-probability') {
       add({
         name: 'NIST/SEMATECH e-Handbook of Statistical Methods',
         organization: 'National Institute of Standards and Technology (NIST)',
