@@ -62,7 +62,7 @@ function collectFiles(dir: string, exts: Set<string>, out: string[] = []): strin
 
 async function main() {
   console.log('====================================================');
-  console.log('🚀 NUMERIQ PRE-LAUNCH QA & 4,000-SCALE READINESS');
+  console.log('🚀 NUMERIQ PRE-LAUNCH QA & 1,000-CALCULATOR READINESS');
   console.log('====================================================\n');
 
   const allCalcs: CalcRecord[] = JSON.parse(
@@ -208,7 +208,7 @@ async function main() {
     'Pre-launch public/sitemap.xml contains zero fabricated production domain URLs while SITE_URL is unset'
   );
 
-  // 5. Category breakdown & 500 -> 4,000 Progressive Expansion Roadmap
+  // 5. Category breakdown & agreed 1,000-calculator target
   console.log('\n📊 CURRENT CATEGORY INVENTORY:');
   for (const cat of allCategories) {
     const count = categoryActualCounts.get(cat.slug) ?? 0;
@@ -217,10 +217,7 @@ async function main() {
 
   const milestones: ExpansionMilestoneStatus[] = [
     { targetTotal: 500, label: 'Baseline Audit & Architecture Sharding', currentCount: allCalcs.length, completed: allCalcs.length >= 500, progressPct: Math.min(100, Math.round((allCalcs.length / 500) * 100)) },
-    { targetTotal: 1000, label: 'Milestone 1 (Core Domain Depth)', currentCount: allCalcs.length, completed: allCalcs.length >= 1000, progressPct: Math.min(100, Math.round((allCalcs.length / 1000) * 100)) },
-    { targetTotal: 2000, label: 'Milestone 2 (Cross-Industry & STEM)', currentCount: allCalcs.length, completed: allCalcs.length >= 2000, progressPct: Math.min(100, Math.round((allCalcs.length / 2000) * 100)) },
-    { targetTotal: 3000, label: 'Milestone 3 (Global Tax, Health & Converters)', currentCount: allCalcs.length, completed: allCalcs.length >= 3000, progressPct: Math.min(100, Math.round((allCalcs.length / 3000) * 100)) },
-    { targetTotal: 4000, label: 'Launch Target (Full International Platform)', currentCount: allCalcs.length, completed: allCalcs.length >= 4000, progressPct: Math.min(100, Math.round((allCalcs.length / 4000) * 100)) },
+    { targetTotal: 1000, label: 'Agreed Launch Target (Verified Calculator Catalog)', currentCount: allCalcs.length, completed: allCalcs.length >= 1000, progressPct: Math.min(100, Math.round((allCalcs.length / 1000) * 100)) },
   ];
 
   console.log('\n🧭 EXPANSION MILESTONE STATUS (NO DOMAIN / NO PUBLIC LAUNCH):');
