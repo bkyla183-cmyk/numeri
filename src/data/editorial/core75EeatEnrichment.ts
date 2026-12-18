@@ -156,7 +156,7 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
         'Assumes idealized flat Euclidean shapes and uniform thickness/wall geometry.',
         'Inputs must share identical linear units (e.g., all meters or all inches) prior to calculation.',
       ],
-      nonAdviceDisclaimer: 'Geometric estimation reference; structural fabrication requires certified shop drawings.',
+      nonAdviceDisclaimer: 'Geometric estimation reference; structural fabrication requires drawings reviewed by a qualified engineer.',
     },
   },
   'health-fitness': {
