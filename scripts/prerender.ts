@@ -18,7 +18,7 @@ const distDir = path.resolve(rootDir, 'dist');
 const strictMode = process.argv.includes('--strict') || process.env.PRODUCTION_BUILD === '1';
 const baseUrl = resolveSiteUrl(strictMode);
 
-// Load database (full 1,000-calculator registry preserved; public indexing gated to completed Templates 1–9)
+// Load source calculator catalog (currently 995 records; public indexing is gated to completed Templates 1–9)
 const allCalcs: any[] = JSON.parse(
   fs.readFileSync(path.resolve(rootDir, 'src/data/allCalculatorsData.json'), 'utf8')
 );
