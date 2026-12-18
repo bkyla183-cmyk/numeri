@@ -13,7 +13,7 @@ interface TopicRule {
 export const OVERUSED_GENERIC_URLS = new Set<string>([
   'https://www.nhlbi.nih.gov/health/educational/lose_wt/BMI/bmicalc.htm',
   'https://www.irs.gov/filing/federal-income-tax-rates-and-brackets',
-  'https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest',
+  'https://www.investor.gov/introduction-investing/glossary/compound-interest',
   'https://mathworld.wolfram.com/Polynomial.html',
 ]);
 
@@ -46,18 +46,18 @@ export const P2_FINANCE_RULES: TopicRule[] = [
   { pattern: /529-college/i, ref: { name: 'Topic No. 313, Qualified Tuition Programs (QTPs / 529 Plans)', organization: 'Internal Revenue Service (IRS)', url: 'https://www.irs.gov/taxtopics/tc313', note: 'Tax-advantaged qualified education savings plan rules.' } },
   { pattern: /t-bill|treasury-bill|treasury-repo|repo-/i, ref: { name: 'Treasury Bills — TreasuryDirect', organization: 'U.S. Department of the Treasury', url: 'https://www.treasurydirect.gov/marketable-securities/treasury-bills/', note: 'Official U.S. Treasury bill discount and investment yield conventions.' } },
   { pattern: /tips-|inflation-indexed|inflation-linked/i, ref: { name: 'TIPS (Treasury Inflation-Protected Securities) — TreasuryDirect', organization: 'U.S. Department of the Treasury', url: 'https://www.treasurydirect.gov/marketable-securities/tips/', note: 'CPI principal indexation and real yield rules for TIPS.' } },
-  { pattern: /bond|ytm|yield|duration|convexity|coupon|muni|fixed-income|credit-spread/i, ref: { name: 'Bonds — FAQs | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds', note: 'SEC investor guide to bond pricing, yield to maturity, duration, and coupon cash flows.' } },
-  { pattern: /annuity|payout|withdrawal|4-percent|fire|retirement|rmd|pension|bucket-strategy|sequence-of-returns/i, ref: { name: 'Annuities | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/investment-products/annuities', note: 'SEC overview of payout periods, income streams, and retirement distribution mechanics.' } },
-  { pattern: /option|covered-call|black-scholes|put-call|iron-condor|straddle|greeks|intrinsic/i, ref: { name: 'Options | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/options', note: 'SEC glossary reference on option contracts, strike pricing, and risk.' } },
-  { pattern: /margin-call|leverage|short-sell|buying-power|carry-trade/i, ref: { name: 'Margin | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/margin', note: 'SEC reference on margin requirements, maintenance equity, and leverage risk.' } },
-  { pattern: /sharpe|sortino|capm|beta|alpha|treynor|portfolio|kelly|var-|value-at-risk|efficient-frontier|asset-allocation|rebalanc/i, ref: { name: 'Asset Allocation | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/asset-allocation', note: 'SEC investor reference on portfolio weighting, diversification, and risk-adjusted return.' } },
-  { pattern: /dca|dollar-cost|mutual-fund|etf|expense-ratio|index-fund/i, ref: { name: 'Dollar Cost Averaging | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging', note: 'SEC glossary on periodic investing and average share cost.' } },
-  { pattern: /npv|irr|present-value|dcf|discounted-cash|wacc|mirr|payback/i, ref: { name: 'Net Present Value | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/net-present-value', note: 'Time-value-of-money discounting and capital budgeting glossary reference.' } },
+  { pattern: /bond|ytm|yield|duration|convexity|coupon|muni|fixed-income|credit-spread/i, ref: { name: 'Bonds — FAQs | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investment-products/bonds-or-fixed-income-products/bonds', note: 'SEC investor guide to bond pricing, yield to maturity, duration, and coupon cash flows.' } },
+  { pattern: /annuity|payout|withdrawal|4-percent|fire|retirement|rmd|pension|bucket-strategy|sequence-of-returns/i, ref: { name: 'Annuities | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investment-products/annuities', note: 'SEC overview of payout periods, income streams, and retirement distribution mechanics.' } },
+  { pattern: /option|covered-call|black-scholes|put-call|iron-condor|straddle|greeks|intrinsic/i, ref: { name: 'Options | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/options', note: 'SEC glossary reference on option contracts, strike pricing, and risk.' } },
+  { pattern: /margin-call|leverage|short-sell|buying-power|carry-trade/i, ref: { name: 'Margin | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/margin', note: 'SEC reference on margin requirements, maintenance equity, and leverage risk.' } },
+  { pattern: /sharpe|sortino|capm|beta|alpha|treynor|portfolio|kelly|var-|value-at-risk|efficient-frontier|asset-allocation|rebalanc/i, ref: { name: 'Asset Allocation | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/asset-allocation', note: 'SEC investor reference on portfolio weighting, diversification, and risk-adjusted return.' } },
+  { pattern: /dca|dollar-cost|mutual-fund|etf|expense-ratio|index-fund/i, ref: { name: 'Dollar Cost Averaging | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/dollar-cost-averaging', note: 'SEC glossary on periodic investing and average share cost.' } },
+  { pattern: /npv|irr|present-value|dcf|discounted-cash|wacc|mirr|payback/i, ref: { name: 'Net Present Value | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/net-present-value', note: 'Time-value-of-money discounting and capital budgeting glossary reference.' } },
   { pattern: /isa-uk-savings/i, ref: { name: 'Individual Savings Accounts (ISAs): Overview - GOV.UK', organization: 'HM Revenue & Customs (GOV.UK)', url: 'https://www.gov.uk/individual-savings-accounts', note: 'Official UK £20,000 annual adult ISA subscription allowance and tax-free savings rules.' } },
   { pattern: /^(?!.*(?:isa-uk|^uk-|-uk-)).*(?:apy|apr|cd-|certificate-of-deposit|savings|emergency-fund|sinking-fund|money-market|high-yield|fdic)/i, ref: { name: 'Deposit Insurance | FDIC.gov', organization: 'Federal Deposit Insurance Corporation (FDIC)', url: 'https://www.fdic.gov/resources/deposit-insurance/', note: 'Federal deposit insurance coverage and banking account conventions.' } },
-  { pattern: /reit|cap-rate|rental|brrrr|dscr|noi|cash-on-cash|real-estate|mortgage|amortiz|buydown|refinanc|heloc|home-equity|closing-cost|earnest-money|down-payment|rent-vs-buy|escrow|arm-|biweekly/i, ref: { name: 'Real Estate Investment Trusts (REITs) & Property Metrics | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/real-estate-investment-trusts-reits', note: 'SEC reference for real estate income valuation and investment metrics.' } },
-  { pattern: /inflation|purchasing-power|real-rate|cpi|cola/i, ref: { name: 'Inflation | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/inflation', note: 'Purchasing-power erosion and nominal-to-real return conversion.' } },
-  { pattern: /dividend|stock|eps|pe-ratio|p-e-|ev-ebitda|market-cap|buyback|split|drip/i, ref: { name: 'Capital Gains & Equity Returns | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/capital-gains', note: 'SEC glossary on equity valuation, distributions, and realized returns.' } },
+  { pattern: /reit|cap-rate|rental|brrrr|dscr|noi|cash-on-cash|real-estate|mortgage|amortiz|buydown|refinanc|heloc|home-equity|closing-cost|earnest-money|down-payment|rent-vs-buy|escrow|arm-|biweekly/i, ref: { name: 'Real Estate Investment Trusts (REITs) & Property Metrics | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/real-estate-investment-trusts-reits', note: 'SEC reference for real estate income valuation and investment metrics.' } },
+  { pattern: /inflation|purchasing-power|real-rate|cpi|cola/i, ref: { name: 'Inflation | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/inflation', note: 'Purchasing-power erosion and nominal-to-real return conversion.' } },
+  { pattern: /dividend|stock|eps|pe-ratio|p-e-|ev-ebitda|market-cap|buyback|split|drip/i, ref: { name: 'Capital Gains & Equity Returns | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/capital-gains', note: 'SEC glossary on equity valuation, distributions, and realized returns.' } },
   { pattern: /sba|7a|504|business-loan|commercial-loan|factoring|merchant-cash|equipment-loan|working-capital/i, ref: { name: '7(a) Loans for Small Business Capital — SBA', organization: 'U.S. Small Business Administration (SBA)', url: 'https://www.sba.gov/funding-programs/loans/7a-loans', note: 'Official SBA 7(a) eligibility, guaranty structure, and lender underwriting guidelines.' } },
 ];
 
@@ -119,7 +119,7 @@ export function applyP2TopicEnrichment(
   const filtered = currentRefs.filter((r) => {
     if (!r?.url) return false;
     if (r.url === 'https://www.nhlbi.nih.gov/health/educational/lose_wt/BMI/bmicalc.htm' && !isBmiSlug) return false;
-    if (r.url === 'https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest' && !isCompoundSlug) return false;
+    if (r.url === 'https://www.investor.gov/introduction-investing/glossary/compound-interest' && !isCompoundSlug) return false;
     if (r.url === 'https://www.irs.gov/filing/federal-income-tax-rates-and-brackets' && !isIncomeTaxSlug) return false;
     if (r.url === 'https://mathworld.wolfram.com/Polynomial.html' && !isPolySlug) return false;
     return true;
@@ -158,7 +158,7 @@ export function applyP2TopicEnrichment(
       add({
         name: 'Investing Basics | Investor.gov',
         organization: 'U.S. Securities and Exchange Commission (SEC)',
-        url: 'https://www.investor.gov/introduction-investing/investing-basics',
+        url: 'https://www.investor.gov/introduction-investing',
         note: 'General SEC investor education companion; calculator-specific sources remain the primary formula references.',
       });
     } else if (categorySlug === 'business-tax') {
@@ -195,7 +195,7 @@ export function applyP2TopicEnrichment(
       add({
         name: 'Investing Basics | Investor.gov',
         organization: 'U.S. Securities and Exchange Commission (SEC)',
-        url: 'https://www.investor.gov/introduction-investing/investing-basics',
+        url: 'https://www.investor.gov/introduction-investing',
         note: 'General SEC investor education companion; calculator-specific sources remain the primary formula references.',
       });
     } else if (categorySlug === 'business-tax') {
