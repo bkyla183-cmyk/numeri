@@ -346,7 +346,7 @@ export const batch2DebtMortgageEditorial: Record<string, EditorialSection> = {
     },
     references: [
       { name: 'How Much House Can I Afford? (DTI & Budgeting Guide)', organization: 'Consumer Financial Protection Bureau (CFPB)', url: 'https://www.consumerfinance.gov/owning-a-home/explore/home-loan-toolkit/', effectiveDate: '2026', note: 'Front-end vs. back-end DTI ratios and total housing cost budgeting.' },
-      { name: 'Selling Guide: Debt-to-Income Ratios', organization: 'Fannie Mae', url: 'https://selling-guide.fanniemae.com/sel/b3-6-02/debt-to-income-ratios', effectiveDate: '2026', note: 'Conventional underwriting DTI thresholds and recurring liability inclusions.' },
+      { name: 'Selling Guide: Debt-to-Income Ratios', organization: 'Fannie Mae', url: 'https://selling-guide.fanniemae.com/sel/b3-6-02/debt-income-ratios', effectiveDate: '2026', note: 'Conventional underwriting DTI thresholds and recurring liability inclusions.' },
     ],
     commonMistakes: {
       title: 'Using Bank Pre-Approval Maximums Without Budgeting Maintenance & Utilities',
@@ -420,7 +420,7 @@ export const batch2DebtMortgageEditorial: Record<string, EditorialSection> = {
       ],
     },
     references: [
-      { name: 'Consumer Handbook on Adjustable-Rate Mortgages (CHARM)', organization: 'CFPB / Federal Reserve', url: 'https://www.consumerfinance.gov/owning-a-home/loan-options/adjustable-rate-mortgage/', effectiveDate: '2026', note: 'Official guide explaining index, margin, initial/periodic/lifetime caps, and worst-case payment risk.' },
+      { name: 'Consumer Handbook on Adjustable-Rate Mortgages (CHARM)', organization: 'CFPB / Federal Reserve', url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-fixed-rate-and-adjustable-rate-mortgage-arm-loan-en-100/', effectiveDate: '2026', note: 'Official guide explaining index, margin, initial/periodic/lifetime caps, and worst-case payment risk.' },
       { name: 'SOFR Averages and Index Data', organization: 'Federal Reserve Bank of New York', url: 'https://www.newyorkfed.org/markets/reference-rates/sofr-averages-and-index', effectiveDate: '2026', note: 'Official 30-day average SOFR reference benchmark used in US ARM contracts.' },
     ],
     commonMistakes: {
@@ -647,7 +647,7 @@ export const batch2DebtMortgageEditorial: Record<string, EditorialSection> = {
       ],
     },
     references: [
-      { name: 'Should I Lease or Buy a Car?', organization: 'Federal Reserve Board — Vehicle Leasing Guide', url: 'https://www.federalreserve.gov/pubs/leasing/', effectiveDate: '2026', note: 'Official Reg M breakdown of capitalized cost, residual value, and rent charge.' },
+      { name: 'Should I Lease or Buy a Car?', organization: 'Federal Reserve Board — Vehicle Leasing Guide', url: 'https://www.consumerfinance.gov/ask-cfpb/what-should-i-know-about-leasing-versus-buying-a-car-en-815/', effectiveDate: '2026', note: 'Official Reg M breakdown of capitalized cost, residual value, and rent charge.' },
     ],
     commonMistakes: {
       title: 'Putting $5,000 Cash Down on a Lease (Cap Cost Reduction Risk)',
