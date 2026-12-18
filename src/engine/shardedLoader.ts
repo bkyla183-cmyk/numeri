@@ -3,6 +3,9 @@ import type { FAQItem } from '../data/calculatorFaqs';
 import { buildFallbackEditorial, buildFallbackFaqs } from '../data/editorialFallback';
 import { getShardForCategory } from './runtime';
 import type { CalculatorSpec, CategoryShardId } from './types';
+import { launch1000MathSpecs } from '../data/calculatorRegistry/launch1000MathSpecs';
+import { launch1000Editorial } from '../data/editorial/launch1000Editorial';
+import { launch1000Faqs } from '../data/editorial/launch1000Faqs';
 
 const specCache = new Map<string, CalculatorSpec>();
 const rawEditorialCache = new Map<string, EditorialSection>();
@@ -102,6 +105,7 @@ async function loadSpecShard(shard: CategoryShardId): Promise<void> {
       registerSpecs(s4m.stage4MathSpecs);
       registerSpecs(s4s.stage4StatsSpecs);
       registerSpecs(s4g.stage4GeoSpecs);
+      registerSpecs(launch1000MathSpecs);
     } else if (shard === 'health-fitness') {
       const [m1, m2, m3, s1h, s2h, s3h, s4h] = await Promise.all([
         import('../data/calculatorRegistry/activeHealthSpecs'),
@@ -240,6 +244,7 @@ async function loadEditorialShard(shard: CategoryShardId): Promise<void> {
       registerMap(s2.default.editorials as unknown as Record<string, EditorialSection>);
       registerMap(s3.default.editorials as unknown as Record<string, EditorialSection>);
       registerMap(s4.default.editorials as unknown as Record<string, EditorialSection>);
+      registerMap(launch1000Editorial);
     } else if (shard === 'health-fitness') {
       const [e1, e2, e3, s1, s2, s3, s4] = await Promise.all([
         import('../data/editorial/healthScienceEditorial'),
@@ -349,6 +354,7 @@ async function loadFaqShard(shard: CategoryShardId): Promise<void> {
       registerFaqs(s2.default.faqs as Record<string, FAQItem[]>);
       registerFaqs(s3.default.faqs as Record<string, FAQItem[]>);
       registerFaqs(s4.default.faqs as Record<string, FAQItem[]>);
+      registerFaqs(launch1000Faqs);
     } else if (shard === 'health-fitness') {
       const [f1, f2, f3, s1, s2, s3, s4] = await Promise.all([
         import('../data/editorial/calculatorFaqsPart2'),

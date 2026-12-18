@@ -6,7 +6,7 @@
     "description": "Mortgages, loans, retirement, compound interest, ROI, inflation, and currency conversions.",
     "icon": "💰",
     "color": "emerald",
-    "calculator_count": 145,
+    "calculator_count": 143,
     "sort_order": 1
   },
   {
@@ -36,7 +36,7 @@
     "description": "Standard deviation, z-scores, confidence intervals, permutations, and combinations.",
     "icon": "📊",
     "color": "violet",
-    "calculator_count": 65,
+    "calculator_count": 68,
     "sort_order": 4
   },
   {
@@ -46,7 +46,7 @@
     "description": "Pythagorean theorem, circles, triangles, cylinders, and spheres.",
     "icon": "📐",
     "color": "amber",
-    "calculator_count": 70,
+    "calculator_count": 68,
     "sort_order": 5
   },
   {
@@ -106,7 +106,7 @@
     "description": "Concrete volume, wall paint coverage, electricity cost, solar sizing, and IPv4 CIDR subnets.",
     "icon": "🏠",
     "color": "orange",
-    "calculator_count": 85,
+    "calculator_count": 86,
     "sort_order": 11
   }
 ]

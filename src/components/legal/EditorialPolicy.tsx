@@ -1,6 +1,5 @@
 import React from 'react';
 import { BookOpenCheck, ArrowLeft } from 'lucide-react';
-import { SHOW_REVIEWER_BOARD } from '../../config/features';
 
 interface Props {
   onBack: () => void;
@@ -65,11 +64,7 @@ export const EditorialPolicy: React.FC<Props> = ({ onBack, onNavigate }) => {
               <strong>Automated Testing:</strong> Calculator specifications run through automated boundary checks (empty, zero, negative, extreme values, and invalid text) and independent formula regression tests prior to release.
             </li>
             <li>
-              <strong>Corrections Policy:</strong> Confirmed formula bugs, outdated statutory figures, or broken external references are corrected promptly and reflected in the page&apos;s updated date. Report any issue to{' '}
-              <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
-                editorial@dryrun.example.com
-              </code>
-              .
+              <strong>Corrections Policy:</strong> Confirmed formula bugs, outdated statutory figures, or broken external references are corrected and reflected in the page&apos;s updated date. The Contact page can prepare a copyable correction report locally, but it does not transmit submissions. A verified public contact channel must be added before launch.
             </li>
           </ul>
         </section>
@@ -101,22 +96,11 @@ export const EditorialPolicy: React.FC<Props> = ({ onBack, onNavigate }) => {
 
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            5. Editorial Ownership{SHOW_REVIEWER_BOARD ? ' & Reviewer Attribution' : ''}
+            5. Publisher &amp; Editorial Accountability
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Pending pre-launch publication details — to be replaced with verified operator details before public launch:
+          <p>
+            Numeriq is the name of this calculator and educational content project. It is not a statement of a registered legal entity. Verified legal publisher details, a responsible editor contact, and any named subject-matter reviewers will be published here before public launch. No individual reviewer or legal entity is currently claimed.
           </p>
-          <ul className="list-disc pl-5 space-y-1 text-xs font-mono bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-            <li>Publisher / Legal Entity: DryRun Numeriq Media LLC</li>
-            <li>Managing Editor: DryRun Managing Editor, Managing Editor</li>
-            {SHOW_REVIEWER_BOARD && (
-              <>
-                <li>Finance &amp; Tax Reviewer: </li>
-                <li>Health &amp; Fitness Reviewer: </li>
-              </>
-            )}
-            <li>Editorial Contact: editorial@dryrun.example.com</li>
-          </ul>
         </section>
 
         <p className="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-slate-800">

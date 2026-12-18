@@ -12933,5 +12933,70 @@
     "sort_order": 3014,
     "meta_title": "JLPT Japanese Proficiency Sectional Minimum Calculator",
     "meta_description": "Interactive JLPT Japanese Proficiency (N1–N5) Sectional Minimum & Pass Threshold Calculator: evaluate Pass iff Total ≥ LevelCutoff AND Every Section ≥ 19/60..."
+  },
+  {
+    "id": "launch-996",
+    "name": "Geometric Mean Calculator",
+    "slug": "geometric-mean-calculator",
+    "description": "Calculate the geometric mean of positive observations using a stable logarithmic method, with a worked example and clear input limits.",
+    "category_slug": "statistics-probability",
+    "formula": "GM = exp(Σln(xᵢ) / n), xᵢ > 0",
+    "is_featured": false,
+    "is_popular": false,
+    "sort_order": 996,
+    "meta_title": "Geometric Mean Calculator | Numeriq",
+    "meta_description": "Calculate the geometric mean of positive values with a clear formula, logarithmic method, worked example, input checks, and practical FAQs."
+  },
+  {
+    "id": "launch-997",
+    "name": "Harmonic Mean Calculator",
+    "slug": "harmonic-mean-calculator",
+    "description": "Calculate the harmonic mean for positive rates and comparable values, including equal-distance average-speed examples and reciprocal steps.",
+    "category_slug": "statistics-probability",
+    "formula": "HM = n / Σ(1/xᵢ), xᵢ > 0",
+    "is_featured": false,
+    "is_popular": false,
+    "sort_order": 997,
+    "meta_title": "Harmonic Mean Calculator | Numeriq",
+    "meta_description": "Find the harmonic mean of positive rates with reciprocal steps, an equal-distance speed example, clear input limits, and useful FAQs."
+  },
+  {
+    "id": "launch-998",
+    "name": "Aspect Ratio Calculator",
+    "slug": "aspect-ratio-calculator",
+    "description": "Calculate a width-to-height aspect ratio, decimal ratio, orientation, and diagonal while keeping dimensions in consistent units.",
+    "category_slug": "math",
+    "formula": "w:h; decimal = w/h; diagonal = √(w²+h²)",
+    "is_featured": false,
+    "is_popular": false,
+    "sort_order": 998,
+    "meta_title": "Aspect Ratio Calculator | Numeriq",
+    "meta_description": "Calculate image, screen, or video aspect ratios from width and height, with decimal ratio, orientation, diagonal, and worked steps."
+  },
+  {
+    "id": "launch-999",
+    "name": "Fuel Cost Calculator",
+    "slug": "fuel-cost-calculator",
+    "description": "Estimate trip fuel volume and cost from kilometres, litres per 100 kilometres, and a user-entered fuel price per litre.",
+    "category_slug": "home-tech",
+    "formula": "Cost = (km × L/100 km ÷ 100) × price/L",
+    "is_featured": false,
+    "is_popular": false,
+    "sort_order": 999,
+    "meta_title": "Fuel Cost Calculator | Numeriq",
+    "meta_description": "Estimate trip fuel use and cost with metric inputs, litres required, cost per 100 km, worked calculations, and practical limitations."
+  },
+  {
+    "id": "launch-1000",
+    "name": "Relative Error Calculator",
+    "slug": "relative-error-calculator",
+    "description": "Compare a measured value with a non-zero reference and calculate absolute error, relative error, signed difference, and percent error.",
+    "category_slug": "statistics-probability",
+    "formula": "|measured − reference| / |reference| × 100%",
+    "is_featured": false,
+    "is_popular": false,
+    "sort_order": 1000,
+    "meta_title": "Relative Error Calculator | Numeriq",
+    "meta_description": "Calculate absolute and relative error against a reference value, with signed difference, percent error, worked steps, and boundary checks."
   }
 ]

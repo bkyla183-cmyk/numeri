@@ -29,6 +29,7 @@ import stage4DateEduEd from './editorial/shards/stage4-date-edu.json';
 import stage4ScienceEd from './editorial/shards/stage4-science-utilities.json';
 import { enrichCoreEditorial } from './editorial/core75EeatEnrichment.ts';
 import p4OverviewExpansions from './editorial/p4OverviewExpansions.json';
+import { launch1000Editorial } from './editorial/launch1000Editorial.ts';
 import allCalcsRaw from './allCalculatorsData.json';
 
 export interface EditorialReference {
@@ -106,6 +107,7 @@ const rawBespokeEditorials: Record<string, EditorialSection> = {
   ...batch2Editorial,
   ...batch3Editorial,
   ...batch4Editorial,
+  ...launch1000Editorial,
   ...(stage1FinEd.editorials as unknown as Record<string, EditorialSection>),
   ...(stage1MathEd.editorials as unknown as Record<string, EditorialSection>),
   ...(stage1HealthEd.editorials as unknown as Record<string, EditorialSection>),

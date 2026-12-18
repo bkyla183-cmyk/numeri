@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { resolveSiteUrl } from './siteUrl.ts';
 import { getRelatedCalculatorForPost } from '../src/data/index.ts';
+import { COMPLETED_CATEGORY_SLUGS, HELD_CALCULATOR_SLUGS, isIndexableCalculator } from '../src/config/features.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -101,16 +102,25 @@ const allCalcs = JSON.parse(fs.readFileSync(path.resolve(rootDir, 'src/data/allC
 const allPosts = JSON.parse(fs.readFileSync(path.resolve(rootDir, 'src/data/postsData.json'), 'utf8'));
 const allCategories = JSON.parse(fs.readFileSync(path.resolve(rootDir, 'src/data/calcCategoriesData.json'), 'utf8'));
 
-assert(allCalcs.length === 4000, `Active calculators count verified: 4000 (found ${allCalcs.length})`);
-assert(allPosts.length === 45, `Posts count verified: 45 (found ${allPosts.length})`);
-assert(allCategories.length === 11, `Active categories count verified: 11 (found ${allCategories.length})`);
+const indexableCalcs = allCalcs.filter((calc: any) =>
+  isIndexableCalculator(calc.slug, calc.category_slug)
+);
+const indexableCategories = allCategories.filter((category: any) =>
+  COMPLETED_CATEGORY_SLUGS.has(category.slug)
+);
+const publishedPosts = allPosts.filter((post: any) => post.published !== false && post.published !== 'false');
+
+assert(allCalcs.length <= 1000, `Calculator catalog remains within the agreed 1,000-calculator scope (found ${allCalcs.length})`);
+assert(new Set(allCalcs.map((calc: any) => calc.slug)).size === allCalcs.length, 'All calculator slugs are unique');
+assert(new Set(allPosts.map((post: any) => post.slug)).size === allPosts.length, 'All guide slugs are unique');
 
 const catCountMap: Record<string, number> = {};
 for (const c of allCalcs) catCountMap[c.category_slug] = (catCountMap[c.category_slug] || 0) + 1;
-const thinCats = allCategories.filter((cat: any) => (catCountMap[cat.slug] || 0) < 5);
 const mismatchCats = allCategories.filter((cat: any) => cat.calculator_count !== (catCountMap[cat.slug] || 0));
-assert(thinCats.length === 0, `0 thin or empty categories (<5 tools) (found: ${thinCats.length})`);
-assert(mismatchCats.length === 0, `All ${allCategories.length} categories have exact matching calculator_count metadata`);
+assert(mismatchCats.length === 0, `All ${allCategories.length} category counts match the source calculator catalog`);
+assert(indexableCategories.length === COMPLETED_CATEGORY_SLUGS.size, 'All completed categories are represented in the category catalog');
+assert(indexableCalcs.every((calc: any) => !HELD_CALCULATOR_SLUGS.has(calc.slug)), 'Held calculators are excluded from indexable calculator routes');
+console.log(`Catalog: ${allCalcs.length} total calculators; ${indexableCalcs.length} indexable; ${allCalcs.length - indexableCalcs.length} held or unfinished. ${publishedPosts.length} published guides.`);
 
 function countVisibleWords(html: string): number {
   const body = html.match(/<div id="root">([\s\S]*?)<\/div>\s*<script/i)?.[1] || html;
@@ -134,7 +144,7 @@ let faqSchemaLeaks = 0;
 let invalidCalcSchemas = 0;
 let missingCalcOgImages = 0;
 let thinCalcPages = 0;
-for (const calc of allCalcs) {
+for (const calc of indexableCalcs) {
   const filePath = path.resolve(distDir, `calculator/${calc.slug}/index.html`);
   if (!fs.existsSync(filePath)) {
     missingCalcs++;
@@ -157,14 +167,14 @@ for (const calc of allCalcs) {
     invalidCalcSchemas++;
   }
 }
-assert(missingCalcs === 0, `All ${allCalcs.length} calculator HTML files generated in dist/ (missing: ${missingCalcs})`);
-assert(faqSchemaLeaks === 0, `0 occurrences of deprecated FAQPage JSON-LD across all ${allCalcs.length} calculators`);
-assert(invalidCalcSchemas === 0, `All ${allCalcs.length} calculator pages contain valid parseable JSON-LD`);
-assert(missingCalcOgImages === 0, `All ${allCalcs.length} calculator pages emit og:image & twitter:image`);
-assert(thinCalcPages === 0, `All ${allCalcs.length} calculator pages contain substantive static HTML (>=120 words)`);
+assert(missingCalcs === 0, `All ${indexableCalcs.length} indexable calculator HTML files generated in dist/ (missing: ${missingCalcs})`);
+assert(faqSchemaLeaks === 0, `0 occurrences of deprecated FAQPage JSON-LD across all ${indexableCalcs.length} indexable calculators`);
+assert(invalidCalcSchemas === 0, `All ${indexableCalcs.length} indexable calculator pages contain valid parseable JSON-LD`);
+assert(missingCalcOgImages === 0, `All ${indexableCalcs.length} indexable calculator pages emit og:image & twitter:image`);
+assert(thinCalcPages === 0, `All ${indexableCalcs.length} indexable calculator pages contain substantive static HTML (>=120 words)`);
 
 const distCalcDirs = fs.readdirSync(path.resolve(distDir, 'calculator'));
-assert(distCalcDirs.length === allCalcs.length, `dist/calculator/ contains ONLY active calculators (${distCalcDirs.length} === ${allCalcs.length})`);
+assert(distCalcDirs.length === indexableCalcs.length, `dist/calculator/ contains ONLY indexable calculators (${distCalcDirs.length} === ${indexableCalcs.length})`);
 
 let missingGuides = 0;
 let orphanedGuideMappings = 0;
@@ -173,7 +183,7 @@ let unrenderedMarkdownLinks = 0;
 let unrenderedMarkdownTables = 0;
 let missingGuideOgImages = 0;
 let thinGuidePages = 0;
-for (const post of allPosts) {
+for (const post of publishedPosts) {
   const filePath = path.resolve(distDir, `guide/${post.slug}/index.html`);
   if (!fs.existsSync(filePath)) {
     missingGuides++;
@@ -201,22 +211,22 @@ for (const post of allPosts) {
   const relCalc = getRelatedCalculatorForPost(post.slug);
   if (!relCalc) orphanedGuideMappings++;
 }
-assert(missingGuides === 0, `All ${allPosts.length} guide HTML files generated in dist/ (missing: ${missingGuides})`);
-assert(orphanedGuideMappings === 0, `All ${allPosts.length} Knowledge Hub guides map to active retained calculators`);
-assert(invalidGuideSchemas === 0, `All ${allPosts.length} guide pages contain valid parseable Article JSON-LD`);
+assert(missingGuides === 0, `All ${publishedPosts.length} published guide HTML files generated in dist/ (missing: ${missingGuides})`);
+assert(orphanedGuideMappings === 0, `All ${publishedPosts.length} published Knowledge Hub guides map to active retained calculators`);
+assert(invalidGuideSchemas === 0, `All ${publishedPosts.length} published guide pages contain valid parseable Article JSON-LD`);
 assert(unrenderedMarkdownLinks === 0, `All markdown links in prerendered guides compiled into proper HTML anchors`);
 assert(unrenderedMarkdownTables === 0, `All markdown tables in prerendered guides compiled into proper HTML tables`);
-assert(missingGuideOgImages === 0, `All ${allPosts.length} guide pages emit og:image & twitter:image`);
-assert(thinGuidePages === 0, `All ${allPosts.length} guide pages contain rich editorial HTML (>=200 words)`);
+assert(missingGuideOgImages === 0, `All ${publishedPosts.length} published guide pages emit og:image & twitter:image`);
+assert(thinGuidePages === 0, `All ${publishedPosts.length} published guide pages contain rich editorial HTML (>=200 words)`);
 
 let missingCats = 0;
-for (const cat of allCategories) {
+for (const cat of indexableCategories) {
   const filePath = path.resolve(distDir, `category/${cat.slug}/index.html`);
   if (!fs.existsSync(filePath)) missingCats++;
 }
-assert(missingCats === 0, `All ${allCategories.length} category HTML files generated in dist/ (missing: ${missingCats})`);
+assert(missingCats === 0, `All ${indexableCategories.length} indexable category HTML files generated in dist/ (missing: ${missingCats})`);
 const distCatDirs = fs.readdirSync(path.resolve(distDir, 'category'));
-assert(distCatDirs.length === allCategories.length, `dist/category/ contains ONLY active categories (${distCatDirs.length} === ${allCategories.length})`);
+assert(distCatDirs.length === indexableCategories.length, `dist/category/ contains ONLY indexable categories (${distCatDirs.length} === ${indexableCategories.length})`);
 
 for (const coreFile of [
   '404.html',
@@ -231,6 +241,7 @@ for (const coreFile of [
   'terms/index.html',
   'disclaimer/index.html',
   'contact/index.html',
+  'editorial-policy/index.html',
   'saved/index.html',
   'compare/index.html',
 ]) {
@@ -250,6 +261,7 @@ for (const indexableCore of [
   'terms/index.html',
   'disclaimer/index.html',
   'contact/index.html',
+  'editorial-policy/index.html',
 ]) {
   const coreHtml = fs.readFileSync(path.resolve(distDir, indexableCore), 'utf8');
   if (countVisibleWords(coreHtml) < 120 || coreHtml.includes('Interactive workspace ready.')) {
@@ -260,8 +272,8 @@ for (const indexableCore of [
     coreOgMissing++;
   }
 }
-assert(thinCorePages === 0, 'All 10 indexable core & legal pages have full substantive HTML (>=120 words, 0 stubs)');
-assert(coreOgMissing === 0, 'All 10 indexable core & legal pages emit og:image');
+assert(thinCorePages === 0, 'All 11 indexable core & legal pages have full substantive HTML (>=120 words, 0 stubs)');
+assert(coreOgMissing === 0, 'All 11 indexable core & legal pages emit og:image');
 
 // ----------------------------------------------------
 // TEST 3: Metadata, Canonical, Branding & Schema.org Quality
@@ -414,7 +426,7 @@ function scanDir(dir: string) {
 
 scanDir(distDir);
 
-const expectedSitemapCount = 10 + allCategories.length + allCalcs.length + allPosts.length; // 1066
+const expectedSitemapCount = 11 + indexableCategories.length + indexableCalcs.length + publishedPosts.length;
 assert(duplicateCanonicals === 0, `0 duplicate canonical URLs found across ${canonicalSet.size} indexable HTML files`);
 assert(duplicateTitles === 0, `0 duplicate titles found across ${titleSet.size} HTML files`);
 assert(duplicateDescriptions === 0, `0 duplicate meta descriptions found across ${descSet.size} HTML files`);

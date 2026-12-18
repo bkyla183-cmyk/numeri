@@ -73,19 +73,6 @@ export const ContactUs: React.FC<Props> = ({ onBack }) => {
         </div>
       </div>
 
-      {/* Direct Contact Channels (Pre-Launch Placeholders) */}
-      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2 text-xs text-slate-700 dark:text-slate-300">
-        <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-          Direct Contact Channels
-        </h2>
-        <ul className="space-y-1.5 font-mono">
-          <li>General &amp; Formula Reports: <strong>contact@dryrun.example.com</strong></li>
-          <li>Editorial Corrections: <strong>editorial@dryrun.example.com</strong></li>
-          <li>Privacy &amp; Compliance: <strong>privacy@dryrun.example.com</strong></li>
-          <li>Publisher Location: <strong>Austin, TX, USA</strong></li>
-        </ul>
-      </div>
-
       {formattedReport ? (
         <div className="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
           <div className="flex items-center justify-between gap-3">

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Award, ArrowLeft } from 'lucide-react';
-import { SHOW_REVIEWER_BOARD } from '../../config/features';
 
 interface Props {
   onBack: () => void;
@@ -98,36 +97,17 @@ export const AboutEditorial: React.FC<Props> = ({ onBack, onNavigate }) => {
         </div>
       </section>
 
-      {/* Editorial Ownership & Reviewer Placeholders */}
+      {/* Publisher and editorial accountability */}
       <section className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2.5 text-xs text-slate-700 dark:text-slate-300">
         <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
-          Publisher, Review Board &amp; Contact (Pre-Launch Placeholders)
+          Publisher &amp; Editorial Accountability
         </h2>
-        <p className="text-slate-500 dark:text-slate-400">
-          Replace these placeholders with verified operator details prior to public launch. See our{' '}
-          <a
-            href="/editorial-policy"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('editorial-policy');
-            }}
-            className="text-indigo-600 dark:text-indigo-400 underline font-medium"
-          >
-            Editorial Policy
-          </a>{' '}
-          for how content is written, updated, and corrected.
+        <p>
+          Numeriq is the name of this calculator and educational content project, not a claim of a registered legal entity. Verified legal publisher details, a responsible editor contact, and any named subject-matter reviewers will be published before public launch. No individual reviewer or legal entity is currently claimed.
         </p>
-        <ul className="space-y-1 font-mono bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-700">
-          <li>Publisher / Operator: DryRun Numeriq Media LLC</li>
-          <li>Managing Editor: DryRun Managing Editor, Managing Editor</li>
-          {SHOW_REVIEWER_BOARD && (
-            <>
-              <li>Finance &amp; Tax Reviewer: </li>
-              <li>Health &amp; Fitness Reviewer: </li>
-            </>
-          )}
-          <li>Contact Email: contact@dryrun.example.com</li>
-        </ul>
+        <p>
+          The Contact page currently prepares a copyable report locally in your browser; it does not send or store submissions. A verified public contact channel must be added before launch.
+        </p>
       </section>
 
       {/* Contact CTA */}
@@ -137,7 +117,7 @@ export const AboutEditorial: React.FC<Props> = ({ onBack, onNavigate }) => {
             Spotted a Mathematical Edge Case or Typo?
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Help us improve formulas by reporting unexpected outputs or edge-case behavior to <code className="font-mono">contact@dryrun.example.com</code>.
+            Help us improve formulas by preparing a copyable issue report on the Contact page. Reports are not transmitted automatically.
           </p>
         </div>
         <a

@@ -23,6 +23,7 @@ import { stage1CalculatorSpecs } from './stage1/index';
 import { stage2CalculatorSpecs } from './stage2/index';
 import { stage3CalculatorSpecs } from './stage3/index';
 import { stage4CalculatorSpecs } from './stage4/index';
+import { launch1000MathSpecs } from './launch1000MathSpecs';
 
 export * from './types';
 
@@ -50,6 +51,7 @@ const fullCalculatorSpecs: CalculatorSpec[] = [
   ...stage2CalculatorSpecs,
   ...stage3CalculatorSpecs,
   ...stage4CalculatorSpecs,
+  ...launch1000MathSpecs,
 ];
 
 const activeCatalogSlugs = new Set(
