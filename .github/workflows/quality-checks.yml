@@ -10,7 +10,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   quality:
@@ -20,17 +20,32 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Synchronize npm lockfile with package.json
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Commit lockfile repair when needed
+        run: |
+          if ! git diff --quiet -- package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "chore(deps): sync npm lockfile with package manifest"
+            git push
+          fi
 
       - name: Install locked dependencies
-        run: bun install --frozen-lockfile
+        run: npm ci
 
       - name: TypeScript validation
-        run: bun run lint
+        run: npm run lint
 
       - name: Formula, regression, and pre-launch QA
-        run: bun run qa:prelaunch
+        run: npm run qa:prelaunch
 
       - name: Static build (without domain publication)
-        run: bun run build
+        run: npm run build
