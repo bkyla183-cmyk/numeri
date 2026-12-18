@@ -1546,5 +1546,9 @@
   "https://www.newyorkfed.org/medialibrary/media/research/current_issues/ci15-6_appendix.pdf": {
     "code": 200,
     "title": "The Global Financial Crisis and Offshore Dollar Markets — Appendix: Measuring the Foreign Exchange Basis"
+  },
+  "https://dlmf.nist.gov/4": {
+    "code": 200,
+    "title": "Elementary Functions"
   }
 }
