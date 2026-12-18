@@ -29,7 +29,7 @@ const makeEditorial = (args: {
 export const launch1000Editorial: Record<string, EditorialSection> = {
   'geometric-mean-calculator': makeEditorial({
     title: 'Geometric Mean Calculator',
-    overview: 'Calculate the geometric mean of a list of strictly positive observations. This measure is useful for multiplicative growth factors and ratios where proportional changes matter more than additive differences.',
+    overview: 'The geometric mean summarizes a set of strictly positive values by finding the multiplicative center rather than the additive average. It is useful for chained growth factors, proportional changes, normalized indexes, and ratios measured on a comparable scale. The calculator uses the logarithmic form of the equation to avoid multiplying every observation directly, and it rejects zero, negative, non-finite, or insufficient inputs. It is not a suitable substitute for an arithmetic mean when the underlying quantities combine by addition.',
     explanation: 'The geometric mean is the nth root of the product of n observations. The implementation uses the equivalent log-domain expression exp(Σln(xᵢ)/n), which reduces overflow risk compared with multiplying every observation directly. Every observation must be finite and greater than zero.',
     formula: 'GM = exp((ln x₁ + … + ln xₙ) / n), with all xᵢ > 0',
     variables: [{symbol:'xᵢ',name:'Observation',description:'A positive finite value in the dataset.'},{symbol:'n',name:'Observation count',description:'Number of values entered; at least two.'}],
@@ -43,7 +43,7 @@ export const launch1000Editorial: Record<string, EditorialSection> = {
   }),
   'harmonic-mean-calculator': makeEditorial({
     title:'Harmonic Mean Calculator',
-    overview:'Find the harmonic mean of positive observations. It is especially relevant when averaging rates over equal underlying quantities, such as average speed over equal distances.',
+    overview:'The harmonic mean summarizes positive rates by averaging their reciprocals, which gives greater influence to smaller rates. It is appropriate when each rate applies to an equal underlying quantity, such as travelling equal distances at different speeds or completing equal units of work at different rates. Enter at least two positive, comparable observations; zero and negative values are rejected. For unequal distances or unequal work quantities, calculate total quantity divided by total time instead of applying a simple harmonic mean to the rates.',
     explanation:'The harmonic mean is the number of observations divided by the sum of their reciprocals. For two positive values a and b, HM = 2ab/(a+b). The calculator rejects zero and negative entries because reciprocal averaging is undefined at zero and is not the intended positive-rate interpretation.',
     formula:'HM = n / Σ(1/xᵢ), with all xᵢ > 0',
     variables:[{symbol:'xᵢ',name:'Observation',description:'A positive finite rate or value.'},{symbol:'n',name:'Count',description:'Number of entered observations.'}],
@@ -57,7 +57,7 @@ export const launch1000Editorial: Record<string, EditorialSection> = {
   }),
   'aspect-ratio-calculator': makeEditorial({
     title:'Aspect Ratio Calculator',
-    overview:'Convert width and height into a scale-independent aspect ratio, decimal width-to-height ratio, and diagonal length. It works for screens, images, video frames, print layouts, and physical rectangles.',
+    overview:'This calculator reduces a rectangle's width and height to a scale-independent proportion, reports the width-to-height decimal ratio, identifies landscape, portrait, or square orientation, and calculates the diagonal with the Pythagorean theorem. Use the same unit for both dimensions, such as pixels for an image or centimetres for a physical object. Scaling both dimensions by the same factor preserves the aspect ratio, while the diagonal changes with the actual size. The result describes geometry; it does not determine image quality or display resolution.',
     explanation:'The aspect ratio is the relationship between width and height. Dividing both dimensions by the smaller side expresses the ratio with one side equal to 1. The diagonal follows the Pythagorean theorem. Width and height must use the same unit.',
     formula:'Ratio = width : height; decimal = width/height; diagonal = √(width² + height²)',
     variables:[{symbol:'w',name:'Width',description:'Positive horizontal dimension.'},{symbol:'h',name:'Height',description:'Positive vertical dimension.'}],
@@ -71,7 +71,7 @@ export const launch1000Editorial: Record<string, EditorialSection> = {
   }),
   'fuel-cost-calculator': makeEditorial({
     title:'Fuel Cost Calculator',
-    overview:'Estimate the fuel volume and fuel expense for a trip using distance, vehicle consumption in litres per 100 kilometres, and price per litre.',
+    overview:'Estimate the fuel volume and trip cost from a distance in kilometres, vehicle consumption in litres per 100 kilometres, and a price entered per litre. The calculator first derives the litres required, then multiplies that volume by the entered price and reports an estimated cost per 100 kilometres. It uses metric consumption units only: convert km/L or mpg before entering a value. Fuel prices are not fetched live, and the estimate excludes tolls, maintenance, route changes, and real-world variations in driving conditions.',
     explanation:'The calculator uses metric consumption notation. Multiply trip distance by litres per 100 km and divide by 100 to estimate litres required. Multiplying that volume by the entered price per litre gives the estimated fuel cost. It does not fetch current fuel prices or predict actual vehicle efficiency.',
     formula:'Litres = distance(km) × consumption(L/100 km) / 100; cost = litres × price per litre',
     variables:[{symbol:'d',name:'Trip distance',description:'Distance travelled in kilometres.',unit:'km'},{symbol:'c',name:'Fuel consumption',description:'Vehicle consumption rate.',unit:'L/100 km'},{symbol:'p',name:'Fuel price',description:'User-entered price per litre.',unit:'currency/L'}],
@@ -85,7 +85,7 @@ export const launch1000Editorial: Record<string, EditorialSection> = {
   }),
   'relative-error-calculator': makeEditorial({
     title:'Relative Error Calculator',
-    overview:'Compare a measured value with a non-zero reference value and report absolute error, relative error, signed difference, and absolute percent error.',
+    overview:'Compare an observed measurement with a non-zero reference value using signed difference, absolute error, relative error, and absolute percent error. The signed difference preserves direction by subtracting the reference from the measured value; the percentage result expresses the magnitude of that difference relative to the reference magnitude. The reference must not be zero because relative error would require division by zero. This is a simple reference-relative comparison, not percent difference between peer observations or a complete measurement-uncertainty analysis.',
     explanation:'The signed difference is measured minus reference. Absolute error removes the sign. Relative error divides absolute error by the absolute reference magnitude, and percent error multiplies that ratio by 100. A zero reference value is rejected because the denominator would be zero.',
     formula:'Absolute error = |m − r|; relative error = |m − r|/|r|; percent error = relative error × 100%',
     variables:[{symbol:'m',name:'Measured value',description:'Observed or experimental result.'},{symbol:'r',name:'Reference value',description:'Accepted comparison value; must not be zero.'}],
