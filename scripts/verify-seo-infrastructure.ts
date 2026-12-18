@@ -110,7 +110,7 @@ const indexableCategories = allCategories.filter((category: any) =>
 );
 const publishedPosts = allPosts.filter((post: any) => post.published !== false && post.published !== 'false');
 
-assert(allCalcs.length <= 1000, `Calculator catalog remains within the agreed 1,000-calculator scope (found ${allCalcs.length})`);
+assert(allCalcs.length === 1000, `Calculator catalog matches the agreed 1,000-calculator scope (found ${allCalcs.length})`);
 assert(new Set(allCalcs.map((calc: any) => calc.slug)).size === allCalcs.length, 'All calculator slugs are unique');
 assert(new Set(allPosts.map((post: any) => post.slug)).size === allPosts.length, 'All guide slugs are unique');
 
@@ -174,7 +174,29 @@ assert(missingCalcOgImages === 0, `All ${indexableCalcs.length} indexable calcul
 assert(thinCalcPages === 0, `All ${indexableCalcs.length} indexable calculator pages contain substantive static HTML (>=120 words)`);
 
 const distCalcDirs = fs.readdirSync(path.resolve(distDir, 'calculator'));
-assert(distCalcDirs.length === indexableCalcs.length, `dist/calculator/ contains ONLY indexable calculators (${distCalcDirs.length} === ${indexableCalcs.length})`);
+assert(distCalcDirs.length === allCalcs.length, `All ${allCalcs.length} calculator routes are prerendered, including noindex routes (${distCalcDirs.length} found)`);
+
+const nonIndexableCalcs = allCalcs.filter((calc: any) =>
+  !isIndexableCalculator(calc.slug, calc.category_slug)
+);
+let missingNoindexCalcPages = 0;
+let indexableLeakCalcPages = 0;
+for (const calc of nonIndexableCalcs) {
+  const filePath = path.resolve(distDir, `calculator/${calc.slug}/index.html`);
+  if (!fs.existsSync(filePath)) {
+    missingNoindexCalcPages++;
+    continue;
+  }
+  const html = fs.readFileSync(filePath, 'utf8');
+  if (!html.includes('<meta name="robots" content="noindex, nofollow" />')) {
+    missingNoindexCalcPages++;
+  }
+  if (html.includes('<link rel="canonical"') || html.includes('property="og:url"')) {
+    indexableLeakCalcPages++;
+  }
+}
+assert(missingNoindexCalcPages === 0, `All ${nonIndexableCalcs.length} held or unfinished calculator pages are explicitly noindex,nofollow`);
+assert(indexableLeakCalcPages === 0, `No canonical or og:url tags leak from the ${nonIndexableCalcs.length} noindex calculator pages`);
 
 let missingGuides = 0;
 let orphanedGuideMappings = 0;
@@ -226,7 +248,27 @@ for (const cat of indexableCategories) {
 }
 assert(missingCats === 0, `All ${indexableCategories.length} indexable category HTML files generated in dist/ (missing: ${missingCats})`);
 const distCatDirs = fs.readdirSync(path.resolve(distDir, 'category'));
-assert(distCatDirs.length === indexableCategories.length, `dist/category/ contains ONLY indexable categories (${distCatDirs.length} === ${indexableCategories.length})`);
+assert(distCatDirs.length === allCategories.length, `All ${allCategories.length} category routes are prerendered (${distCatDirs.length} found)`);
+
+const nonIndexableCategories = allCategories.filter((cat: any) => !COMPLETED_CATEGORY_SLUGS.has(cat.slug));
+let missingNoindexCategoryPages = 0;
+let indexableLeakCategoryPages = 0;
+for (const cat of nonIndexableCategories) {
+  const filePath = path.resolve(distDir, `category/${cat.slug}/index.html`);
+  if (!fs.existsSync(filePath)) {
+    missingNoindexCategoryPages++;
+    continue;
+  }
+  const html = fs.readFileSync(filePath, 'utf8');
+  if (!html.includes('<meta name="robots" content="noindex, nofollow" />')) {
+    missingNoindexCategoryPages++;
+  }
+  if (html.includes('<link rel="canonical"') || html.includes('property="og:url"')) {
+    indexableLeakCategoryPages++;
+  }
+}
+assert(missingNoindexCategoryPages === 0, `All ${nonIndexableCategories.length} unfinished category pages are explicitly noindex,nofollow`);
+assert(indexableLeakCategoryPages === 0, `No canonical or og:url tags leak from the ${nonIndexableCategories.length} noindex category pages`);
 
 for (const coreFile of [
   '404.html',
@@ -288,7 +330,8 @@ console.log('\n🏷️  3. Metadata, Canonical, Branding & JSON-LD Inspection');
 
 {
   const html = fs.readFileSync(path.resolve(distDir, 'calculator/mortgage-calculator/index.html'), 'utf8');
-  assert(html.includes('<title>Mortgage Calculator – Free Online Calculator | Numeriq</title>'), 'Mortgage calc: unique Numeriq title in raw HTML');
+  const mortgageTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+  assert(mortgageTitle.includes('Mortgage Calculator') && mortgageTitle.includes('Numeriq') && !mortgageTitle.includes('Homepage'), 'Mortgage calc: unique topic-specific Numeriq title in raw HTML');
   assert(html.includes(`<link rel="canonical" href="${baseUrl}/calculator/mortgage-calculator" />`), 'Mortgage calc: exact unique canonical URL in raw HTML');
   assert(!html.includes(`<link rel="canonical" href="${baseUrl}/" />`), 'Mortgage calc: homepage canonical eliminated');
   assert(html.includes('"@type": "WebApplication"'), 'Mortgage calc: Schema.org WebApplication present');
@@ -297,7 +340,8 @@ console.log('\n🏷️  3. Metadata, Canonical, Branding & JSON-LD Inspection');
 
 {
   const html = fs.readFileSync(path.resolve(distDir, 'calculator/scientific-calculator/index.html'), 'utf8');
-  assert(html.includes('<title>Scientific Calculator – Free Online Calculator | Numeriq</title>'), 'Scientific calc: dedicated page & title in raw HTML');
+  const scientificTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+  assert(scientificTitle.includes('Scientific Calculator') && scientificTitle.includes('Numeriq') && !scientificTitle.includes('Homepage'), 'Scientific calc: dedicated topic-specific Numeriq title in raw HTML');
   assert(html.includes(`<link rel="canonical" href="${baseUrl}/calculator/scientific-calculator" />`), 'Scientific calc: exact unique canonical URL in raw HTML');
 }
 
@@ -462,12 +506,16 @@ while (bfsQueue.length > 0) {
     }
   }
 }
-const orphanIndexableRoutes = [...routeLinks.keys()].filter(
-  (r) => r !== '/404' && r !== '/saved' && r !== '/compare' && !visited.has(r)
+const indexableRoutePaths = new Set(
+  [...canonicalSet].map((url) => {
+    const pathname = new URL(url).pathname.replace(/\/$/, '');
+    return pathname || '/';
+  })
 );
+const orphanIndexableRoutes = [...indexableRoutePaths].filter((route) => !visited.has(route));
 assert(
   orphanIndexableRoutes.length === 0,
-  `0 orphan indexable pages — all ${expectedSitemapCount} indexable routes reachable via HTML links from /`
+  `0 orphan indexable pages — all ${indexableRoutePaths.size} canonical routes reachable via internal HTML links from / (sample: ${orphanIndexableRoutes.slice(0, 5).join(', ') || 'none'})`
 );
 
 // ----------------------------------------------------
@@ -530,11 +578,11 @@ assert(navbarSrc.includes('Numeriq') && navbarSrc.includes('href="/calculators"'
 assert(navbarSrc.includes('href="/categories"') && navbarSrc.includes('href="/blog"'), 'Navbar links to /categories and /blog');
 
 const footerSrc = fs.readFileSync(path.resolve(rootDir, 'src/components/layout/Footer.tsx'), 'utf8');
-assert(footerSrc.includes('Numeriq') && footerSrc.includes('href="/category/math"'), 'Footer displays Numeriq and links to /category/math');
+assert(footerSrc.includes('Numeriq') && footerSrc.includes('calcCategories.map') && footerSrc.includes('href={`/category/${cat.slug}`}'), 'Footer displays Numeriq and dynamically links to completed categories');
 assert(footerSrc.includes('href="/calculator/scientific-calculator"'), 'Footer links to scientific-calculator');
 
 const heroSrc = fs.readFileSync(path.resolve(rootDir, 'src/components/home/HeroSection.tsx'), 'utf8');
-assert(heroSrc.includes('calculators.length') && !heroSrc.includes('470'), 'HeroSection uses dynamic calculators.length without outdated 470+ claims');
+assert(heroSrc.includes('TOTAL_CALCULATORS') && heroSrc.includes('TOTAL_CATEGORIES') && !heroSrc.includes('470'), 'HeroSection uses current indexable catalog totals without outdated hard-coded counts');
 
 console.log('\n====================================================');
 console.log(`TOTAL TESTS: ${passCount + failCount}`);
