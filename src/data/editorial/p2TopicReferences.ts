@@ -13,6 +13,7 @@ interface TopicRule {
 export const OVERUSED_GENERIC_URLS = new Set<string>([
   'https://www.nhlbi.nih.gov/health/educational/lose_wt/BMI/bmicalc.htm',
   'https://www.irs.gov/filing/federal-income-tax-rates-and-brackets',
+  'https://www.investor.gov/introduction-investing/glossary/compound-interest',
   'https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest',
   'https://mathworld.wolfram.com/Polynomial.html',
 ]);
@@ -44,20 +45,32 @@ export const P2_FINANCE_RULES: TopicRule[] = [
   { pattern: /pmi|private-mortgage|ltv|loan-to-value/i, ref: { name: '12 U.S.C. § 4902 — Termination of Private Mortgage Insurance (HPA)', organization: 'Cornell Law School LII (U.S. Code)', url: 'https://www.law.cornell.edu/uscode/text/12/4902', note: 'Federal Homeowners Protection Act automatic PMI termination at 78% LTV (cancellation request at 80%).' } },
   { pattern: /1031-exchange/i, ref: { name: 'Like-Kind Exchanges — Real Estate Tax Tips', organization: 'Internal Revenue Service (IRS)', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips', note: 'IRC Section 1031 tax-deferred real estate exchange rules and identification timelines.' } },
   { pattern: /529-college/i, ref: { name: 'Topic No. 313, Qualified Tuition Programs (QTPs / 529 Plans)', organization: 'Internal Revenue Service (IRS)', url: 'https://www.irs.gov/taxtopics/tc313', note: 'Tax-advantaged qualified education savings plan rules.' } },
+  { pattern: /credit-utilization/i, ref: { name: 'Credit Cards — CFPB', organization: 'Consumer Financial Protection Bureau (CFPB)', url: 'https://www.consumerfinance.gov/consumer-tools/credit-cards/', note: 'Consumer guidance on credit-card balances, repayment, and account management; utilization is a balance-to-limit ratio.' } },
+  { pattern: /construction-to-permanent|construction-loan|draw-interest/i, ref: { name: 'B5-3.1-02, Conversion of Construction-to-Permanent Financing: Single-Closing Transactions', organization: 'Fannie Mae', url: 'https://guide-selling.fanniemae.com/sel/b5-3.1-02/conversion-construction-permanent-financing-single-closing-transactions', note: 'Fannie Mae guidance on construction loan draws, disbursement schedules, and conversion to permanent financing.' } },
+  { pattern: /fx-forward|covered-interest-parity|currency-forward/i, ref: { name: 'The Global Financial Crisis and Offshore Dollar Markets — Appendix: Measuring the Foreign Exchange Basis', organization: 'Federal Reserve Bank of New York', url: 'https://www.newyorkfed.org/medialibrary/media/research/current_issues/ci15-6_appendix.pdf', note: 'Defines covered interest rate parity and the relation between domestic and foreign interest rates, spot exchange rates, and forward exchange rates.' } },
   { pattern: /t-bill|treasury-bill|treasury-repo|repo-/i, ref: { name: 'Treasury Bills — TreasuryDirect', organization: 'U.S. Department of the Treasury', url: 'https://www.treasurydirect.gov/marketable-securities/treasury-bills/', note: 'Official U.S. Treasury bill discount and investment yield conventions.' } },
   { pattern: /tips-|inflation-indexed|inflation-linked/i, ref: { name: 'TIPS (Treasury Inflation-Protected Securities) — TreasuryDirect', organization: 'U.S. Department of the Treasury', url: 'https://www.treasurydirect.gov/marketable-securities/tips/', note: 'CPI principal indexation and real yield rules for TIPS.' } },
-  { pattern: /bond|ytm|yield|duration|convexity|coupon|muni|fixed-income|credit-spread/i, ref: { name: 'Bonds — FAQs | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds', note: 'SEC investor guide to bond pricing, yield to maturity, duration, and coupon cash flows.' } },
-  { pattern: /annuity|payout|withdrawal|4-percent|fire|retirement|rmd|pension|bucket-strategy|sequence-of-returns/i, ref: { name: 'Annuities | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/investment-products/annuities', note: 'SEC overview of payout periods, income streams, and retirement distribution mechanics.' } },
-  { pattern: /option|covered-call|black-scholes|put-call|iron-condor|straddle|greeks|intrinsic/i, ref: { name: 'Options | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/options', note: 'SEC glossary reference on option contracts, strike pricing, and risk.' } },
-  { pattern: /margin-call|leverage|short-sell|buying-power|carry-trade/i, ref: { name: 'Margin | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/margin', note: 'SEC reference on margin requirements, maintenance equity, and leverage risk.' } },
-  { pattern: /sharpe|sortino|capm|beta|alpha|treynor|portfolio|kelly|var-|value-at-risk|efficient-frontier|asset-allocation|rebalanc/i, ref: { name: 'Asset Allocation | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/asset-allocation', note: 'SEC investor reference on portfolio weighting, diversification, and risk-adjusted return.' } },
-  { pattern: /dca|dollar-cost|mutual-fund|etf|expense-ratio|index-fund/i, ref: { name: 'Dollar Cost Averaging | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging', note: 'SEC glossary on periodic investing and average share cost.' } },
-  { pattern: /npv|irr|present-value|dcf|discounted-cash|wacc|mirr|payback/i, ref: { name: 'Net Present Value | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/net-present-value', note: 'Time-value-of-money discounting and capital budgeting glossary reference.' } },
+  { pattern: /bond|ytm|yield|duration|convexity|coupon|muni|fixed-income|credit-spread/i, ref: { name: 'Bonds — FAQs | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investment-products/bonds-or-fixed-income-products/bonds', note: 'SEC investor guide to bond pricing, yield to maturity, duration, and coupon cash flows.' } },
+  { pattern: /annuity|payout|withdrawal|4-percent|fire|retirement|rmd|pension|bucket-strategy|sequence-of-returns/i, ref: { name: 'Annuities | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investment-products/annuities', note: 'SEC overview of payout periods, income streams, and retirement distribution mechanics.' } },
+  { pattern: /option|covered-call|black-scholes|put-call|iron-condor|straddle|greeks|intrinsic/i, ref: { name: 'Options | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/options', note: 'SEC glossary reference on option contracts, strike pricing, and risk.' } },
+  { pattern: /margin-call|leverage|short-sell|buying-power|carry-trade/i, ref: { name: 'Margin | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/margin', note: 'SEC reference on margin requirements, maintenance equity, and leverage risk.' } },
+  { pattern: /sharpe|sortino|capm|beta|alpha|treynor|portfolio|kelly|var-|value-at-risk|efficient-frontier|asset-allocation|rebalanc/i, ref: { name: 'Asset Allocation | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/asset-allocation', note: 'SEC investor reference on portfolio weighting, diversification, and risk-adjusted return.' } },
+  { pattern: /dca|dollar-cost|mutual-fund|etf|expense-ratio|index-fund/i, ref: { name: 'Dollar Cost Averaging | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/dollar-cost-averaging', note: 'SEC glossary on periodic investing and average share cost.' } },
+  { pattern: /npv|irr|present-value|dcf|discounted-cash|wacc|mirr|payback/i, ref: { name: 'Net Present Value | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/net-present-value', note: 'Time-value-of-money discounting and capital budgeting glossary reference.' } },
   { pattern: /isa-uk-savings/i, ref: { name: 'Individual Savings Accounts (ISAs): Overview - GOV.UK', organization: 'HM Revenue & Customs (GOV.UK)', url: 'https://www.gov.uk/individual-savings-accounts', note: 'Official UK £20,000 annual adult ISA subscription allowance and tax-free savings rules.' } },
   { pattern: /^(?!.*(?:isa-uk|^uk-|-uk-)).*(?:apy|apr|cd-|certificate-of-deposit|savings|emergency-fund|sinking-fund|money-market|high-yield|fdic)/i, ref: { name: 'Deposit Insurance | FDIC.gov', organization: 'Federal Deposit Insurance Corporation (FDIC)', url: 'https://www.fdic.gov/resources/deposit-insurance/', note: 'Federal deposit insurance coverage and banking account conventions.' } },
-  { pattern: /reit|cap-rate|rental|brrrr|dscr|noi|cash-on-cash|real-estate|mortgage|amortiz|buydown|refinanc|heloc|home-equity|closing-cost|earnest-money|down-payment|rent-vs-buy|escrow|arm-|biweekly/i, ref: { name: 'Real Estate Investment Trusts (REITs) & Property Metrics | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/real-estate-investment-trusts-reits', note: 'SEC reference for real estate income valuation and investment metrics.' } },
-  { pattern: /inflation|purchasing-power|real-rate|cpi|cola/i, ref: { name: 'Inflation | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/inflation', note: 'Purchasing-power erosion and nominal-to-real return conversion.' } },
-  { pattern: /dividend|stock|eps|pe-ratio|p-e-|ev-ebitda|market-cap|buyback|split|drip/i, ref: { name: 'Capital Gains & Equity Returns | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/capital-gains', note: 'SEC glossary on equity valuation, distributions, and realized returns.' } },
+  { pattern: /reit|cap-rate|rental|brrrr|dscr|noi|cash-on-cash|real-estate/i, ref: { name: 'Real Estate Investment Trusts (REITs) & Property Metrics | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/real-estate-investment-trusts-reits', note: 'SEC reference for real estate income valuation and investment metrics.' } },
+  { pattern: /mortgage|amortiz|buydown|refinanc|heloc|home-equity|closing-cost|earnest-money|down-payment|rent-vs-buy|escrow|arm-|biweekly|piti|ltv|fha|va-loan/i, ref: { name: 'Owning a Home & Mortgage Tools — CFPB', organization: 'Consumer Financial Protection Bureau (CFPB)', url: 'https://www.consumerfinance.gov/consumer-tools/mortgages/', note: 'CFPB consumer guidance on mortgage applications, costs, payment structure, and loan comparisons.' } },
+  { pattern: /4-percent-rule|safe-withdrawal|withdrawal-rate/i, ref: { name: 'Morningstar Retirement-Income Research: Safe Withdrawal Rates', organization: 'Morningstar', url: 'https://www.morningstar.com/retirement/morningstars-retirement-income-research-finding-your-safe-withdrawal-rate', note: 'Research on starting withdrawal rates and retirement time horizons; the 4% rule is a scenario assumption, not an assured outcome.' } },
+  { pattern: /crypto-impermanent-loss|uniswap|amm/i, ref: { name: 'Understanding Returns — Uniswap Developers', organization: 'Uniswap', url: 'https://developers.uniswap.org/docs/protocols/v2/concepts/understanding-returns', note: 'Protocol explanation and formula for impermanent loss relative to holding the original token pair.' } },
+  { pattern: /resp|cesg|registered-education-savings/i, ref: { name: 'Canada Education Savings Grant (CESG)', organization: 'Employment and Social Development Canada (ESDC)', url: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/canada-education-savings-programs-cesp/canada-education-savings-grant-cesg.html', note: 'Official grant contribution rates, eligibility, and lifetime maximums for eligible RESPs.' } },
+  { pattern: /currency-converter/i, ref: { name: 'Foreign Exchange Rates — H.10', organization: 'Board of Governors of the Federal Reserve System', url: 'https://www.federalreserve.gov/releases/H10/', note: 'Official bilateral foreign exchange rate series for multiple currencies.' } },
+  { pattern: /car-depreciation|vehicle-resale/i, ref: { name: 'How to Beat Car Depreciation', organization: 'Kelley Blue Book', url: 'https://www.kbb.com/car-advice/how-to-beat-car-depreciation/', note: 'Vehicle depreciation factors including age, mileage, condition, and market demand.' } },
+  { pattern: /ev-vs-gas|electric-vehicle-cost/i, ref: { name: 'Vehicle Cost Calculator', organization: 'U.S. Department of Energy — Alternative Fuels Data Center', url: 'https://afdc.energy.gov/calc/', note: 'Government tool for comparing vehicle purchase, fuel, maintenance, and ownership costs.' } },
+  { pattern: /isa-uk-savings/i, ref: { name: 'Individual Savings Accounts (ISAs): Overview — GOV.UK', organization: 'HM Revenue & Customs (GOV.UK)', url: 'https://www.gov.uk/individual-savings-accounts', note: 'Official ISA types, eligibility, annual subscription limits, and tax treatment.' } },
+  { pattern: /australian-fhss|fhss/i, ref: { name: 'About the FHSS Scheme', organization: 'Australian Taxation Office (ATO)', url: 'https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme', note: 'Official FHSS voluntary contribution and release rules for first-home buyers.' } },
+  { pattern: /inflation|purchasing-power|real-rate|cpi|cola/i, ref: { name: 'Inflation | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/inflation', note: 'Purchasing-power erosion and nominal-to-real return conversion.' } },
+  { pattern: /dividend|stock|eps|pe-ratio|p-e-|ev-ebitda|market-cap|buyback|split|drip/i, ref: { name: 'Capital Gains & Equity Returns | Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing/glossary/capital-gains', note: 'SEC glossary on equity valuation, distributions, and realized returns.' } },
   { pattern: /sba|7a|504|business-loan|commercial-loan|factoring|merchant-cash|equipment-loan|working-capital/i, ref: { name: '7(a) Loans for Small Business Capital — SBA', organization: 'U.S. Small Business Administration (SBA)', url: 'https://www.sba.gov/funding-programs/loans/7a-loans', note: 'Official SBA 7(a) eligibility, guaranty structure, and lender underwriting guidelines.' } },
 ];
 
@@ -77,6 +90,9 @@ export const P2_HOMETECH_RULES: TopicRule[] = [
 ];
 
 export const P2_MATH_STATS_RULES: TopicRule[] = [
+  { pattern: /geometric-mean/i, ref: { name: 'Geometric Mean — NIST Dataplot Reference', organization: 'National Institute of Standards and Technology (NIST)', url: 'https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/geommean.htm', note: 'NIST definition and computation of the geometric mean for positive observations.' } },
+  { pattern: /harmonic-mean/i, ref: { name: 'Harmonic Mean — NIST Dataplot Reference', organization: 'National Institute of Standards and Technology (NIST)', url: 'https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/harmmean.htm', note: 'NIST definition and computation of the harmonic mean for positive observations.' } },
+  { pattern: /relative-error/i, ref: { name: 'NIST TN 1297 — Measurement Error Terminology', organization: 'National Institute of Standards and Technology (NIST)', url: 'https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology', note: 'NIST metrology terminology distinguishing measurement error and relative error.' } },
   { pattern: /z-score|t-test|chi-square|anova|p-value|confidence|normal|binomial|poisson|regression|correlation|standard-dev|variance|bayes|sample-size|ab-test|mean-median|percentile|quartile|skew|kurtosis|histogram|hypergeometric|beta-dist|gamma-dist|weibull|markov|monte-carlo|cohen|effect-size|mann-whitney|wilcoxon|kruskal|fisher|odds-ratio|roc|auc|entropy|hhi|gini/i, ref: { name: 'NIST/SEMATECH e-Handbook of Statistical Methods', organization: 'National Institute of Standards and Technology (NIST)', url: 'https://www.itl.nist.gov/div898/handbook/', note: 'Authoritative NIST engineering statistics reference handbook.' } },
   { pattern: /matrix|determinant|eigen|cramer|gaussian|svd|rank|lu-decomp|transpose/i, ref: { name: 'Matrix — Wolfram MathWorld', organization: 'Wolfram Research', url: 'https://mathworld.wolfram.com/Matrix.html', note: 'Linear algebra matrix operations, determinants, and eigenvalues.' } },
   { pattern: /quadratic|parabola|discriminant|vertex/i, ref: { name: 'Quadratic Equation — Wolfram MathWorld', organization: 'Wolfram Research', url: 'https://mathworld.wolfram.com/QuadraticEquation.html', note: 'Quadratic formula, discriminant analysis, and vertex form.' } },
@@ -96,7 +112,7 @@ export const P2_DLMF_REF: EditorialReference = {
   note: 'Authoritative NIST reference for mathematical functions and standard identities.',
 };
 
-const AUTH_DOMAIN_RE = /\.(gov|edu|gc\.ca|gov\.uk|gov\.au|gov\.sg|govt\.nz|gov\.hk|gov\.br|gov\.ie|go\.jp|go\.kr|admin\.ch|europa\.eu)|who\.int|cdc\.gov|nih\.gov|nhs\.uk|nist\.gov|revenue\.ie|irs\.gov|sec\.gov|investor\.gov|consumerfinance\.gov|fdic\.gov|sba\.gov|treasurydirect\.gov|medlineplus\.gov|gesetze-im-internet\.de|belastingdienst\.nl|law\.cornell\.edu|nal\.usda\.gov|epa\.gov|afdc\.energy\.gov/i;
+const AUTH_DOMAIN_RE = /\.(gov|edu|gc\.ca|gov\.uk|gov\.au|gov\.sg|govt\.nz|gov\.hk|gov\.br|gov\.ie|go\.jp|go\.kr|admin\.ch|europa\.eu)|canada\.ca|who\.int|cdc\.gov|nih\.gov|nhs\.uk|nist\.gov|revenue\.ie|irs\.gov|sec\.gov|investor\.gov|consumerfinance\.gov|fdic\.gov|sba\.gov|treasurydirect\.gov|medlineplus\.gov|gesetze-im-internet\.de|belastingdienst\.nl|law\.cornell\.edu|nal\.usda\.gov|epa\.gov|afdc\.energy\.gov/i;
 
 export function applyP2TopicEnrichment(
   slug: string,
@@ -116,7 +132,7 @@ export function applyP2TopicEnrichment(
   const filtered = currentRefs.filter((r) => {
     if (!r?.url) return false;
     if (r.url === 'https://www.nhlbi.nih.gov/health/educational/lose_wt/BMI/bmicalc.htm' && !isBmiSlug) return false;
-    if (r.url === 'https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest' && !isCompoundSlug) return false;
+    if (r.url === 'https://www.investor.gov/introduction-investing/glossary/compound-interest' && !isCompoundSlug) return false;
     if (r.url === 'https://www.irs.gov/filing/federal-income-tax-rates-and-brackets' && !isIncomeTaxSlug) return false;
     if (r.url === 'https://mathworld.wolfram.com/Polynomial.html' && !isPolySlug) return false;
     return true;
@@ -136,10 +152,11 @@ export function applyP2TopicEnrichment(
     : categorySlug === 'finance' ? P2_FINANCE_RULES
     : categorySlug === 'business-tax' ? (isForeignNonUs ? [] : P2_BUSINESS_RULES)
     : categorySlug === 'home-tech' ? P2_HOMETECH_RULES
-    : (categorySlug === 'math' || categorySlug === 'geometry' || categorySlug === 'statistics') ? P2_MATH_STATS_RULES
+    : (categorySlug === 'math' || categorySlug === 'geometry' || categorySlug === 'statistics' || categorySlug === 'statistics-probability') ? P2_MATH_STATS_RULES
     : [];
 
   for (const rule of ruleList) {
+    if (result.length >= 2 && result.some((r) => AUTH_DOMAIN_RE.test(r.url))) break;
     if (rule.pattern.test(slug)) {
       add(rule.ref);
       if (result.length >= 2 && result.some((r) => AUTH_DOMAIN_RE.test(r.url))) break;
@@ -151,12 +168,12 @@ export function applyP2TopicEnrichment(
   if (!hasAuth && !isForeignNonUs) {
     if (categorySlug === 'health-fitness') {
       add(P2_HEALTH_FALLBACK);
-    } else if (categorySlug === 'finance') {
+    } else if (categorySlug === 'finance' && result.length > 0) {
       add({
-        name: 'Asset Allocation & Investing Basics | Investor.gov',
+        name: 'Investing Basics | Investor.gov',
         organization: 'U.S. Securities and Exchange Commission (SEC)',
-        url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/diversification',
-        note: 'SEC investor education glossary covering financial risk, return, and planning terms.',
+        url: 'https://www.investor.gov/introduction-investing',
+        note: 'General SEC investor education companion; calculator-specific sources remain the primary formula references.',
       });
     } else if (categorySlug === 'business-tax') {
       add({
@@ -172,7 +189,7 @@ export function applyP2TopicEnrichment(
   if (result.length < 2 && !isForeignNonUs) {
     if (categorySlug === 'math' || categorySlug === 'geometry') {
       add(P2_DLMF_REF);
-    } else if (categorySlug === 'statistics') {
+    } else if (categorySlug === 'statistics' || categorySlug === 'statistics-probability') {
       add({
         name: 'NIST/SEMATECH e-Handbook of Statistical Methods',
         organization: 'National Institute of Standards and Technology (NIST)',
@@ -188,12 +205,12 @@ export function applyP2TopicEnrichment(
       });
     } else if (categorySlug === 'health-fitness') {
       add(P2_HEALTH_FALLBACK);
-    } else if (categorySlug === 'finance') {
+    } else if (categorySlug === 'finance' && result.length > 0) {
       add({
-        name: 'Yield & Return Basics | Investor.gov',
+        name: 'Investing Basics | Investor.gov',
         organization: 'U.S. Securities and Exchange Commission (SEC)',
-        url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/yield',
-        note: 'SEC investor education reference for interest, yield, and return calculations.',
+        url: 'https://www.investor.gov/introduction-investing',
+        note: 'General SEC investor education companion; calculator-specific sources remain the primary formula references.',
       });
     } else if (categorySlug === 'business-tax') {
       add({

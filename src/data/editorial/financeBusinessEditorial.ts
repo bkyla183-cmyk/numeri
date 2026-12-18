@@ -383,6 +383,22 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
       reviewDate: 'October 2026',
       accuracyStandard: 'Follows ISO 4217 currency notation and standard direct/inverse foreign exchange arithmetic.',
     },
+    references: [
+      {
+        name: 'Foreign Exchange Rates — H.10',
+        organization: 'Board of Governors of the Federal Reserve System',
+        url: 'https://www.federalreserve.gov/releases/H10/',
+        effectiveDate: 'Current Federal Reserve release',
+        note: 'Official bilateral foreign exchange rates for multiple currencies; this calculator still uses the rate entered by the user and does not fetch live rates.',
+      },
+      {
+        name: 'Euro foreign exchange reference rates',
+        organization: 'European Central Bank (ECB)',
+        url: 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
+        effectiveDate: 'Updated on working days',
+        note: 'ECB reference rates for currencies quoted against the euro; published for information, not transaction execution.',
+      },
+    ],
   },
 
   'credit-card-payoff-calculator': {

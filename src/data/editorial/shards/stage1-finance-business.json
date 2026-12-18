@@ -4186,18 +4186,18 @@
       },
       "references": [
         {
-          "name": "CFPB Consumer Lending & Regulation Z",
-          "organization": "U.S. Consumer Financial Protection Bureau",
-          "url": "https://www.consumerfinance.gov/",
-          "effectiveDate": "2026 Active Standards",
-          "note": "Standardized APR, declining-balance amortization, and credit disclosures."
+          "name": "Individual Retirement Accounts (IRAs)",
+          "organization": "U.S. Securities and Exchange Commission — Investor.gov",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-accounts/tax-advantaged-accounts/retirement-savings/individual-retirement-accounts-iras",
+          "effectiveDate": "Current SEC investor education",
+          "note": "SEC overview of tax-advantaged retirement accounts and long-term retirement saving."
         },
         {
-          "name": "SEC Investor.gov Compounding & Risk Tools",
-          "organization": "U.S. Securities and Exchange Commission",
-          "url": "https://www.investor.gov/",
-          "effectiveDate": "2026 Reference",
-          "note": "Asset allocation, bond duration, and compound return conventions."
+          "name": "Morningstar’s Retirement-Income Research: Finding Your Safe Withdrawal Rate",
+          "organization": "Morningstar",
+          "url": "https://www.morningstar.com/retirement/morningstars-retirement-income-research-finding-your-safe-withdrawal-rate",
+          "effectiveDate": "Published February 18, 2026",
+          "note": "Research on retirement withdrawal assumptions and portfolio time horizons; the calculator's 4% input is a scenario assumption, not an assured safe rate."
         }
       ],
       "commonMistakes": [

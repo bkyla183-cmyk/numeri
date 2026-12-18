@@ -922,6 +922,7 @@ const summary = {
   informationalOnly_overusedStems4Count: overusedStems4.length,
   informationalOnly_overusedSkeletonsCount: overusedSkeletons.length,
   informationalOnly_h2AnswerSkeletonsGt5Count: h2OverusedAnswerSkeletons.length,
+  informationalOnly_h2AnswerSkeletonDetails: h2OverusedAnswerSkeletons.map(({ skeleton, count }) => ({ skeleton, count, slugs: [...(h2AnsSkelPages.get(skeleton) || [])].sort() })),
   h1InputQuoteQuestionsChecked: h1InputQuoteChecked,
   h1SamePageDupQuestionsCount: h1SamePageDupQuestions.length,
   h1AudienceFillerCount: h1AudienceFillerHits.length,

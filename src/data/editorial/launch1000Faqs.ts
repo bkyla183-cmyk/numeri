@@ -22,7 +22,7 @@ export const launch1000Faqs: Record<string, FAQItem[]> = {
     { question: 'What if my vehicle reports km per litre or miles per gallon?', answer: 'Convert the consumption figure to litres per 100 kilometres before entering it. Do not place km/L or mpg directly into the L/100 km field.' },
   ],
   'relative-error-calculator': [
-    { question: 'What is the percent error when the measured value is 9.8 and the reference is 10?', answer: 'Absolute error is |9.8−10| = 0.2. Relative error is 0.2/10 = 0.02, so absolute percent error is 2%.' },
+    { question: 'What is the percent error when the measured value is 9.8 and the reference is 10?', answer: 'Absolute error is |9.8−10| = 0.2. Relative error is 0.2/10 = 0.02, so absolute percent error is 2%. The measured value is below the reference; the percentage reports magnitude, while the signed difference preserves direction.' },
     { question: 'Why can the reference value not be zero?', answer: 'Relative error divides the absolute difference by the magnitude of the reference. A zero reference would require division by zero, so the result is undefined.' },
     { question: 'What is the difference between signed error and absolute percent error?', answer: 'Signed error preserves direction (measured minus reference). Absolute percent error removes the sign and expresses the magnitude relative to the reference as a percentage.' },
   ],

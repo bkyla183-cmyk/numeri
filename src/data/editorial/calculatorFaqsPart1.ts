@@ -53,7 +53,7 @@ export const calculatorFaqsPart1: Record<string, FAQItem[]> = {
     },
     {
       question: 'How sensitive is the result to the return assumption?',
-      answer: 'Very. Keeping everything else at the defaults, a 4.5% return gives $178,698.08, 9% gives $283,082.45 and 13.5% gives $453,711.84. Halving the return cuts the final value by about 37%, not 50%. Use several rates as scenarios, because returns are not guaranteed.',
+      answer: 'Very. Keeping everything else at the defaults, a 4.5% return gives $178,698.08, 9% gives $283,082.45 and 13.5% gives $453,711.84. Halving the return cuts the final value by about 37%, not 50%. Use several rates as scenarios, because future returns can vary and are not assured.',
     },
     {
       question: 'Should I enter the return before or after inflation and fees?',

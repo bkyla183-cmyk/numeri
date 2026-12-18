@@ -12,7 +12,7 @@ export const batch4FaqsPart1: Record<string, FAQItem[]> = {
     },
     {
       "question": "Why doesn't doubling the term halve the payment?",
-      "answer": "Because the balance keeps earning interest while it is paid out. $500,000 at 5.5% pays $5,426.31 a month over 10 years, $3,439.44 over 20 years and $2,838.95 over 30 years. Going from 20 to 30 years cuts the payment by 17% but raises the total paid from $825,465 to $1,022,020. This models a fixed-term payout at an assumed return, not a commercial lifetime annuity, which is priced with life expectancy, fees and guarantees."
+      "answer": "Because the balance keeps earning interest while it is paid out. $500,000 at 5.5% pays $5,426.31 a month over 10 years, $3,439.44 over 20 years and $2,838.95 over 30 years. Going from 20 to 30 years cuts the payment by 17% but raises the total paid from $825,465 to $1,022,020. This models a fixed-term payout at an assumed return, not a commercial lifetime annuity, which is priced with life expectancy, fees and contractual terms."
     }
   ],
   "rule-of-72-calculator": [

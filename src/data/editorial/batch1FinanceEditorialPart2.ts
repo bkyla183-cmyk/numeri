@@ -212,7 +212,7 @@ export const batch1FinanceEditorialPart2: Record<string, EditorialSection> = {
     references: [
       { name: 'Super Contribution Caps (FY 2026–27 Thresholds)', organization: 'Australian Taxation Office (ATO)', url: 'https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps', effectiveDate: 'Eff. 1 July 2026', note: 'FY 2026–27 A$32,500 concessional and A$130,000 non-concessional caps.' },
       { name: 'Super Guarantee Percentage & Maximum Super Contribution Base', organization: 'ATO', url: 'https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee', effectiveDate: 'FY 2026–27', note: '12.00% SG rate and quarterly/annual maximum contribution base.' },
-      { name: 'Superannuation Calculator & Fee Benchmarks', organization: 'ASIC Moneysmart', url: 'https://moneysmart.gov.au/grow-your-super/superannuation-calculator', effectiveDate: '2026', note: 'Australian fee impact and constant-dollar deflation methodology.' },
+      { name: 'Superannuation Calculator & Fee Benchmarks', organization: 'ASIC Moneysmart', url: 'https://moneysmart.gov.au/how-super-works/superannuation-calculator', effectiveDate: '2026', note: 'Australian fee impact and constant-dollar deflation methodology.' },
     ],
     commonMistakes: {
       title: 'Forgetting That Employer 12% SG Eats Into Your A$32,500 Concessional Cap',

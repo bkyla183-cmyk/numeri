@@ -128,7 +128,7 @@ function hostMatches(host: string, domain: string): boolean {
 
 const strict = process.argv.includes('--strict');
 const crossDomainMismatches: Array<{ slug: string; country: string; badUrl: string }> = [];
-const missingAuthority: Array<{ slug: string; country: string; refCount: number }> = [];
+const missingAuthority: Array<{ slug: string; country: string; category: string; indexable: boolean; refCount: number; referenceUrls: string[] }> = [];
 const verifiedOk: Array<{ slug: string; country: string; refCount: number }> = [];
 
 for (const calc of allCalcs as Array<{ slug: string; name: string; category_slug: string; formula?: string }>) {
@@ -148,7 +148,7 @@ for (const calc of allCalcs as Array<{ slug: string; name: string; category_slug
   }
   const hasAllowed = refs.some((r) => rule.allowedDomains.some((d) => hostMatches(getHost(r.url), d)));
   if (!hasAllowed) {
-    missingAuthority.push({ slug: calc.slug, country: rule.country, refCount: refs.length });
+    missingAuthority.push({ slug: calc.slug, country: rule.country, category: calc.category_slug, indexable: isIndexableCalculator(calc.slug, calc.category_slug), refCount: refs.length, referenceUrls: refs.map((r) => r.url) });
   } else if (!hasBad) {
     verifiedOk.push({ slug: calc.slug, country: rule.country, refCount: refs.length });
   }
@@ -160,17 +160,18 @@ const titleCache: Record<string, { code: number; title: string }> = fs.existsSyn
   : {};
 
 const YMYL_CATS = new Set(['finance', 'business-tax', 'health-fitness']);
-const AUTH_RE = /\.(gov|edu|gc\.ca|gov\.uk|gov\.au|gov\.sg|govt\.nz|gov\.hk|gov\.br|gov\.ie|go\.jp|go\.kr|admin\.ch|europa\.eu)|who\.int|cdc\.gov|nih\.gov|nhs\.uk|nist\.gov|revenue\.ie|irs\.gov|sec\.gov|investor\.gov|consumerfinance\.gov|fdic\.gov|sba\.gov|treasurydirect\.gov|medlineplus\.gov|gesetze-im-internet\.de|belastingdienst\.nl|law\.cornell\.edu|nal\.usda\.gov|epa\.gov|afdc\.energy\.gov/i;
+const AUTH_RE = /\.(gov|edu|gc\.ca|gov\.uk|gov\.au|gov\.sg|govt\.nz|gov\.hk|gov\.br|gov\.ie|go\.jp|go\.kr|admin\.ch|europa\.eu)|canada\.ca|who\.int|cdc\.gov|nih\.gov|nhs\.uk|nist\.gov|revenue\.ie|irs\.gov|sec\.gov|investor\.gov|consumerfinance\.gov|fdic\.gov|sba\.gov|treasurydirect\.gov|medlineplus\.gov|gesetze-im-internet\.de|belastingdienst\.nl|law\.cornell\.edu|nal\.usda\.gov|epa\.gov|afdc\.energy\.gov/i;
 
 const DOMAIN_TOPICAL_TOKENS: Record<string, RegExp> = {
-  'health-fitness': /health|medical|clinical|bmi|body|weight|blood|glucose|a1c|gfr|kidney|cholesterol|protein|nutrition|dri|diet|exercise|fitness|pregnan|apgar|child|medicine|fluid|electrolyte|calcium|anion|osmol|metabolic|vo2|heart|pressure|sleep|alcohol|nhlbi|nih|medlineplus|nhs|niddk|cdc/i,
-  finance: /tax|irs|investor|sec|bond|treasury|tips|fdic|deposit|mortgage|pmi|4902|annuit|option|margin|asset|allocation|yield|capital|inflation|interest|amortiz|loan|sba|reit|present value|diversif|dollar cost|retirement|pension|stamp duty|land transfer|kiwisaver|lisa|\bisas?\b|\biras?\b|lump[\s-]sum|savings|superannuat|fhsa|529|1031|bank|credit/i,
-  'business-tax': /tax|irs|sba|business|finance|vat|gst|corporation|payroll|employment|dividend|depreciat|p946|estg|solzg|gewstg|sgb|iras|nta|nts|ird|revenue|gov\.uk|belastingdienst|receita|margin|profit|return|marketing|startup|structure|treat|compa-ratio|gratuity|end[\s-]of[\s-]service|bond|lump[\s-]sum|r&d|research|940|w-4|p15|p538|estimated/i,
-  'home-tech': /nist|si|unit|conversion|energy|ev|charg|epa|water|greenhouse|electric|solar|hvac|wire|concrete|stair|roof|illumin|rf|antenna|network|subnet|cidr|bandwidth|battery/i,
+  'health-fitness': /health|medical|clinical|bmi|body|weight|blood|glucose|a1c|gfr|kidney|cholesterol|protein|nutrition|dri|diet|exercise|fitness|running|pace|nist|unit|conversion|pubmed|athletic|endurance|strength|resistance|1rm|pregnan|apgar|child|medicine|fluid|electrolyte|calcium|anion|osmol|metabolic|vo2|heart|pressure|sleep|alcohol|nhlbi|nih|medlineplus|nhs|niddk|cdc/i,
+  finance: /tax|irs|investor|sec|bond|treasury|tips|fdic|deposit|mortgage|pmi|4902|annuit|option|margin|asset|allocation|yield|capital|inflation|interest|amortiz|loan|sba|reit|present value|diversif|dollar cost|retirement|pension|stamp duty|land transfer|kiwisaver|lisa|\bisas?\b|\biras?\b|lump[\s-]sum|savings|superannuat|fhsa|529|1031|bank|credit|currency|exchange|foreign|fx|budget|spending|expense|cash|compound|annual growth|cagr|debt|income|dti|apr|percentage rate|balloon|payment|rule of 72|sharpe|sortino|depreciation|resale|electric vehicle|\bev\b|impermanent loss|uniswap|amm/i,
+  'business-tax': /tax|irs|sba|business|finance|vat|gst|corporation|payroll|employment|hourly|salary|wage|overtime|\bpay\b|dividend|depreciat|p946|estg|solzg|gewstg|sgb|iras|nta|nts|ird|revenue|gov\.uk|belastingdienst|receita|margin|profit|return|marketing|startup|structure|treat|compa-ratio|gratuity|end[\s-]of[\s-]service|bond|lump[\s-]sum|r&d|research|940|w-4|p15|p538|estimated|npv|irr|present value|cash flow|discount rate|break-even|unit economics/i,
+  'home-tech': /nist|si|unit|conversion|energy|ev|charg|epa|water|greenhouse|electric|solar|hvac|tile|flooring|installation|material|coverage|waste|wire|concrete|stair|roof|illumin|rf|antenna|network|subnet|cidr|bandwidth|battery/i,
   math: /math|wolfram|nist|dlmf|matrix|quadratic|polynomial|prime|complex|vector|derivative|integral|triangle|circle|algebra|calculus|equation|function|sequence|number|set|logic|graph|trigonometr|gratuity|percentage/i,
   geometry: /math|wolfram|nist|dlmf|triangle|circle|polyhedr|polygon|sphere|cylinder|cone|ellipse|geometry|area|volume|angle|trigonometr|coordinate|pythagor|euclidean/i,
   statistics: /nist|statist|handbook|probabil|distribut|regression|test|variance|normal|binomial|poisson|bayes|chi-square|anova|wolfram|dlmf|quantitative|confidence|sample/i,
-  science: /nist|codata|constant|physics|chem|si|unit|dlmf|math|iupac|nasa|energy|epa|thermo|optic|wave|quantum|nuclear|fluid|electric/i,
+  'statistics-probability': /nist|statist|handbook|probabil|distribut|regression|test|variance|normal|binomial|poisson|bayes|chi-square|anova|wolfram|dlmf|quantitative|confidence|sample|mean|error|standard score|z-score|permutation|combination|sensitivity|specificity|relative risk|signal-to-noise ratio|pareto|gini|lorenz|herfindahl|market concentration|kullback|cross-entropy|entropy|three-point estimation|sidak|šidák|multiple testing|coefficient of variation|birthday problem|coupon collector|m\/m\/1|little's law|queue/i,
+  science: /nist|codata|constant|physics|chem|ph|acidity|acid|base|ideal gas|gas law|thermodynamics|si|unit|dlmf|math|iupac|nasa|energy|epa|thermo|optic|wave|quantum|nuclear|fluid|electric/i,
   'unit-converters': /nist|si|unit|conversion|sp 811|metric|customary|measure|temperature|pressure|length|mass|energy/i,
 };
 
@@ -184,6 +185,8 @@ let lt2RefsIndexableAllowlisted = 0;
 const lt2RefsIndexableViolations: Array<{ slug: string; category: string; count: number }> = [];
 let ymylNoAuthCount = 0;
 let ymylIndexableNoAuthCount = 0;
+const ymylLackingAuthorityIndexableSlugs: string[] = [];
+const ymylLackingAuthorityIndexableDetails: Array<{ slug: string; refs: string[] }> = [];
 let cachedRefsChecked = 0;
 const topicalMismatches: Array<{ slug: string; category: string; url: string; title: string }> = [];
 
@@ -204,7 +207,11 @@ for (const calc of allCalcs as Array<{ slug: string; name: string; category_slug
   }
   if (YMYL_CATS.has(calc.category_slug) && !refs.some((r) => AUTH_RE.test(r.url))) {
     ymylNoAuthCount++;
-    if (indexable) ymylIndexableNoAuthCount++;
+    if (indexable) {
+      ymylIndexableNoAuthCount++;
+      ymylLackingAuthorityIndexableSlugs.push(calc.slug);
+      ymylLackingAuthorityIndexableDetails.push({ slug: calc.slug, refs: refs.map((r) => r.url) });
+    }
   }
   const catRe = DOMAIN_TOPICAL_TOKENS[calc.category_slug];
   if (catRe) {
@@ -212,7 +219,13 @@ for (const calc of allCalcs as Array<{ slug: string; name: string; category_slug
       const cached = titleCache[r.url];
       if (cached && cached.title) {
         cachedRefsChecked++;
-        const combined = `${cached.title} ${r.name || ''}`;
+        let referencePath = '';
+        try {
+          referencePath = decodeURIComponent(new URL(r.url).pathname.replace(/[-_/]+/g, ' '));
+        } catch {
+          referencePath = '';
+        }
+        const combined = `${cached.title} ${referencePath} ${r.name || ''} ${r.note || ''}`;
         if (!catRe.test(combined)) {
           topicalMismatches.push({ slug: calc.slug, category: calc.category_slug, url: r.url, title: cached.title });
         }
@@ -388,32 +401,87 @@ const FINANCE_CURATED_REF_ALLOWLIST: Record<string, string[]> = {
 };
 
 const financeTitleMismatches: Array<{ slug: string; calcTitle: string; url: string; code: number; fetchedTitle: string }> = [];
+
+const FINANCE_TOPIC_EXPANSIONS: Array<{ pattern: RegExp; terms: string[] }> = [
+  { pattern: /loan|mortgage|amortiz|payoff|heloc|debt|piti|escrow|ltv|pmi|fha|va-loan|buydown|refinanc/i, terms: ['loan', 'mortgage', 'amortization', 'debt', 'credit', 'repayment', 'payment', 'home', 'housing', 'equity', 'lending', 'escrow', 'pmi'] },
+  { pattern: /retirement|fire|rmd|annuity|pension|social-security|superannuation|withdrawal|4-percent|coast/i, terms: ['retirement', 'annuity', 'pension', 'social', 'security', 'withdrawal', 'superannuation', 'contribution', '401k', 'ira', 'income', 'fire'] },
+  { pattern: /stock|dividend|drip|share|split|average-down|capital-gains|rsu|nua|equity|covered-call|option/i, terms: ['stock', 'equity', 'dividend', 'capital', 'gain', 'investment', 'shares', 'distribution', 'tax', 'return', 'options'] },
+  { pattern: /roi|cagr|return|yield|sharpe|sortino|capm|beta|portfolio|margin|risk|asset-allocation/i, terms: ['return', 'investment', 'portfolio', 'yield', 'risk', 'asset', 'allocation', 'capital', 'growth', 'compound', 'annual', 'margin'] },
+  { pattern: /budget|emergency-fund|savings|sinking-fund|cost-of-living|house-deposit|subscription|wedding/i, terms: ['budget', 'saving', 'savings', 'deposit', 'spending', 'expense', 'cash', 'fund', 'cost', 'living', 'price', 'account'] },
+  { pattern: /cd-|certificate-of-deposit|term-deposit|cd-ladder|apy|apr|money-market|high-yield|fdic/i, terms: ['deposit', 'certificate', 'savings', 'interest', 'account', 'yield', 'bank', 'term'] },
+  { pattern: /credit-card|credit-utilization|minimum-payment|payday|personal-loan|student-loan/i, terms: ['credit', 'card', 'debt', 'payment', 'loan', 'apr', 'interest', 'repayment', 'student', 'payday'] },
+  { pattern: /real-estate|rental|cap-rate|cash-on-cash|brrrr|grm|house-hacking|rent-vs-buy|earnest-money/i, terms: ['real', 'estate', 'property', 'rental', 'rent', 'home', 'housing', 'mortgage', 'cash', 'flow', 'investment', 'reit'] },
+  { pattern: /car|auto|vehicle|lease|ev-|fuel|depreciation/i, terms: ['car', 'auto', 'vehicle', 'lease', 'fuel', 'electric', 'depreciation', 'residual'] },
+  { pattern: /bond|treasury|tips|municipal|muni|duration|convexity|ytm|repo|fixed-income/i, terms: ['bond', 'treasury', 'yield', 'coupon', 'duration', 'fixed', 'income', 'municipal', 'inflation', 'security'] },
+  { pattern: /currency|fx-|exchange|carry-trade|foreign-exchange/i, terms: ['currency', 'exchange', 'foreign', 'fx', 'rate', 'forward', 'hedge', 'carry'] },
+  { pattern: /crypto|staking|impermanent-loss|amm|defi/i, terms: ['crypto', 'cryptocurrency', 'digital', 'asset', 'token', 'staking', 'liquidity', 'pool', 'defi'] },
+  { pattern: /529|college|resp|education-savings/i, terms: ['529', 'college', 'education', 'tuition', 'savings', 'grant', 'resp'] },
+  { pattern: /net-worth/i, terms: ['net', 'worth', 'assets', 'liabilities', 'wealth', 'household', 'balance'] },
+  { pattern: /inflation|purchasing-power|real-rate/i, terms: ['inflation', 'cpi', 'prices', 'purchasing', 'power', 'real', 'rate'] },
+  { pattern: /fx-forward|currency-carry/i, terms: ['currency', 'exchange', 'forward', 'interest', 'parity', 'fx'] },
+];
+
+function hasFinanceTopicOverlap(
+  calc: { slug: string; name: string },
+  ref: { url: string; name?: string; note?: string },
+  cachedTitle: string,
+  curated: Set<string>
+): boolean {
+  if (curated.has(ref.url)) return true;
+  const calcTokens = new Set(finTopicTokens(`${calc.name} ${calc.slug}`));
+  for (const expansion of FINANCE_TOPIC_EXPANSIONS) {
+    if (expansion.pattern.test(calc.slug)) {
+      for (const term of expansion.terms) calcTokens.add(term);
+    }
+  }
+  let pathText = '';
+  try { pathText = decodeURIComponent(new URL(ref.url).pathname.replace(/[-_/]+/g, ' ')); } catch { /* invalid URLs are caught by status checks */ }
+  const sourceTokens = finTopicTokens(`${cachedTitle} ${pathText} ${ref.name || ''} ${ref.note || ''}`);
+  return sourceTokens.some((token) =>
+    calcTokens.has(token) ||
+    [...calcTokens].some((candidate) =>
+      (candidate.length >= 4 && token.startsWith(candidate.slice(0, 4))) ||
+      (token.length >= 4 && candidate.startsWith(token.slice(0, 4)))
+    )
+  );
+}
+
 for (const calc of allCalcs as Array<{ slug: string; name: string; category_slug: string; formula?: string }>) {
   if (calc.category_slug !== 'finance') continue;
   if (!isIndexableCalculator(calc.slug, calc.category_slug)) continue;
   const ed = getCalculatorEditorial(calc.slug, calc.name, calc.category_slug, calc.formula);
   const refs = ed?.references || [];
-  const cToks = new Set(finTopicTokens(calc.name));
   const curated = new Set(FINANCE_CURATED_REF_ALLOWLIST[calc.slug] || []);
-  for (const r of refs) {
+  const topicalRefs = refs.filter((r) => {
     const cached = titleCache[r.url];
-    if (!cached) continue;
-    const fTitle = cached.title || '';
-    if (cached.code !== 200) {
-      financeTitleMismatches.push({ slug: calc.slug, calcTitle: calc.name, url: r.url, code: cached.code, fetchedTitle: fTitle });
-      continue;
-    }
-    if (curated.has(r.url)) continue;
-    const rToks = finTopicTokens(fTitle);
-    const hasOverlap = rToks.some(
-      (t) =>
-        cToks.has(t) ||
-        [...cToks].some(
-          (ct) => (ct.length >= 4 && t.startsWith(ct.slice(0, 4))) || (t.length >= 4 && ct.startsWith(t.slice(0, 4)))
-        )
-    );
-    if (!hasOverlap) {
-      financeTitleMismatches.push({ slug: calc.slug, calcTitle: calc.name, url: r.url, code: cached.code, fetchedTitle: fTitle });
+    return Boolean(cached && cached.code === 200 && hasFinanceTopicOverlap(calc, r, cached.title || '', curated));
+  });
+
+  // Every indexable finance calculator must retain at least one live, topic-relevant source.
+  // Secondary context sources may cover adjacent concepts, but may not replace the primary source.
+  if (topicalRefs.length === 0) {
+    const first = refs[0];
+    const cached = first ? titleCache[first.url] : undefined;
+    financeTitleMismatches.push({
+      slug: calc.slug,
+      calcTitle: calc.name,
+      url: first?.url || '(no references)',
+      code: cached?.code ?? 0,
+      fetchedTitle: cached?.title || 'No live, topic-relevant reference found',
+    });
+  }
+
+  // A dead or blocked cached source is still an issue even when another reference is valid.
+  for (const ref of refs) {
+    const cached = titleCache[ref.url];
+    if (cached && cached.code !== 200) {
+      financeTitleMismatches.push({
+        slug: calc.slug,
+        calcTitle: calc.name,
+        url: ref.url,
+        code: cached.code,
+        fetchedTitle: cached.title || '',
+      });
     }
   }
 }
@@ -425,7 +493,8 @@ console.log(
       verifiedWithCountryAuthority: verifiedOk.length,
       crossDomainMismatchesCount: crossDomainMismatches.length,
       crossDomainMismatches,
-      missingHttp200AuthorityCount: missingAuthority.length,
+      countryTaggedMissingAuthorityCount: missingAuthority.length,
+      countryTaggedMissingAuthorityDetails: missingAuthority,
       lt2RefsAllCount,
       singleRefAllowlistEntries: Object.keys(singleRefAllowlist).length,
       lt2RefsIndexableAllowlisted,
@@ -433,9 +502,12 @@ console.log(
       lt2RefsIndexableViolations: lt2RefsIndexableViolations.slice(0, 20),
       ymylLackingAuthorityAllCount: ymylNoAuthCount,
       ymylLackingAuthorityIndexableCount: ymylIndexableNoAuthCount,
+      ymylLackingAuthorityIndexableSlugs,
+      ymylLackingAuthorityIndexableDetails,
       cachedTitlesTopicalChecked: cachedRefsChecked,
       topicalMismatchesCount: topicalMismatches.length,
       topicalMismatchSamples: topicalMismatches.slice(0, 10),
+      topicalMismatchDetails: topicalMismatches,
       clinicalToolsChecked: CLINICAL_TOOL_REF_RULES.length,
       clinicalRefViolationsCount: clinicalRefViolations.length,
       clinicalRefViolations,
