@@ -169,9 +169,9 @@ for (const calc of indexableCalcs) {
 }
 assert(missingCalcs === 0, `All ${indexableCalcs.length} indexable calculator HTML files generated in dist/ (missing: ${missingCalcs})`);
 assert(faqSchemaLeaks === 0, `0 occurrences of deprecated FAQPage JSON-LD across all ${indexableCalcs.length} indexable calculators`);
-assert(invalidCalcSchemas === 0, `All ${allCalcs.length} calculator pages contain valid parseable JSON-LD`);
-assert(missingCalcOgImages === 0, `All ${allCalcs.length} calculator pages emit og:image & twitter:image`);
-assert(thinCalcPages === 0, `All ${allCalcs.length} calculator pages contain substantive static HTML (>=120 words)`);
+assert(invalidCalcSchemas === 0, `All ${indexableCalcs.length} indexable calculator pages contain valid parseable JSON-LD`);
+assert(missingCalcOgImages === 0, `All ${indexableCalcs.length} indexable calculator pages emit og:image & twitter:image`);
+assert(thinCalcPages === 0, `All ${indexableCalcs.length} indexable calculator pages contain substantive static HTML (>=120 words)`);
 
 const distCalcDirs = fs.readdirSync(path.resolve(distDir, 'calculator'));
 assert(distCalcDirs.length === indexableCalcs.length, `dist/calculator/ contains ONLY indexable calculators (${distCalcDirs.length} === ${indexableCalcs.length})`);
@@ -216,8 +216,8 @@ assert(orphanedGuideMappings === 0, `All ${publishedPosts.length} published Know
 assert(invalidGuideSchemas === 0, `All ${publishedPosts.length} published guide pages contain valid parseable Article JSON-LD`);
 assert(unrenderedMarkdownLinks === 0, `All markdown links in prerendered guides compiled into proper HTML anchors`);
 assert(unrenderedMarkdownTables === 0, `All markdown tables in prerendered guides compiled into proper HTML tables`);
-assert(missingGuideOgImages === 0, `All ${allPosts.length} guide pages emit og:image & twitter:image`);
-assert(thinGuidePages === 0, `All ${allPosts.length} guide pages contain rich editorial HTML (>=200 words)`);
+assert(missingGuideOgImages === 0, `All ${publishedPosts.length} published guide pages emit og:image & twitter:image`);
+assert(thinGuidePages === 0, `All ${publishedPosts.length} published guide pages contain rich editorial HTML (>=200 words)`);
 
 let missingCats = 0;
 for (const cat of indexableCategories) {
@@ -241,6 +241,7 @@ for (const coreFile of [
   'terms/index.html',
   'disclaimer/index.html',
   'contact/index.html',
+  'editorial-policy/index.html',
   'saved/index.html',
   'compare/index.html',
 ]) {
@@ -260,6 +261,7 @@ for (const indexableCore of [
   'terms/index.html',
   'disclaimer/index.html',
   'contact/index.html',
+  'editorial-policy/index.html',
 ]) {
   const coreHtml = fs.readFileSync(path.resolve(distDir, indexableCore), 'utf8');
   if (countVisibleWords(coreHtml) < 120 || coreHtml.includes('Interactive workspace ready.')) {
@@ -270,8 +272,8 @@ for (const indexableCore of [
     coreOgMissing++;
   }
 }
-assert(thinCorePages === 0, 'All 10 indexable core & legal pages have full substantive HTML (>=120 words, 0 stubs)');
-assert(coreOgMissing === 0, 'All 10 indexable core & legal pages emit og:image');
+assert(thinCorePages === 0, 'All 11 indexable core & legal pages have full substantive HTML (>=120 words, 0 stubs)');
+assert(coreOgMissing === 0, 'All 11 indexable core & legal pages emit og:image');
 
 // ----------------------------------------------------
 // TEST 3: Metadata, Canonical, Branding & Schema.org Quality
