@@ -1121,6 +1121,20 @@ export const EXACT_SLUG_REFERENCES: Record<string, EditorialReference[]> = {
       note: 'Relationship between overall contingency χ² and the 1-df linear trend component.',
     },
   ],
+  'currency-converter': [
+    {
+      name: 'Foreign Exchange Rates — H.10',
+      organization: 'Board of Governors of the Federal Reserve System',
+      url: 'https://www.federalreserve.gov/releases/H10/',
+      note: 'Official bilateral foreign exchange rate series for multiple currencies; use as a reference only, not as a live rate feed.',
+    },
+    {
+      name: 'Euro foreign exchange reference rates',
+      organization: 'European Central Bank (ECB)',
+      url: 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
+      note: 'ECB daily euro reference rates; published for information and not as transaction execution rates.',
+    },
+  ],
 };
 
 interface KeywordRefRule {
