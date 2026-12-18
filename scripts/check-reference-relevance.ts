@@ -186,6 +186,7 @@ const lt2RefsIndexableViolations: Array<{ slug: string; category: string; count:
 let ymylNoAuthCount = 0;
 let ymylIndexableNoAuthCount = 0;
 const ymylLackingAuthorityIndexableSlugs: string[] = [];
+const ymylLackingAuthorityIndexableDetails: Array<{ slug: string; refs: string[] }> = [];
 let cachedRefsChecked = 0;
 const topicalMismatches: Array<{ slug: string; category: string; url: string; title: string }> = [];
 
@@ -209,6 +210,7 @@ for (const calc of allCalcs as Array<{ slug: string; name: string; category_slug
     if (indexable) {
       ymylIndexableNoAuthCount++;
       ymylLackingAuthorityIndexableSlugs.push(calc.slug);
+      ymylLackingAuthorityIndexableDetails.push({ slug: calc.slug, refs: refs.map((r) => r.url) });
     }
   }
   const catRe = DOMAIN_TOPICAL_TOKENS[calc.category_slug];
@@ -500,6 +502,7 @@ console.log(
       ymylLackingAuthorityAllCount: ymylNoAuthCount,
       ymylLackingAuthorityIndexableCount: ymylIndexableNoAuthCount,
       ymylLackingAuthorityIndexableSlugs,
+      ymylLackingAuthorityIndexableDetails,
       cachedTitlesTopicalChecked: cachedRefsChecked,
       topicalMismatchesCount: topicalMismatches.length,
       topicalMismatchSamples: topicalMismatches.slice(0, 10),
