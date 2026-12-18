@@ -1506,5 +1506,37 @@
   "https://www.investor.gov/introduction-investing": {
     "code": 200,
     "title": "Introduction to Investing | Investor.gov"
+  },
+  "https://www.bls.gov/data/inflation_calculator.htm": {
+    "code": 200,
+    "title": "CPI Inflation Calculator"
+  },
+  "https://rpc.cfainstitute.org/-/media/documents/code/gips/sharpe-ratio-and-the-information-ratio.pdf": {
+    "code": 200,
+    "title": "Investment Performance Measurement: The Sharpe Ratio and the Information Ratio"
+  },
+  "https://rpc.cfainstitute.org/-/media/documents/code/gips/the-sortino-ratio.pdf": {
+    "code": 200,
+    "title": "The Sortino Ratio"
+  },
+  "https://www.accaglobal.com/gb/en/student/exam-support-resources/fundamentals-exams-study-resources/f9/technical-articles/capm-part1.html": {
+    "code": 200,
+    "title": "The capital asset pricing model – part 1"
+  },
+  "https://www.investopedia.com/terms/b/beta.asp": {
+    "code": 200,
+    "title": "Beta: Definition, Calculation, and Explanation"
+  },
+  "https://developers.uniswap.org/docs/protocols/v2/concepts/understanding-returns": {
+    "code": 200,
+    "title": "Understanding Returns"
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/canada-education-savings-programs-cesp/canada-education-savings-grant-cesg.html": {
+    "code": 200,
+    "title": "Canada Education Savings Grant"
+  },
+  "https://en.wikipedia.org/wiki/Internal_rate_of_return": {
+    "code": 200,
+    "title": "Internal Rate of Return - Wikipedia"
   }
 }
