@@ -133,7 +133,7 @@ export const batch1FinanceEditorialPart1: Record<string, EditorialSection> = {
     references: [
       { name: 'Your Insured Deposits (Deposits at a Glance)', organization: 'Federal Deposit Insurance Corporation (FDIC)', url: 'https://www.fdic.gov/resources/deposit-insurance/brochures/deposits-at-a-glance', effectiveDate: '2026', note: 'Statutory US $250,000 deposit protection limits and ownership categories.' },
       { name: 'Save and Invest: Building an Emergency Fund', organization: 'SEC Investor.gov', url: 'https://www.investor.gov/introduction-investing/investing-basics/save-and-invest', effectiveDate: '2026', note: 'Core cash liquidity rules prior to taking market investment risk.' },
-      { name: 'Savings and Investments Guide', organization: 'Financial Consumer Agency of Canada (FCAC)', url: 'https://www.canada.ca/en/financial-consumer-agency/services/savings-investments.html', effectiveDate: '2026', note: 'High-interest liquid emergency account planning standards.' },
+      { name: 'Setting up an Emergency Fund', organization: 'Financial Consumer Agency of Canada (FCAC)', url: 'https://www.canada.ca/en/financial-consumer-agency/services/savings-investments/setting-up-emergency-funds.html', effectiveDate: '2026', note: 'Official guidance on sizing, building, and keeping an accessible emergency savings reserve.' },
     ],
     commonMistakes: {
       title: 'Sizing the Buffer on Gross Pay or Lifestyle Spending',
