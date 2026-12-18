@@ -653,7 +653,7 @@ export async function runPrerender() {
   // ----------------------------------------------------
   console.log('📄 Prerendering Core & Legal Pages...');
 
-  // Home Page (indexable Templates 1–9 only: 9 categories, 895 calculators)
+  // Home Page (indexable Templates 1–9 only: 9 categories, 864 calculators after 31 held slugs)
   {
     const homeDesc = `Use ${indexableCalcs.length} double-precision online calculators across ${indexableCategories.length} categories — backed by transparent formulas, worked examples, and ${allPosts.length} guides.`;
     const popularTop = indexableCalcs.filter((c) => c.is_popular).slice(0, 12);
@@ -1397,7 +1397,7 @@ export async function runPrerender() {
   }
 
   // ----------------------------------------------------
-  // 3. Calculator Pages (895 completed indexable; 105 unfinished marked noindex, nofollow)
+  // 3. Calculator Pages (864 indexable; 136 noindex: 105 unfinished plus 31 held)
   // ----------------------------------------------------
   console.log(`🧮 Prerendering ${allCalcs.length} Calculator Pages (${indexableCalcs.length} indexable, ${allCalcs.length - indexableCalcs.length} noindex)...`);
 
