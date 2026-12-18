@@ -160,7 +160,7 @@ const titleCache: Record<string, { code: number; title: string }> = fs.existsSyn
   : {};
 
 const YMYL_CATS = new Set(['finance', 'business-tax', 'health-fitness']);
-const AUTH_RE = /\.(gov|edu|gc\.ca|gov\.uk|gov\.au|gov\.sg|govt\.nz|gov\.hk|gov\.br|gov\.ie|go\.jp|go\.kr|admin\.ch|europa\.eu)|who\.int|cdc\.gov|nih\.gov|nhs\.uk|nist\.gov|revenue\.ie|irs\.gov|sec\.gov|investor\.gov|consumerfinance\.gov|fdic\.gov|sba\.gov|treasurydirect\.gov|medlineplus\.gov|gesetze-im-internet\.de|belastingdienst\.nl|law\.cornell\.edu|nal\.usda\.gov|epa\.gov|afdc\.energy\.gov/i;
+const AUTH_RE = /\.(gov|edu|gc\.ca|gov\.uk|gov\.au|gov\.sg|govt\.nz|gov\.hk|gov\.br|gov\.ie|go\.jp|go\.kr|admin\.ch|europa\.eu)|canada\.ca|who\.int|cdc\.gov|nih\.gov|nhs\.uk|nist\.gov|revenue\.ie|irs\.gov|sec\.gov|investor\.gov|consumerfinance\.gov|fdic\.gov|sba\.gov|treasurydirect\.gov|medlineplus\.gov|gesetze-im-internet\.de|belastingdienst\.nl|law\.cornell\.edu|nal\.usda\.gov|epa\.gov|afdc\.energy\.gov/i;
 
 const DOMAIN_TOPICAL_TOKENS: Record<string, RegExp> = {
   'health-fitness': /health|medical|clinical|bmi|body|weight|blood|glucose|a1c|gfr|kidney|cholesterol|protein|nutrition|dri|diet|exercise|fitness|running|pace|pregnan|apgar|child|medicine|fluid|electrolyte|calcium|anion|osmol|metabolic|vo2|heart|pressure|sleep|alcohol|nhlbi|nih|medlineplus|nhs|niddk|cdc/i,
