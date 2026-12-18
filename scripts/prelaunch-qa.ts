@@ -217,7 +217,7 @@ async function main() {
 
   const milestones: ExpansionMilestoneStatus[] = [
     { targetTotal: 500, label: 'Baseline Audit & Architecture Sharding', currentCount: allCalcs.length, completed: allCalcs.length >= 500, progressPct: Math.min(100, Math.round((allCalcs.length / 500) * 100)) },
-    { targetTotal: 1000, label: 'Agreed Launch Target (Verified Calculator Catalog)', currentCount: allCalcs.length, completed: allCalcs.length >= 1000, progressPct: Math.min(100, Math.round((allCalcs.length / 1000) * 100)) },
+    { targetTotal: 1000, label: 'Agreed Launch Target (Verified Calculator Catalog)', currentCount: allCalcs.length, completed: allCalcs.length >= 1000, progressPct: allCalcs.length >= 1000 ? 100 : Math.floor((allCalcs.length / 1000) * 100) },
   ];
 
   console.log('\n🧭 EXPANSION MILESTONE STATUS (NO DOMAIN / NO PUBLIC LAUNCH):');
