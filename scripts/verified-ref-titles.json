@@ -1414,5 +1414,37 @@
   "https://www.optionseducation.org/videolibrary/calculating-intrinsic-and-extrinsic-value": {
     "code": 200,
     "title": "Calculating Intrinsic and Extrinsic Value"
+  },
+  "https://www.canada.ca/en/financial-consumer-agency/services/savings-investments/setting-up-emergency-funds.html": {
+    "code": 200,
+    "title": "Setting up an emergency fund"
+  },
+  "https://moneysmart.gov.au/how-super-works/superannuation-calculator": {
+    "code": 200,
+    "title": "Superannuation calculator"
+  },
+  "https://selling-guide.fanniemae.com/sel/b3-6-02/debt-income-ratios": {
+    "code": 200,
+    "title": "B3-6-02, Debt-to-Income Ratios"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-fixed-rate-and-adjustable-rate-mortgage-arm-loan-en-100/": {
+    "code": 200,
+    "title": "What is the difference between a fixed-rate and adjustable-rate mortgage (ARM) loan?"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/what-should-i-know-about-leasing-versus-buying-a-car-en-815/": {
+    "code": 200,
+    "title": "What should I know about leasing versus buying a car?"
+  },
+  "https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/geommean.htm": {
+    "code": 200,
+    "title": "GEOMETRIC MEAN"
+  },
+  "https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/harmmean.htm": {
+    "code": 200,
+    "title": "HARMONIC MEAN"
+  },
+  "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology": {
+    "code": 200,
+    "title": "NIST TN 1297: Appendix D1. Terminology"
   }
 }
