@@ -996,14 +996,12 @@ export async function runPrerender() {
           <section class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
             <h2 class="text-base font-bold text-slate-900">3. Publisher${SHOW_REVIEWER_BOARD ? ', Review Board' : ''} &amp; Contact</h2>
             <ul class="space-y-1 font-mono text-slate-700">
-              <li>Publisher / Operator: Numeriq Dryrun LLC</li>
-              <li>Managing Editor: Dryrun Editorial Desk, Managing Editor</li>${SHOW_REVIEWER_BOARD ? `
-              <li>Finance &amp; Tax Reviewer: </li>
-              <li>Health &amp; Fitness Reviewer: </li>` : ''}
-              <li>Contact Email: dryrun@numeriq-h5-dryrun.org</li>
+              <li>Publisher / Project: Numeriq</li>
+              <li>Editorial responsibility: Numeriq editorial content team</li>
+              <li>Contact: use the report-preparation feature on the Contact page; reports are not transmitted automatically.</li>
             </ul>
           </section>
-          <p>Questions or formula corrections? Email <code>dryrun@numeriq-h5-dryrun.org</code>, visit the <a href="/contact" class="text-indigo-600 underline font-medium">Contact page</a>, read our <a href="/editorial-policy" class="text-indigo-600 underline font-medium">Editorial Policy</a>, or review our <a href="/methodology" class="text-indigo-600 underline font-medium">Methodology</a> and <a href="/disclaimer" class="text-indigo-600 underline font-medium">Disclaimers</a>.</p>
+          <p>For questions or formula corrections, prepare a report on the <a href="/contact" class="text-indigo-600 underline font-medium">Contact page</a>. The page creates a copyable report locally; it does not send or store submissions. You can also read our <a href="/editorial-policy" class="text-indigo-600 underline font-medium">Editorial Policy</a>, <a href="/methodology" class="text-indigo-600 underline font-medium">Methodology</a>, and <a href="/disclaimer" class="text-indigo-600 underline font-medium">Disclaimers</a>.</p>
         </div>
       `,
     },
@@ -1021,7 +1019,7 @@ export async function runPrerender() {
           </section>
           <section class="space-y-2">
             <h2 class="text-xl font-bold text-slate-900">2. Review, Updates &amp; Corrections</h2>
-            <p>Time-sensitive calculators (such as tax brackets and contribution limits) are reviewed annually after official publications take effect. Automated tests verify boundary inputs and independent formula benchmarks before release. Report corrections to <code>editorial@numeriq-h5-dryrun.org</code>.</p>
+            <p>Time-sensitive calculators (such as tax brackets and contribution limits) are reviewed annually after official publications take effect. Automated tests verify boundary inputs and independent formula benchmarks before release. Prepare a correction report on the Contact page. The form creates a local, copyable summary and does not transmit submissions automatically.</p>
           </section>
           <section class="space-y-2">
             <h2 class="text-xl font-bold text-slate-900">3. What Numeriq Tools Are Not</h2>
@@ -1033,11 +1031,9 @@ export async function runPrerender() {
           </section>
           <section class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs font-mono">
             <h2 class="text-sm font-sans font-bold text-slate-900">5. Ownership${SHOW_REVIEWER_BOARD ? ' &amp; Reviewer Attribution' : ''}</h2>
-            <p>Publisher: Numeriq Dryrun LLC</p>
-            <p>Managing Editor: Dryrun Editorial Desk, Managing Editor</p>${SHOW_REVIEWER_BOARD ? `
-            <p>Finance &amp; Tax Reviewer: </p>
-            <p>Health &amp; Fitness Reviewer: </p>` : ''}
-            <p>Editorial Contact: editorial@numeriq-h5-dryrun.org</p>
+            <p>Publisher / Project: Numeriq</p>
+            <p>Editorial responsibility: Numeriq editorial content team</p>
+            <p>Corrections: use the local report-preparation feature on the Contact page; submissions are not transmitted automatically.</p>
           </section>
         </div>
       `,
@@ -1160,12 +1156,9 @@ export async function runPrerender() {
       contentHtml: `
         <div class="space-y-6 text-sm text-slate-700 leading-relaxed">
           <p>We welcome boundary-case bug reports, accessibility feedback, and general inquiries across any of our ${indexableCalcs.length} calculators and ${allPosts.length} Knowledge Hub guides.</p>
-          <section class="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5 text-xs font-mono">
-            <h2 class="text-sm font-sans font-bold text-slate-900">Direct Contact Channels (Pre-Launch Placeholders)</h2>
-            <p>General &amp; Formula Reports: <strong>dryrun@numeriq-h5-dryrun.org</strong></p>
-            <p>Editorial Corrections: <strong>editorial@numeriq-h5-dryrun.org</strong></p>
-            <p>Privacy &amp; Compliance: <strong>privacy@numeriq-h5-dryrun.org</strong></p>
-            <p>Publisher Location: <strong>Wilmington, Delaware, USA</strong></p>
+          <section class="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5 text-xs">
+            <h2 class="text-sm font-sans font-bold text-slate-900">Contact &amp; Report Delivery</h2>
+            <p>This pre-launch site does not publish an unverified email address or physical mailing address. The Contact page prepares a report locally in your browser. It does not send, receive, or store submissions. Before public launch, the publisher must add a verified contact channel.</p>
           </section>
           <section class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
             <h2 class="text-lg font-bold text-slate-900">How to Prepare a Formula or Content Report</h2>
