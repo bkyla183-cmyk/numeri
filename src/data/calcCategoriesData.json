@@ -6,7 +6,7 @@
     "description": "Mortgages, loans, retirement, compound interest, ROI, inflation, and currency conversions.",
     "icon": "💰",
     "color": "emerald",
-    "calculator_count": 145,
+    "calculator_count": 143,
     "sort_order": 1
   },
   {
@@ -26,7 +26,7 @@
     "description": "Scientific math, percentages, fractions, discounts, tips, linear/quadratic equations, and logarithms.",
     "icon": "➗",
     "color": "blue",
-    "calculator_count": 110,
+    "calculator_count": 109,
     "sort_order": 3
   },
   {
@@ -46,7 +46,7 @@
     "description": "Pythagorean theorem, circles, triangles, cylinders, and spheres.",
     "icon": "📐",
     "color": "amber",
-    "calculator_count": 70,
+    "calculator_count": 68,
     "sort_order": 5
   },
   {
