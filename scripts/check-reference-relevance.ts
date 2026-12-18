@@ -128,7 +128,7 @@ function hostMatches(host: string, domain: string): boolean {
 
 const strict = process.argv.includes('--strict');
 const crossDomainMismatches: Array<{ slug: string; country: string; badUrl: string }> = [];
-const missingAuthority: Array<{ slug: string; country: string; refCount: number }> = [];
+const missingAuthority: Array<{ slug: string; country: string; category: string; indexable: boolean; refCount: number; referenceUrls: string[] }> = [];
 const verifiedOk: Array<{ slug: string; country: string; refCount: number }> = [];
 
 for (const calc of allCalcs as Array<{ slug: string; name: string; category_slug: string; formula?: string }>) {
@@ -148,7 +148,7 @@ for (const calc of allCalcs as Array<{ slug: string; name: string; category_slug
   }
   const hasAllowed = refs.some((r) => rule.allowedDomains.some((d) => hostMatches(getHost(r.url), d)));
   if (!hasAllowed) {
-    missingAuthority.push({ slug: calc.slug, country: rule.country, refCount: refs.length });
+    missingAuthority.push({ slug: calc.slug, country: rule.country, category: calc.category_slug, indexable: isIndexableCalculator(calc.slug, calc.category_slug), refCount: refs.length, referenceUrls: refs.map((r) => r.url) });
   } else if (!hasBad) {
     verifiedOk.push({ slug: calc.slug, country: rule.country, refCount: refs.length });
   }
