@@ -653,7 +653,7 @@
   },
   "https://www.consumerfinance.gov/consumer-tools/credit-cards/": {
     "code": 200,
-    "title": "Credit cards | Consumer Financial Protection Bureau"
+    "title": "Credit Cards"
   },
   "https://www.consumerfinance.gov/consumer-tools/auto-loans/": {
     "code": 200,
@@ -1538,5 +1538,13 @@
   "https://en.wikipedia.org/wiki/Internal_rate_of_return": {
     "code": 200,
     "title": "Internal Rate of Return - Wikipedia"
+  },
+  "https://guide-selling.fanniemae.com/sel/b5-3.1-02/conversion-construction-permanent-financing-single-closing-transactions": {
+    "code": 200,
+    "title": "B5-3.1-02, Conversion of Construction-to-Permanent Financing: Single-Closing Transactions"
+  },
+  "https://www.newyorkfed.org/medialibrary/media/research/current_issues/ci15-6_appendix.pdf": {
+    "code": 200,
+    "title": "The Global Financial Crisis and Offshore Dollar Markets — Appendix: Measuring the Foreign Exchange Basis"
   }
 }
