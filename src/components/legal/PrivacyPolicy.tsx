@@ -136,11 +136,7 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack, onNavigateContact }) =>
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">7. Contact &amp; Privacy Inquiries</h2>
           <p>
-            Questions regarding this Privacy Policy, cookie consent, or data rights may be directed to{' '}
-            <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
-              privacy@dryrun.example.com
-            </code>{' '}
-            or prepared via our{' '}
+            Questions regarding this Privacy Policy, cookie consent, or data rights can be prepared as a local report through our{' '}
             <a
               href="/contact"
               onClick={(e) => {
@@ -153,7 +149,7 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack, onNavigateContact }) =>
             >
               Contact page
             </a>
-            .
+            . The Contact page currently creates a copyable report in your browser only; it does not transmit or store submissions. A verified privacy contact channel and publisher details must be added before public launch. Please do not include sensitive personal information in a local report.
           </p>
         </section>
       </div>
