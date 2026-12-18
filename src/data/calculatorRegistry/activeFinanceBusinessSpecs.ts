@@ -1,6 +1,7 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
 import { calculateCompoundInterest, calculateMortgageSchedule } from '../../utils/calculatorFormulas';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 // Standard PMT formula: P * [r(1+r)^n] / [(1+r)^n - 1]
 function calculatePMT(
@@ -120,22 +121,22 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       const effApr = estimateEffectiveApr(p, res.pmt, totalPeriods, freq, fee);
 
       const secondaryOutputs = [
-        { label: 'Total Interest Paid', value: `$${accelInterest.toFixed(2)}` },
-        { label: 'Total Repayment (incl. Fee)', value: `$${(p + accelInterest + fee).toFixed(2)}` },
-        { label: 'Principal Loan Amount', value: `$${p.toFixed(2)}` },
+        { label: 'Total Interest Paid', value: `$${formatFixedHalfUp(accelInterest, 2)}` },
+        { label: 'Total Repayment (incl. Fee)', value: `$${formatFixedHalfUp(p + accelInterest + fee, 2)}` },
+        { label: 'Principal Loan Amount', value: `$${formatFixedHalfUp(p, 2)}` },
       ];
       if (extra > 0 && accelPeriods < totalPeriods) {
         secondaryOutputs.push({
           label: 'Interest & Periods Saved',
-          value: `$${Math.max(0, res.totalInterest - accelInterest).toFixed(2)} (${totalPeriods - accelPeriods} periods faster)`,
+          value: `$${formatFixedHalfUp(Math.max(0, res.totalInterest - accelInterest), 2)} (${totalPeriods - accelPeriods} periods faster)`,
         });
       }
       if (effApr !== null && fee > 0) {
-        secondaryOutputs.push({ label: 'Effective APR (with Fee)', value: `${effApr.toFixed(2)}%` });
+        secondaryOutputs.push({ label: 'Effective APR (with Fee)', value: `${formatFixedHalfUp(effApr, 2)}%` });
       }
 
       return {
-        primaryValue: parseFloat(res.pmt.toFixed(2)),
+        primaryValue: roundHalfUp(res.pmt, 2),
         primaryUnit: freqUnit,
         primaryLabel: freqLabel,
         secondaryOutputs,
@@ -206,32 +207,32 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       if ('error' in res) return calcError(res.error);
 
       const secondaryOutputs = [
-        { label: 'Principal & Interest', value: `$${res.monthlyPI.toFixed(2)}` },
-        { label: 'Property Tax (Est.)', value: `$${res.monthlyTax.toFixed(2)}` },
-        { label: 'Homeowners Insurance', value: `$${res.monthlyIns.toFixed(2)}` },
-        { label: 'Monthly PMI', value: `$${res.monthlyPmi.toFixed(2)}` },
-        { label: '15-Year P&I Benchmark', value: `$${res.monthly15YrPI.toFixed(2)}` },
-        { label: 'Total Loan Interest', value: `$${res.totalInterestWithExtra.toFixed(2)}` },
-        { label: 'Loan-to-Value (LTV)', value: `${res.ltvPct.toFixed(1)}%` },
+        { label: 'Principal & Interest', value: `$${formatFixedHalfUp(res.monthlyPI, 2)}` },
+        { label: 'Property Tax (Est.)', value: `$${formatFixedHalfUp(res.monthlyTax, 2)}` },
+        { label: 'Homeowners Insurance', value: `$${formatFixedHalfUp(res.monthlyIns, 2)}` },
+        { label: 'Monthly PMI', value: `$${formatFixedHalfUp(res.monthlyPmi, 2)}` },
+        { label: '15-Year P&I Benchmark', value: `$${formatFixedHalfUp(res.monthly15YrPI, 2)}` },
+        { label: 'Total Loan Interest', value: `$${formatFixedHalfUp(res.totalInterestWithExtra, 2)}` },
+        { label: 'Loan-to-Value (LTV)', value: `${formatFixedHalfUp(res.ltvPct, 1)}%` },
       ];
       if (res.monthlyHoa > 0) {
-        secondaryOutputs.push({ label: 'Monthly HOA Dues', value: `$${res.monthlyHoa.toFixed(2)}` });
+        secondaryOutputs.push({ label: 'Monthly HOA Dues', value: `$${formatFixedHalfUp(res.monthlyHoa, 2)}` });
       }
       if (extra > 0 && res.monthsSaved > 0) {
         secondaryOutputs.push({
           label: 'Extra-Payment Savings',
-          value: `$${res.interestSaved.toFixed(0)} (${res.monthsSaved} months faster)`,
+          value: `$${formatFixedHalfUp(res.interestSaved, 0)} (${res.monthsSaved} months faster)`,
         });
       }
 
       return {
-        primaryValue: parseFloat(res.totalMonthly.toFixed(2)),
+        primaryValue: roundHalfUp(res.totalMonthly, 2),
         primaryUnit: '$ / mo',
         primaryLabel: 'Total Monthly PITI Payment',
         secondaryOutputs,
         steps: [
-          `Principal & Interest = $${res.monthlyPI.toFixed(2)}`,
-          `Escrow Taxes, Insurance, PMI & HOA = $${(res.monthlyTax + res.monthlyIns + res.monthlyPmi + res.monthlyHoa).toFixed(2)}`,
+          `Principal & Interest = $${formatFixedHalfUp(res.monthlyPI, 2)}`,
+          `Escrow Taxes, Insurance, PMI & HOA = $${formatFixedHalfUp(res.monthlyTax + res.monthlyIns + res.monthlyPmi + res.monthlyHoa, 2)}`,
         ],
         formulaUsed: 'PITI Mortgage Equation',
       };
@@ -299,23 +300,23 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       }
 
       const secondaryOutputs = [
-        { label: 'Total Interest Earned', value: `$${res.totalInterest.toFixed(2)}` },
-        { label: 'Total Principal Invested', value: `$${res.totalPrincipal.toFixed(2)}` },
-        { label: 'Effective Annual Yield (APY)', value: `${res.effectiveAnnualRatePct.toFixed(2)}%` },
-        { label: 'Growth Multiplier', value: `${res.totalPrincipal > 0 ? (res.futureValue / res.totalPrincipal).toFixed(2) : '0.00'}x` },
+        { label: 'Total Interest Earned', value: `$${formatFixedHalfUp(res.totalInterest, 2)}` },
+        { label: 'Total Principal Invested', value: `$${formatFixedHalfUp(res.totalPrincipal, 2)}` },
+        { label: 'Effective Annual Yield (APY)', value: `${formatFixedHalfUp(res.effectiveAnnualRatePct, 2)}%` },
+        { label: 'Growth Multiplier', value: `${res.totalPrincipal > 0 ?formatFixedHalfUp(res.futureValue / res.totalPrincipal, 2) : '0.00'}x` },
       ];
       if (infPct !== 0) {
-        secondaryOutputs.push({ label: 'Real Inflation-Adjusted Value', value: `$${res.realFutureValue.toFixed(2)}` });
+        secondaryOutputs.push({ label: 'Real Inflation-Adjusted Value', value: `$${formatFixedHalfUp(res.realFutureValue, 2)}` });
       }
 
       return {
-        primaryValue: parseFloat(res.futureValue.toFixed(2)),
+        primaryValue: roundHalfUp(res.futureValue, 2),
         primaryUnit: '$',
         primaryLabel: 'Future Portfolio Balance',
         secondaryOutputs,
         steps: [
-          `Compounded ${n}x/year (APY = ${res.effectiveAnnualRatePct.toFixed(2)}%, ${timing}-of-month deposits).`,
-          `Total Deposits = $${res.totalPrincipal.toFixed(2)}; Total Interest = $${res.totalInterest.toFixed(2)}`,
+          `Compounded ${n}x/year (APY = ${formatFixedHalfUp(res.effectiveAnnualRatePct, 2)}%, ${timing}-of-month deposits).`,
+          `Total Deposits = $${formatFixedHalfUp(res.totalPrincipal, 2)}; Total Interest = $${formatFixedHalfUp(res.totalInterest, 2)}`,
         ],
         formulaUsed: 'Compound Annuity Future Value',
       };
@@ -325,7 +326,7 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
     slug: 'investment-calculator',
     title: 'Investment Growth Calculator',
     category: 'finance',
-    formulaDisplay: 'A = P(1+r)^t + PMT × [((1+r)^t - 1) / r]',
+    formulaDisplay: 'A = P(1+r)^t + PMT × [((1+r)^t - 1) / r] × (1+r if beginning-of-period)',
     inputs: [
       { id: 'starting', label: 'Starting Capital ($)', defaultValue: 25000, type: 'number', min: 0, step: 1000, unit: '$' },
       { id: 'annualAdd', label: 'Annual Addition ($)', defaultValue: 6000, type: 'number', min: 0, step: 500, unit: '$' },
@@ -378,19 +379,19 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       const realValue = bal / Math.pow(1 + infPct / 100, t);
 
       const secondaryOutputs = [
-        { label: 'Total Contributions', value: `$${totalContributed.toFixed(2)}` },
-        { label: 'Total Capital Gains / Interest', value: `$${(bal - totalContributed).toFixed(2)}` },
+        { label: 'Total Contributions', value: `$${formatFixedHalfUp(totalContributed, 2)}` },
+        { label: 'Total Capital Gains / Interest', value: `$${formatFixedHalfUp(bal - totalContributed, 2)}` },
       ];
       if (infPct !== 0) {
-        secondaryOutputs.push({ label: 'Real Purchasing Power', value: `$${realValue.toFixed(2)}` });
+        secondaryOutputs.push({ label: 'Real Purchasing Power', value: `$${formatFixedHalfUp(realValue, 2)}` });
       }
 
       return {
-        primaryValue: parseFloat(bal.toFixed(2)),
+        primaryValue: roundHalfUp(bal, 2),
         primaryUnit: '$',
         primaryLabel: 'Projected Portfolio Value',
         secondaryOutputs,
-        steps: [`Compounded annually at ${(r * 100).toFixed(1)}% (${timing} of period) with $${pmt} annual additions.`],
+        steps: [`Compounded annually at ${formatFixedHalfUp(r * 100, 1)}% (${timing} of period) with $${pmt} annual additions.`],
         formulaUsed: 'Annual Compounding with Regular Contributions',
       };
     },
@@ -399,14 +400,14 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
     slug: 'retirement-calculator',
     title: 'Retirement Nest Egg Calculator',
     category: 'finance',
-    formulaDisplay: 'Target = Annual Portfolio Draw ÷ Safe Withdrawal Rate',
+    formulaDisplay: 'Target = Annual Draw ÷ Withdrawal Rate | FV = P(1 + r/12)^(12t) + PMT[((1 + r/12)^(12t) - 1)/(r/12)]',
     inputs: [
       { id: 'annualSpend', label: 'Desired Annual Spending in Retirement ($)', defaultValue: 60000, type: 'number', min: 0, step: 5000, unit: '$' },
       { id: 'socialSecurity', label: 'Expected Annual Pension / Social Security ($)', defaultValue: 20000, type: 'number', min: 0, step: 1000, unit: '$' },
       { id: 'currentSaved', label: 'Current Retirement Savings ($)', defaultValue: 150000, type: 'number', min: 0, step: 10000, unit: '$' },
       { id: 'yearsToRetire', label: 'Years Until Retirement', defaultValue: 20, type: 'number', min: 0, max: 100, step: 1, unit: 'years' },
       { id: 'expectedReturnPct', label: 'Expected Real/Annual Return (%)', defaultValue: 7, type: 'number', min: 0, max: 30, step: 0.5, unit: '%', advanced: true },
-      { id: 'swrPct', label: 'Safe Withdrawal Rate (%)', defaultValue: 4, type: 'number', min: 1, max: 15, step: 0.25, unit: '%', advanced: true },
+      { id: 'swrPct', label: 'Withdrawal Rate (%)', defaultValue: 4, type: 'number', min: 1, max: 15, step: 0.25, unit: '%', advanced: true },
       { id: 'monthlyContrib', label: 'Planned Monthly Savings ($)', defaultValue: 0, type: 'number', min: 0, step: 100, unit: '$', advanced: true },
     ],
     calculate: (v) => {
@@ -424,14 +425,15 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       if (spend < 0 || ss < 0 || current < 0 || monthlySave < 0) return calcError('Monetary inputs must be non-negative.');
       if (years < 0 || years > 100) return calcError('Years until retirement must be between 0 and 100.');
       if (retPct < 0 || retPct > 30) return calcError('Expected return rate must be between 0% and 30%.');
-      if (swrPct < 1 || swrPct > 15) return calcError('Safe withdrawal rate must be between 1% and 15%.');
+      if (swrPct < 1 || swrPct > 15) return calcError('Withdrawal rate must be between 1% and 15%.');
 
       const netAnnual = Math.max(0, spend - ss);
       const targetNestEgg = netAnnual / (swrPct / 100);
       const rAnnual = retPct / 100;
       const rMo = rAnnual / 12;
       const months = Math.round(years * 12);
-      const futureLump = current * Math.pow(1 + rAnnual, years);
+      // Consistent monthly compounding (rMo = rAnnual / 12 across months) for both lump sum and monthly contributions
+      const futureLump = current * Math.pow(1 + rMo, months);
       const futureContrib =
         months === 0
           ? 0
@@ -450,23 +452,26 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       }
 
       return {
-        primaryValue: parseFloat(targetNestEgg.toFixed(2)),
+        primaryValue: roundHalfUp(targetNestEgg, 2),
         primaryUnit: '$',
-        primaryLabel: `Target Retirement Nest Egg (${swrPct}% Rule)`,
+        primaryLabel: `Target Retirement Nest Egg (${swrPct}% Withdrawal Rate)`,
         secondaryOutputs: [
           { label: 'Net Annual Portfolio Draw', value: `$${netAnnual.toLocaleString()}` },
-          { label: `Projected Balance (at ${retPct}%)`, value: `$${futureProjected.toFixed(0)}` },
-          { label: 'Remaining Gap Needed', value: `$${gap.toFixed(0)}` },
+          { label: `Projected Balance (at ${retPct}% monthly comp.)`, value: `$${formatFixedHalfUp(futureProjected, 0)}` },
+          { label: 'Remaining Gap Needed', value: `$${formatFixedHalfUp(gap, 0)}` },
           {
             label: 'Additional Monthly Savings to Close Gap',
-            value: gap === 0 ? '$0 (On Track)' : years === 0 ? 'Retiring Now' : `$${reqMonthly.toFixed(0)}/mo`,
+            value: gap === 0 ? '$0 (On Track)' : years === 0 ? 'Retiring Now' : `$${formatFixedHalfUp(reqMonthly, 0)}/mo`,
           },
         ],
         steps: [
           `Net needed from portfolio = $${spend.toLocaleString()} - $${ss.toLocaleString()} = $${netAnnual.toLocaleString()}`,
           `Nest egg = $${netAnnual.toLocaleString()} ÷ ${swrPct}% = $${targetNestEgg.toLocaleString()}`,
+          `Monthly compounding assumption (r_mo = ${retPct}% ÷ 12 over ${months} months): $${current.toLocaleString()} grows to $${formatFixedHalfUp(futureLump, 2)} + monthly contributions $${formatFixedHalfUp(futureContrib, 2)} = $${formatFixedHalfUp(futureProjected, 2)}`,
+          'Limitation: This calculation does not account for inflation.',
         ],
-        formulaUsed: 'Trinity Study Safe Withdrawal Rate (SWR)',
+        formulaUsed: 'Withdrawal Rate (4% Rule) & Monthly Compounding (r/12)',
+        notes: 'Assumption: Both current savings and monthly contributions compound monthly at r/12 over 12 × years months. Limitation: This calculation does not account for inflation.',
       };
     },
   },
@@ -501,23 +506,23 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
         return calcError('Calculated ROI exceeds supported numerical range.');
       }
       return {
-        primaryValue: parseFloat(roi.toFixed(2)),
+        primaryValue: roundHalfUp(roi, 2),
         primaryUnit: '%',
         primaryLabel: 'Total Return on Investment (ROI)',
         secondaryOutputs: [
-          { label: 'Net Profit ($)', value: `$${netProfit.toFixed(2)}` },
-          { label: 'Annualized ROI (CAGR)', value: `${annualized.toFixed(2)}%` },
-          { label: 'Investment Multiple (MOIC)', value: `${(finalVal / totalCost).toFixed(2)}x` },
-          ...(extraCost > 0 ? [{ label: 'All-In Cost Basis', value: `$${totalCost.toFixed(2)}` }] : []),
+          { label: 'Net Profit ($)', value: `$${formatFixedHalfUp(netProfit, 2)}` },
+          { label: 'Annualized ROI (CAGR)', value: `${formatFixedHalfUp(annualized, 2)}%` },
+          { label: 'Investment Multiple (MOIC)', value: `${formatFixedHalfUp(finalVal / totalCost, 2)}x` },
+          ...(extraCost > 0 ? [{ label: 'All-In Cost Basis', value: `$${formatFixedHalfUp(totalCost, 2)}` }] : []),
         ],
-        steps: [`Net Profit = $${finalVal} - $${totalCost} = $${netProfit}`, `ROI = ($${netProfit} / $${totalCost}) × 100 = ${roi.toFixed(2)}%`],
+        steps: [`Net Profit = $${finalVal} - $${totalCost} = $${netProfit}`, `ROI = ($${netProfit} / $${totalCost}) × 100 = ${formatFixedHalfUp(roi, 2)}%`],
         formulaUsed: 'ROI = (Net Return / Total Cost) × 100',
       };
     },
   },
   {
     slug: 'currency-converter',
-    title: 'Currency Converter',
+    title: 'Currency Conversion by Rate (enter your own rate)',
     category: 'finance',
     formulaDisplay: 'Net Converted = Amount × Exchange Rate × (1 - Fee%)',
     inputs: [
@@ -540,19 +545,19 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       const feeTarget = gross * (feePct / 100);
       const net = gross - feeTarget;
       return {
-        primaryValue: parseFloat(net.toFixed(2)),
+        primaryValue: roundHalfUp(net, 2),
         primaryUnit: sym,
         primaryLabel: feePct > 0 ? 'Net Converted Currency (After Fee)' : 'Converted Currency Value',
         secondaryOutputs: [
-          { label: 'Inverse Rate (1 ' + sym + ' = Source)', value: parseFloat((1 / r).toFixed(4)) },
+          { label: 'Inverse Rate (1 ' + sym + ' = Source)', value: roundHalfUp(1 / r, 4) },
           ...(feePct > 0
             ? [
-                { label: 'Mid-Market Gross Equivalent', value: `${gross.toFixed(2)} ${sym}` },
-                { label: 'FX Fee Deducted', value: `${feeTarget.toFixed(2)} ${sym}` },
+                { label: 'Mid-Market Gross Equivalent', value: `${formatFixedHalfUp(gross, 2)} ${sym}` },
+                { label: 'FX Fee Deducted', value: `${formatFixedHalfUp(feeTarget, 2)} ${sym}` },
               ]
             : []),
         ],
-        steps: [`${amt} × ${r}${feePct > 0 ? ` × (1 - ${feePct}%)` : ''} = ${net.toFixed(2)} ${sym}`],
+        steps: [`${amt} × ${r}${feePct > 0 ? ` × (1 - ${feePct}%)` : ''} = ${formatFixedHalfUp(net, 2)} ${sym}`],
         formulaUsed: 'Foreign Exchange Rate Conversion',
       };
     },
@@ -611,18 +616,18 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       };
 
       if (r > 0 && p * r >= pmt) {
-        return calcError(`Monthly payment must exceed first-month interest ($${(p * r).toFixed(2)}).`, 'Negative Amortization');
+        return calcError(`Monthly payment must exceed first-month interest ($${formatFixedHalfUp(p * r, 2)}).`, 'Negative Amortization');
       }
       const actual = simulate(pmt);
       const secondaryOutputs = [
-        { label: 'Total Interest Paid', value: `$${actual.interest.toFixed(2)}` },
-        { label: 'Total Out-of-Pocket Cost', value: `$${actual.totalPaid.toFixed(2)}` },
+        { label: 'Total Interest Paid', value: `$${formatFixedHalfUp(actual.interest, 2)}` },
+        { label: 'Total Out-of-Pocket Cost', value: `$${formatFixedHalfUp(actual.totalPaid, 2)}` },
       ];
       if (extra > 0 && (r === 0 || p * r < basePmt)) {
         const baseline = simulate(basePmt);
         secondaryOutputs.push({
           label: 'Savings from Extra Payment',
-          value: `$${Math.max(0, baseline.interest - actual.interest).toFixed(2)} (${Math.max(0, baseline.months - actual.months)} mos faster)`,
+          value: `$${formatFixedHalfUp(Math.max(0, baseline.interest - actual.interest), 2)} (${Math.max(0, baseline.months - actual.months)} mos faster)`,
         });
       }
 
@@ -631,7 +636,7 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
         primaryUnit: 'months',
         primaryLabel: 'Payoff Time',
         secondaryOutputs,
-        steps: [`At $${pmt}/mo and ${apr}% APR, debt clears in ${actual.months} months (${(actual.months / 12).toFixed(1)} years).`],
+        steps: [`At $${pmt}/mo and ${apr}% APR, debt clears in ${actual.months} months (${formatFixedHalfUp(actual.months / 12, 1)} years).`],
         formulaUsed: 'Card Repayment Logarithmic Formula',
       };
     },
@@ -677,16 +682,16 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       if (!res) return calcError('Loan schedule exceeds numerical range.');
 
       return {
-        primaryValue: parseFloat(res.pmt.toFixed(2)),
+        primaryValue: roundHalfUp(res.pmt, 2),
         primaryUnit: '$ / mo',
         primaryLabel: 'Estimated Auto Payment',
         secondaryOutputs: [
-          { label: 'Amount Financed', value: `$${loan.toFixed(2)}` },
-          { label: 'Total Interest Paid', value: `$${res.totalInterest.toFixed(2)}` },
-          { label: 'Out-the-Door Price (w/ Tax & Fees)', value: `$${otdPrice.toFixed(2)}` },
-          { label: 'Total Loan Payments', value: `$${res.totalPayment.toFixed(2)}` },
+          { label: 'Amount Financed', value: `$${formatFixedHalfUp(loan, 2)}` },
+          { label: 'Total Interest Paid', value: `$${formatFixedHalfUp(res.totalInterest, 2)}` },
+          { label: 'Out-the-Door Price (w/ Tax & Fees)', value: `$${formatFixedHalfUp(otdPrice, 2)}` },
+          { label: 'Total Loan Payments', value: `$${formatFixedHalfUp(res.totalPayment, 2)}` },
         ],
-        steps: [`OTD = $${price} + $${salesTax.toFixed(2)} tax + $${fees} fees; Financing $${loan.toFixed(2)} over ${months} months at ${apr}% APR.`],
+        steps: [`OTD = $${price} + $${formatFixedHalfUp(salesTax, 2)} tax + $${fees} fees; Financing $${formatFixedHalfUp(loan, 2)} over ${months} months at ${apr}% APR.`],
         formulaUsed: 'Vehicle Loan Amortization',
       };
     },
@@ -707,13 +712,14 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       { id: 'salaryGrowthPct', label: 'Expected Annual Raise (%)', defaultValue: 0, type: 'number', min: 0, max: 20, step: 0.5, unit: '%', advanced: true },
       {
         id: 'applyIrsCap',
-        label: 'Apply 2025 IRS Elective Cap ($23,500/yr)',
+        label: 'Apply IRS Elective Deferral Cap',
         type: 'select',
         defaultValue: 'no',
         advanced: true,
         options: [
           { label: 'No (Uncapped Projection)', value: 'no' },
-          { label: 'Yes (Cap Employee at $23,500/yr)', value: 'yes' },
+          { label: 'Yes — 2026 IRS Cap ($24,500/yr)', value: '2026' },
+          { label: 'Yes — 2025 IRS Cap ($23,500/yr)', value: 'yes' },
         ],
       },
     ],
@@ -726,7 +732,7 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       const years = parseNum(v.years);
       const startBal = parseNum(v.currentBal);
       const salGrowthPct = v.salaryGrowthPct === undefined ? 0 : parseNum(v.salaryGrowthPct);
-      const capIrs = v.applyIrsCap === 'yes';
+      const capMode = v.applyIrsCap === '2026' ? '2026' : v.applyIrsCap === 'yes' ? '2025' : 'no';
 
       if ([sal, contribPct, matchPct, matchLimit, returnRate, years, startBal, salGrowthPct].some(isNaN)) {
         return calcError('Please enter valid numbers for all 401(k) fields.');
@@ -746,13 +752,14 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       let bal = startBal;
       let totalUserContrib = 0;
       let totalMatchContrib = 0;
-      const irs2025Cap = 23500;
+      const irsCapLimit = capMode === '2026' ? 24500 : 23500;
+      const capIrs = capMode !== 'no';
 
       for (let m = 0; m < totalMonths; m++) {
         const yearIdx = Math.floor(m / 12);
         const curSalary = sal * Math.pow(1 + salGrowthPct / 100, yearIdx);
         const rawUserAnnual = curSalary * userPct;
-        const userAnnualY = capIrs ? Math.min(rawUserAnnual, irs2025Cap) : rawUserAnnual;
+        const userAnnualY = capIrs ? Math.min(rawUserAnnual, irsCapLimit) : rawUserAnnual;
         const effUserPct = curSalary > 0 ? userAnnualY / curSalary : 0;
         const matchAnnualY = curSalary * Math.min(effUserPct, matchCap) * matchRate;
         const monthlyUser = userAnnualY / 12;
@@ -765,23 +772,23 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
 
       if (!Number.isFinite(bal)) return calcError('Projected 401(k) balance exceeds finite display range.');
 
-      const yr1User = capIrs ? Math.min(sal * userPct, irs2025Cap) : sal * userPct;
+      const yr1User = capIrs ? Math.min(sal * userPct, irsCapLimit) : sal * userPct;
       const yr1EffPct = sal > 0 ? yr1User / sal : 0;
       const yr1Match = sal * Math.min(yr1EffPct, matchCap) * matchRate;
 
       return {
-        primaryValue: parseFloat(bal.toFixed(2)),
+        primaryValue: roundHalfUp(bal, 2),
         primaryUnit: '$',
         primaryLabel: 'Estimated 401(k) Balance at Retirement',
         secondaryOutputs: [
-          { label: 'Year 1 Employee Contribution', value: `$${yr1User.toFixed(2)}` },
-          { label: 'Year 1 Employer Match (Free Money)', value: `$${yr1Match.toFixed(2)}` },
-          { label: 'Cumulative Contributions + Match', value: `$${(totalUserContrib + totalMatchContrib).toFixed(2)}` },
-          { label: 'Total Investment Growth', value: `$${Math.max(0, bal - startBal - totalUserContrib - totalMatchContrib).toFixed(2)}` },
+          { label: 'Year 1 Employee Contribution', value: `$${formatFixedHalfUp(yr1User, 2)}` },
+          { label: 'Year 1 Employer Match (Free Money)', value: `$${formatFixedHalfUp(yr1Match, 2)}` },
+          { label: 'Cumulative Contributions + Match', value: `$${formatFixedHalfUp(totalUserContrib + totalMatchContrib, 2)}` },
+          { label: 'Total Investment Growth', value: `$${formatFixedHalfUp(Math.max(0, bal - startBal - totalUserContrib - totalMatchContrib), 2)}` },
         ],
         steps: [
           `Monthly compounding over ${totalMonths} months at ${returnRate}% APR${salGrowthPct > 0 ? ` with ${salGrowthPct}% annual raises` : ''}.`,
-          `Year 1 addition: $${yr1User.toFixed(2)} employee + $${yr1Match.toFixed(2)} match = $${(yr1User + yr1Match).toFixed(2)}/yr.`,
+          `Year 1 addition: $${formatFixedHalfUp(yr1User, 2)} employee + $${formatFixedHalfUp(yr1Match, 2)} match = $${formatFixedHalfUp(yr1User + yr1Match, 2)}/yr.`,
         ],
         formulaUsed: '401(k) Monthly Compounding & Match Formula',
       };
@@ -825,17 +832,17 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       }
       const primary = mode === 'purchasing_power' ? futurePurchasingPower : futureCost;
       return {
-        primaryValue: parseFloat(primary.toFixed(2)),
+        primaryValue: roundHalfUp(primary, 2),
         primaryUnit: '$',
         primaryLabel: mode === 'purchasing_power' ? "Real Value in Today's Dollars" : 'Future Cost Equivalent',
         secondaryOutputs: [
           {
             label: mode === 'purchasing_power' ? 'Nominal Future Cost Equivalent' : "Future Purchasing Power of Today's $" + amt,
-            value: `$${(mode === 'purchasing_power' ? futureCost : futurePurchasingPower).toFixed(2)}`,
+            value: `$${formatFixedHalfUp(mode === 'purchasing_power' ? futureCost : futurePurchasingPower, 2)}`,
           },
-          { label: 'Cumulative Price Increase', value: `${((mult - 1) * 100).toFixed(1)}%` },
+          { label: 'Cumulative Price Increase', value: `${formatFixedHalfUp((mult - 1) * 100, 1)}%` },
         ],
-        steps: [`Inflation multiplier = (1 + ${i})^${t} = ${mult.toFixed(4)}`],
+        steps: [`Inflation multiplier = (1 + ${i})^${t} = ${formatFixedHalfUp(mult, 4)}`],
         formulaUsed: 'Compound Price Inflation Index',
       };
     },
@@ -884,25 +891,25 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       }
 
       const secondaryOutputs: Array<{ label: string; value: string | number; unit?: string }> = [
-        { label: 'Total Repayment', value: parseFloat((P + accelInterest).toFixed(2)), unit: '$' },
-        { label: 'Total Interest Paid', value: parseFloat(accelInterest.toFixed(2)), unit: '$' },
+        { label: 'Total Repayment', value: roundHalfUp(P + accelInterest, 2), unit: '$' },
+        { label: 'Total Interest Paid', value: roundHalfUp(accelInterest, 2), unit: '$' },
         { label: 'Payoff Duration', value: accelMonths, unit: 'months' },
       ];
       if (extra > 0 && accelMonths < n) {
         secondaryOutputs.push({
           label: 'Savings from Extra Payment',
-          value: `$${Math.max(0, res.totalInterest - accelInterest).toFixed(2)} (${n - accelMonths} mos saved)`,
+          value: `$${formatFixedHalfUp(Math.max(0, res.totalInterest - accelInterest), 2)} (${n - accelMonths} mos saved)`,
         });
       }
 
       return {
-        primaryOutput: parseFloat(res.pmt.toFixed(2)),
+        primaryOutput: roundHalfUp(res.pmt, 2),
         primaryUnit: '$/Month',
         secondaryOutputs,
         steps: [
           'Formula: M = P[r(1+r)^n] / [(1+r)^n - 1]',
-          `Monthly payment for $${P.toLocaleString()} over ${termYears} years @ ${ratePct}%: $${res.pmt.toFixed(2)}`,
-          `Total interest: $${accelInterest.toFixed(2)}`,
+          `Monthly payment for $${P.toLocaleString()} over ${termYears} years @ ${ratePct}%: $${formatFixedHalfUp(res.pmt, 2)}`,
+          `Total interest: $${formatFixedHalfUp(accelInterest, 2)}`,
         ],
       };
     },
@@ -941,14 +948,14 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
         const profit = price - cogs;
         const markup = cogs > 0 ? (profit / cogs) * 100 : 0;
         return {
-          primaryValue: parseFloat(price.toFixed(2)),
+          primaryValue: roundHalfUp(price, 2),
           primaryUnit: '$',
           primaryLabel: `Required Selling Price (${targetPct}% Margin)`,
           secondaryOutputs: [
-            { label: 'Gross Profit ($)', value: `$${profit.toFixed(2)}` },
-            { label: 'Equivalent Markup on Cost', value: cogs > 0 ? `${markup.toFixed(2)}%` : 'N/A' },
+            { label: 'Gross Profit ($)', value: `$${formatFixedHalfUp(profit, 2)}` },
+            { label: 'Equivalent Markup on Cost', value: cogs > 0 ? `${formatFixedHalfUp(markup, 2)}%` : 'N/A' },
           ],
-          steps: [`Price = COGS / (1 - ${targetPct / 100}) = $${cogs} / ${(1 - targetPct / 100).toFixed(4)} = $${price.toFixed(2)}`],
+          steps: [`Price = COGS / (1 - ${targetPct / 100}) = $${cogs} / ${formatFixedHalfUp(1 - targetPct / 100, 4)} = $${formatFixedHalfUp(price, 2)}`],
           formulaUsed: 'Price = COGS / (1 - Target Margin)',
         };
       }
@@ -959,33 +966,35 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       const margin = (profit / rev) * 100;
       const markup = cogs > 0 ? (profit / cogs) * 100 : 0;
       return {
-        primaryValue: parseFloat(margin.toFixed(2)),
+        primaryValue: roundHalfUp(margin, 2),
         primaryUnit: '%',
         primaryLabel: 'Gross Margin',
         secondaryOutputs: [
-          { label: 'Gross Profit ($)', value: `$${profit.toFixed(2)}` },
-          { label: 'Markup on Cost', value: cogs > 0 ? `${markup.toFixed(2)}%` : 'N/A (COGS = $0)' },
+          { label: 'Gross Profit ($)', value: `$${formatFixedHalfUp(profit, 2)}` },
+          { label: 'Markup on Cost', value: cogs > 0 ? `${formatFixedHalfUp(markup, 2)}%` : 'N/A (COGS = $0)' },
         ],
-        steps: [`Gross Profit = $${rev} - $${cogs} = $${profit}`, `Margin = ($${profit} / $${rev}) × 100 = ${margin.toFixed(2)}%`],
+        steps: [`Gross Profit = $${rev} - $${cogs} = $${profit}`, `Margin = ($${profit} / $${rev}) × 100 = ${formatFixedHalfUp(margin, 2)}%`],
         formulaUsed: 'Margin = (Gross Profit / Revenue) × 100',
       };
     },
   },
   {
     slug: 'income-tax-calculator',
-    title: 'US Federal Income Tax Calculator (2024 / 2025)',
+    title: 'US Federal Income Tax Calculator (2024–2027)',
     category: 'business-tax',
-    formulaDisplay: 'Progressive 2024 & 2025 IRS Federal Tax Brackets',
+    formulaDisplay: 'Progressive 2024–2027 IRS Federal Tax Brackets',
     inputs: [
       { id: 'grossIncome', label: 'Annual Gross Income ($)', defaultValue: 85000, type: 'number', min: 0, step: 2500, unit: '$' },
       {
         id: 'taxYear',
         label: 'Tax Year (IRS Rev. Proc.)',
         type: 'select',
-        defaultValue: '2024',
+        defaultValue: '2026',
         options: [
+          { label: '2027 Tax Year (Rev. Proc. 2026-35)', value: '2027' },
+          { label: '2026 Tax Year (Rev. Proc. 2025-32)', value: '2026' },
+          { label: '2025 Tax Year (Rev. Proc. 2024-40, pre-OBBBA)', value: '2025' },
           { label: '2024 Tax Year (Rev. Proc. 2023-34)', value: '2024' },
-          { label: '2025 Tax Year (Rev. Proc. 2024-40)', value: '2025' },
         ],
       },
       {
@@ -1010,11 +1019,19 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
         return calcError('Gross income and deductions must be non-negative numbers.');
       }
 
-      const year = v.taxYear === '2025' ? '2025' : '2024';
+      const year =
+        v.taxYear === '2027' ? '2027'
+        : v.taxYear === '2024' ? '2024'
+        : v.taxYear === '2025' ? '2025'
+        : '2026';
       const status = v.filingStatus === 'mfj' ? 'mfj' : v.filingStatus === 'hoh' ? 'hoh' : 'single';
 
       const stdDed =
-        year === '2025'
+        year === '2027'
+          ? status === 'mfj' ? 33200 : status === 'hoh' ? 24925 : 16600
+          : year === '2026'
+          ? status === 'mfj' ? 32200 : status === 'hoh' ? 24150 : 16100
+          : year === '2025'
           ? status === 'mfj' ? 30000 : status === 'hoh' ? 22500 : 15000
           : status === 'mfj' ? 29200 : status === 'hoh' ? 21900 : 14600;
 
@@ -1023,7 +1040,19 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       const taxable = Math.max(0, agi - claimedDed);
 
       const brackets: [number, number][] =
-        year === '2025'
+        year === '2027'
+          ? status === 'mfj'
+            ? [[25600, 0.10], [104050, 0.12], [218250, 0.22], [416650, 0.24], [529100, 0.32], [793650, 0.35], [Infinity, 0.37]]
+            : status === 'hoh'
+            ? [[18250, 0.10], [69650, 0.12], [109100, 0.22], [208300, 0.24], [264550, 0.32], [661350, 0.35], [Infinity, 0.37]]
+            : [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [661375, 0.35], [Infinity, 0.37]]
+          : year === '2026'
+          ? status === 'mfj'
+            ? [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [Infinity, 0.37]]
+            : status === 'hoh'
+            ? [[17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24], [256200, 0.32], [640600, 0.35], [Infinity, 0.37]]
+            : [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]]
+          : year === '2025'
           ? status === 'mfj'
             ? [[23850, 0.10], [96950, 0.12], [206700, 0.22], [394600, 0.24], [501050, 0.32], [751600, 0.35], [Infinity, 0.37]]
             : status === 'hoh'
@@ -1048,19 +1077,31 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       }
       const effectiveRate = gross > 0 ? (tax / gross) * 100 : 0;
       return {
-        primaryValue: parseFloat(tax.toFixed(2)),
+        primaryValue: roundHalfUp(tax, 2),
         primaryUnit: '$',
         primaryLabel: `Estimated ${year} Federal Income Tax`,
         secondaryOutputs: [
-          { label: 'Effective Tax Rate', value: `${effectiveRate.toFixed(2)}%` },
-          { label: 'Marginal Tax Bracket', value: `${taxable > 0 ? (marginalRate * 100).toFixed(0) : '0'}%` },
+          { label: 'Effective Tax Rate', value: `${formatFixedHalfUp(effectiveRate, 2)}%` },
+          { label: 'Marginal Tax Bracket', value: `${taxable > 0 ?formatFixedHalfUp(marginalRate * 100, 0) : '0'}%` },
           { label: itemized > stdDed ? 'Itemized Deduction Claimed' : 'Standard Deduction Claimed', value: `$${claimedDed.toLocaleString()}` },
           { label: 'Taxable Income Base', value: `$${taxable.toLocaleString()}` },
         ],
         steps: [
           `${year} ${status.toUpperCase()} AGI = $${agi.toLocaleString()}; Deduction = $${claimedDed.toLocaleString()}`,
           `Taxable Income = $${taxable.toLocaleString()}`,
-          `Progressive tax across ${year} IRS brackets = $${tax.toFixed(2)}`,
+          `Progressive tax across ${year} IRS brackets = $${formatFixedHalfUp(tax, 2)}`,
+          ...(year === '2026'
+            ? [
+                status === 'hoh'
+                  ? 'Source: Rev. Proc. 2025-32, Section 4.01 Table 2 (PDF pp. 10–11) & Section 4.14(1) Standard Deduction $24,150 (PDF p. 18).'
+                  : status === 'mfj'
+                  ? 'Source: Rev. Proc. 2025-32, Section 4.01 Table 1 (PDF p. 10) & Section 4.14(1) Standard Deduction $32,200 (PDF p. 18).'
+                  : 'Source: Rev. Proc. 2025-32, Section 4.01 Table 3 (PDF p. 11) & Section 4.14(1) Standard Deduction $16,100 (PDF p. 18).',
+              ]
+            : []),
+          ...(year === '2025'
+            ? ['Note: 2025 figures reflect Rev. Proc. 2024-40 as originally published, before the 2025 changes under the One Big Beautiful Bill Act.']
+            : []),
         ],
         formulaUsed: `${year} IRS Progressive Tax Brackets`,
       };
@@ -1097,14 +1138,14 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
         const preTax = p / (1 + r);
         const tax = p - preTax;
         return {
-          primaryValue: parseFloat(preTax.toFixed(2)),
+          primaryValue: roundHalfUp(preTax, 2),
           primaryUnit: '$',
           primaryLabel: 'Pre-Tax Subtotal Extracted',
           secondaryOutputs: [
-            { label: 'Sales Tax Included', value: `$${tax.toFixed(2)}` },
-            { label: 'Receipt Total (Gross)', value: `$${p.toFixed(2)}` },
+            { label: 'Sales Tax Included', value: `$${formatFixedHalfUp(tax, 2)}` },
+            { label: 'Receipt Total (Gross)', value: `$${formatFixedHalfUp(p, 2)}` },
           ],
-          steps: [`Pre-Tax = $${p} / (1 + ${rPct / 100}) = $${preTax.toFixed(2)}`, `Tax = $${tax.toFixed(2)}`],
+          steps: [`Pre-Tax = $${p} / (1 + ${rPct / 100}) = $${formatFixedHalfUp(preTax, 2)}`, `Tax = $${formatFixedHalfUp(tax, 2)}`],
           formulaUsed: 'Pre-Tax = Total / (1 + Rate)',
         };
       }
@@ -1112,14 +1153,14 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       const tax = p * r;
       const total = p + tax;
       return {
-        primaryValue: parseFloat(total.toFixed(2)),
+        primaryValue: roundHalfUp(total, 2),
         primaryUnit: '$',
         primaryLabel: 'Total Price (Including Tax)',
         secondaryOutputs: [
-          { label: 'Sales Tax Amount', value: `$${tax.toFixed(2)}` },
-          { label: 'Pre-Tax Subtotal', value: `$${p.toFixed(2)}` },
+          { label: 'Sales Tax Amount', value: `$${formatFixedHalfUp(tax, 2)}` },
+          { label: 'Pre-Tax Subtotal', value: `$${formatFixedHalfUp(p, 2)}` },
         ],
-        steps: [`Tax = $${p} × ${rPct}% = $${tax.toFixed(2)}`, `Total = $${p} + $${tax.toFixed(2)} = $${total.toFixed(2)}`],
+        steps: [`Tax = $${p} × ${rPct}% = $${formatFixedHalfUp(tax, 2)}`, `Total = $${p} + $${formatFixedHalfUp(tax, 2)} = $${formatFixedHalfUp(total, 2)}`],
         formulaUsed: 'Tax = Price × Rate',
       };
     },
@@ -1152,15 +1193,15 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       const monthly = annual / 12;
       const biweekly = annual / 26;
       return {
-        primaryValue: parseFloat(annual.toFixed(2)),
+        primaryValue: roundHalfUp(annual, 2),
         primaryUnit: '$ / yr',
         primaryLabel: 'Annual Salary Equivalent',
         secondaryOutputs: [
-          { label: 'Monthly Equivalent', value: `$${monthly.toFixed(2)}` },
-          { label: 'Bi-Weekly Paycheck', value: `$${biweekly.toFixed(2)}` },
-          { label: 'Weekly Paycheck', value: `$${weeklyPay.toFixed(2)}` },
+          { label: 'Monthly Equivalent', value: `$${formatFixedHalfUp(monthly, 2)}` },
+          { label: 'Bi-Weekly Paycheck', value: `$${formatFixedHalfUp(biweekly, 2)}` },
+          { label: 'Weekly Paycheck', value: `$${formatFixedHalfUp(weeklyPay, 2)}` },
         ],
-        steps: [`Weekly Pay = $${rate}×${hrs}${otHrs > 0 ? ` + $${rate}×${otMult}×${otHrs} OT` : ''} = $${weeklyPay.toFixed(2)}; Annual = $${annual.toFixed(2)}`],
+        steps: [`Weekly Pay = $${rate}×${hrs}${otHrs > 0 ? ` + $${rate}×${otMult}×${otHrs} OT` : ''} = $${formatFixedHalfUp(weeklyPay, 2)}; Annual = $${formatFixedHalfUp(annual, 2)}`],
         formulaUsed: 'Salary = Weekly Pay × Paid Weeks',
       };
     },
@@ -1186,15 +1227,15 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       const totalHours = hrs * wks;
       const hourly = sal / totalHours;
       return {
-        primaryValue: parseFloat(hourly.toFixed(2)),
+        primaryValue: roundHalfUp(hourly, 2),
         primaryUnit: '$/hr',
         primaryLabel: 'Equivalent Hourly Wage',
         secondaryOutputs: [
-          { label: 'Daily Pay (8-hr day)', value: `$${(hourly * 8).toFixed(2)}` },
-          { label: 'Monthly Gross Salary', value: `$${(sal / 12).toFixed(2)}` },
+          { label: 'Daily Pay (8-hr day)', value: `$${formatFixedHalfUp(hourly * 8, 2)}` },
+          { label: 'Monthly Gross Salary', value: `$${formatFixedHalfUp(sal / 12, 2)}` },
           { label: 'Annual Working Hours', value: totalHours },
         ],
-        steps: [`Total hours = ${hrs} × ${wks} = ${totalHours}`, `Hourly = $${sal} / ${totalHours} = $${hourly.toFixed(2)}`],
+        steps: [`Total hours = ${hrs} × ${wks} = ${totalHours}`, `Hourly = $${sal} / ${totalHours} = $${formatFixedHalfUp(hourly, 2)}`],
         formulaUsed: 'Hourly = Salary / (Hours/Week × Weeks/Year)',
       };
     },
@@ -1259,19 +1300,19 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       const perCheckLabel = freq === 'weekly' ? 'Weekly Paycheck' : freq === 'semimonthly' ? 'Semi-Monthly Paycheck' : 'Bi-Weekly Paycheck';
 
       return {
-        primaryValue: parseFloat(netMonthly.toFixed(2)),
+        primaryValue: roundHalfUp(netMonthly, 2),
         primaryUnit: '$ / mo',
         primaryLabel: 'Estimated Net Monthly Take-Home Pay',
         secondaryOutputs: [
-          { label: perCheckLabel, value: `$${(netAnnual / checksPerYr).toFixed(2)}` },
-          { label: 'Annual Net Take-Home', value: `$${netAnnual.toFixed(2)}` },
-          { label: 'Annual Taxes Paid (Fed/State/FICA)', value: `$${totalTax.toFixed(2)}` },
-          { label: 'Take-Home Percentage', value: `${gross > 0 ? ((netAnnual / gross) * 100).toFixed(1) : '0.0'}%` },
+          { label: perCheckLabel, value: `$${formatFixedHalfUp(netAnnual / checksPerYr, 2)}` },
+          { label: 'Annual Net Take-Home', value: `$${formatFixedHalfUp(netAnnual, 2)}` },
+          { label: 'Annual Taxes Paid (Fed/State/FICA)', value: `$${formatFixedHalfUp(totalTax, 2)}` },
+          { label: 'Take-Home Percentage', value: `${gross > 0 ?formatFixedHalfUp((netAnnual / gross) * 100, 1) : '0.0'}%` },
         ],
         steps: [
-          `Gross: $${gross.toLocaleString()}; Taxable for Fed/State (after $${pretaxAnnual.toFixed(0)} pre-tax): $${taxableFedState.toLocaleString()}`,
-          `Taxes: $${incomeTax.toFixed(2)} (Fed/State) + $${ficaTax.toFixed(2)} (FICA) = $${totalTax.toFixed(2)}`,
-          `Net Monthly Take-Home = $${netMonthly.toFixed(2)}`,
+          `Gross: $${gross.toLocaleString()}; Taxable for Fed/State (after $${formatFixedHalfUp(pretaxAnnual, 0)} pre-tax): $${taxableFedState.toLocaleString()}`,
+          `Taxes: $${formatFixedHalfUp(incomeTax, 2)} (Fed/State) + $${formatFixedHalfUp(ficaTax, 2)} (FICA) = $${formatFixedHalfUp(totalTax, 2)}`,
+          `Net Monthly Take-Home = $${formatFixedHalfUp(netMonthly, 2)}`,
         ],
         formulaUsed: 'Pre-Tax Shielded Net Paycheck Model',
       };
@@ -1281,7 +1322,7 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
     slug: 'break-even-calculator',
     title: 'Break-Even Calculator',
     category: 'business-tax',
-    formulaDisplay: 'Break-Even Units = Fixed Costs / (Price per Unit - Variable Cost)',
+    formulaDisplay: 'Break-Even Units = ceil(Fixed Costs ÷ (Price − Variable Cost))  |  Target Profit Units = ceil((Fixed Costs + Target Profit) ÷ (Price − Variable Cost))',
     inputs: [
       { id: 'fixed', label: 'Total Fixed Costs ($)', defaultValue: 24000, type: 'number', min: 0, step: 1000, unit: '$' },
       { id: 'price', label: 'Sales Price per Unit ($)', defaultValue: 80, type: 'number', min: 0.01, step: 1, unit: '$' },
@@ -1303,14 +1344,14 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       const targetUnits = Math.ceil((fixed + targetProfit) / cm);
 
       const secondaryOutputs = [
-        { label: 'Break-Even Sales Revenue', value: `$${revenue.toFixed(2)}` },
-        { label: 'Contribution Margin per Unit', value: `$${cm.toFixed(2)}` },
-        { label: 'Contribution Margin Ratio', value: `${cmRatio.toFixed(1)}%` },
+        { label: 'Break-Even Sales Revenue', value: `$${formatFixedHalfUp(revenue, 2)}` },
+        { label: 'Contribution Margin per Unit', value: `$${formatFixedHalfUp(cm, 2)}` },
+        { label: 'Contribution Margin Ratio', value: `${formatFixedHalfUp(cmRatio, 1)}%` },
       ];
       if (targetProfit > 0) {
         secondaryOutputs.push({
           label: `Units for $${targetProfit.toLocaleString()} Profit`,
-          value: `${targetUnits.toLocaleString()} units ($${(targetUnits * price).toFixed(2)} rev)`,
+          value: `${targetUnits.toLocaleString()} units ($${formatFixedHalfUp(targetUnits * price, 2)} rev)`,
         });
       }
 
@@ -1355,14 +1396,14 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
         const net = amount / (1 + r);
         const vat = amount - net;
         return {
-          primaryValue: parseFloat(net.toFixed(2)),
+          primaryValue: roundHalfUp(net, 2),
           primaryUnit: '$',
           primaryLabel: 'Net Price Extracted (Excl. VAT)',
           secondaryOutputs: [
-            { label: 'VAT Portion Included', value: `$${vat.toFixed(2)}` },
-            { label: 'Gross Total (VAT Included)', value: `$${amount.toFixed(2)}` },
+            { label: 'VAT Portion Included', value: `$${formatFixedHalfUp(vat, 2)}` },
+            { label: 'Gross Total (VAT Included)', value: `$${formatFixedHalfUp(amount, 2)}` },
           ],
-          steps: [`Net = $${amount} / (1 + ${rPct / 100}) = $${net.toFixed(2)}`, `VAT Extracted = $${vat.toFixed(2)}`],
+          steps: [`Net = $${amount} / (1 + ${rPct / 100}) = $${formatFixedHalfUp(net, 2)}`, `VAT Extracted = $${formatFixedHalfUp(vat, 2)}`],
           formulaUsed: 'Net = Gross / (1 + VAT)',
         };
       }
@@ -1370,14 +1411,14 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
       const vat = amount * r;
       const gross = amount + vat;
       return {
-        primaryValue: parseFloat(gross.toFixed(2)),
+        primaryValue: roundHalfUp(gross, 2),
         primaryUnit: '$',
         primaryLabel: 'Gross Price (VAT Included)',
         secondaryOutputs: [
-          { label: 'VAT Amount', value: `$${vat.toFixed(2)}` },
-          { label: 'Net Subtotal', value: `$${amount.toFixed(2)}` },
+          { label: 'VAT Amount', value: `$${formatFixedHalfUp(vat, 2)}` },
+          { label: 'Net Subtotal', value: `$${formatFixedHalfUp(amount, 2)}` },
         ],
-        steps: [`VAT = $${amount} × ${rPct}% = $${vat.toFixed(2)}`, `Total = $${amount} + $${vat.toFixed(2)} = $${gross.toFixed(2)}`],
+        steps: [`VAT = $${amount} × ${rPct}% = $${formatFixedHalfUp(vat, 2)}`, `Total = $${amount} + $${formatFixedHalfUp(vat, 2)} = $${formatFixedHalfUp(gross, 2)}`],
         formulaUsed: 'Gross = Net × (1 + VAT)',
       };
     },

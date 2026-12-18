@@ -1,11 +1,24 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Copy, Check, RotateCcw } from 'lucide-react';
 import { calculateDueDateEstimate, DueDateMethod } from '../../utils/calculatorFormulas';
 import { FormulaHoverHighlight } from './FormulaHoverHighlight';
 import { useRoundingPrecision } from '../../context/RoundingPrecisionContext';
 import { formatNumberWithPrecision } from '../../utils/roundingPrecision';
+import {
+  getParamEnum,
+  getParamNumber,
+  getParamString,
+  useCalculatorShare,
+  useReportShareParams,
+} from '../../context/CalculatorShareContext';
+import { InfoTooltip } from '../ui/InfoTooltip';
+
+const DUE_DATE_METHODS = ['lmp', 'conception', 'ivf_day3', 'ivf_day5'] as const;
 
 export const DueDateCalculator: React.FC = () => {
+  const { readSearchParams, urlSearchVersion } = useCalculatorShare();
+  const initialSp = readSearchParams();
+
   const getDefaultLMP = () => {
     const d = new Date();
     d.setDate(d.getDate() - 84);
@@ -15,11 +28,36 @@ export const DueDateCalculator: React.FC = () => {
     return `${yyyy}-${mm}-${dd}`;
   };
 
-  const [method, setMethod] = useState<DueDateMethod>('lmp');
-  const [referenceDate, setReferenceDate] = useState<string>(getDefaultLMP());
-  const [cycleLength, setCycleLength] = useState<number>(28);
+  const [method, setMethod] = useState<DueDateMethod>(() =>
+    getParamEnum(initialSp, 'method', DUE_DATE_METHODS, 'lmp')
+  );
+  const [referenceDate, setReferenceDate] = useState<string>(() => {
+    const raw = getParamString(initialSp, 'date', '', 20);
+    return /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : getDefaultLMP();
+  });
+  const [cycleLength, setCycleLength] = useState<number>(() =>
+    getParamNumber(initialSp, 'cycle', 28, 20, 45)
+  );
   const [copied, setCopied] = useState<boolean>(false);
   const { precision } = useRoundingPrecision();
+
+  useEffect(() => {
+    if (urlSearchVersion === 0) return;
+    const sp = readSearchParams();
+    if (!sp) return;
+    setMethod(getParamEnum(sp, 'method', DUE_DATE_METHODS, 'lmp'));
+    const rawDate = getParamString(sp, 'date', '', 20);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+      setReferenceDate(rawDate);
+    }
+    setCycleLength(getParamNumber(sp, 'cycle', 28, 20, 45));
+  }, [urlSearchVersion, readSearchParams]);
+
+  useReportShareParams({
+    method,
+    date: referenceDate,
+    ...(method === 'lmp' ? { cycle: cycleLength } : {}),
+  });
 
   const result = (() => {
     if (!referenceDate) {
@@ -135,9 +173,15 @@ export const DueDateCalculator: React.FC = () => {
       <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label htmlFor="edd-method-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-              Calculation Method
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label htmlFor="edd-method-select" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                Calculation Method
+              </label>
+              <InfoTooltip
+                title="ACOG Estimation Method"
+                content="LMP adds 280 days (adjusted for cycle length). Conception adds 266 days. IVF transfers subtract 3 or 5 embryo days from 266 days for precise dating."
+              />
+            </div>
             <select
               id="edd-method-select"
               value={method}
@@ -152,9 +196,15 @@ export const DueDateCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="lmp-date-input" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-              {dateLabel}
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label htmlFor="lmp-date-input" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                {dateLabel}
+              </label>
+              <InfoTooltip
+                title="Reference Date Format"
+                content="Enter the first day of your last menstrual period (not the end date), or your exact conception/transfer date in YYYY-MM-DD format."
+              />
+            </div>
             <input
               id="lmp-date-input"
               type="date"
@@ -166,9 +216,16 @@ export const DueDateCalculator: React.FC = () => {
 
           {method === 'lmp' && (
             <div>
-              <label htmlFor="cycle-length-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-                Average Cycle Length (Days)
-              </label>
+              <div className="flex items-center gap-1.5 mb-2">
+                <label htmlFor="cycle-length-select" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                  Average Cycle Length (Days)
+                </label>
+                <InfoTooltip
+                  title="Cycle Length Adjustment"
+                  content="Adjusts Naegele's 280-day rule by (Cycle Length − 28) days. Longer cycles delay estimated ovulation and shift the due date forward."
+                  bounds="Supported range: 21 – 40 days"
+                />
+              </div>
               <select
                 id="cycle-length-select"
                 value={cycleLength}

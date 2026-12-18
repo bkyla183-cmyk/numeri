@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Share2, Bookmark, BookmarkCheck, Calculator, ArrowRight } from 'lucide-react';
 import { BlogPost } from '../../types';
-import { getRelatedCalculatorForPost } from '../../data';
+import { getRelatedCalculatorForPost } from '../../data/lightCatalog';
 
 interface Props {
   post: BlogPost;
   onBack: () => void;
   onSelectCalculator?: (slug: string) => void;
   onSelectPost?: (slug: string) => void;
+  onNavigatePath?: (path: string) => void;
   relatedPosts?: BlogPost[];
   isSaved?: boolean;
   onToggleSave?: () => void;
@@ -18,6 +19,7 @@ export const BlogPostView: React.FC<Props> = ({
   onBack,
   onSelectCalculator,
   onSelectPost,
+  onNavigatePath,
   relatedPosts = [],
   isSaved,
   onToggleSave,
@@ -90,22 +92,34 @@ export const BlogPostView: React.FC<Props> = ({
     const elements: React.ReactNode[] = [];
     let inTable = false;
     let tableRows: string[][] = [];
-    let inList = false;
+    let listType: 'ul' | 'ol' | null = null;
     let listItems: string[] = [];
 
     const flushList = () => {
-      if (inList && listItems.length > 0) {
-        elements.push(
-          <ul key={`ul-${elements.length}`} className="list-disc list-inside space-y-1.5 my-4 text-slate-700 dark:text-slate-300">
-            {listItems.map((item, idx) => (
-              <li key={idx} className="leading-relaxed">
-                {renderInline(item)}
-              </li>
-            ))}
-          </ul>
-        );
+      if (listType && listItems.length > 0) {
+        if (listType === 'ol') {
+          elements.push(
+            <ol key={`ol-${elements.length}`} className="list-decimal list-inside space-y-1.5 my-4 text-slate-700 dark:text-slate-300">
+              {listItems.map((item, idx) => (
+                <li key={idx} className="leading-relaxed">
+                  {renderInline(item)}
+                </li>
+              ))}
+            </ol>
+          );
+        } else {
+          elements.push(
+            <ul key={`ul-${elements.length}`} className="list-disc list-inside space-y-1.5 my-4 text-slate-700 dark:text-slate-300">
+              {listItems.map((item, idx) => (
+                <li key={idx} className="leading-relaxed">
+                  {renderInline(item)}
+                </li>
+              ))}
+            </ul>
+          );
+        }
         listItems = [];
-        inList = false;
+        listType = null;
       }
     };
 
@@ -160,11 +174,19 @@ export const BlogPostView: React.FC<Props> = ({
         flushTable();
       }
 
-      if (line.trim().startsWith('- ') || line.trim().startsWith('* ')) {
-        inList = true;
-        listItems.push(line.trim().slice(2));
+      const trimmedLine = line.trim();
+      const olMatch = trimmedLine.match(/^\d+\.\s+(.*)$/);
+      if (trimmedLine.startsWith('- ') || trimmedLine.startsWith('* ')) {
+        if (listType === 'ol') flushList();
+        listType = 'ul';
+        listItems.push(trimmedLine.slice(2));
         continue;
-      } else if (inList) {
+      } else if (olMatch) {
+        if (listType === 'ul') flushList();
+        listType = 'ol';
+        listItems.push(olMatch[1]);
+        continue;
+      } else if (listType) {
         flushList();
       }
 
@@ -268,8 +290,12 @@ export const BlogPostView: React.FC<Props> = ({
           <span>{post.categories}</span>
           <span aria-hidden="true">·</span>
           <span>{post.read_time} min read</span>
-          <span aria-hidden="true">·</span>
-          <span>By {post.author}</span>
+          {post.author?.trim() && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>By {post.author.trim()}</span>
+            </>
+          )}
           <span aria-hidden="true">·</span>
           <time dateTime={String(post.updated_at || post.created_at || '2026-11-20')}>
             Updated {String(post.updated_at || post.created_at || '2026-11-20').split('T')[0]}
@@ -295,9 +321,9 @@ export const BlogPostView: React.FC<Props> = ({
               <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 block mb-0.5">
                 Interactive Companion Tool
               </span>
-              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+              <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
                 {relatedCalc.name}
-              </h3>
+              </h2>
               <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 max-w-xl">
                 {relatedCalc.description}
               </p>
@@ -323,10 +349,43 @@ export const BlogPostView: React.FC<Props> = ({
           <div>{renderMarkdown(post.content)}</div>
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
             <strong className="text-slate-700 dark:text-slate-300">Editorial &amp; Informational Notice: </strong>
-            This guide is published by the Numeriq Editorial Team for educational reference. Formulas and statutory benchmarks are reviewed periodically for accuracy, though individual financial, tax, engineering, or health decisions should be verified with a qualified professional. See our{' '}
-            <a href="/about" className="text-indigo-600 dark:text-indigo-400 underline">Editorial Standards</a>,{' '}
-            <a href="/disclaimer" className="text-indigo-600 dark:text-indigo-400 underline">Disclaimers</a>, and{' '}
-            <a href="/privacy" className="text-indigo-600 dark:text-indigo-400 underline">Privacy Policy</a>.
+            This guide is published on Numeriq for educational reference. Formulas and statutory benchmarks are reviewed periodically for accuracy, though individual financial, tax, engineering, or health decisions should be verified with a qualified professional. See our{' '}
+            <a
+              href="/about"
+              onClick={(e) => {
+                if (onNavigatePath) {
+                  e.preventDefault();
+                  onNavigatePath('/about');
+                }
+              }}
+              className="text-indigo-600 dark:text-indigo-400 underline"
+            >
+              Editorial Standards
+            </a>,{' '}
+            <a
+              href="/disclaimer"
+              onClick={(e) => {
+                if (onNavigatePath) {
+                  e.preventDefault();
+                  onNavigatePath('/disclaimer');
+                }
+              }}
+              className="text-indigo-600 dark:text-indigo-400 underline"
+            >
+              Disclaimers
+            </a>, and{' '}
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                if (onNavigatePath) {
+                  e.preventDefault();
+                  onNavigatePath('/privacy');
+                }
+              }}
+              className="text-indigo-600 dark:text-indigo-400 underline"
+            >
+              Privacy Policy
+            </a>.
           </div>
         </div>
 
@@ -352,9 +411,9 @@ export const BlogPostView: React.FC<Props> = ({
 
           {relatedPosts.length > 0 && (
             <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-xs space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100 block">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100 block">
                 More in this Category
-              </span>
+              </h2>
               <div className="space-y-2.5">
                 {relatedPosts.slice(0, 4).map((rel) => (
                   <a
@@ -366,9 +425,9 @@ export const BlogPostView: React.FC<Props> = ({
                     }}
                     className="group block p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
                   >
-                    <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 line-clamp-2">
+                    <h3 className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 line-clamp-2">
                       {rel.title}
-                    </h4>
+                    </h3>
                     <span className="text-[11px] text-slate-400 mt-1 block">
                       {rel.read_time} min read
                     </span>

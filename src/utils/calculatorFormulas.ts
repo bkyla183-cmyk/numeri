@@ -1,3 +1,4 @@
+import { roundHalfUp, formatFixedHalfUp } from './decimalRounding';
 export type WeightUnitSystem = 'metric' | 'imperial';
 
 export interface BodyFatInput {
@@ -179,7 +180,7 @@ export function calculateCompoundInterest(input: CompoundInterestInput): Compoun
   }
   if (years - wholeYears > 1e-6) {
     schedule.push({
-      year: Number(years.toFixed(2)),
+      year: roundHalfUp(years, 2),
       principal: final.contributed,
       interest: final.interest,
       balance: final.balance,
@@ -929,10 +930,10 @@ export function analyzeTextStats(text: string): TextStatsResult {
   const words = wordTokens.length;
   const uniqueSet = new Set(
     wordTokens
-      .map((w) => w.toLowerCase().replace(/^[^a-z0-9\u0600-\u06ff]+|[^a-z0-9\u0600-\u06ff]+$/gi, ''))
+      .map((w) => w.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi, ''))
       .filter(Boolean)
   );
-  const sentenceMatches = trimmed.match(/[^.!?؟\n]+[.!?؟]+(\s|$)|[^.!?؟\n]+$/g);
+  const sentenceMatches = trimmed.match(/[^.!?\n]+[.!?]+(\s|$)|[^.!?\n]+$/g);
   const sentences = sentenceMatches ? sentenceMatches.filter((s) => s.trim().length > 0).length : 1;
   const paragraphs = trimmed.split(/\n\s*\n/).filter((p) => p.trim().length > 0).length || 1;
   const totalWordChars = wordTokens.reduce((acc, w) => acc + w.replace(/[^\p{L}\p{N}]/gu, '').length, 0);

@@ -6,18 +6,63 @@ import { useRoundingPrecision } from '../../context/RoundingPrecisionContext';
 import { formatNumberWithPrecision } from '../../utils/roundingPrecision';
 import { ResultViewToggle, ResultViewMode } from './ResultViewToggle';
 import { ScientificChartView } from './StandaloneInteractiveCharts';
+import {
+  getParamEnum,
+  getParamString,
+  useCalculatorShare,
+  useReportShareParams,
+} from '../../context/CalculatorShareContext';
+import { InfoTooltip } from '../ui/InfoTooltip';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 export const ScientificCalculator: React.FC = () => {
   const { precision } = useRoundingPrecision();
-  const [expression, setExpression] = useState<string>('');
-  const [result, setResult] = useState<string>('0');
-  const [numericResult, setNumericResult] = useState<number | null>(null);
-  const [angleMode, setAngleMode] = useState<'deg' | 'rad'>('deg');
+  const { readSearchParams, urlSearchVersion } = useCalculatorShare();
+  const initialSp = readSearchParams();
+  const initialExpr = getParamString(initialSp, 'expr', '', 500);
+  const initialAngle = getParamEnum(initialSp, 'angle', ['deg', 'rad'] as const, 'deg');
+
+  const evaluateInitial = (exprStr: string, mode: 'deg' | 'rad') => {
+    if (!exprStr.trim()) return { resStr: '0', numVal: null as number | null };
+    try {
+      const val = evaluateScientificExpression(exprStr, mode, 0);
+      if (!Number.isFinite(val)) return { resStr: 'Error', numVal: null };
+      const formatted = Number.isInteger(val) ? val.toString() : roundHalfUp(val, 8).toString();
+      return { resStr: formatted, numVal: val };
+    } catch {
+      return { resStr: '0', numVal: null };
+    }
+  };
+
+  const initialComputed = evaluateInitial(initialExpr, initialAngle);
+
+  const [expression, setExpression] = useState<string>(initialExpr);
+  const [result, setResult] = useState<string>(initialComputed.resStr);
+  const [numericResult, setNumericResult] = useState<number | null>(initialComputed.numVal);
+  const [angleMode, setAngleMode] = useState<'deg' | 'rad'>(initialAngle);
   const [memory, setMemory] = useState<number>(0);
-  const [ans, setAns] = useState<number>(0);
+  const [ans, setAns] = useState<number>(initialComputed.numVal ?? 0);
   const [history, setHistory] = useState<{ expr: string; res: string; numericVal?: number }[]>([]);
   const [isSecond, setIsSecond] = useState<boolean>(false);
   const [resultViewMode, setResultViewMode] = useState<ResultViewMode>('text');
+
+  useEffect(() => {
+    if (urlSearchVersion === 0) return;
+    const sp = readSearchParams();
+    if (!sp) return;
+    const nextExpr = getParamString(sp, 'expr', '', 500);
+    const nextAngle = getParamEnum(sp, 'angle', ['deg', 'rad'] as const, 'deg');
+    const comp = evaluateInitial(nextExpr, nextAngle);
+    setExpression(nextExpr);
+    setAngleMode(nextAngle);
+    setResult(comp.resStr);
+    setNumericResult(comp.numVal);
+  }, [urlSearchVersion, readSearchParams]);
+
+  useReportShareParams({
+    ...(expression ? { expr: expression } : {}),
+    angle: angleMode,
+  });
 
   const append = useCallback((val: string) => {
     setExpression((prev) => prev + val);
@@ -42,7 +87,7 @@ export const ScientificCalculator: React.FC = () => {
         setNumericResult(null);
         return;
       }
-      const formatted = Number.isInteger(val) ? val.toString() : parseFloat(val.toFixed(8)).toString();
+      const formatted = Number.isInteger(val) ? val.toString() : roundHalfUp(val, 8).toString();
       setResult(formatted);
       setNumericResult(val);
       setAns(val);
@@ -99,7 +144,7 @@ export const ScientificCalculator: React.FC = () => {
 
   const formatSciDisplay = (val: number) => {
     if (precision === 'auto') {
-      return Number.isInteger(val) ? val.toString() : parseFloat(val.toFixed(8)).toString();
+      return Number.isInteger(val) ? val.toString() : roundHalfUp(val, 8).toString();
     }
     return formatNumberWithPrecision(val, precision, { useGrouping: false });
   };
@@ -134,9 +179,17 @@ export const ScientificCalculator: React.FC = () => {
     <div className="space-y-6">
       <div className="p-6 rounded-3xl bg-slate-900 dark:bg-slate-950 text-white shadow-xl border border-slate-800 max-w-2xl mx-auto">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
-            Result Display ({angleMode.toUpperCase()})
-          </span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+              Result Display ({angleMode.toUpperCase()})
+            </span>
+            <InfoTooltip
+              tone="dark"
+              title="Scientific Controls & Angle Mode"
+              content="Switch DEG / RAD before trigonometric evaluations. Use 2nd for inverse functions, M+/M−/MR/MC for memory registers, ANS to reuse the last output, or type directly via keyboard."
+              example="Keys: 0–9 + - * / ^ ( ) Enter Backspace Esc"
+            />
+          </div>
           <ResultViewToggle mode={resultViewMode} onChange={setResultViewMode} tone="dark" />
         </div>
 
@@ -153,7 +206,7 @@ export const ScientificCalculator: React.FC = () => {
                 try {
                   const val = evaluateScientificExpression(preset, angleMode, ans);
                   if (Number.isFinite(val)) {
-                    const formatted = Number.isInteger(val) ? val.toString() : parseFloat(val.toFixed(8)).toString();
+                    const formatted = Number.isInteger(val) ? val.toString() : roundHalfUp(val, 8).toString();
                     setResult(formatted);
                     setNumericResult(val);
                     setAns(val);

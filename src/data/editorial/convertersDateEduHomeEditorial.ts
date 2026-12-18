@@ -41,7 +41,7 @@ export const convertersDateEduHomeEditorial: Record<string, EditorialSection> = 
       explanation: 'A UK pint (568 mL) is 20% larger than a US pint (473 mL); verify regional volume specs on automotive and culinary imports.',
     },
     proTips: [
-      'Use the Swap button in the converter to invert source and target units instantly.',
+      'Use the Swap button in the converter to invert source and target units in one click.',
       'For binary data sizes (GB/GiB) or recipe cups, try our specialized Data Storage or Cooking Volume converters.',
     ],
     editorialReview: {
@@ -115,7 +115,7 @@ export const convertersDateEduHomeEditorial: Record<string, EditorialSection> = 
       ],
     },
     workedExample: {
-      scenario: 'Converting an EPA-rated 30 US MPG sedan into metric L/100km and UK Imperial MPG.',
+      scenario: 'Converting a rated 30 US MPG sedan into metric L/100km and UK Imperial MPG.',
       inputs: [
         { name: 'Fuel Economy', value: '30 US MPG' },
       ],
@@ -127,7 +127,7 @@ export const convertersDateEduHomeEditorial: Record<string, EditorialSection> = 
       interpretation: 'Understanding the non-linear inverse L/100km scale reveals why upgrading a 15 MPG truck to 20 MPG saves far more fuel per mile than upgrading a 40 MPG hybrid to 50 MPG.',
     },
     regulatoryAndStandards: {
-      title: 'US EPA, UK WLTP & Metric Consumption Standards',
+      title: 'US City/Highway, UK WLTP & Metric Consumption Standards',
       description: 'Automotive efficiency measurement conventions:',
       points: [
         'Gallon Size Discrepancy: 1 US gallon = 3.785411784 L; 1 UK Imperial gallon = 4.54609 L.',
@@ -229,7 +229,7 @@ export const convertersDateEduHomeEditorial: Record<string, EditorialSection> = 
       title: 'US Customary vs. Metric & Australian Culinary Cups',
       description: 'Regional kitchen measurement conventions:',
       points: [
-        'US Customary Cup: 236.588 mL (8 US fl oz), distinct from the FDA Nutrition Label rounding cup (240 mL).',
+        'US Customary Cup: 236.588 mL (8 US fl oz), distinct from the nutrition-label rounding cup (240 mL).',
         'Metric / Australian Cup: 250 mL (with an Australian tablespoon equal to 20 mL rather than 15 mL).',
         'Volume vs. Weight: Flour and brown sugar pack differently by scoop; weigh dry baking staples in grams whenever precision matters.',
       ],
@@ -251,36 +251,38 @@ export const convertersDateEduHomeEditorial: Record<string, EditorialSection> = 
 
   'age-calculator': {
     overview:
-      'An Age Calculator computes exact chronological age in calendar years, months, and days—alongside cumulative total days, weeks, and hours lived—from any birth date using real Gregorian month-length and leap-year arithmetic.',
+      'Use the Age Calculator to compute chronological age in Gregorian calendar years, months, and days—alongside cumulative days lived, weeks lived, birth weekday, and countdown to the next birthday. Enter a Date of Birth and a Reference Date (YYYY-MM-DD) for legal eligibility, school enrollment, or retirement planning. Avoid dividing total days by 365, which ignores leap days and drifts by a week over 30 years.',
     detailedExplanation:
-      'Subtracting birth dates mentally often trips over 28-, 29-, 30-, and 31-day months and leap-year Februarys. Borrowing exact prior-month day counts produces calendar-exact age milestones for legal eligibility, school enrollment, and retirement planning.',
+      'Subtracting birth dates mentally often trips over 28-, 29-, 30-, and 31-day months and leap-year Februarys. Borrowing actual prior-month day counts produces calendar-aligned age milestones for legal eligibility, school enrollment, and retirement planning while computing elapsed day totals on UTC midnight dates.',
     formulaDisplay: {
-      formula: 'Age = Exact Calendar Difference (Years, Months, Days) accounting for leap years & variable month lengths',
-      latex: '\\Delta = \\text{Today} - \\text{BirthDate}',
+      formula: 'Age = Calendar Difference (Y, M, D) with prior-month borrowing; Total Days = (RefDate − BirthDate) / 86,400 s',
+      latex: '\\Delta = \\text{RefDate} - \\text{BirthDate}',
       variableDefinitions: [
-        { symbol: 'birthDate', name: 'Date of Birth', description: 'Calendar date on or before today (YYYY-MM-DD)', unit: 'Date' },
+        { symbol: 'birthDate', name: 'Date of Birth', description: 'Calendar date on or before the reference date (YYYY-MM-DD)', unit: 'Date' },
+        { symbol: 'asOfDate', name: 'As-Of Reference Date', description: 'Fixed calendar date used to evaluate age; defaults to 2026-11-20', unit: 'Date' },
       ],
     },
     workedExample: {
-      scenario: 'Computing exact chronological age for a birth date of 1995-06-15 relative to a current calendar date.',
+      scenario: 'Computing chronological age for a birth date of 1995-06-15 on the fixed reference date 2026-11-20.',
       inputs: [
         { name: 'Birth Date', value: '1995-06-15' },
+        { name: 'Reference Date', value: '2026-11-20' },
       ],
       steps: [
-        'Subtract full calendar years up to last birthday anniversary.',
-        'Count completed months from the last birth-day anniversary to the current month.',
-        'Count remaining calendar days plus total elapsed days and hours across all leap years.',
+        'Count completed calendar years from 1995-06-15 to 2026-06-15: 2026 − 1995 = 31 full years.',
+        'Count completed calendar months from 2026-06-15 to 2026-11-15: 11 − 6 = 5 full months.',
+        'Count remaining days from 2026-11-15 to 2026-11-20 (5 days), yielding 31 Years, 5 Months, 5 Days and 11,481 total elapsed days (including 8 leap days: 1996, 2000, 2004, 2008, 2012, 2016, 2020, 2024).',
       ],
-      result: 'Exact Years, Months & Days (e.g., 31 Years, 4 Months, 29 Days on Nov 13, 2026)',
-      interpretation: 'Both local calendar components and cumulative elapsed days adjust automatically when leap days (Feb 29) lie in the span.',
+      result: '31 Years, 5 Months, 5 Days (11,481 days lived; 1,640 weeks; 207 days until next birthday; born Thursday)',
+      interpretation: 'Both calendar components and total elapsed days account automatically for February 29 in every leap year inside the span.',
     },
     regulatoryAndStandards: {
       title: 'Gregorian Calendar & Local-Date Parsing Conventions',
       description: 'Calendar standards applied in chronological age calculation:',
       points: [
-        'Gregorian Leap Year Rule: Years divisible by 4 are leap years except centuries not divisible by 400 (2000 was leap; 1900 was not).',
-        'Local Calendar Integrity: Parsing YYYY-MM-DD locally prevents UTC timezone offsets from shifting birth dates back one day in Western Hemisphere browsers.',
-        'Future Birth-Date Guard: Dates set after today return clear validation prompts rather than negative ages.',
+        'Gregorian Leap Year Rule: Years divisible by 4 are leap years except century years not divisible by 400 (2000 was a leap year; 1900 was not).',
+        'Local Calendar Integrity: Parsing YYYY-MM-DD as a pure calendar date prevents timezone offsets from shifting birth dates by one day.',
+        'Future Birth-Date Guard: Dates entered after the reference date return a clear prompt instead of negative age values.',
       ],
     },
     commonMistakes: {
@@ -288,215 +290,337 @@ export const convertersDateEduHomeEditorial: Record<string, EditorialSection> = 
       explanation: 'Over 30+ years, omitting 7–8 leap days shifts raw day-division estimates by more than a full week.',
     },
     proTips: [
-      'Check total days lived for milestone celebrations like your 10,000th day alive (~27.38 years).',
-      'To measure elapsed days between any two arbitrary project dates, use our Days Between Dates Calculator.',
+      'Use a fixed reference date (such as an enrollment cutoff or retirement date) to check age eligibility in advance.',
+      'To measure elapsed days between any two project dates, use the Days Between Dates Calculator.',
+    ],
+    references: [
+      {
+        name: 'Gregorian calendar — Leap year and month-length rules',
+        organization: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Gregorian_calendar',
+        note: 'Defines the 400-year leap cycle and standard 28–31 day month lengths used in chronological age calculation.',
+      },
+      {
+        name: 'Leap year — Intercalation rule and February 29 conventions',
+        organization: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Leap_year',
+        note: 'Covers the Gregorian rule (divisible by 4, excluding non-400 centuries) and legal age conventions for February 29 births.',
+      },
+    ],
+    relatedCalculatorSlugs: [
+      'days-between-dates-calculator',
+      'add-subtract-days-weeks-date-calculator',
+      'business-days-calculator',
+      'iso-week-number-day-of-year-calculator',
+      'hours-calculator',
+      'unix-epoch-timestamp-converter',
     ],
     editorialReview: {
-      reviewedBy: 'Numeriq Date & Time Desk',
-      reviewDate: 'October 2026',
-      accuracyStandard: 'Uses local Gregorian calendar arithmetic with exact month-length borrowing.',
+      reviewedBy: 'Numeriq',
+      reviewDate: 'November 2026',
+      accuracyStandard: 'Uses Gregorian calendar arithmetic with month-length borrowing on UTC date boundaries.',
     },
   },
 
   'days-between-dates-calculator': {
     overview:
-      'A Days Between Dates Calculator finds exact total calendar days, full weeks, weekdays, and weekend days separating any two start and end dates.',
+      'The Days Between Dates Calculator counts total calendar days, full weeks, weekdays, and weekend days between any two Gregorian dates. Provide Start Date, End Date, and whether to include the end date (+1 day) for notice windows, hotel nights, interest accruals, or visa stays. A common mistake is confusing exclusive nights (start-to-end difference) with inclusive calendar days covering both endpoints.',
     detailedExplanation:
-      'Legal notice windows, hotel bookings, contract interest accruals, and visa stay limits count exact calendar days across uneven month boundaries. Parsing dates without UTC daylight-saving skew ensures consistent day counts worldwide.',
+      'Legal notice windows, hotel bookings, contract interest accruals, and visa stay limits count calendar days across uneven month boundaries. Evaluating pure calendar dates at UTC midnight avoids 23-hour spring-forward and 25-hour fall-back daylight-saving shifts that can cause off-by-one rounding errors.',
     formulaDisplay: {
-      formula: 'Δt (Days) = |Date 2 - Date 1| in whole UTC/noon calendar days',
-      latex: '\\Delta t = \\left|\\text{Day}(D_2) - \\text{Day}(D_1)\\right|',
+      formula: 'Δt (Days) = |Date 2 − Date 1| in UTC calendar days (+1 if end date included)',
+      latex: '\\Delta t = \\left|\\text{Day}(D_2) - \\text{Day}(D_1)\\right| + \\mathbf{1}_{\\text{inclusive}}',
       variableDefinitions: [
-        { symbol: 'date1', name: 'Start Date', description: 'First calendar date (YYYY-MM-DD)', unit: 'Date' },
-        { symbol: 'date2', name: 'End Date', description: 'Second calendar date (YYYY-MM-DD)', unit: 'Date' },
+        { symbol: 'date1', name: 'Start Date', description: 'First calendar date in YYYY-MM-DD format', unit: 'Date' },
+        { symbol: 'date2', name: 'End Date', description: 'Second calendar date in YYYY-MM-DD format', unit: 'Date' },
+        { symbol: 'includeEndDate', name: 'Include End Date', description: 'Adds +1 day when counting both start and end dates inclusively', unit: 'yes / no' },
       ],
     },
     workedExample: {
-      scenario: 'Counting total calendar days between 2024-01-01 and 2026-11-01.',
+      scenario: 'Counting total calendar days between 2024-01-01 and 2026-11-01 (exclusive of end date).',
       inputs: [
         { name: 'Start Date', value: '2024-01-01' },
         { name: 'End Date', value: '2026-11-01' },
+        { name: 'Include End Date', value: 'no' },
       ],
       steps: [
-        '2024 is a leap year (366 days from 2024-01-01 to 2025-01-01).',
-        '2025 is a common year (+365 days -> 2026-01-01 = 731 days).',
-        'Add Jan 1 to Nov 1 in 2026 (+304 days) = 1,035 exact calendar days.',
+        '2024 is a leap year (divisible by 4), contributing 366 days from 2024-01-01 to 2025-01-01.',
+        '2025 is a common year, adding 365 days from 2025-01-01 to 2026-01-01 (running total: 731 days).',
+        'Add Jan 1 through Nov 1 in 2026 (+304 days): 731 + 304 = 1,035 days (2y 10m 0d, 147.9 weeks, 740 weekdays / 295 weekend days).',
       ],
-      result: '1,035 Days (~147 weeks and 6 days)',
-      interpretation: 'Notice 2024 contributed 366 days because of February 29, 2024.',
+      result: '1,035 days (2y 10m 0d; 147.9 weeks; 740 weekdays / 295 weekend days)',
+      interpretation: '2024 contributes 366 days because of February 29, 2024. Switching Include End Date to "yes" yields 1,036 inclusive days.',
     },
     regulatoryAndStandards: {
       title: 'ISO 8601 Date & Daylight-Saving Safeguards',
-      description: 'Calendar computation standards for exact day-counting:',
+      description: 'Calendar computation standards for day-counting:',
       points: [
         'ISO 8601 Formatting (YYYY-MM-DD): Unambiguous international date ordering avoiding US MM/DD vs. UK DD/MM confusion.',
-        'DST Neutrality: Computing day deltas in pure calendar days avoids 23-hour spring-forward DST rounding errors.',
-        'Exclusive vs. Inclusive Convention: Day difference counts nights/intervals between dates; add +1 day if counting both start and end dates inclusively.',
+        'DST Neutrality: Computing day deltas in UTC calendar days avoids 23-hour spring-forward DST rounding errors.',
+        'Exclusive vs. Inclusive Convention: Day difference counts nights/intervals between dates; enable Include End Date to add +1 day when both endpoints count.',
       ],
     },
     commonMistakes: {
       title: 'Mixing Up Exclusive Nights vs. Inclusive Calendar Days',
-      explanation: 'Monday to Friday is 4 nights (difference = 4 days), yet covers 5 inclusive calendar days.',
+      explanation: 'Monday to Friday is 4 nights (difference = 4 days), yet spans 5 inclusive calendar days.',
     },
     proTips: [
-      'When scheduling Mon–Fri work sprints excluding weekends, check our Business Days Calculator.',
+      'When scheduling Mon–Fri work sprints excluding weekends and holidays, use the Business Days Calculator.',
       'Reversing start and end dates returns the same positive day span automatically.',
     ],
+    references: [
+      {
+        name: 'ISO 8601 — International date and time representation',
+        organization: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/ISO_8601',
+        note: 'Covers YYYY-MM-DD calendar date syntax and proleptic Gregorian interval conventions.',
+      },
+      {
+        name: 'Julian day — Continuous count of calendar days',
+        organization: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Julian_day',
+        note: 'Explains serial day-number subtraction across month lengths and leap years.',
+      },
+    ],
+    relatedCalculatorSlugs: [
+      'age-calculator',
+      'business-days-calculator',
+      'add-subtract-days-weeks-date-calculator',
+      'iso-week-number-day-of-year-calculator',
+      'unix-epoch-timestamp-converter',
+      'time-zone-calculator',
+    ],
     editorialReview: {
-      reviewedBy: 'Numeriq Date & Time Desk',
-      reviewDate: 'October 2026',
-      accuracyStandard: 'Follows ISO 8601 Gregorian day-count arithmetic immune to Daylight Saving offsets.',
+      reviewedBy: 'Numeriq',
+      reviewDate: 'November 2026',
+      accuracyStandard: 'Follows ISO 8601 Gregorian day-count arithmetic at UTC midnight.',
     },
   },
 
   'hours-calculator': {
     overview:
-      'A Time Card & Work Hours Calculator sums net payable hours and decimal hours worked from clock-in time, clock-out time, and unpaid meal breaks—supporting both standard daytime and overnight shifts.',
+      'Use the Hours Calculator to compute net billable shift hours and H:MM duration from a clock-in time, clock-out time, unpaid meal break in minutes, and optional hourly rate. It handles both same-day shifts and overnight shifts crossing midnight for payroll and contractor timesheets. A frequent error is entering 7h 45m into payroll as 7.45 instead of 7.75 decimal hours, which undercounts 18 minutes per shift.',
     detailedExplanation:
-      'Payroll software requires decimal hours (such as 7.75 hours rather than 7h 45m) to multiply cleanly against hourly pay rates. Automatically converting minutes and supporting midnight-crossing night shifts eliminates timesheet entry mistakes.',
+      'Payroll software requires decimal hours (such as 7.75 hours rather than 7h 45m) to multiply cleanly against hourly pay rates. Converting elapsed minutes by dividing by 60 and wrapping midnight-crossing night shifts by +1,440 minutes removes manual timesheet errors.',
     formulaDisplay: {
-      formula: 'Net Hours = ((Clock Out - Clock In) - Unpaid Break) / 60 min',
-      latex: 'H_{\\text{net}} = \\frac{(t_{\\text{out}} - t_{\\text{in}} - t_{\\text{break}})}{60}',
+      formula: 'Net Hours = ((Clock Out − Clock In) − Unpaid Break) / 60',
+      latex: 'H_{\\text{net}} = \\frac{t_{\\text{out}} - t_{\\text{in}} - t_{\\text{break}}}{60}',
       variableDefinitions: [
-        { symbol: 'Start / End', name: 'Clock-In / Out', description: '24h shift start and finish times (handles overnight)', unit: 'HH:MM' },
-        { symbol: 'Break', name: 'Unpaid Lunch', description: 'Unpaid meal break deducted in minutes', unit: 'Minutes' },
+        { symbol: 'start / end', name: 'Clock-In / Clock-Out', description: '24-hour shift start and finish times; wraps +24h for overnight shifts', unit: 'HH:MM' },
+        { symbol: 'lunchMin', name: 'Unpaid Break', description: 'Unpaid meal or rest break deducted in minutes', unit: 'Minutes' },
+        { symbol: 'hourlyRate', name: 'Hourly Rate (optional)', description: 'Optional pay or billing rate multiplied by net decimal hours', unit: '$/hr' },
       ],
     },
     workedExample: {
-      scenario: 'A shift starting at 08:30 AM and ending at 05:00 PM (17:00) with a 45-minute unpaid lunch break.',
+      scenario: 'A standard daytime shift starting at 08:30 and ending at 17:00 with a 45-minute unpaid lunch break.',
       inputs: [
         { name: 'Clock-In', value: '08:30' },
         { name: 'Clock-Out', value: '17:00' },
         { name: 'Unpaid Break', value: '45 min' },
       ],
       steps: [
-        'Total span from 08:30 to 17:00 = 8 hours 30 minutes (510 minutes).',
-        'Subtract 45-minute unpaid break: 510 - 45 = 465 net minutes.',
-        'Convert to decimal hours: 465 / 60 = 7.75 hours (7h 45m).',
+        'Convert shift endpoints to minutes from midnight: 08:30 = 510 min and 17:00 = 1,020 min (span = 510 minutes = 8 hrs 30 mins).',
+        'Subtract the 45-minute unpaid meal break: 510 − 45 = 465 net minutes (7 hrs 45 mins).',
+        'Divide net minutes by 60 to obtain decimal hours: 465 / 60 = 7.75 hours.',
       ],
-      result: '7.75 Hours (7h 45m Net Shift)',
-      interpretation: 'Entering 7.75 decimal hours (rather than 7.45!) guarantees accurate payroll multiplication against your hourly rate.',
+      result: '7.75 hours (7 hrs 45 mins; Same Day shift)',
+      interpretation: 'Multiply 7.75 (not 7.45) by an hourly wage rate for base-10 payroll totals.',
     },
     regulatoryAndStandards: {
-      title: 'Payroll Decimal-Hour & Overtime Conventions',
-      description: 'Timekeeping standards for employee and contractor billing:',
+      title: 'Payroll Decimal-Hour & Shift Conventions',
+      description: 'Timekeeping rules for employee and contractor billing:',
       points: [
-        'Decimal Minutes Trap: 45 minutes = 0.75 hours, 30 min = 0.50 hrs, 15 min = 0.25 hrs; never enter HH.MM as a base-10 decimal.',
-        'Overnight Wrapping: If clock-out is earlier than clock-in (e.g. 22:00 to 06:30), 24 hours (1,440 min) wraps naturally into next morning.',
-        'Break Deduction Laws: Check local labor rules on paid short rest breaks vs. unpaid meal periods.',
+        'Base-60 to Base-10 Conversion: 45 minutes = 0.75 hours, 30 min = 0.50 hrs, and 15 min = 0.25 hrs.',
+        'Overnight Wrapping: When clock-out is earlier than clock-in (e.g., 22:00 to 06:30), adding 1,440 minutes measures the overnight shift cleanly.',
+        'Break Deduction Rules: Check applicable labor statutes regarding paid short rest breaks versus unpaid meal periods.',
       ],
     },
     commonMistakes: {
       title: 'Typing 7 Hours 45 Minutes Into Payroll as 7.45 Instead of 7.75',
-      explanation: 'Treating 7:45 as decimal 7.45 underpays a worker by 18 minutes (0.30 hours) every single shift.',
+      explanation: 'Treating 7:45 as decimal 7.45 undercounts 18 minutes (0.30 hours) on every shift.',
     },
     proTips: [
-      'Multiply computed decimal hours by your hourly pay using our Hourly to Salary Calculator.',
-      'For contractor invoicing, verify whether client agreements bill in 6-minute (0.1 hr) or 15-minute (0.25 hr) increments.',
+      'For multi-shift totals already summed in hours and minutes, use the Decimal Hours Timesheet Converter.',
+      'Check whether client billing agreements round to 6-minute (0.10 hr) or 15-minute (0.25 hr) increments.',
+    ],
+    references: [
+      {
+        name: '24-hour clock — Time notation and midnight wrapping',
+        organization: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/24-hour_clock',
+        note: 'Defines the ISO-standard 00:00–23:59 notation used for unambiguous shift start and end times.',
+      },
+      {
+        name: 'Working time — Standard shift durations and meal breaks',
+        organization: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Working_time',
+        note: 'Overview of standard work-hour accounting and international rest-break conventions.',
+      },
+    ],
+    relatedCalculatorSlugs: [
+      'decimal-hours-timesheet-converter',
+      'time-duration-hms-calculator',
+      'business-days-calculator',
+      'days-between-dates-calculator',
+      'time-zone-calculator',
+      'add-subtract-days-weeks-date-calculator',
     ],
     editorialReview: {
-      reviewedBy: 'Numeriq Payroll & Timekeeping Desk',
-      reviewDate: 'October 2026',
-      accuracyStandard: 'Follows standard base-60 to base-100 payroll timecard conversion.',
+      reviewedBy: 'Numeriq',
+      reviewDate: 'November 2026',
+      accuracyStandard: 'Follows standard base-60 to base-10 payroll timecard conversion.',
     },
   },
 
   'business-days-calculator': {
     overview:
-      'A Business Days Calculator counts net working days between two dates excluding weekends and custom holidays, and can also project a target delivery date by adding or subtracting business days under Mon–Fri or Sun–Thu workweeks.',
+      'The Business Days Calculator counts net working days between two dates—or projects a due date by adding working days—excluding weekends and optional custom holiday lists under Mon–Fri or Sun–Thu workweeks. Use it for shipping SLAs, bank clearing windows (ACH/wire), and contract notice periods. A common mistake is deducting a public holiday that already falls on a weekend, double-counting the excluded day.',
     detailedExplanation:
-      'Shipping deadlines, bank clearing times (ACH / wire T+2), and legal response timelines count business days rather than raw calendar days. Entering comma-separated YYYY-MM-DD holiday dates automatically deducts weekday bank closures without manual adjustments.',
+      'Shipping deadlines, bank clearing times, and legal response timelines count working business days rather than raw calendar days. Entering comma-separated YYYY-MM-DD holiday dates automatically deducts weekday bank closures while ignoring holidays that fall on non-working weekend days.',
     formulaDisplay: {
       formula: 'Business Days = Count of dates d ∈ [Start, End] where d is a workday and d ∉ Holidays',
       latex: 'N_{\\text{biz}} = \\sum_{d=D_1}^{D_2} \\mathbf{1}_{\\text{workday}(d) \\land d \\notin H}',
       variableDefinitions: [
-        { symbol: 'Start / End', name: 'Date Window', description: 'Inclusive start and end dates (or target offset in Add-Days mode)', unit: 'Date' },
-        { symbol: 'Holidays', name: 'Custom Holidays', description: 'Optional comma-separated YYYY-MM-DD holiday dates excluded when falling on workdays', unit: 'Date list' },
+        { symbol: 'startDate / endDate', name: 'Date Window', description: 'Inclusive start and end dates in YYYY-MM-DD format', unit: 'Date' },
+        { symbol: 'workweek', name: 'Workweek Pattern', description: 'Mon–Fri (standard international) or Sun–Thu (MENA regional)', unit: 'Option' },
+        { symbol: 'holidays', name: 'Custom Holidays', description: 'Optional comma-separated YYYY-MM-DD dates deducted when falling on workdays', unit: 'Date list' },
       ],
     },
     workedExample: {
-      scenario: 'Counting Monday–Friday business days across October 2026 (2026-10-01 through 2026-10-31).',
+      scenario: 'Counting inclusive Monday–Friday business days across October 2026 (2026-10-01 through 2026-10-31) with no holidays entered.',
       inputs: [
+        { name: 'Mode', value: 'count' },
         { name: 'Start Date', value: '2026-10-01 (Thursday)' },
         { name: 'End Date', value: '2026-10-31 (Saturday)' },
+        { name: 'Workweek', value: 'Mon–Fri' },
       ],
       steps: [
-        'Total inclusive calendar days in October = 31 days.',
-        'October 2026 contains 4 Sundays plus 5 Saturdays (Oct 3, 10, 17, 24, 31) = 9 weekend days.',
-        'Net Monday–Friday working days = 31 - 9 = 22 Business Days.',
+        'Count total inclusive calendar days from 2026-10-01 through 2026-10-31: 31 days.',
+        'Identify weekend days in October 2026: 5 Saturdays (Oct 3, 10, 17, 24, 31) and 4 Sundays (Oct 4, 11, 18, 25) = 9 weekend days.',
+        'Subtract weekend days (and 0 custom weekday holidays): 31 − 9 = 22 Business Days (176 hours at 8 hrs/day).',
       ],
-      result: '22 Business Days (9 weekend days excluded)',
-      interpretation: 'Add any regional public bank holidays (e.g., 2026-10-12) in Advanced Options to automatically subtract them from 22 when scheduling payroll or banking.',
+      result: '22 Business Days (31 inclusive calendar days; 176 working hours at 8 hr/day; 0 holidays deducted)',
+      interpretation: 'If your jurisdiction observes a weekday holiday such as 2026-10-12, adding it in the Holidays field reduces the total to 21 business days.',
     },
     regulatoryAndStandards: {
       title: 'Commercial Banking & Contract SLA Conventions',
       description: 'Practical business-calendar rules:',
       points: [
-        'Custom Holiday Filtering: Weekday bank holidays listed in YYYY-MM-DD format reduce net working days, whereas holidays falling on weekends are not double-subtracted.',
-        'Regional Workweeks: Supports both Monday–Friday and Sunday–Thursday workweek conventions.',
-        'Forward/Backward Projection: Add or subtract working days directly from a start date to calculate contract SLA due dates.',
+        'Custom Holiday Filtering: Weekday bank holidays listed in YYYY-MM-DD format reduce net working days; holidays falling on weekends are not double-subtracted.',
+        'Regional Workweeks: Supports both Monday–Friday and Sunday–Thursday workweek schedules.',
+        'Forward/Backward Projection: Add-days mode projects contract SLA due dates by stepping across workdays only.',
       ],
     },
     commonMistakes: {
       title: 'Forgetting Regional Public Holidays During Month-Long Sprints',
-      explanation: 'Months like November or December can carry 1–3 weekday bank holidays that reduce effective capacity below raw weekday counts.',
+      explanation: 'Months like November or December often carry 1–3 weekday public holidays that reduce effective working capacity below raw weekday counts.',
     },
     proTips: [
-      'Multiply business days by daily team hours to build accurate project capacity plans.',
-      'Switch to Days Between Dates if your deadline specifies "calendar days" rather than "business days".',
+      'Multiply business days by daily team hours to estimate project sprint capacity.',
+      'Switch to the Days Between Dates Calculator when a contract specifies calendar days instead of business days.',
+    ],
+    references: [
+      {
+        name: 'Business day — Banking and commercial settlement conventions',
+        organization: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Business_day',
+        note: 'Explains standard Monday–Friday business-day counting and holiday exclusions.',
+      },
+      {
+        name: 'Federal Holidays — U.S. Observed Holiday Schedules',
+        organization: 'U.S. Office of Personnel Management (OPM)',
+        url: 'https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/',
+        note: 'Official reference schedule for U.S. federal public holidays and observed-date rules.',
+      },
+    ],
+    relatedCalculatorSlugs: [
+      'days-between-dates-calculator',
+      'add-subtract-days-weeks-date-calculator',
+      'hours-calculator',
+      'decimal-hours-timesheet-converter',
+      'iso-week-number-day-of-year-calculator',
+      'age-calculator',
     ],
     editorialReview: {
-      reviewedBy: 'Numeriq Date & Operations Desk',
-      reviewDate: 'October 2026',
-      accuracyStandard: 'Verified against ISO 8601 Monday–Friday inclusive weekday enumeration.',
+      reviewedBy: 'Numeriq',
+      reviewDate: 'November 2026',
+      accuracyStandard: 'Follows ISO 8601 weekday enumeration with inclusive endpoint handling.',
     },
   },
 
   'time-zone-calculator': {
     overview:
-      'A Time Zone Converter calculates the exact current local wall-clock time and date at any UTC offset worldwide (-12 to +14 hours, including half-hour offsets like IST +5.5), helping schedule remote teams cleanly across continents.',
+      'The Time Zone Calculator converts a local date and wall-clock time between IANA time zones (such as America/New_York and Europe/London) using official DST rules, detecting nonexistent spring-forward gaps and ambiguous fall-back repeated hours. It also supports fixed UTC-offset meeting conversion. A common mistake is assuming a constant hour offset year-round, which fails during the weeks when North America and Europe change DST on different dates.',
     detailedExplanation:
-      'Coordinated Universal Time (UTC) provides an unchanging reference meridian for global distributed teams, aviation, and server logs. Translating current UTC time by a target offset cleanly crosses international date lines and midnight boundaries.',
+      'IANA time zone rules encode historical and scheduled Daylight Saving Time transitions. When converting a wall-clock time, the engine resolves the matching UTC instant(s) in the source zone—reporting whether the local time is unique, falls inside a nonexistent spring-forward gap (e.g., 2025-03-09 02:30 in America/New_York), or occurs twice during a fall-back transition (e.g., 2025-11-02 01:30 in America/New_York).',
     formulaDisplay: {
-      formula: 'Target Local Time = Current UTC Time + Offset (Hours)',
-      latex: 'T_{\\text{local}} = T_{\\text{UTC}} + \\Delta_{\\text{hours}}',
+      formula: 'T_UTC = T_source − Offset_source(t);  T_target = T_UTC + Offset_target(T_UTC)',
+      latex: 'T_{\\text{target}} = \\bigl(T_{\\text{source}} - \\Delta_{\\text{source}}(t)\\bigr) + \\Delta_{\\text{target}}(T_{\\text{UTC}})',
       variableDefinitions: [
-        { symbol: 'hoursOffset', name: 'UTC Offset', description: 'Hours east (+) or west (−) of Prime Meridian UTC+0 (e.g. -5 EST, +9 JST)', unit: 'Hours' },
+        { symbol: 'localDateTime', name: 'Source Local Date & Time', description: 'Wall-clock timestamp in YYYY-MM-DD HH:MM format', unit: 'DateTime' },
+        { symbol: 'fromZone', name: 'Source IANA Zone', description: 'Origin IANA identifier (e.g., America/New_York, Asia/Tokyo, UTC)', unit: 'IANA TZ' },
+        { symbol: 'toZone', name: 'Target IANA Zone', description: 'Destination IANA identifier (e.g., Europe/London, Asia/Dubai)', unit: 'IANA TZ' },
       ],
     },
     workedExample: {
-      scenario: 'Finding Eastern Standard Time (UTC - 5) when UTC clock stands at 18:30:00.',
+      scenario: 'Converting 2025-06-15 09:00 in America/New_York to Europe/London during summer Daylight Saving Time.',
       inputs: [
-        { name: 'UTC Offset', value: '-5 hours (EST / New York winter)' },
+        { name: 'Mode', value: 'iana (IANA Time Zone w/ DST)' },
+        { name: 'Source Local Time', value: '2025-06-15 09:00' },
+        { name: 'Source Zone', value: 'America/New_York' },
+        { name: 'Target Zone', value: 'Europe/London' },
       ],
       steps: [
-        'Start from current Coordinated Universal Time (UTC+0).',
-        'Shift by -5.0 hours (300 minutes), rolling date backward if UTC is before 05:00.',
+        'On 2025-06-15, America/New_York observes Eastern Daylight Time (EDT, UTC−04:00), and 09:00 is a unique valid local time.',
+        'Convert to the underlying UTC instant: 09:00 − (−04:00) = 2025-06-15 13:00 UTC.',
+        'Apply the Europe/London offset on that date (British Summer Time, UTC+01:00): 13:00 + 01:00 = 2025-06-15 14:00 Europe/London.',
       ],
-      result: 'Local Target Time at UTC-5 (e.g., 13:30 when UTC is 18:30)',
-      interpretation: 'Both time and weekday/date update together so early-morning or late-night meetings never land on the wrong calendar day.',
+      result: '2025-06-15 14:00 Europe/London (UTC Instant: 2025-06-15 13:00 UTC; Unique valid local time)',
+      interpretation: 'Both cities are on summer time in June, keeping the separation at 5 hours. During the gap weeks in March and late October, the separation temporarily narrows to 4 hours.',
     },
     regulatoryAndStandards: {
-      title: 'UTC / IANA Time Zone & Daylight Saving Conventions',
-      description: 'Global timekeeping standards for cross-border coordination:',
+      title: 'IANA Time Zone Database & DST Transition Rules',
+      description: 'Global civil timekeeping rules handled by the converter:',
       points: [
-        'Valid Offset Range: Global civil time zones span UTC-12:00 (Baker Island) through UTC+14:00 (Line Islands), including fractional zones (+5.5 India, +9.5 Central Australia).',
-        'DST Shifts: US Eastern switches between UTC-5 (EST winter) and UTC-4 (EDT summer); UK switches between UTC+0 (GMT) and UTC+1 (BST).',
-        'Spring/Fall Asymmetry: North America and Europe change DST clocks on different weeks in March and October/November, temporarily shifting US–UK difference from 5h to 4h.',
+        'Spring-Forward Gaps: When clocks skip ahead (e.g., 02:00 → 03:00 on 2025-03-09 in America/New_York), 02:30 never occurs and is flagged as a nonexistent local time.',
+        'Fall-Back Ambiguity: When clocks repeat an hour (e.g., 02:00 → 01:00 on 2025-11-02 in America/New_York), 01:30 occurs twice (first in EDT UTC−04:00, then in EST UTC−05:00); both UTC instants are shown.',
+        'Fractional Offsets: Fixed-offset mode supports half-hour and 45-minute zones such as UTC+5:30 (India) and UTC+5:45 (Nepal).',
       ],
     },
     commonMistakes: {
-      title: 'Assuming UTC Offsets Stay Constant Year-Round',
-      explanation: 'Remember to shift between Standard Time (-5 EST / 0 GMT) and Daylight Saving (-4 EDT / +1 BST) seasonally.',
+      title: 'Using Fixed UTC Offsets Instead of IANA Zones for Recurring Meetings',
+      explanation: 'Hard-coding EST (UTC−5) instead of America/New_York shifts meetings by one hour once Daylight Saving Time begins.',
     },
     proTips: [
-      'Schedule recurring international calls in the destination time zone that matters most or cite UTC in calendar invites.',
-      'Enter decimals like `5.5` for India Standard Time (UTC+5:30).',
+      'Always cite the IANA zone or UTC instant in international calendar invites around March and October/November DST changes.',
+      'Use the Unix Epoch Timestamp Converter when comparing server logs across time zones.',
+    ],
+    references: [
+      {
+        name: 'Time Zone Database (tzdata)',
+        organization: 'Internet Assigned Numbers Authority (IANA)',
+        url: 'https://www.iana.org/time-zones',
+        note: 'Authoritative database of global civil time zones and Daylight Saving Time transition rules.',
+      },
+      {
+        name: 'Daylight saving time — Spring-forward and fall-back transitions',
+        organization: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Daylight_saving_time',
+        note: 'Documents seasonal clock changes, regional transition dates, and ambiguous/nonexistent local times.',
+      },
+    ],
+    relatedCalculatorSlugs: [
+      'unix-epoch-timestamp-converter',
+      'hours-calculator',
+      'time-duration-hms-calculator',
+      'days-between-dates-calculator',
+      'business-days-calculator',
+      'iso-week-number-day-of-year-calculator',
     ],
     editorialReview: {
-      reviewedBy: 'Numeriq Date & Time Desk',
-      reviewDate: 'October 2026',
-      accuracyStandard: 'Follows IETF/UTC offset arithmetic across full -12 to +14 global spans.',
+      reviewedBy: 'Numeriq',
+      reviewDate: 'November 2026',
+      accuracyStandard: 'Resolves wall-clock times against runtime ICU/IANA time zone data via Intl.DateTimeFormat.',
     },
   },
 
@@ -719,7 +843,7 @@ export const convertersDateEduHomeEditorial: Record<string, EditorialSection> = 
     workedExample: {
       scenario: 'Analyzing the default two-sentence analytical sample paragraph (309 characters including spaces).',
       inputs: [
-        { name: 'Sample Passage', value: '"Accurate financial and scientific calculations rely on transparent formulas..." (2 sentences)' },
+        { name: 'Sample Passage', value: '"Clear financial and scientific calculations rely on transparent formulas..." (2 sentences)' },
       ],
       steps: [
         'Split whitespace-delimited tokens cleanly: 36 words (35 unique normalized words, avg length 7.5 characters).',
@@ -810,7 +934,7 @@ export const convertersDateEduHomeEditorial: Record<string, EditorialSection> = 
     detailedExplanation:
       'Ordering too little paint risks slight dye-lot color shifts between cans, while over-buying leaves pricey half-empty buckets sitting in storage. Subtracting window and door cutouts from perimeter wall area before multiplying by coat count keeps orders tight.',
     formulaDisplay: {
-      formula: 'Gallons = ceil[ ((2(L + W) × H - Cutouts) × Coats) / 350 ]',
+      formula: 'Gallons = ceil[ ((2(L + W) × H + Ceiling - Cutouts) × Coats) / CoveragePerGal ]',
       latex: 'G = \\left\\lceil \\frac{\\big(2(L + W)H - A_{\\text{open}}\\big) \\cdot N_{\\text{coats}}}{350} \\right\\rceil',
       variableDefinitions: [
         { symbol: 'L, W, H', name: 'Room Dimensions', description: 'Length, width, and ceiling height in feet', unit: 'ft' },
@@ -862,7 +986,7 @@ export const convertersDateEduHomeEditorial: Record<string, EditorialSection> = 
     detailedExplanation:
       'Solar arrays rarely hit laboratory DC nameplate ratings 100% of the time because of inverter conversion, wiring resistance, temperature derating, and roof shading (~0.80 real-world derate factor). Accounting for actual Peak Sun Hours and derating gives realistic array sizing rather than optimistic hardware claims.',
     formulaDisplay: {
-      formula: 'System Size (kW) = (Monthly kWh × 12) / (Peak Sun Hours × 365 × 0.80)',
+      formula: 'System Size (kW) = (Monthly kWh × 12 × Offset%) / (Peak Sun Hours × 365 × Efficiency)',
       latex: 'P_{\\text{DC}} = \\frac{12 \\cdot E_{\\text{mo}}}{H_{\\text{sun}} \\cdot 365 \\cdot 0.80}',
       variableDefinitions: [
         { symbol: 'monthlyKwh', name: 'Monthly Usage', description: 'Average utility bill electricity consumption', unit: 'kWh/mo' },
@@ -915,7 +1039,7 @@ export const convertersDateEduHomeEditorial: Record<string, EditorialSection> = 
     detailedExplanation:
       'Converting appliance nameplate wattage (divided by 1,000 into kilowatts) and multiplying by run hours exposes hidden electricity drains—from space heaters and gaming PCs to pool pumps running continuously on higher utility tiers.',
     formulaDisplay: {
-      formula: 'Cost = (Watts × Hours/Day / 1,000) × Utility Rate × Billing Days',
+      formula: 'Cost = (Watts × Hours/Day / 1,000) × Qty × Utility Rate × Billing Days',
       latex: '\\text{Cost} = \\frac{W \\cdot h}{1000} \\cdot r_{\\text{kWh}} \\cdot D',
       variableDefinitions: [
         { symbol: 'Watts', name: 'Power Draw', description: 'Active load rating in Watts', unit: 'W' },

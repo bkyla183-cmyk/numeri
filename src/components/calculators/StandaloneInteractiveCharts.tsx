@@ -18,6 +18,7 @@ import { AngleMode } from '../../utils/scientificParser';
 import { buildScientificPlotSeries } from '../../utils/chartBuilder';
 import { formatNumberWithPrecision } from '../../utils/roundingPrecision';
 import { useRoundingPrecision } from '../../context/RoundingPrecisionContext';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 /* ============================================================================
  * 1. MORTGAGE INTERACTIVE CHART
@@ -97,8 +98,8 @@ export const MortgageChartView: React.FC<MortgageChartProps> = ({
 
   const formatAxisDollar = (v: number) => {
     const num = Number(v);
-    if (Math.abs(num) >= 1_000_000) return `$${(num / 1_000_000).toFixed(1)}M`;
-    if (Math.abs(num) >= 1_000) return `$${(num / 1_000).toFixed(0)}k`;
+    if (Math.abs(num) >= 1_000_000) return `$${formatFixedHalfUp(num / 1_000_000, 1)}M`;
+    if (Math.abs(num) >= 1_000) return `$${formatFixedHalfUp(num / 1_000, 0)}k`;
     return `$${Math.round(num)}`;
   };
 
@@ -285,7 +286,7 @@ export const MortgageChartView: React.FC<MortgageChartProps> = ({
                     <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 shadow-lg text-xs space-y-1">
                       <div className="font-semibold text-slate-900 dark:text-slate-100">{item.name}</div>
                       <div className="font-mono tabular-nums font-bold text-teal-600 dark:text-teal-400">
-                        {formatCurrency(item.value)}/mo ({item.sharePct.toFixed(1)}%)
+                        {formatCurrency(item.value)}/mo ({formatFixedHalfUp(item.sharePct, 1)}%)
                       </div>
                     </div>
                   );
@@ -359,8 +360,8 @@ export const CompoundInterestChartView: React.FC<CompoundChartProps> = ({
 
   const formatAxisDollar = (v: number) => {
     const num = Number(v);
-    if (Math.abs(num) >= 1_000_000) return `$${(num / 1_000_000).toFixed(1)}M`;
-    if (Math.abs(num) >= 1_000) return `$${(num / 1_000).toFixed(0)}k`;
+    if (Math.abs(num) >= 1_000_000) return `$${formatFixedHalfUp(num / 1_000_000, 1)}M`;
+    if (Math.abs(num) >= 1_000) return `$${formatFixedHalfUp(num / 1_000, 0)}k`;
     return `$${Math.round(num)}`;
   };
 
@@ -653,7 +654,7 @@ export const ScientificChartView: React.FC<ScientificChartProps> = ({
                   axisLine={false}
                   tickLine={false}
                   width={56}
-                  tickFormatter={(v) => Number(Number(v).toFixed(2)).toString()}
+                  tickFormatter={(v) => roundHalfUp(Number(v), 2).toString()}
                 />
                 <Tooltip
                   content={({ active, payload }) => {

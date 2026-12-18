@@ -19,6 +19,7 @@ import {
 } from '../../utils/chartBuilder';
 import { useRoundingPrecision } from '../../context/RoundingPrecisionContext';
 import { formatNumberWithPrecision } from '../../utils/roundingPrecision';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 interface Props {
   spec?: CalculatorSpec;
@@ -221,9 +222,9 @@ export const GenericInteractiveChart: React.FC<Props> = ({
                   width={68}
                   tickFormatter={(v) => {
                     const num = Number(v);
-                    if (Math.abs(num) >= 1_000_000) return `${(num / 1_000_000).toFixed(1)}M`;
-                    if (Math.abs(num) >= 10_000) return `${(num / 1_000).toFixed(0)}k`;
-                    return Number(num.toFixed(2)).toString();
+                    if (Math.abs(num) >= 1_000_000) return `${formatFixedHalfUp(num / 1_000_000, 1)}M`;
+                    if (Math.abs(num) >= 10_000) return `${formatFixedHalfUp(num / 1_000, 0)}k`;
+                    return roundHalfUp(num, 2).toString();
                   }}
                 />
                 <Tooltip

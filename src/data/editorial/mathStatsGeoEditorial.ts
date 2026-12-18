@@ -32,7 +32,7 @@ export const mathStatsGeoEditorial: Record<string, EditorialSection> = {
     },
     regulatoryAndStandards: {
       title: 'Numerical Evaluation & Mathematical Conventions',
-      description: 'Mathematical guarantees built into the Numeriq scientific parser:',
+      description: 'Mathematical properties built into the Numeriq scientific parser:',
       points: [
         'PEMDAS / BODMAS Precedence: Recursive-descent parsing evaluates parentheses and right-associative exponentiation strictly before multiplication and addition.',
         'Domain Guards: Undefined singularities such as tan(90°), √(-1), log₁₀(0), or factorials above 170! return clear error alerts instead of silent bad values.',
@@ -109,7 +109,7 @@ export const mathStatsGeoEditorial: Record<string, EditorialSection> = {
     overview:
       'A fraction calculator adds, subtracts, multiplies, and divides rational fractions exactly, reducing every result by the Greatest Common Divisor (GCD) and displaying simplified improper fractions, mixed numbers, and decimals.',
     detailedExplanation:
-      'Rational arithmetic preserves exact precision where decimal rounding (such as 1/3 ≈ 0.333) loses accuracy across repeated carpentry, baking, or algebra steps. Reducing numerators and denominators via Euclid’s GCD algorithm guarantees lowest-terms output.',
+      'Rational arithmetic preserves exact precision where decimal rounding (such as 1/3 ≈ 0.333) loses accuracy across repeated carpentry, baking, or algebra steps. Reducing numerators and denominators via Euclid’s GCD algorithm supports lowest-terms output.',
     formulaDisplay: {
       formula: 'a/b ± c/d = (ad ± bc) / (bd)   |   (a/b) × (c/d) = (ac)/(bd)   |   (a/b) ÷ (c/d) = (ad)/(bc)',
       latex: '\\frac{a}{b} \\pm \\frac{c}{d} = \\frac{ad \\pm bc}{bd}',
@@ -571,11 +571,11 @@ export const mathStatsGeoEditorial: Record<string, EditorialSection> = {
 
   'z-score-calculator': {
     overview:
-      'A Z-score calculator converts any raw observation into standard deviation units relative to a population mean and standard deviation, helping identify statistical outliers and normal-distribution percentiles.',
+      'Use this Z-score calculator whenever you need to standardize a raw observation X against a reference distribution with mean μ and standard deviation σ, such as comparing test scores across different scales, flagging outliers, or finding normal percentiles. Enter X, μ, and σ (> 0) to get signed standard-deviation units above or below the mean—avoid the common mistake of entering variance σ² instead of its square root σ.',
     detailedExplanation:
       'Standardizing scores onto a zero-mean, unit-variance Z scale lets analysts compare measurements from completely different tests or units—such as an SAT reading score against an ACT math score or quality-control tolerances across factories.',
     formulaDisplay: {
-      formula: 'Z = (X - μ) / σ',
+      formula: 'Z = (X - μ) / (σ / √n)',
       latex: 'Z = \\frac{X - \\mu}{\\sigma}',
       variableDefinitions: [
         { symbol: 'X', name: 'Raw Score', description: 'Observed individual data value', unit: 'Data unit' },
@@ -591,8 +591,9 @@ export const mathStatsGeoEditorial: Record<string, EditorialSection> = {
         { name: 'Standard Deviation (σ)', value: '10' },
       ],
       steps: [
-        'Find distance from mean: 85 - 70 = +15 points above average.',
-        'Divide by standard deviation: +15 / 10 = +1.50.',
+        'Identify the observation and reference distribution parameters: X = 85, μ = 70, and σ = 10.',
+        'Compute the signed deviation from the mean: X − μ = 85 − 70 = +15 points.',
+        'Divide the deviation by the standard deviation: Z = +15 / 10 = +1.50.',
       ],
       result: 'Z = +1.50 Standard Deviations',
       interpretation: 'Under a normal bell curve, Z = +1.50 places the score near the 93.3rd percentile—higher than roughly 93% of peers.',
@@ -678,7 +679,7 @@ export const mathStatsGeoEditorial: Record<string, EditorialSection> = {
 
   'permutations-calculator': {
     overview:
-      'A permutations calculator computes P(n, r)—the exact number of ordered arrangements of r items chosen from n distinct items when selection sequence matters.',
+      'A permutations calculator computes P(n, r)—the number of ordered arrangements of r items selected without replacement from n distinct items. Use it when sequence matters, such as podium rankings, PIN codes, or race finishes, entering total pool size (n) and ordered slots (r ≤ n). A common mistake is using permutations for unordered groups like committees, which overcounts by a factor of r!.',
     detailedExplanation:
       'Whenever order changes the outcome—such as race podium rankings (Gold/Silver/Bronze), PIN passcodes without repetition, or job scheduling—permutations multiply downward from n across r steps.',
     formulaDisplay: {
@@ -696,8 +697,9 @@ export const mathStatsGeoEditorial: Record<string, EditorialSection> = {
         { name: 'Ordered Positions (r)', value: '3' },
       ],
       steps: [
-        'Apply falling factorial: P(8, 3) = 8! / (8 - 3)! = 8! / 5!.',
-        'Cancel common factors: 8 × 7 × 6 = 336 distinct podium outcomes.',
+        'Substitute n = 8 and r = 3 into P(n, r) = n! / (n − r)!: P(8, 3) = 8! / (8 − 3)! = 8! / 5!.',
+        'Cancel the common 5! factor to leave the 3-term product: 8 × 7 × 6.',
+        'Multiply the remaining factors: 56 × 6 = 336 distinct podium outcomes.',
       ],
       result: '336 Permutations',
       interpretation: 'Because 1st-2nd-3rd matters, the same three athletes can occupy 6 different podium orders.',
@@ -728,7 +730,7 @@ export const mathStatsGeoEditorial: Record<string, EditorialSection> = {
 
   'combinations-calculator': {
     overview:
-      'A combinations calculator computes C(n, r) ("n choose r")—the count of unique subsets of size r drawn from n distinct items where selection order does not matter.',
+      'A combinations calculator computes C(n, r) ("n choose r")—the count of unique subsets of size r drawn without replacement from n distinct items when order does not matter. Use it for lottery odds, card hands, team rosters, and sampling, entering total items (n) and subset size (r ≤ n). A common mistake is entering r > n or applying combinations when distinct positions or rankings change the outcome.',
     detailedExplanation:
       'Combinations underlie lottery odds, card hands, committee selection, and experimental sampling. Dividing P(n, r) by r! removes redundant orderings of the exact same group.',
     formulaDisplay: {
@@ -746,8 +748,9 @@ export const mathStatsGeoEditorial: Record<string, EditorialSection> = {
         { name: 'Committee Size (r)', value: '4' },
       ],
       steps: [
-        'Apply binomial coefficient: C(10, 4) = 10! / (4! × 6!).',
-        'Simplify numerator and denominator: (10 × 9 × 8 × 7) / (4 × 3 × 2 × 1) = 5,040 / 24 = 210.',
+        'Substitute n = 10 and r = 4 into C(n, r) = n! / [r!(n − r)!]: C(10, 4) = 10! / (4! × 6!).',
+        'Cancel 6! and compute the numerator and denominator: (10 × 9 × 8 × 7) / (4 × 3 × 2 × 1) = 5,040 / 24.',
+        'Divide to remove duplicate orderings: 5,040 ÷ 24 = 210 unique combinations.',
       ],
       result: '210 Unique Combinations',
       interpretation: 'Notice symmetry: choosing 4 members to include equals choosing 6 to leave out, so C(10, 4) = C(10, 6) = 210.',
@@ -822,10 +825,16 @@ export const mathStatsGeoEditorial: Record<string, EditorialSection> = {
       'Use the Pythagorean Theorem Calculator first if you need to recover vertical height from a slanted edge.',
     ],
     editorialReview: {
-      reviewedBy: 'Numeriq Geometry & Surveying Desk',
+      reviewedBy: 'Numeriq',
       reviewDate: 'October 2026',
-      accuracyStandard: 'Follows exact Euclidean planar area geometry.',
+      accuracyStandard: 'Follows closed-form Euclidean planar area geometry.',
     },
+    relatedCalculatorSlugs: [
+      'pythagorean-theorem-calculator',
+      'equilateral-triangle-properties-calculator',
+      'law-of-cosines-triangle-solver',
+      'trapezoid-area-median-calculator',
+    ],
   },
 
   'circle-calculator': {
@@ -873,10 +882,16 @@ export const mathStatsGeoEditorial: Record<string, EditorialSection> = {
       'Extend circular bases into 3D volume quickly using our Cylinder Calculator.',
     ],
     editorialReview: {
-      reviewedBy: 'Numeriq Geometry & CAD Desk',
+      reviewedBy: 'Numeriq',
       reviewDate: 'October 2026',
-      accuracyStandard: 'Verified against IEEE 754 circular constants.',
+      accuracyStandard: 'Follows IEEE 754 floating-point circular geometry equations.',
     },
+    relatedCalculatorSlugs: [
+      'sphere-calculator',
+      'cylinder-calculator',
+      'sector-arc-length-chord-calculator',
+      'annulus-ring-area-calculator',
+    ],
   },
 
   'pythagorean-theorem-calculator': {
@@ -924,10 +939,16 @@ export const mathStatsGeoEditorial: Record<string, EditorialSection> = {
       'To recover a missing leg b when c and a are known, evaluate √(c² − a²).',
     ],
     editorialReview: {
-      reviewedBy: 'Numeriq Geometry & Surveying Desk',
+      reviewedBy: 'Numeriq',
       reviewDate: 'October 2026',
-      accuracyStandard: 'Follows exact Euclidean right-triangle distance identities.',
+      accuracyStandard: 'Follows Euclidean right-triangle distance identities.',
     },
+    relatedCalculatorSlugs: [
+      'right-triangle-sohcahtoa-calculator',
+      'triangle-area-calculator',
+      'law-of-cosines-triangle-solver',
+      'rectangle-perimeter-diagonal-calculator',
+    ],
   },
 
   'cylinder-calculator': {
@@ -976,10 +997,16 @@ export const mathStatsGeoEditorial: Record<string, EditorialSection> = {
       'For round concrete pier footings, divide cubic feet volume by 27 to get cubic yards for our Concrete Calculator.',
     ],
     editorialReview: {
-      reviewedBy: 'Numeriq Engineering Geometry Desk',
+      reviewedBy: 'Numeriq',
       reviewDate: 'October 2026',
-      accuracyStandard: 'Verified against exact Euclidean solid mensuration formulas.',
+      accuracyStandard: 'Follows Euclidean solid mensuration equations.',
     },
+    relatedCalculatorSlugs: [
+      'cone-volume-slant-area-calculator',
+      'sphere-calculator',
+      'circle-calculator',
+      'rectangular-box-cube-volume-calculator',
+    ],
   },
 
   'sphere-calculator': {
@@ -1023,13 +1050,19 @@ export const mathStatsGeoEditorial: Record<string, EditorialSection> = {
       explanation: 'Remember volume requires cubed radius (4/3 πr³) for cubic dimensions, whereas surface area uses squared radius (4πr²).',
     },
     proTips: [
-      'Divide measured ball circumference by 2π to recover radius accurately without slicing.',
+      'Divide measured ball circumference by 2π to recover radius without slicing.',
       'Multiply computed sphere volume by material density to estimate weight of ball bearings or tanks.',
     ],
     editorialReview: {
-      reviewedBy: 'Numeriq Engineering Geometry Desk',
+      reviewedBy: 'Numeriq',
       reviewDate: 'October 2026',
-      accuracyStandard: 'Verified against Archimedean solid geometry formulas.',
+      accuracyStandard: 'Follows Archimedean solid geometry formulas.',
     },
+    relatedCalculatorSlugs: [
+      'spherical-cap-dome-volume-calculator',
+      'ellipsoid-volume-surface-calculator',
+      'circle-calculator',
+      'cylinder-calculator',
+    ],
   },
 };

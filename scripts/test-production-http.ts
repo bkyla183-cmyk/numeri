@@ -120,7 +120,7 @@ server.listen(4567, async () => {
 
       if (status === 200) {
         if (ep.url.endsWith('.xml')) {
-          hasValidBody = text.includes('<urlset') && text.includes(expectedOrigin);
+          hasValidBody = (text.includes('<urlset') || text.includes('<sitemapindex')) && text.includes(expectedOrigin);
         } else if (ep.url.endsWith('.svg')) {
           hasValidBody = text.includes('<svg') && text.includes('</svg>');
         } else if (ep.url.endsWith('.txt')) {

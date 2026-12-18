@@ -89,7 +89,7 @@ async function run() {
     { path: '/assets/nonexistent-image.png', desc: 'Missing Static Asset' },
   ];
 
-  console.log('--- PURE STATIC MODE (GitHub Pages serves prerendered pages cleanly and dist/404.html on unknown routes) ---');
+  console.log('--- PURE STATIC MODE (Serves prerendered pages cleanly and dist/404.html on unknown routes) ---');
   const serverStatic = await startTestServer(false, 5002);
   let failures = 0;
   for (const r of testRoutes) {

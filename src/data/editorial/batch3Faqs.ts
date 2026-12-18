@@ -50,7 +50,7 @@ export const batch3Faqs: Record<string, FAQItem[]> = {
     },
     {
       question: 'What is a healthy VO2 Max and how do METs relate to it?',
-      answer: 'Divide VO2 Max by 3.5 mL/kg/min to get Peak METs (Metabolic Equivalents). Reaching 10+ METs (≥35 mL/kg/min) is strongly linked by the AHA with lower cardiovascular mortality, while 45–55+ mL/kg/min represents strong endurance conditioning.',
+      answer: 'Divide VO2 Max by 3.5 mL/kg/min to convert to Peak METs (Metabolic Equivalents), since 1 MET is conventionally defined as 3.5 mL/kg/min of resting oxygen uptake (for example, 35 mL/kg/min equals 10 METs). Typical reference bands vary substantially by age and sex, so compare your estimate against age- and sex-specific norms rather than a single cutoff.',
     },
     {
       question: 'Why does this calculator use Tanaka (208 − 0.7×Age) instead of 220 − Age?',
@@ -252,6 +252,10 @@ export const batch3Faqs: Record<string, FAQItem[]> = {
       question: 'What is the difference between Confidence (1 − α) and Statistical Power (1 − β)?',
       answer: 'Confidence (typically 95%) guards against False Positives (declaring a useless change a winner), while Power (typically 80%) guards against False Negatives (missing a real improvement that truly exists).',
     },
+    {
+      question: 'Is the primary sample size result per group or total across both variants?',
+      answer: 'The headline output is PER GROUP (per variant)—for example, 17,943 users in Control (A) and 17,943 users in Variant (B) at a 4% baseline and 15% relative lift. The Total Test Visitors row directly below shows the combined total across both groups (2 × n = 35,886 users for a 50/50 split).',
+    },
   ],
   'linear-regression-calculator': [
     {
@@ -319,7 +323,7 @@ export const batch3Faqs: Record<string, FAQItem[]> = {
       answer: 'Numbers are coprime (relatively prime) when their Greatest Common Divisor equals 1—meaning they share no prime divisor greater than 1 even if the individual numbers themselves are composite (like 8 and 15).',
     },
     {
-      question: 'How do prime factorizations instantly reveal GCD and LCM?',
+      question: 'How do prime factorizations directly reveal GCD and LCM?',
       answer: 'GCD multiplies every shared prime raised to its MINIMUM exponent across the list, whereas LCM multiplies every prime appearing anywhere raised to its MAXIMUM exponent.',
     },
   ],

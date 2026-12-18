@@ -1,10 +1,10 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 2): number => {
   if (!Number.isFinite(n)) return 0;
-  const rounded = Number(n.toFixed(d));
-  return Object.is(rounded, -0) ? 0 : rounded;
+  return roundHalfUp(n, d);
 };
 
 const formatDurationHms = (totalSeconds: number): string => {
@@ -389,7 +389,7 @@ export const batch3HealthSpecs: CalculatorSpec[] = [
     inputs: [
       {
         id: 'protocol',
-        label: 'Validated Testing Protocol',
+        label: 'Testing Protocol',
         type: 'select',
         defaultValue: 'cooper',
         options: [

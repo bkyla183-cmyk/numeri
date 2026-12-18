@@ -1,28 +1,80 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Copy, Check, RotateCcw } from 'lucide-react';
 import { calculateUsNavyBodyFat } from '../../utils/calculatorFormulas';
 import { FormulaHoverHighlight } from './FormulaHoverHighlight';
 import { AutoUnitConversionSuggestions } from './AutoUnitConversionSuggestions';
 import { useRoundingPrecision } from '../../context/RoundingPrecisionContext';
 import { formatNumberWithPrecision } from '../../utils/roundingPrecision';
+import {
+  getParamEnum,
+  getParamNumberString,
+  useCalculatorShare,
+  useReportShareParams,
+} from '../../context/CalculatorShareContext';
+import { InfoTooltip } from '../ui/InfoTooltip';
 
 export const BodyFatCalculator: React.FC = () => {
-  const [unitSystem, setUnitSystem] = useState<'metric' | 'imperial'>('metric');
-  const [gender, setGender] = useState<'male' | 'female'>('male');
-  const [weightKg, setWeightKg] = useState<string>('75');
-  const [heightCm, setHeightCm] = useState<string>('178');
-  const [neckCm, setNeckCm] = useState<string>('38');
-  const [waistCm, setWaistCm] = useState<string>('84');
-  const [hipCm, setHipCm] = useState<string>('95');
+  const { readSearchParams, urlSearchVersion } = useCalculatorShare();
+  const initialSp = readSearchParams();
 
-  const [weightLbs, setWeightLbs] = useState<string>('165');
-  const [heightIn, setHeightIn] = useState<string>('70');
-  const [neckIn, setNeckIn] = useState<string>('15');
-  const [waistIn, setWaistIn] = useState<string>('33');
-  const [hipIn, setHipIn] = useState<string>('38');
+  const [unitSystem, setUnitSystem] = useState<'metric' | 'imperial'>(() =>
+    getParamEnum(initialSp, 'unit', ['metric', 'imperial'] as const, 'metric')
+  );
+  const [gender, setGender] = useState<'male' | 'female'>(() =>
+    getParamEnum(initialSp, 'gender', ['male', 'female'] as const, 'male')
+  );
+  const [weightKg, setWeightKg] = useState<string>(() => getParamNumberString(initialSp, 'wKg', '75', 1));
+  const [heightCm, setHeightCm] = useState<string>(() => getParamNumberString(initialSp, 'hCm', '178', 50));
+  const [neckCm, setNeckCm] = useState<string>(() => getParamNumberString(initialSp, 'neckCm', '38', 10));
+  const [waistCm, setWaistCm] = useState<string>(() => getParamNumberString(initialSp, 'waistCm', '84', 20));
+  const [hipCm, setHipCm] = useState<string>(() => getParamNumberString(initialSp, 'hipCm', '95', 20));
+
+  const [weightLbs, setWeightLbs] = useState<string>(() => getParamNumberString(initialSp, 'wLbs', '165', 1));
+  const [heightIn, setHeightIn] = useState<string>(() => getParamNumberString(initialSp, 'hIn', '70', 20));
+  const [neckIn, setNeckIn] = useState<string>(() => getParamNumberString(initialSp, 'neckIn', '15', 4));
+  const [waistIn, setWaistIn] = useState<string>(() => getParamNumberString(initialSp, 'waistIn', '33', 10));
+  const [hipIn, setHipIn] = useState<string>(() => getParamNumberString(initialSp, 'hipIn', '38', 10));
 
   const [copied, setCopied] = useState<boolean>(false);
   const { precision } = useRoundingPrecision();
+
+  useEffect(() => {
+    if (urlSearchVersion === 0) return;
+    const sp = readSearchParams();
+    if (!sp) return;
+    setUnitSystem(getParamEnum(sp, 'unit', ['metric', 'imperial'] as const, 'metric'));
+    setGender(getParamEnum(sp, 'gender', ['male', 'female'] as const, 'male'));
+    setWeightKg(getParamNumberString(sp, 'wKg', '75', 1));
+    setHeightCm(getParamNumberString(sp, 'hCm', '178', 50));
+    setNeckCm(getParamNumberString(sp, 'neckCm', '38', 10));
+    setWaistCm(getParamNumberString(sp, 'waistCm', '84', 20));
+    setHipCm(getParamNumberString(sp, 'hipCm', '95', 20));
+    setWeightLbs(getParamNumberString(sp, 'wLbs', '165', 1));
+    setHeightIn(getParamNumberString(sp, 'hIn', '70', 20));
+    setNeckIn(getParamNumberString(sp, 'neckIn', '15', 4));
+    setWaistIn(getParamNumberString(sp, 'waistIn', '33', 10));
+    setHipIn(getParamNumberString(sp, 'hipIn', '38', 10));
+  }, [urlSearchVersion, readSearchParams]);
+
+  useReportShareParams({
+    unit: unitSystem,
+    gender,
+    ...(unitSystem === 'metric'
+      ? {
+          wKg: weightKg,
+          hCm: heightCm,
+          neckCm,
+          waistCm,
+          ...(gender === 'female' ? { hipCm } : {}),
+        }
+      : {
+          wLbs: weightLbs,
+          hIn: heightIn,
+          neckIn,
+          waistIn,
+          ...(gender === 'female' ? { hipIn } : {}),
+        }),
+  });
 
   const result = (() => {
     const hCm = unitSystem === 'metric' ? parseFloat(heightCm) : parseFloat(heightIn) * 2.54;
@@ -211,12 +263,18 @@ export const BodyFatCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label
-              htmlFor="bf-neck"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2"
-            >
-              Neck ({unitSystem === 'metric' ? 'cm' : 'in'})
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label
+                htmlFor="bf-neck"
+                className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+              >
+                Neck ({unitSystem === 'metric' ? 'cm' : 'in'})
+              </label>
+              <InfoTooltip
+                title="Neck Circumference"
+                content="Measure horizontally just below the larynx (Adam's apple) with shoulders relaxed, sloping slightly downward toward the front without compressing the skin."
+              />
+            </div>
             <input
               id="bf-neck"
               type="number"
@@ -231,12 +289,18 @@ export const BodyFatCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label
-              htmlFor="bf-waist"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2"
-            >
-              Waist at navel ({unitSystem === 'metric' ? 'cm' : 'in'})
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label
+                htmlFor="bf-waist"
+                className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+              >
+                Waist at navel ({unitSystem === 'metric' ? 'cm' : 'in'})
+              </label>
+              <InfoTooltip
+                title="Waist Measurement (U.S. Navy)"
+                content="Men: measure horizontally right at navel level. Women: measure at the narrowest natural waist. Keep the tape level after a normal relaxed exhale without sucking in."
+              />
+            </div>
             <input
               id="bf-waist"
               type="number"
@@ -252,12 +316,18 @@ export const BodyFatCalculator: React.FC = () => {
 
           {gender === 'female' && (
             <div>
-              <label
-                htmlFor="bf-hip"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2"
-              >
-                Hip at widest ({unitSystem === 'metric' ? 'cm' : 'in'})
-              </label>
+              <div className="flex items-center gap-1.5 mb-2">
+                <label
+                  htmlFor="bf-hip"
+                  className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+                >
+                  Hip at widest ({unitSystem === 'metric' ? 'cm' : 'in'})
+                </label>
+                <InfoTooltip
+                  title="Hip Circumference"
+                  content="Stand with feet together and wrap the tape horizontally around the widest point of the hips/glutes (required for the female U.S. Navy body-fat equation)."
+                />
+              </div>
               <input
                 id="bf-hip"
                 type="number"

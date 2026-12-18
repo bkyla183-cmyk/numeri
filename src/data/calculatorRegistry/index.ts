@@ -1,3 +1,4 @@
+import allCalculatorsData from '../allCalculatorsData.json';
 import { CalculatorSpec } from './types';
 import { activeFinanceBusinessSpecs } from './activeFinanceBusinessSpecs';
 import { activeMathStatsGeoSpecs } from './activeMathStatsGeoSpecs';
@@ -18,10 +19,14 @@ import { batch4HealthSpecs } from './batch4HealthSpecs';
 import { batch4ScienceSpecs } from './batch4ScienceSpecs';
 import { batch4UnitConverterSpecs } from './batch4UnitConverterSpecs';
 import { batch4HomeTechSpecs } from './batch4HomeTechSpecs';
+import { stage1CalculatorSpecs } from './stage1/index';
+import { stage2CalculatorSpecs } from './stage2/index';
+import { stage3CalculatorSpecs } from './stage3/index';
+import { stage4CalculatorSpecs } from './stage4/index';
 
 export * from './types';
 
-export const allCalculatorSpecs: CalculatorSpec[] = [
+const fullCalculatorSpecs: CalculatorSpec[] = [
   ...activeFinanceBusinessSpecs,
   ...batch1FinanceSpecs,
   ...batch2DebtMortgageSpecs,
@@ -41,10 +46,22 @@ export const allCalculatorSpecs: CalculatorSpec[] = [
   ...batch4ScienceSpecs,
   ...batch4UnitConverterSpecs,
   ...batch4HomeTechSpecs,
+  ...stage1CalculatorSpecs,
+  ...stage2CalculatorSpecs,
+  ...stage3CalculatorSpecs,
+  ...stage4CalculatorSpecs,
 ];
 
+const activeCatalogSlugs = new Set(
+  (allCalculatorsData as Array<{ slug: string }>).map((item) => item.slug)
+);
+
+export const allCalculatorSpecs: CalculatorSpec[] = fullCalculatorSpecs.filter((spec) =>
+  activeCatalogSlugs.has(spec.slug)
+);
+
 const specMap = new Map<string, CalculatorSpec>();
-for (const spec of allCalculatorSpecs) {
+for (const spec of fullCalculatorSpecs) {
   specMap.set(spec.slug, spec);
 }
 

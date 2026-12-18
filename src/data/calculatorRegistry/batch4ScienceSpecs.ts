@@ -1,10 +1,10 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 4): number => {
   if (!Number.isFinite(n)) return 0;
-  const r = Number(n.toFixed(d));
-  return Object.is(r, -0) ? 0 : r;
+  return roundHalfUp(n, d);
 };
 
 const sci = (n: number): string => {
@@ -310,50 +310,53 @@ export const batch4ScienceSpecs: CalculatorSpec[] = [
     calculate: (v) => {
       const f = parseNum(v.focalLengthCm);
       const doDist = parseNum(v.objectDistCm);
-      if (Number.isNaN(f) || Number.isNaN(doDist) || f === 0 || doDist <= 0) return calcError('Focal length non-zero and object distance positive.');
-      if (Math.abs(f - doDist) < 1e-6) return calcError('Object sits directly at focal point (image formed at infinity).');
-      const di = 1 / (1 / f - 1 / doDist);
+      if (Number.isNaN(f) || Number.isNaN(doDist) || !Number.isFinite(f) || !Number.isFinite(doDist) || f === 0 || doDist <= 0) {
+        return calcError('Focal length must be finite and non-zero, and object distance must be positive.');
+      }
+      const denom = doDist - f;
+      const relTol = 1e-9 * Math.max(1, Math.abs(f), Math.abs(doDist));
+      const powerD = 100 / f;
+      if (Math.abs(denom) <= relTol) {
+        return {
+          primaryValue: 'At focal point (no finite image)',
+          primaryUnit: '',
+          primaryLabel: 'Collimated Rays — Image Formed at Far Field (d_o = f)',
+          secondaryOutputs: [
+            { label: 'Lateral Magnification (M)', value: 'Not defined (parallel outgoing rays)' },
+            { label: 'Optical Lens Power', value: `${fmt(powerD, 2)} Diopters` },
+          ],
+          steps: [
+            `Because d_o = ${doDist} cm equals focal length f = ${f} cm, 1/d_i = 1/f − 1/d_o = 0.`,
+            'Outgoing rays exit parallel (collimated), so no finite image distance is formed.',
+          ],
+        };
+      }
+      const di = (f * doDist) / denom;
       const mag = -di / doDist;
+      if (!Number.isFinite(di) || !Number.isFinite(mag)) {
+        return {
+          primaryValue: 'Out of finite range',
+          primaryUnit: '',
+          primaryLabel: 'Image Distance Exceeds Representable Range',
+          secondaryOutputs: [
+            { label: 'Lateral Magnification (M)', value: 'Not defined (out of range)' },
+            { label: 'Optical Lens Power', value: Number.isFinite(powerD) ? `${fmt(powerD, 2)} Diopters` : 'N/A' },
+          ],
+          steps: [
+            `Inputs f = ${f} cm and d_o = ${doDist} cm exceed finite IEEE 754 image distance bounds.`,
+            'Enter smaller focal length and object distance values.',
+          ],
+        };
+      }
       return {
         primaryValue: fmt(di, 3),
         primaryUnit: 'cm (d_i)',
         primaryLabel: di > 0 ? 'Real Inverted Image' : 'Virtual Upright Image',
         secondaryOutputs: [
           { label: 'Lateral Magnification (M)', value: `${fmt(mag, 3)}×` },
-          { label: 'Optical Lens Power', value: `${fmt(100 / f, 2)} Diopters` },
+          { label: 'Optical Lens Power', value: `${fmt(powerD, 2)} Diopters` },
         ],
-        steps: [`d_i = 1/(1/${f} − 1/${doDist}) = ${fmt(di, 3)} cm; M = ${fmt(mag, 3)}×.`],
-      };
-    },
-  },
-
-  // 816. EM Wavelength, Frequency & Photon Energy
-  {
-    slug: 'wavelength-frequency-photon-energy-calculator',
-    title: 'Electromagnetic Wavelength, Frequency & Photon Energy Calculator',
-    category: 'science',
-    formulaDisplay: 'c = λ·f   |   E = h·f = h·c / λ',
-    inputs: [
-      { id: 'wavelengthNm', label: 'Wavelength λ (Nanometers; 550 nm = Green)', type: 'number', unit: 'nm', defaultValue: 532, min: 0.001, max: 1e12, step: 10 },
-    ],
-    calculate: (v) => {
-      const nm = parseNum(v.wavelengthNm);
-      if (Number.isNaN(nm) || nm <= 0) return calcError('Wavelength must be positive.');
-      const c = 299792458;
-      const h = 6.62607015e-34;
-      const lamM = nm * 1e-9;
-      const freqHz = c / lamM;
-      const energyJ = h * freqHz;
-      const energyEv = energyJ / 1.602176634e-19;
-      return {
-        primaryValue: fmt(energyEv, 4),
-        primaryUnit: 'eV',
-        primaryLabel: 'Photon Energy (Electron-Volts)',
-        secondaryOutputs: [
-          { label: 'Frequency (f)', value: `${sci(freqHz)} Hz (${fmt(freqHz / 1e12, 2)} THz)` },
-          { label: 'Photon Energy (Joules)', value: `${sci(energyJ)} J` },
-        ],
-        steps: [`f = c/λ = ${sci(freqHz)} Hz → E = hf = ${fmt(energyEv, 4)} eV.`],
+        steps: [`d_i = (f × d_o) / (d_o − f) = (${f} × ${doDist}) / (${doDist} − ${f}) = ${fmt(di, 3)} cm; M = ${fmt(mag, 3)}×.`],
       };
     },
   },
@@ -832,35 +835,6 @@ export const batch4ScienceSpecs: CalculatorSpec[] = [
     },
   },
 
-  // 833. Radioactive Decay & Half-Life Calculator
-  {
-    slug: 'radioactive-decay-half-life-dating-calculator',
-    title: 'Radioactive Decay, Half-Life & Radiocarbon Dating Calculator',
-    category: 'science',
-    formulaDisplay: 'N(t) = N₀ · (0.5)^(t / t_1/2)',
-    inputs: [
-      { id: 'n0', label: 'Initial Activity / Mass (N₀)', type: 'number', defaultValue: 100, min: 0.001, max: 1e15, step: 10 },
-      { id: 'halfLife', label: 'Isotope Half-Life (t_1/2; C-14 = 5,730 yrs)', type: 'number', defaultValue: 5730, min: 0.0001, max: 1e12, step: 100 },
-      { id: 'elapsed', label: 'Elapsed Time (matching unit)', type: 'number', defaultValue: 11460, min: 0, max: 1e12, step: 100 },
-    ],
-    calculate: (v) => {
-      const [n0, hl, t] = [v.n0, v.halfLife, v.elapsed].map(parseNum);
-      if ([n0, hl, t].some(Number.isNaN) || n0 <= 0 || hl <= 0 || t < 0) return calcError('Initial quantity and half-life must be positive.');
-      const nT = n0 * Math.pow(0.5, t / hl);
-      const lam = Math.LN2 / hl;
-      return {
-        primaryValue: fmt(nT, 4),
-        primaryUnit: 'remaining',
-        primaryLabel: `Remaining After ${fmt(t / hl, 2)} Half-Lives`,
-        secondaryOutputs: [
-          { label: 'Fraction Remaining', value: `${fmt((nT / n0) * 100, 2)}%` },
-          { label: 'Decay Constant (λ)', value: sci(lam) },
-        ],
-        steps: [`N(${t}) = ${n0} × (0.5)^(${t}/${hl}) = ${fmt(nT, 4)}.`],
-      };
-    },
-  },
-
   // 834. Beer-Lambert Law Spectrophotometry
   {
     slug: 'beer-lambert-absorbance-spectrophotometry-calculator',
@@ -883,35 +857,6 @@ export const batch4ScienceSpecs: CalculatorSpec[] = [
         primaryLabel: 'UV-Vis Optical Absorbance (A)',
         secondaryOutputs: [{ label: 'Light Transmittance (%T)', value: `${fmt(pctT, 2)}%` }],
         steps: [`A = ${e} × ${l} × ${c} = ${fmt(A, 4)} → Transmittance = ${fmt(pctT, 2)}%.`],
-      };
-    },
-  },
-
-  // 835. Special Relativity Lorentz Factor & Time Dilation
-  {
-    slug: 'schwarzschild-radius-relativistic-gamma-calculator',
-    title: 'Special Relativity Lorentz Gamma (γ) & Time Dilation Calculator',
-    category: 'science',
-    formulaDisplay: 'γ = 1 / √(1 − β²),  β = v/c   |   Δt_obs = γ · Δt₀',
-    inputs: [
-      { id: 'betaPct', label: 'Speed as % of Speed of Light (0–99.999%)', type: 'number', unit: '% c', defaultValue: 80, min: 0, max: 99.999999, step: 5 },
-      { id: 'properYears', label: 'Ship Proper Time Elapsed (Δt₀)', type: 'number', unit: 'years', defaultValue: 5, min: 0, max: 1e6, step: 1 },
-    ],
-    calculate: (v) => {
-      const beta = parseNum(v.betaPct) / 100;
-      const dt0 = parseNum(v.properYears);
-      if (Number.isNaN(beta) || Number.isNaN(dt0) || beta < 0 || beta >= 1 || dt0 < 0) return calcError('Speed must satisfy 0% <= v < 100% c.');
-      const gamma = 1 / Math.sqrt(1 - beta * beta);
-      const earthYrs = dt0 * gamma;
-      return {
-        primaryValue: fmt(gamma, 5),
-        primaryUnit: 'γ Lorentz factor',
-        primaryLabel: `Time Dilation & Length Contraction Factor (${fmt(100 / gamma, 2)}% length)`,
-        secondaryOutputs: [
-          { label: 'Stationary Observer Time Elapsed', value: `${fmt(earthYrs, 3)} years` },
-          { label: 'Speed in km/s', value: `${Math.round(beta * 299792.458).toLocaleString()} km/s` },
-        ],
-        steps: [`β = ${fmt(beta, 5)} → γ = ${fmt(gamma, 5)} → ${dt0} ship yrs = ${fmt(earthYrs, 3)} Earth yrs.`],
       };
     },
   },
@@ -998,5 +943,5 @@ export const batch4ScienceSpecs: CalculatorSpec[] = [
         steps: [`ΔT_f = ${i}×${kf}×${m} = ${fmt(dTf, 2)} °C; ΔT_b = ${fmt(dTb, 2)} °C.`],
       };
     },
-  },
+  }
 ];

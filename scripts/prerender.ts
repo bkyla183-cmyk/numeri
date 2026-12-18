@@ -3,9 +3,12 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { resolveSiteUrl } from './siteUrl.ts';
 import { getCalculatorSpec } from '../src/data/calculatorRegistry/index.ts';
+import { executeCalculatorSpec } from '../src/engine/runtime.ts';
 import { getCalculatorEditorial } from '../src/data/calculatorEditorial.ts';
 import { getFaqsForCalculator } from '../src/data/calculatorFaqs.ts';
 import { getRelatedCalculatorForPost, getRelatedPostsForCalculator } from '../src/data/index.ts';
+import { isHeldCalculator, isIndexableCalculator, isIndexableCategory, SHOW_REVIEWER_BOARD } from '../src/config/features.ts';
+import { formatNumberHalfUp } from '../src/utils/decimalRounding.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,7 +18,7 @@ const distDir = path.resolve(rootDir, 'dist');
 const strictMode = process.argv.includes('--strict') || process.env.PRODUCTION_BUILD === '1';
 const baseUrl = resolveSiteUrl(strictMode);
 
-// Load database
+// Load database (full 1,000-calculator registry preserved; public indexing gated to completed Templates 1–9)
 const allCalcs: any[] = JSON.parse(
   fs.readFileSync(path.resolve(rootDir, 'src/data/allCalculatorsData.json'), 'utf8')
 );
@@ -25,6 +28,32 @@ const allPosts: any[] = JSON.parse(
 const allCategories: any[] = JSON.parse(
   fs.readFileSync(path.resolve(rootDir, 'src/data/calcCategoriesData.json'), 'utf8')
 );
+
+const indexableCategories: any[] = allCategories.filter((c) => isIndexableCategory(c.slug));
+const indexableCalcs: any[] = allCalcs.filter((c) => isIndexableCalculator(c.slug, c.category_slug));
+const indexableCalcSlugs = new Set<string>(indexableCalcs.map((c) => String(c.slug).toLowerCase()));
+const calcBySlugMap = new Map<string, any>(allCalcs.map((item) => [item.slug, item]));
+
+const calcsByCategory = new Map<string, any[]>();
+for (const c of allCalcs) {
+  if (isHeldCalculator(c.slug)) continue;
+  const arr = calcsByCategory.get(c.category_slug);
+  if (arr) arr.push(c);
+  else calcsByCategory.set(c.category_slug, [c]);
+}
+
+function isLinkToUnfinishedRoute(rawHref: string): boolean {
+  const href = rawHref.trim().toLowerCase();
+  const calcMatch = href.match(/^\/calculator\/([^/?#]+)/);
+  if (calcMatch) {
+    return !indexableCalcSlugs.has(calcMatch[1]);
+  }
+  const catMatch = href.match(/^\/category\/([^/?#]+)/);
+  if (catMatch) {
+    return !isIndexableCategory(catMatch[1]);
+  }
+  return false;
+}
 
 function escapeHtml(val: any): string {
   if (val === undefined || val === null) return '';
@@ -61,9 +90,14 @@ function renderInlineMarkdown(text: string): string {
     if (token.startsWith('[')) {
       const linkMatch = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
       if (linkMatch && isSafeHref(linkMatch[2])) {
+        const rawHref = linkMatch[2].trim();
         const label = escapeHtml(linkMatch[1]);
-        const href = escapeHtml(linkMatch[2].trim());
-        result += `<a href="${href}" class="text-teal-700 font-medium underline underline-offset-2">${label}</a>`;
+        if (isLinkToUnfinishedRoute(rawHref)) {
+          result += `<span>${label}</span>`;
+        } else {
+          const href = escapeHtml(rawHref);
+          result += `<a href="${href}" class="text-blue-700 dark:text-blue-400 font-medium underline underline-offset-2">${label}</a>`;
+        }
       } else {
         result += escapeHtml(token);
       }
@@ -226,10 +260,9 @@ function markdownToHtml(md: string): string {
 }
 
 function getCalculatorSeoTitle(calc: any): string {
-  if (calc.name.length <= 28 && !/converter/i.test(calc.name)) {
-    return `${calc.name} – Free Online Calculator | Numeriq`;
-  }
-  return calc.meta_title || `${calc.name} | Numeriq`;
+  if (calc.meta_title) return calc.meta_title;
+  const withBrand = `${calc.name} | Numeriq`;
+  return withBrand.length <= 60 ? withBrand : calc.name;
 }
 
 function getGuideSeoTitle(post: any): string {
@@ -237,21 +270,197 @@ function getGuideSeoTitle(post: any): string {
   return full.length <= 76 ? full : `${post.title} | Numeriq`;
 }
 
+const STATIC_HEADER_HTML = `
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/95 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 px-4 sm:px-6 py-3.5">
+      <a href="/" class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0">Numeriq</a>
+      <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-4 sm:gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/calculators" class="hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Calculators</a>
+        <a href="/categories" class="hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Categories</a>
+        <a href="/blog" class="hover:text-slate-900 dark:hover:text-white whitespace-nowrap">Knowledge Hub</a>
+        <a href="/about" class="hover:text-slate-900 dark:hover:text-white whitespace-nowrap hidden sm:inline">About</a>
+      </nav>
+    </div>
+  </header>
+`;
+
 const STATIC_TRUST_FOOTER_HTML = `
-  <footer class="mt-12 pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-4">
-    <span>&copy; 2026 Numeriq. Double-precision browser calculators &amp; educational reference guides.</span>
-    <nav aria-label="Legal and Editorial" class="flex flex-wrap items-center gap-4">
-      <a href="/calculators" class="hover:underline text-slate-600">All Calculators</a>
-      <a href="/categories" class="hover:underline text-slate-600">Categories</a>
-      <a href="/blog" class="hover:underline text-slate-600">Knowledge Hub</a>
-      <a href="/about" class="hover:underline text-slate-600">About &amp; Standards</a>
-      <a href="/privacy" class="hover:underline text-slate-600">Privacy Policy</a>
-      <a href="/terms" class="hover:underline text-slate-600">Terms of Service</a>
-      <a href="/disclaimer" class="hover:underline text-slate-600">Disclaimers</a>
-      <a href="/contact" class="hover:underline text-slate-600">Contact</a>
-    </nav>
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs text-slate-600 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="col-span-2 md:col-span-1 space-y-2">
+          <a href="/" class="text-base font-bold text-slate-900 dark:text-white block">Numeriq</a>
+          <p class="leading-relaxed text-slate-500 dark:text-slate-400">${indexableCalcs.length} double-precision browser calculators across ${indexableCategories.length} categories with transparent formulas and ${allPosts.length} educational guides.</p>
+        </div>
+        <div>
+          <h2 class="font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wider text-[11px] mb-2.5">Categories</h2>
+          <ul class="space-y-1.5">
+            ${indexableCategories
+              .map((cat) => `<li><a href="/category/${cat.slug}" class="hover:text-slate-900 dark:hover:text-white hover:underline">${escapeHtml(cat.name)}</a></li>`)
+              .join('\n            ')}
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wider text-[11px] mb-2.5">Popular Calculators</h2>
+          <ul class="space-y-1.5">
+            <li><a href="/calculator/mortgage-calculator" class="hover:text-slate-900 dark:hover:text-white hover:underline">Mortgage Calculator</a></li>
+            <li><a href="/calculator/compound-interest-calculator" class="hover:text-slate-900 dark:hover:text-white hover:underline">Compound Interest</a></li>
+            <li><a href="/calculator/percentage-calculator" class="hover:text-slate-900 dark:hover:text-white hover:underline">Percentage Calculator</a></li>
+            <li><a href="/calculator/bmi-calculator" class="hover:text-slate-900 dark:hover:text-white hover:underline">BMI Calculator</a></li>
+            <li><a href="/calculator/calorie-calculator" class="hover:text-slate-900 dark:hover:text-white hover:underline">Calorie &amp; TDEE</a></li>
+            <li><a href="/calculator/standard-deviation-calculator" class="hover:text-slate-900 dark:hover:text-white hover:underline">Standard Deviation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wider text-[11px] mb-2.5">Company &amp; Legal</h2>
+          <ul class="space-y-1.5">
+            <li><a href="/about" class="hover:text-slate-900 dark:hover:text-white hover:underline">About &amp; Standards</a></li>
+            <li><a href="/methodology" class="hover:text-slate-900 dark:hover:text-white hover:underline">Methodology</a></li>
+            <li><a href="/editorial-policy" class="hover:text-slate-900 dark:hover:text-white hover:underline">Editorial Policy</a></li>
+            <li><a href="/privacy" class="hover:text-slate-900 dark:hover:text-white hover:underline">Privacy Policy</a></li>
+            <li><a href="/terms" class="hover:text-slate-900 dark:hover:text-white hover:underline">Terms of Service</a></li>
+            <li><a href="/disclaimer" class="hover:text-slate-900 dark:hover:text-white hover:underline">Disclaimers</a></li>
+            <li><a href="/contact" class="hover:text-slate-900 dark:hover:text-white hover:underline">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 text-[11px] text-slate-500 dark:text-slate-400">
+        <span>&copy; 2026 Numeriq. Double-precision browser calculators &amp; educational reference guides.</span>
+        <nav aria-label="Footer quick links" class="flex flex-wrap items-center gap-4">
+          <a href="/calculators" class="hover:underline">All Calculators</a>
+          <a href="/categories" class="hover:underline">Categories</a>
+          <a href="/blog" class="hover:underline">Knowledge Hub</a>
+        </nav>
+      </div>
+    </div>
   </footer>
 `;
+
+function renderReservedAdSlot(placement: string, _minHeightClass = 'min-h-[90px]'): string {
+  return `<div data-ad-slot-reserved="${escapeHtml(placement)}" aria-hidden="true" hidden class="hidden"></div>`;
+}
+
+function formatStaticInputDisplay(inp: any): string {
+  const raw = inp.defaultValue ?? '';
+  if (inp.type === 'select' && Array.isArray(inp.options)) {
+    const match = inp.options.find((o: any) => String(o.value) === String(raw));
+    if (match) return String(match.label);
+  }
+  return String(raw);
+}
+
+function buildStaticCalculatorCard(spec: any, calc: any): string {
+  if (!spec || !Array.isArray(spec.inputs)) {
+    return `
+      <section aria-label="Interactive calculator" class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mb-8">
+        <h2 class="text-base font-bold text-slate-900 dark:text-slate-100 mb-2">${escapeHtml(calc.name)}</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400">${escapeHtml(calc.description)}</p>
+      </section>
+    `;
+  }
+
+  const defaultValues: Record<string, unknown> = {};
+  for (const inp of spec.inputs) {
+    defaultValues[inp.id] = inp.defaultValue;
+  }
+
+  const execResult = executeCalculatorSpec(spec, defaultValues);
+  const primaryRaw = execResult.primaryOutput ?? execResult.primaryValue;
+  const hasValidResult =
+    !execResult.error &&
+    !execResult.isError &&
+    primaryRaw !== undefined &&
+    primaryRaw !== null &&
+    String(primaryRaw).trim() !== '';
+
+  const primaryLabel = execResult.primaryLabel || 'Result';
+  const primaryValueStr = hasValidResult
+    ? typeof primaryRaw === 'number'
+      ? formatNumberHalfUp(primaryRaw, 6, { minDecimals: 0 })
+      : String(primaryRaw)
+    : 'Enter valid inputs';
+  const primaryUnit = execResult.primaryUnit ? ` ${execResult.primaryUnit}` : '';
+  const secondaryOutputs = Array.isArray(execResult.secondaryOutputs)
+    ? execResult.secondaryOutputs.slice(0, 8)
+    : [];
+
+  const visibleInputs = spec.inputs.filter((inp: any) => {
+    if (inp.advanced) return false;
+    if (typeof inp.visibleWhen === 'function') {
+      try {
+        return Boolean(inp.visibleWhen(defaultValues));
+      } catch {
+        return true;
+      }
+    }
+    return true;
+  });
+  const displayInputs = visibleInputs.length > 0 ? visibleInputs : spec.inputs;
+
+  const inputsHtml = displayInputs
+    .map((inp: any) => {
+      const valStr = formatStaticInputDisplay(inp);
+      const inputId = `static-inp-${String(inp.id).replace(/[^a-zA-Z0-9_-]/g, '')}`;
+      const unitBadge = inp.unit
+        ? `<span class="text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0 pl-2">${escapeHtml(inp.unit)}</span>`
+        : '';
+      const prefixBadge = inp.prefix
+        ? `<span class="text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0 pr-1.5">${escapeHtml(inp.prefix)}</span>`
+        : '';
+
+      return `
+        <div class="space-y-1">
+          <label for="${escapeHtml(inputId)}" class="block text-xs font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(inp.label || inp.id)}</label>
+          <div class="min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 flex items-center justify-between text-sm text-slate-900 dark:text-slate-100 font-mono tabular-nums">
+            ${prefixBadge}<input id="${escapeHtml(inputId)}" name="${escapeHtml(String(inp.id))}" type="text" value="${escapeHtml(valStr)}" readonly aria-readonly="true" class="w-full bg-transparent outline-none font-mono tabular-nums text-sm text-slate-900 dark:text-slate-100" />${unitBadge}
+          </div>
+        </div>
+      `;
+    })
+    .join('\n');
+
+  const secondaryHtml =
+    secondaryOutputs.length > 0
+      ? `
+        <dl class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          ${secondaryOutputs
+            .map((out: any) => {
+              const formatted =
+                typeof out.value === 'number'
+                  ? formatNumberHalfUp(out.value, 6, { minDecimals: 0 })
+                  : String(out.value ?? '');
+              const unitStr = out.unit ? ` ${escapeHtml(out.unit)}` : '';
+              return `
+                <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <dt class="text-slate-500 dark:text-slate-400 font-medium">${escapeHtml(out.label)}</dt>
+                  <dd class="mt-0.5 text-sm font-bold text-slate-900 dark:text-slate-100 font-mono tabular-nums">${escapeHtml(formatted)}${unitStr}</dd>
+                </div>
+              `;
+            })
+            .join('\n')}
+        </dl>
+      `
+      : '';
+
+  return `
+    <section aria-label="Calculator inputs and default computed result" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 mb-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 space-y-3">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Inputs (Default Values)</h2>
+          <div class="space-y-3">
+            ${inputsHtml}
+          </div>
+        </div>
+        <div class="lg:col-span-6 p-5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">${escapeHtml(primaryLabel)}</div>
+          <div data-default-result="true" class="mt-1.5 text-3xl sm:text-4xl font-extrabold text-blue-700 dark:text-blue-400 font-mono tabular-nums break-words">${escapeHtml(primaryValueStr)}<span class="text-lg font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(primaryUnit)}</span></div>
+          <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">Computed automatically with the default inputs shown. Adjust any input to recalculate in your browser.</p>
+          ${secondaryHtml}
+        </div>
+      </div>
+    </section>
+  `;
+}
 
 interface PageMeta {
   title: string;
@@ -259,6 +468,7 @@ interface PageMeta {
   canonicalPath: string;
   type?: string;
   isNoindex?: boolean;
+  nofollow?: boolean;
   schema?: Record<string, any>[];
   bodyHtml: string;
 }
@@ -309,7 +519,7 @@ function renderHtml(templateHtml: string, meta: PageMeta): string {
 
   // 4. Robots Tag
   const robotsTag = meta.isNoindex
-    ? '<meta name="robots" content="noindex, follow" />'
+    ? `<meta name="robots" content="noindex, ${meta.nofollow ? 'nofollow' : 'follow'}" />`
     : '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />';
   html = upsertHeadTag(html, /<meta\s+name="robots"[^>]*>/i, robotsTag);
 
@@ -443,11 +653,12 @@ export async function runPrerender() {
   // ----------------------------------------------------
   console.log('📄 Prerendering Core & Legal Pages...');
 
-  // Home Page
+  // Home Page (indexable Templates 1–9 only: 9 categories, 895 calculators)
   {
-    const homeDesc = `Use ${allCalcs.length} curated, double-precision online calculators across ${allCategories.length} domains — backed by transparent formulas and ${allPosts.length} guides.`;
-    const popularTop = allCalcs.filter((c) => c.is_popular).slice(0, 12);
-    const fallbackTop = popularTop.length >= 12 ? popularTop : allCalcs.slice(0, 12);
+    const homeDesc = `Use ${indexableCalcs.length} double-precision online calculators across ${indexableCategories.length} categories — backed by transparent formulas, worked examples, and ${allPosts.length} guides.`;
+    const popularTop = indexableCalcs.filter((c) => c.is_popular).slice(0, 12);
+    const fallbackTop = popularTop.length >= 12 ? popularTop : indexableCalcs.slice(0, 12);
+    const recentlyAdded = (calcsByCategory.get('statistics-probability') || []).slice(0, 6);
 
     const homeHtml = renderHtml(templateHtml, {
       title: 'Numeriq – Practical Online Calculators & Clear Answers',
@@ -481,51 +692,84 @@ export async function runPrerender() {
           ]
         : undefined,
       bodyHtml: `
-        <div class="max-w-5xl mx-auto px-4 py-10 space-y-10">
-          <header class="py-10 border-b border-slate-200 text-center space-y-4">
-            <h1 class="text-4xl font-extrabold text-slate-900">Numeriq – Practical Calculators. Clear Answers.</h1>
-            <p class="text-base text-slate-600 max-w-2xl mx-auto">Access ${allCalcs.length} curated, double-precision online calculators across ${allCategories.length} domains — backed by published 2026 regulatory formulas, step-by-step worked examples, and ${allPosts.length} educational guides.</p>
-            <div class="flex flex-wrap justify-center gap-3 pt-2">
-              <a href="/calculators" class="px-4 py-2 bg-teal-600 text-white rounded-lg font-medium">Browse All ${allCalcs.length} Calculators</a>
-              <a href="/categories" class="px-4 py-2 bg-slate-100 text-slate-800 rounded-lg font-medium">Explore ${allCategories.length} Categories</a>
-              <a href="/blog" class="px-4 py-2 bg-slate-100 text-slate-800 rounded-lg font-medium">Read ${allPosts.length} Knowledge Guides</a>
-            </div>
-          </header>
+        <div class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+          ${STATIC_HEADER_HTML}
+          <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-12">
+            <section class="py-8 border-b border-slate-200 dark:border-slate-800 text-center space-y-5">
+              <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Practical Online Calculators. Clear Answers.</h1>
+              <p class="text-base text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">Browse ${indexableCalcs.length} double-precision browser calculators across ${indexableCategories.length} categories, each with its governing formula, worked example, and primary references.</p>
+              <form action="/calculators" method="get" role="search" class="max-w-xl mx-auto flex gap-2">
+                <label for="home-static-search" class="sr-only">Search calculators</label>
+                <input id="home-static-search" name="q" type="search" placeholder="Search mortgage, BMI, percentage, t-test..." class="flex-1 min-h-[44px] px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100" />
+                <button type="submit" class="min-h-[44px] px-5 rounded-xl bg-blue-700 text-white text-sm font-semibold hover:bg-blue-800">Search</button>
+              </form>
+              <div class="flex flex-wrap justify-center gap-3 pt-1 text-sm">
+                <a href="/calculators" class="px-4 py-2.5 bg-blue-700 text-white rounded-lg font-medium">Browse All ${indexableCalcs.length} Calculators</a>
+                <a href="/categories" class="px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-lg font-medium">Explore ${indexableCategories.length} Categories</a>
+                <a href="/blog" class="px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-lg font-medium">Read ${allPosts.length} Knowledge Guides</a>
+              </div>
+            </section>
 
-          <section class="space-y-4">
-            <h2 class="text-2xl font-bold text-slate-900">Popular Online Calculators</h2>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              ${fallbackTop
-                .map(
-                  (c) => `<li class="p-4 rounded-xl border border-slate-200 bg-white"><a href="/calculator/${c.slug}" class="font-bold text-slate-900 block">${escapeHtml(c.name)}</a><p class="text-xs text-slate-600 mt-1">${escapeHtml(c.description)}</p></li>`
-                )
-                .join('\n')}
-            </ul>
-          </section>
+            <section class="space-y-4">
+              <div class="flex items-baseline justify-between gap-4">
+                <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Popular Calculators</h2>
+                <a href="/calculators" class="text-xs font-semibold text-blue-700 dark:text-blue-400 hover:underline">View all ${indexableCalcs.length} &rarr;</a>
+              </div>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${fallbackTop
+                  .map(
+                    (c) => `<li class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"><a href="/calculator/${c.slug}" class="font-bold text-slate-900 dark:text-slate-100 hover:text-blue-700 dark:hover:text-blue-400 block">${escapeHtml(c.name)}</a><p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${escapeHtml(c.description)}</p></li>`
+                  )
+                  .join('\n')}
+              </ul>
+            </section>
 
-          <section class="space-y-4">
-            <h2 class="text-2xl font-bold text-slate-900">All ${allCategories.length} Calculator Domains</h2>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              ${allCategories
-                .map(
-                  (cat) => `<li class="p-4 rounded-xl border border-slate-200 bg-white"><a href="/category/${cat.slug}" class="font-bold text-slate-900 block">${escapeHtml(cat.name)} (${cat.calculator_count})</a><p class="text-xs text-slate-600 mt-1">${escapeHtml(cat.description)}</p></li>`
-                )
-                .join('\n')}
-            </ul>
-          </section>
+            <section class="space-y-4">
+              <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Browse by Category</h2>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${indexableCategories
+                  .map((cat) => {
+                    const count = (calcsByCategory.get(cat.slug) || []).length;
+                    return `<li class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"><a href="/category/${cat.slug}" class="font-bold text-slate-900 dark:text-slate-100 hover:text-blue-700 dark:hover:text-blue-400 block">${escapeHtml(cat.name)} <span class="font-mono text-xs text-slate-500">(${count})</span></a><p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${escapeHtml(cat.description)}</p></li>`;
+                  })
+                  .join('\n')}
+              </ul>
+            </section>
 
-          <section class="space-y-4">
-            <h2 class="text-2xl font-bold text-slate-900">Featured Knowledge Hub Guides</h2>
-            <ul class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              ${allPosts
-                .slice(0, 6)
-                .map(
-                  (p) => `<li class="p-4 rounded-xl border border-slate-200 bg-white"><a href="/guide/${p.slug}" class="font-bold text-slate-900 block">${escapeHtml(p.title)}</a><p class="text-xs text-slate-600 mt-1">${escapeHtml(p.excerpt)}</p></li>`
-                )
-                .join('\n')}
-            </ul>
-          </section>
+            <section class="space-y-4">
+              <div class="flex items-baseline justify-between gap-4">
+                <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Recently Added: Statistics &amp; Probability</h2>
+                <a href="/category/statistics-probability" class="text-xs font-semibold text-blue-700 dark:text-blue-400 hover:underline">All 65 statistics tools &rarr;</a>
+              </div>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${recentlyAdded
+                  .map(
+                    (c) => `<li class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"><a href="/calculator/${c.slug}" class="font-bold text-slate-900 dark:text-slate-100 hover:text-blue-700 dark:hover:text-blue-400 block">${escapeHtml(c.name)}</a><p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${escapeHtml(c.description)}</p></li>`
+                  )
+                  .join('\n')}
+              </ul>
+            </section>
 
+            <section class="space-y-4">
+              <div class="flex items-baseline justify-between gap-4">
+                <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Featured Knowledge Hub Guides</h2>
+                <a href="/blog" class="text-xs font-semibold text-blue-700 dark:text-blue-400 hover:underline">All ${allPosts.length} guides &rarr;</a>
+              </div>
+              <ul class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                ${allPosts
+                  .slice(0, 6)
+                  .map(
+                    (p) => `<li class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"><a href="/guide/${p.slug}" class="font-bold text-slate-900 dark:text-slate-100 hover:text-blue-700 dark:hover:text-blue-400 block">${escapeHtml(p.title)}</a><p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${escapeHtml(p.excerpt)}</p></li>`
+                  )
+                  .join('\n')}
+              </ul>
+            </section>
+
+            <section class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">About Numeriq</h2>
+              <p class="leading-relaxed">Numeriq runs all ${indexableCalcs.length} calculators directly inside your browser using IEEE 754 64-bit floating-point arithmetic. Every page documents its mathematical equation, step-by-step worked example, and primary external references. Review our <a href="/methodology" class="text-blue-700 dark:text-blue-400 underline">calculation methodology</a>, <a href="/about" class="text-blue-700 dark:text-blue-400 underline">editorial standards</a>, or <a href="/disclaimer" class="text-blue-700 dark:text-blue-400 underline">disclaimers</a>.</p>
+            </section>
+          </main>
           ${STATIC_TRUST_FOOTER_HTML}
         </div>
       `,
@@ -557,48 +801,74 @@ export async function runPrerender() {
     countCore++;
   }
 
-  // Rich Directory Pages (/calculators, /categories, /blog)
+  // Rich Directory Pages (/calculators hub, /categories, /blog)
   {
-    const calcSectionsHtml = allCategories
+    const categoryGridHtml = indexableCategories
       .map((cat) => {
-        const items = allCalcs.filter((c) => c.category_slug === cat.slug);
+        const items = calcsByCategory.get(cat.slug) || [];
         return `
-          <section class="space-y-3">
-            <h2 class="text-xl font-bold text-slate-900 border-b border-slate-200 pb-2"><a href="/category/${cat.slug}" class="hover:text-teal-700">${escapeHtml(cat.name)} (${items.length})</a></h2>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              ${items
-                .map(
-                  (c) => `<li class="p-3 rounded-xl border border-slate-200 bg-white"><a href="/calculator/${c.slug}" class="font-semibold text-sm text-slate-900 block">${escapeHtml(c.name)}</a><p class="text-xs text-slate-500 mt-1">${escapeHtml(c.description)}</p></li>`
-                )
-                .join('\n')}
-            </ul>
-          </section>
+          <a href="/category/${cat.slug}" class="group p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 transition-colors flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-700 dark:group-hover:text-blue-400">${escapeHtml(cat.name)}</h2>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${items.length}</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">${escapeHtml(cat.description || '')}</p>
+            </div>
+            <span class="text-xs font-semibold text-blue-700 dark:text-blue-400 pt-1">Browse ${items.length} tools &rarr;</span>
+          </a>
         `;
       })
       .join('\n');
 
+    const popularCalcs = [...indexableCalcs]
+      .sort((a, b) => (b.is_popular ? 1 : 0) - (a.is_popular ? 1 : 0) || (a.sort_order ?? 9999) - (b.sort_order ?? 9999))
+      .slice(0, 18);
+
+    const popularGridHtml = popularCalcs
+      .map(
+        (c) => `
+          <li class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <span class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">${escapeHtml(c.category_slug.replace('-', ' '))}</span>
+            <a href="/calculator/${c.slug}" class="font-semibold text-sm text-slate-900 dark:text-slate-100 hover:text-blue-700 dark:hover:text-blue-400 block mt-0.5">${escapeHtml(c.name)}</a>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${escapeHtml(c.description)}</p>
+          </li>
+        `
+      )
+      .join('\n');
+
     const directoryHtml = renderHtml(templateHtml, {
-      title: `All ${allCalcs.length} Online Calculators Directory – Numeriq`,
-      description: `Browse our curated directory of ${allCalcs.length} free verified online calculators for mortgage, loans, tax, math, statistics, unit conversions, and health.`,
+      title: `Online Calculators Directory (${indexableCalcs.length} Tools) | Numeriq`,
+      description: `Browse ${indexableCalcs.length} free online calculators organized across ${indexableCategories.length} categories including finance, tax, math, statistics, geometry, science, unit conversions, and health.`,
       canonicalPath: '/calculators',
       schema: baseUrl
         ? [
             {
               '@type': 'CollectionPage',
               '@id': `${baseUrl}/calculators`,
-              name: `All ${allCalcs.length} Online Calculators Directory`,
+              name: `All ${indexableCalcs.length} Online Calculators Directory`,
               url: `${baseUrl}/calculators`,
             },
           ]
         : undefined,
       bodyHtml: `
-        <div class="max-w-5xl mx-auto px-4 py-10 space-y-8">
-          <nav class="text-xs text-slate-500"><a href="/">Home</a> / <span class="font-semibold text-slate-800">All Calculators</span></nav>
-          <header>
-            <h1 class="text-3xl font-extrabold text-slate-900">All Online Calculators Directory (${allCalcs.length} Tools)</h1>
-            <p class="text-slate-600 mt-2">Explore every verified double-precision calculator on Numeriq organized across ${allCategories.length} domains.</p>
-          </header>
-          <div class="space-y-8">${calcSectionsHtml}</div>
+        <div class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+          ${STATIC_HEADER_HTML}
+          <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-10">
+            <nav aria-label="Breadcrumb" class="text-xs text-slate-500 dark:text-slate-400"><a href="/" class="hover:underline">Home</a> / <span class="font-semibold text-slate-800 dark:text-slate-200">All Calculators</span></nav>
+            <header class="max-w-2xl space-y-2">
+              <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Online Calculators Directory (${indexableCalcs.length} Tools)</h1>
+              <p class="text-slate-600 dark:text-slate-300">Explore ${indexableCalcs.length} browser-based calculators organized across ${indexableCategories.length} categories. Select a category below to view every calculator in that domain, or start with a popular tool.</p>
+            </header>
+            <section class="space-y-4">
+              <h2 class="text-xl font-bold text-slate-900 dark:text-white">Browse by Category</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${categoryGridHtml}</div>
+            </section>
+            <section class="space-y-4">
+              <h2 class="text-xl font-bold text-slate-900 dark:text-white">Popular Calculators</h2>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${popularGridHtml}</ul>
+            </section>
+          </main>
           ${STATIC_TRUST_FOOTER_HTML}
         </div>
       `,
@@ -609,42 +879,46 @@ export async function runPrerender() {
 
   {
     const categoriesHtml = renderHtml(templateHtml, {
-      title: `All ${allCategories.length} Calculator Categories – Numeriq`,
-      description: `Explore ${allCategories.length} focused domains covering finance, business tax, algebra, statistics, geometry, health, science, and unit conversions.`,
+      title: `All ${indexableCategories.length} Calculator Categories – Numeriq`,
+      description: `Explore ${indexableCategories.length} focused domains covering finance, business tax, algebra, statistics, geometry, health, science, home & tech, and unit conversions.`,
       canonicalPath: '/categories',
       schema: baseUrl
         ? [
             {
               '@type': 'CollectionPage',
               '@id': `${baseUrl}/categories`,
-              name: `All ${allCategories.length} Calculator Categories`,
+              name: `All ${indexableCategories.length} Calculator Categories`,
               url: `${baseUrl}/categories`,
             },
           ]
         : undefined,
       bodyHtml: `
-        <div class="max-w-5xl mx-auto px-4 py-10 space-y-8">
-          <nav class="text-xs text-slate-500"><a href="/">Home</a> / <span class="font-semibold text-slate-800">Categories</span></nav>
-          <header>
-            <h1 class="text-3xl font-extrabold text-slate-900">All ${allCategories.length} Computational Categories</h1>
-            <p class="text-slate-600 mt-2">Browse ${allCalcs.length} double-precision calculators grouped by mathematical, financial, scientific, and everyday utility discipline.</p>
-          </header>
-          <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${allCategories
-              .map((cat) => {
-                const topTools = allCalcs.filter((c) => c.category_slug === cat.slug).slice(0, 4);
-                return `
-                  <li class="p-5 rounded-2xl border border-slate-200 bg-white space-y-2">
-                    <a href="/category/${cat.slug}" class="text-lg font-bold text-slate-900 block">${escapeHtml(cat.name)} (${cat.calculator_count} tools)</a>
-                    <p class="text-xs text-slate-600">${escapeHtml(cat.description)}</p>
-                    <div class="pt-2 flex flex-wrap gap-2 text-xs">
-                      ${topTools.map((t) => `<a href="/calculator/${t.slug}" class="text-teal-700 underline">${escapeHtml(t.name)}</a>`).join(' · ')}
-                    </div>
-                  </li>
-                `;
-              })
-              .join('\n')}
-          </ul>
+        <div class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+          ${STATIC_HEADER_HTML}
+          <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
+            <nav aria-label="Breadcrumb" class="text-xs text-slate-500 dark:text-slate-400"><a href="/" class="hover:underline">Home</a> / <span class="font-semibold text-slate-800 dark:text-slate-200">Categories</span></nav>
+            <header>
+              <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">All ${indexableCategories.length} Calculator Categories</h1>
+              <p class="text-slate-600 dark:text-slate-300 mt-2">Browse ${indexableCalcs.length} double-precision calculators grouped by mathematical, financial, scientific, and everyday utility discipline.</p>
+            </header>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${indexableCategories
+                .map((cat) => {
+                  const catItems = calcsByCategory.get(cat.slug) || [];
+                  const topTools = catItems.slice(0, 4);
+                  return `
+                    <li class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2">
+                      <a href="/category/${cat.slug}" class="text-lg font-bold text-slate-900 dark:text-white hover:text-blue-700 dark:hover:text-blue-400 block">${escapeHtml(cat.name)} (${catItems.length} tools)</a>
+                      <p class="text-xs text-slate-600 dark:text-slate-400">${escapeHtml(cat.description)}</p>
+                      <div class="pt-2 flex flex-wrap gap-2 text-xs">
+                        ${topTools.map((t) => `<a href="/calculator/${t.slug}" class="text-blue-700 dark:text-blue-400 underline">${escapeHtml(t.name)}</a>`).join(' &middot; ')}
+                      </div>
+                    </li>
+                  `;
+                })
+                .join('\n')}
+            </ul>
+          </main>
           ${STATIC_TRUST_FOOTER_HTML}
         </div>
       `,
@@ -701,17 +975,17 @@ export async function runPrerender() {
     {
       path: 'about',
       title: 'About & Editorial Standards – Numeriq',
-      desc: 'Learn about Numeriq editorial principles, 2026 regulatory benchmarks, double-precision formulas, and multi-stage verification methodology.',
-      heading: 'About Numeriq & Our Mathematical Editorial Standards',
+      desc: 'Learn about Numeriq editorial principles, 2026 regulatory benchmarks, double-precision formulas, and reference methodology.',
+      heading: 'About Numeriq & Mathematical Standards',
       contentHtml: `
         <div class="space-y-6 text-sm text-slate-700 leading-relaxed">
-          <p><strong>Numeriq</strong> was created to connect published mathematical, financial, clinical, and scientific equations with everyday decision-making—offering ${allCalcs.length} client-side calculators with transparent equations, worked examples, and ${allPosts.length} explanatory guides.</p>
+          <p><strong>Numeriq</strong> was created to connect published mathematical, financial, clinical, and scientific equations with everyday decision-making—offering ${indexableCalcs.length} client-side calculators with transparent equations, worked examples, and ${allPosts.length} explanatory guides.</p>
           <section class="space-y-2">
             <h2 class="text-xl font-bold text-slate-900">1. Published Regulatory &amp; Scientific Equations</h2>
             <p>Financial, tax, retirement, clinical, and engineering calculators implement primary published standards including IRS Revenue Procedure 2025-32 and IRS Notice 2025-67 (2026 brackets, $16,100/$32,200 standard deductions, $24,500 401(k) and $7,500 IRA limits), HMRC 2026–27 allowances, CRA 2026 RRSP/TFSA rules, ATO FY 2026–27 Superannuation thresholds, CDC/WHO health standards, and NIST/CODATA physical constants.</p>
           </section>
           <section class="space-y-2">
-            <h2 class="text-xl font-bold text-slate-900">2. Independent Multi-Stage Verification</h2>
+            <h2 class="text-xl font-bold text-slate-900">2. Formula Structure &amp; Quality Standards</h2>
             <ul class="list-disc pl-5 space-y-1.5">
               <li><strong>Primary Source Grounding:</strong> Every regulatory rule and physical constant is documented with its effective date and authoritative institutional link.</li>
               <li><strong>Independent Arithmetic Checks:</strong> Worked examples explicitly declare compounding frequency, payment timing, and intermediate rounding steps.</li>
@@ -719,7 +993,80 @@ export async function runPrerender() {
               <li><strong>Client-Side Privacy:</strong> Computations execute strictly in your browser using IEEE 754 double-precision JavaScript arithmetic without transmitting entered numbers to external servers.</li>
             </ul>
           </section>
-          <p>Questions or formula corrections? Reach our team via the <a href="/contact" class="text-indigo-600 underline font-medium">Contact &amp; Formula Feedback page</a>, or review our <a href="/disclaimer" class="text-indigo-600 underline font-medium">Statutory Disclaimers</a>.</p>
+          <section class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+            <h2 class="text-base font-bold text-slate-900">3. Publisher${SHOW_REVIEWER_BOARD ? ', Review Board' : ''} &amp; Contact</h2>
+            <ul class="space-y-1 font-mono text-slate-700">
+              <li>Publisher / Operator: Numeriq Dryrun LLC</li>
+              <li>Managing Editor: Dryrun Editorial Desk, Managing Editor</li>${SHOW_REVIEWER_BOARD ? `
+              <li>Finance &amp; Tax Reviewer: </li>
+              <li>Health &amp; Fitness Reviewer: </li>` : ''}
+              <li>Contact Email: dryrun@numeriq-h5-dryrun.org</li>
+            </ul>
+          </section>
+          <p>Questions or formula corrections? Email <code>dryrun@numeriq-h5-dryrun.org</code>, visit the <a href="/contact" class="text-indigo-600 underline font-medium">Contact page</a>, read our <a href="/editorial-policy" class="text-indigo-600 underline font-medium">Editorial Policy</a>, or review our <a href="/methodology" class="text-indigo-600 underline font-medium">Methodology</a> and <a href="/disclaimer" class="text-indigo-600 underline font-medium">Disclaimers</a>.</p>
+        </div>
+      `,
+    },
+    {
+      path: 'editorial-policy',
+      title: 'Editorial Policy – Numeriq',
+      desc: 'How Numeriq writes, checks, and updates calculators and guides, our citation standards, advertising independence, and non-advice boundaries.',
+      heading: 'Editorial Policy',
+      contentHtml: `
+        <div class="space-y-6 text-sm text-slate-700 leading-relaxed">
+          <p class="text-xs font-mono text-slate-500">Last Updated: December 5, 2026</p>
+          <section class="space-y-2">
+            <h2 class="text-xl font-bold text-slate-900">1. How Calculators &amp; Explanations Are Written</h2>
+            <p>Every calculator page pairs a browser-executed equation with an overview, explicit formula notation, variable definitions, a worked example checked against the same engine, common mistakes, FAQs, and primary external references (IRS, CFPB, HMRC, CRA, ATO, CDC, NIH/NHLBI, NIST, ISO, IEEE, WHO, or neutral academic sources).</p>
+          </section>
+          <section class="space-y-2">
+            <h2 class="text-xl font-bold text-slate-900">2. Review, Updates &amp; Corrections</h2>
+            <p>Time-sensitive calculators (such as tax brackets and contribution limits) are reviewed annually after official publications take effect. Automated tests verify boundary inputs and independent formula benchmarks before release. Report corrections to <code>editorial@numeriq-h5-dryrun.org</code>.</p>
+          </section>
+          <section class="space-y-2">
+            <h2 class="text-xl font-bold text-slate-900">3. What Numeriq Tools Are Not</h2>
+            <p>Numeriq is an educational and analytical reference library, not a licensed advisor. Calculators do not constitute personalized financial, tax, legal, medical, or structural engineering advice.</p>
+          </section>
+          <section class="space-y-2">
+            <h2 class="text-xl font-bold text-slate-900">4. Advertising Independence</h2>
+            <p>When display advertising (such as Google AdSense) is enabled after domain approval, formulas, reference citations, and calculation outputs remain strictly independent of advertisers.</p>
+          </section>
+          <section class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs font-mono">
+            <h2 class="text-sm font-sans font-bold text-slate-900">5. Ownership${SHOW_REVIEWER_BOARD ? ' &amp; Reviewer Attribution' : ''}</h2>
+            <p>Publisher: Numeriq Dryrun LLC</p>
+            <p>Managing Editor: Dryrun Editorial Desk, Managing Editor</p>${SHOW_REVIEWER_BOARD ? `
+            <p>Finance &amp; Tax Reviewer: </p>
+            <p>Health &amp; Fitness Reviewer: </p>` : ''}
+            <p>Editorial Contact: editorial@numeriq-h5-dryrun.org</p>
+          </section>
+        </div>
+      `,
+    },
+    {
+      path: 'methodology',
+      title: 'Calculation Methodology & Reference Standards – Numeriq',
+      desc: 'How Numeriq structures published equations, 64-bit IEEE 754 floating-point arithmetic, boundary handling, and primary reference sources.',
+      heading: 'Numeriq Calculation Methodology & Reference Standards',
+      contentHtml: `
+        <div class="space-y-6 text-sm text-slate-700 leading-relaxed">
+          <section class="space-y-2">
+            <h2 class="text-xl font-bold text-slate-900">1. Arithmetic Precision &amp; Client-Side Execution</h2>
+            <p>All ${indexableCalcs.length} published calculators execute strictly inside your browser using IEEE 754 64-bit double-precision arithmetic (~15–17 significant decimal digits). Intermediate steps retain full precision and round only for display.</p>
+          </section>
+          <section class="space-y-2">
+            <h2 class="text-xl font-bold text-slate-900">2. Primary Domain References</h2>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Mathematics &amp; Geometry:</strong> Closed-form Euclidean mensuration, trigonometric identities, and algebraic definitions aligned with NIST DLMF and Wolfram MathWorld.</li>
+              <li><strong>Finance &amp; Tax:</strong> Declining-balance amortization, compounding schedules, and published 2026 statutory tables (IRS, HMRC, CRA, ATO, CFPB).</li>
+              <li><strong>Health &amp; Fitness:</strong> Standardized demographic equations (BMI, Mifflin-St Jeor, US Navy body fat, Karvonen) paired with non-medical notices.</li>
+              <li><strong>Science &amp; Unit Conversions:</strong> Exact SI / BIPM conversion factors (NIST SP 811) and CODATA fundamental physical constants.</li>
+            </ul>
+          </section>
+          <section class="space-y-2">
+            <h2 class="text-xl font-bold text-slate-900">3. Boundary Handling &amp; Domain Limits</h2>
+            <p>Every calculator enforces explicit domain bounds for zero divisors, negative radicands, non-numeric entries, and invalid geometric inputs (such as triangle inequality violations) before rendering outputs.</p>
+          </section>
+          <p>See also: <a href="/about" class="text-indigo-600 underline font-medium">About &amp; Standards</a> · <a href="/disclaimer" class="text-indigo-600 underline font-medium">Disclaimers</a> · <a href="/contact" class="text-indigo-600 underline font-medium">Contact</a>.</p>
         </div>
       `,
     },
@@ -737,15 +1084,20 @@ export async function runPrerender() {
           </section>
           <section class="space-y-2">
             <h2 class="text-xl font-bold text-slate-900">2. First-Party Browser Storage</h2>
-            <p>Numeriq uses non-personal browser <code>localStorage</code> keys strictly to remember optional UI preferences such as light/dark theme (<code>calc_theme</code>), bookmarked tools/articles (<code>calc_saved_calcs</code>, <code>calc_saved_posts</code>), and local usage sorting (<code>numeriq_calc_usage</code>), which you can clear anytime.</p>
+            <p>Numeriq uses non-personal browser <code>localStorage</code> keys strictly on your device to remember optional UI preferences: light/dark theme (<code>calc_theme</code>), bookmarked tools and guides (<code>calc_saved_calcs</code>, <code>calc_saved_posts</code>), local usage sorting (<code>numeriq_calc_usage</code>), recent calculation snapshots (<code>numeriq_calculation_history</code>), scratchpad notes (<code>numeriq_calculator_notes</code>), decimal rounding preference (<code>numeriq_rounding_precision</code>), and local feedback drafts (<code>numeriq_editorial_feedback</code>). You can inspect or clear all entries anytime via browser controls or in-app clear buttons.</p>
           </section>
           <section class="space-y-2">
-            <h2 class="text-xl font-bold text-slate-900">3. Advertising, Cookies &amp; Third-Party Disclosures</h2>
-            <p>When display advertising (such as Google AdSense) is active following domain approval and regional consent verification, third-party vendors including Google may use cookies to serve ads based on prior visits. Visitors may review Google's advertising technology practices and opt out of personalized ads via <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">Google Ads Policies</a>.</p>
+            <h2 class="text-xl font-bold text-slate-900">3. Google AdSense, Advertising &amp; Third-Party Cookies</h2>
+            <p>When display advertising (including Google AdSense) is enabled following domain approval and regional consent verification, third-party vendors including Google use cookies to serve ads based on a visitor's prior visits to this site or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. Where required (EEA, UK, Switzerland), non-essential advertising cookies remain blocked until you give consent via a Consent Management Platform (CMP).</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Opt out of personalized Google ads: <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">google.com/settings/ads</a></li>
+              <li>Opt out of participating third-party vendor cookies: <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">aboutads.info/choices</a></li>
+              <li>How Google uses information from partner sites: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">policies.google.com/technologies/ads</a></li>
+            </ul>
           </section>
           <section class="space-y-2">
             <h2 class="text-xl font-bold text-slate-900">4. International Privacy Rights (GDPR, CCPA/CPRA, PIPEDA)</h2>
-            <p>Numeriq does not sell personal data. Visitors in the EEA, UK, California and other US states, Canada, Australia, and New Zealand retain full consent, access, and opt-out controls. Contact us anytime through our <a href="/contact" class="text-indigo-600 underline font-medium">Contact page</a>.</p>
+            <p>Numeriq does not sell personal data. Visitors in the EEA, UK, California and other US states, Canada, Australia, and New Zealand retain consent, access, and opt-out controls. Contact <code>privacy@numeriq-h5-dryrun.org</code> or use our <a href="/contact" class="text-indigo-600 underline font-medium">Contact page</a>.</p>
           </section>
         </div>
       `,
@@ -802,12 +1154,19 @@ export async function runPrerender() {
     },
     {
       path: 'contact',
-      title: 'Contact Numeriq Support & Formula Editorial Team',
-      desc: 'Contact Numeriq editorial and quantitative engineering team to report mathematical edge cases, formula questions, or compliance inquiries.',
-      heading: 'Contact Numeriq Editorial & Support Team',
+      title: 'Contact Numeriq – Feedback & Formula Reports',
+      desc: 'Contact Numeriq to report mathematical edge cases, formula questions, or compliance inquiries.',
+      heading: 'Contact Numeriq',
       contentHtml: `
         <div class="space-y-6 text-sm text-slate-700 leading-relaxed">
-          <p>We welcome formula verification notes, boundary-case bug reports, accessibility feedback, and editorial inquiries across any of our ${allCalcs.length} calculators and ${allPosts.length} Knowledge Hub guides.</p>
+          <p>We welcome boundary-case bug reports, accessibility feedback, and general inquiries across any of our ${indexableCalcs.length} calculators and ${allPosts.length} Knowledge Hub guides.</p>
+          <section class="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5 text-xs font-mono">
+            <h2 class="text-sm font-sans font-bold text-slate-900">Direct Contact Channels (Pre-Launch Placeholders)</h2>
+            <p>General &amp; Formula Reports: <strong>dryrun@numeriq-h5-dryrun.org</strong></p>
+            <p>Editorial Corrections: <strong>editorial@numeriq-h5-dryrun.org</strong></p>
+            <p>Privacy &amp; Compliance: <strong>privacy@numeriq-h5-dryrun.org</strong></p>
+            <p>Publisher Location: <strong>Wilmington, Delaware, USA</strong></p>
+          </section>
           <section class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
             <h2 class="text-lg font-bold text-slate-900">How to Prepare a Formula or Content Report</h2>
             <ul class="list-disc pl-5 space-y-1.5">
@@ -904,64 +1263,137 @@ export async function runPrerender() {
   }
 
   // ----------------------------------------------------
-  // 2. Active Category Pages
+  // 2. Category Pages (9 completed indexable; 2 unfinished marked noindex, nofollow)
   // ----------------------------------------------------
-  console.log(`📁 Prerendering ${allCategories.length} Category Directories...`);
+  console.log(`📁 Prerendering ${allCategories.length} Category Directories (${indexableCategories.length} indexable, ${allCategories.length - indexableCategories.length} noindex)...`);
 
   for (const cat of allCategories) {
-    const catCalcs = allCalcs.filter((c) => c.category_slug === cat.slug);
+    const catIsIndexable = isIndexableCategory(cat.slug);
+    const catCalcs = calcsByCategory.get(cat.slug) || [];
     const catTitle = `${cat.name} Calculators (Free Online Tools) – Numeriq`;
-    const catDesc = `Browse ${catCalcs.length} free verified ${cat.name} calculators on Numeriq. Double-precision formulas and worked examples for ${cat.description}`;
+    const catDesc = `Browse ${catCalcs.length} ${cat.name} calculators available on Numeriq. Double-precision formulas and worked examples for ${cat.description}`;
     const canonicalPath = `/category/${cat.slug}`;
 
     const calcsListHtml = catCalcs
       .map(
         (c) => `
-      <li class="p-4 rounded-xl border border-slate-200 bg-white hover:border-teal-400">
-        <a href="/calculator/${c.slug}" class="font-bold text-slate-900 hover:text-teal-600 block">${escapeHtml(c.name)}</a>
-        <p class="text-xs text-slate-600 mt-1">${escapeHtml(c.description)}</p>
-        ${c.formula ? `<div class="mt-2 text-xs font-mono text-indigo-600 bg-indigo-50 inline-block px-2 py-0.5 rounded">Formula: ${escapeHtml(c.formula)}</div>` : ''}
+      <li class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-400 dark:hover:border-blue-600">
+        <a href="/calculator/${c.slug}" class="font-bold text-slate-900 dark:text-slate-100 hover:text-blue-700 dark:hover:text-blue-400 block">${escapeHtml(c.name)}</a>
+        <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${escapeHtml(c.description)}</p>
+        ${c.formula ? `<div class="mt-2 text-xs font-mono text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 inline-block px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">${escapeHtml(c.formula)}</div>` : ''}
       </li>
     `
       )
       .join('\n');
 
+    const categoryNoticeHtml =
+      cat.slug === 'health-fitness'
+        ? `<div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-300" role="note"><strong>Informational Health Notice:</strong> These health and fitness calculators provide general informational estimates from standard published equations and do not replace medical advice or professional healthcare guidance.</div>`
+        : cat.slug === 'finance' || cat.slug === 'business-tax'
+          ? `<div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-300" role="note"><strong>Informational Notice:</strong> Results are provided for educational planning only and do not constitute licensed financial, tax, or legal advice.</div>`
+          : '';
+
+    const catTotalPages = Math.max(1, Math.ceil(catCalcs.length / 36));
+    const catPaginationHtml =
+      catTotalPages > 1
+        ? `
+          <nav aria-label="Category calculators pagination" class="flex flex-wrap items-center justify-center gap-2 pt-4">
+            ${Array.from({ length: catTotalPages }, (_, idx) => idx + 1)
+              .map((p) => {
+                const pageHref = p === 1 ? `/category/${cat.slug}` : `/category/${cat.slug}?page=${p}`;
+                return `<a href="${pageHref}"${p === 1 ? ' aria-current="page"' : ''} class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg border text-xs font-semibold ${
+                  p === 1
+                    ? 'bg-slate-900 dark:bg-blue-700 text-white border-slate-900 dark:border-blue-700'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                }">${p}</a>`;
+              })
+              .join('\n            ')}
+          </nav>
+        `
+        : '';
+
+    const siblingCategoriesHtml = `
+      <aside aria-label="Browse other categories" class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Other Categories</h2>
+        <ul class="space-y-1.5 text-xs">
+          ${indexableCategories
+            .filter((s) => s.slug !== cat.slug)
+            .map((s) => {
+              const cnt = (calcsByCategory.get(s.slug) || []).length;
+              return `<li><a href="/category/${s.slug}" class="flex items-center justify-between py-1 text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400"><span>${escapeHtml(s.name)}</span><span class="font-mono text-slate-400">${cnt}</span></a></li>`;
+            })
+            .join('\n          ')}
+        </ul>
+      </aside>
+    `;
+
     const catHtml = renderHtml(templateHtml, {
       title: catTitle,
       description: catDesc,
       canonicalPath,
-      schema: baseUrl
-        ? [
-            {
-              '@type': 'CollectionPage',
-              '@id': `${baseUrl}${canonicalPath}`,
-              name: `${cat.name} Calculators`,
-              description: catDesc,
-              url: `${baseUrl}${canonicalPath}`,
-            },
-            {
-              '@type': 'BreadcrumbList',
-              itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
-                { '@type': 'ListItem', position: 2, name: 'Categories', item: `${baseUrl}/categories` },
-                { '@type': 'ListItem', position: 3, name: cat.name, item: `${baseUrl}${canonicalPath}` },
-              ],
-            },
-          ]
-        : undefined,
-      bodyHtml: `
-        <div class="max-w-5xl mx-auto px-4 py-10 space-y-6">
-          <nav class="text-xs text-slate-500">
-            <a href="/">Home</a> / <a href="/categories">Categories</a> / <span class="font-semibold text-slate-800">${escapeHtml(cat.name)}</span>
-          </nav>
-          <div>
-            <span class="text-xs font-semibold text-teal-600 uppercase tracking-wider">${cat.icon || '🔢'} Category Directory</span>
-            <h1 class="text-3xl font-extrabold text-slate-900 mt-1">${escapeHtml(cat.name)} Calculators</h1>
-            <p class="text-slate-600 mt-2 max-w-2xl">${escapeHtml(cat.description)} (${catCalcs.length} verified calculators available).</p>
-          </div>
-          <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${calcsListHtml}
-          </ul>
+      isNoindex: !catIsIndexable,
+      nofollow: !catIsIndexable,
+      schema:
+        catIsIndexable && baseUrl
+          ? [
+              {
+                '@type': 'CollectionPage',
+                '@id': `${baseUrl}${canonicalPath}`,
+                name: `${cat.name} Calculators`,
+                description: catDesc,
+                url: `${baseUrl}${canonicalPath}`,
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+                  { '@type': 'ListItem', position: 2, name: 'Categories', item: `${baseUrl}/categories` },
+                  { '@type': 'ListItem', position: 3, name: cat.name, item: `${baseUrl}${canonicalPath}` },
+                ],
+              },
+            ]
+          : undefined,
+      bodyHtml: catIsIndexable
+        ? `
+        <div class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+          ${STATIC_HEADER_HTML}
+          <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10">
+            <nav aria-label="Breadcrumb" class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+              <a href="/" class="hover:underline">Home</a> / <a href="/categories" class="hover:underline">Categories</a> / <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(cat.name)}</span>
+            </nav>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div class="lg:col-span-9 space-y-6">
+                <header>
+                  <p class="text-xs font-semibold text-blue-700 dark:text-blue-400 uppercase tracking-wider">Category Directory</p>
+                  <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">${escapeHtml(cat.name)} Calculators</h1>
+                  <p class="text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">${escapeHtml(cat.description)} (${catCalcs.length} calculators available).</p>
+                </header>
+                ${categoryNoticeHtml}
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  ${calcsListHtml}
+                </ul>
+                ${catPaginationHtml}
+                ${renderReservedAdSlot('category-bottom', 'min-h-[90px]')}
+              </div>
+              <div class="lg:col-span-3 space-y-6">
+                ${siblingCategoriesHtml}
+                ${renderReservedAdSlot('category-sidebar', 'min-h-[250px]')}
+              </div>
+            </div>
+          </main>
+          ${STATIC_TRUST_FOOTER_HTML}
+        </div>
+      `
+        : `
+        <div class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+          ${STATIC_HEADER_HTML}
+          <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-16 text-center space-y-4">
+            <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">${escapeHtml(cat.name)} Calculators (In Preparation)</h1>
+            <p class="text-sm text-slate-600 dark:text-slate-400">This category is currently excluded from public indexing while editorial review is pending.</p>
+            <div class="pt-2">
+              <a href="/calculators" class="inline-block px-5 py-2.5 rounded-lg bg-blue-700 text-white text-sm font-semibold">Browse Published Calculators</a>
+            </div>
+          </main>
           ${STATIC_TRUST_FOOTER_HTML}
         </div>
       `,
@@ -972,11 +1404,12 @@ export async function runPrerender() {
   }
 
   // ----------------------------------------------------
-  // 3. Active Calculator Pages (NO FAQPage JSON-LD; HTML <details> preserved)
+  // 3. Calculator Pages (895 completed indexable; 105 unfinished marked noindex, nofollow)
   // ----------------------------------------------------
-  console.log(`🧮 Prerendering ${allCalcs.length} Dedicated Calculator Pages...`);
+  console.log(`🧮 Prerendering ${allCalcs.length} Calculator Pages (${indexableCalcs.length} indexable, ${allCalcs.length - indexableCalcs.length} noindex)...`);
 
   for (const calc of allCalcs) {
+    const calcIsIndexable = isIndexableCalculator(calc.slug, calc.category_slug);
     const spec = getCalculatorSpec(calc.slug);
     const editorial = getCalculatorEditorial(calc.slug, calc.name, calc.category_slug, calc.formula);
     const faqs = getFaqsForCalculator(calc.slug, calc.name, calc.category_slug, calc.formula);
@@ -989,37 +1422,68 @@ export async function runPrerender() {
     const cat =
       allCategories.find((c) => c.slug === calc.category_slug) || { name: calc.category_slug, slug: calc.category_slug };
 
-    const siblingCalcs = allCalcs
-      .filter((c) => c.category_slug === calc.category_slug && c.slug !== calc.slug)
-      .slice(0, 6);
+    const preferredRelated = Array.isArray(editorial?.relatedCalculatorSlugs)
+      ? editorial.relatedCalculatorSlugs
+          .map((s: string) => calcBySlugMap.get(s))
+          .filter(
+            (item: any) =>
+              Boolean(item) &&
+              item.slug !== calc.slug &&
+              item.category_slug === calc.category_slug &&
+              (!calcIsIndexable || isIndexableCalculator(item.slug, item.category_slug))
+          )
+      : [];
+    const seenRelated = new Set(preferredRelated.map((item: any) => item.slug));
+    const categoryPad = (calcsByCategory.get(calc.category_slug) || []).filter(
+      (c) =>
+        c.slug !== calc.slug &&
+        !seenRelated.has(c.slug) &&
+        (!calcIsIndexable || isIndexableCalculator(c.slug, c.category_slug))
+    );
+    const siblingCalcs = [...preferredRelated, ...categoryPad].slice(0, 6);
     const relatedGuides = getRelatedPostsForCalculator(calc.slug).slice(0, 3);
 
-    const inputsListHtml = (spec?.inputs || [])
-      .map(
-        (inp: any) => `
-      <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
-        <label class="block text-xs font-semibold text-slate-700">${escapeHtml(inp.label || inp.id)}</label>
-        <span class="text-xs text-slate-500">Default: ${escapeHtml(String(inp.defaultValue ?? ''))} ${escapeHtml(inp.unit || '')}</span>
-      </div>
-    `
-      )
-      .join('\n');
+    const staticCalcCardHtml = buildStaticCalculatorCard(spec, calc);
+
+    const hasFormula = Boolean(editorial?.formulaDisplay?.formula || calc.formula);
+    const hasWorkedExample = Boolean(editorial?.workedExample);
+    const hasFaqs = Array.isArray(faqs) && faqs.length > 0;
+    const hasRefs = Array.isArray(editorial?.references) && editorial.references.length > 0;
+
+    const tocHtml = `
+      <nav aria-label="On this page" class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-200 dark:border-slate-800 pb-3 text-xs font-medium text-slate-600 dark:text-slate-300">
+        <span class="font-semibold uppercase tracking-wider text-slate-400">Contents:</span>
+        <a href="#overview" class="hover:text-blue-700 dark:hover:text-blue-400 hover:underline">Overview</a>
+        ${hasFormula ? '<a href="#formula" class="hover:text-blue-700 dark:hover:text-blue-400 hover:underline">Formula</a>' : ''}
+        ${hasWorkedExample ? '<a href="#worked-example" class="hover:text-blue-700 dark:hover:text-blue-400 hover:underline">Worked Example</a>' : ''}
+        ${hasFaqs ? '<a href="#faq" class="hover:text-blue-700 dark:hover:text-blue-400 hover:underline">FAQs</a>' : ''}
+        ${hasRefs ? '<a href="#references" class="hover:text-blue-700 dark:hover:text-blue-400 hover:underline">References</a>' : ''}
+        <a href="#related" class="hover:text-blue-700 dark:hover:text-blue-400 hover:underline">Related Calculators</a>
+      </nav>
+    `;
+
+    const categoryDisclaimerHtml =
+      calc.category_slug === 'health-fitness'
+        ? `<div role="note" class="p-4 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 mb-6"><strong>Health Disclaimer:</strong> Provided for general educational estimation only. Not a substitute for diagnosis or advice from a qualified healthcare professional.</div>`
+        : calc.category_slug === 'finance' || calc.category_slug === 'business-tax'
+          ? `<div role="note" class="p-4 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 mb-6"><strong>Financial &amp; Tax Disclaimer:</strong> Provided for educational planning illustration only. Confirm tax, investment, or contractual figures with a qualified advisor.</div>`
+          : '';
 
     const editorialHtml = editorial
       ? `
-      <section class="mt-8 border-t border-slate-200 pt-6 space-y-6">
+      <section id="overview" class="mt-6 border-t border-slate-200 dark:border-slate-800 pt-6 space-y-6">
         <div>
-          <h2 class="text-xl font-bold text-slate-900 mb-2">How It Works &amp; Mathematical Principles</h2>
-          <p class="text-sm text-slate-700 leading-relaxed mb-3">${escapeHtml(editorial.overview || '')}</p>
-          ${editorial.detailedExplanation ? `<p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(editorial.detailedExplanation)}</p>` : ''}
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2">How It Works &amp; Mathematical Principles</h2>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-3">${escapeHtml(editorial.overview || '')}</p>
+          ${editorial.detailedExplanation ? `<p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(editorial.detailedExplanation)}</p>` : ''}
         </div>
 
         ${
           editorial.formulaDisplay?.formula
             ? `
-          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Governing Equation</span>
-            <div class="font-mono text-xs sm:text-sm text-indigo-700 bg-white p-3 rounded-lg border border-slate-200">${escapeHtml(editorial.formulaDisplay.formula)}</div>
+          <div id="formula" class="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
+            <h3 class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Governing Equation</h3>
+            <div class="font-mono text-xs sm:text-sm text-blue-800 dark:text-blue-300 bg-slate-50 dark:bg-slate-950 p-3 rounded-lg border border-slate-200 dark:border-slate-800 overflow-x-auto">${escapeHtml(editorial.formulaDisplay.formula)}</div>
           </div>
         `
             : ''
@@ -1029,11 +1493,13 @@ export async function runPrerender() {
           editorial.formulaDisplay?.variableDefinitions && editorial.formulaDisplay.variableDefinitions.length > 0
             ? `
           <div>
-            <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">Variable Definitions &amp; Units</h3>
-            <table class="w-full text-left text-xs border border-slate-200 rounded-lg overflow-hidden">
-              <thead class="bg-slate-50 text-slate-500"><tr><th class="p-2">Variable</th><th class="p-2">Name</th><th class="p-2">Unit</th></tr></thead>
-              <tbody class="divide-y divide-slate-100">${editorial.formulaDisplay.variableDefinitions.map((v: any) => `<tr><td class="p-2 font-mono font-bold text-indigo-600">${escapeHtml(v.symbol)}</td><td class="p-2">${escapeHtml(v.name)}</td><td class="p-2 text-slate-500">${escapeHtml(v.unit || 'Standard')}</td></tr>`).join('')}</tbody>
-            </table>
+            <h3 class="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider mb-2">Variable Definitions &amp; Units</h3>
+            <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-slate-900 text-slate-500 dark:text-slate-400"><tr><th class="p-2.5">Variable</th><th class="p-2.5">Name</th><th class="p-2.5">Unit</th></tr></thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-950">${editorial.formulaDisplay.variableDefinitions.map((v: any) => `<tr><td class="p-2.5 font-mono font-bold text-blue-700 dark:text-blue-400">${escapeHtml(v.symbol)}</td><td class="p-2.5 text-slate-800 dark:text-slate-200">${escapeHtml(v.name)}</td><td class="p-2.5 text-slate-500 dark:text-slate-400">${escapeHtml(v.unit || 'Standard')}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
           </div>
         `
             : ''
@@ -1042,28 +1508,9 @@ export async function runPrerender() {
         ${
           editorial.workedExample
             ? `
-          <div class="p-5 border border-indigo-100 bg-indigo-50/40 rounded-xl space-y-2">
-            <h3 class="font-bold text-xs uppercase tracking-wider text-indigo-900">Step-by-Step Worked Calculation Example</h3>
+          <div id="worked-example" class="p-5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-xl space-y-2">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-slate-900 dark:text-slate-100">Step-by-Step Worked Calculation Example</h3>
             ${formatWorkedExample(editorial.workedExample)}
-          </div>
-        `
-            : ''
-        }
-
-        ${
-          editorial.countryContext
-            ? `
-          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-2">
-            <h3 class="font-bold text-slate-900 uppercase tracking-wider">Regional Standards &amp; Units</h3>
-            <p class="text-slate-600">${escapeHtml(editorial.countryContext.summary)}</p>
-            <ul class="space-y-1.5">
-              ${editorial.countryContext.markets
-                .map(
-                  (m: any) =>
-                    `<li><strong>${escapeHtml(m.region)}:</strong> ${escapeHtml(m.standard)}${m.unitsOrCurrency ? ` (${escapeHtml(m.unitsOrCurrency)})` : ''}${m.effectiveDate ? ` [${escapeHtml(m.effectiveDate)}]` : ''}</li>`
-                )
-                .join('\n')}
-            </ul>
           </div>
         `
             : ''
@@ -1071,16 +1518,18 @@ export async function runPrerender() {
 
         ${formatCommonMistakes(editorial.commonMistakes)}
 
+        ${renderReservedAdSlot('mid-editorial', 'min-h-[90px]')}
+
         ${
-          Array.isArray(editorial.references) && editorial.references.length > 0
+          hasRefs
             ? `
-          <div class="p-4 bg-white border border-slate-200 rounded-xl text-xs space-y-2">
-            <h3 class="font-bold text-slate-900 uppercase tracking-wider">Authoritative Sources &amp; References</h3>
-            <ul class="list-disc pl-4 space-y-1.5 text-slate-700">
+          <div id="references" class="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs space-y-2">
+            <h3 class="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">Authoritative Sources &amp; References</h3>
+            <ul class="list-disc pl-4 space-y-1.5 text-slate-700 dark:text-slate-300">
               ${editorial.references
                 .map(
                   (r: any) =>
-                    `<li><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline font-semibold">${escapeHtml(r.name)}</a> — ${escapeHtml(r.organization)}${r.effectiveDate ? ` (${escapeHtml(r.effectiveDate)})` : ''}: ${escapeHtml(r.note)}</li>`
+                    `<li><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 dark:text-blue-400 underline font-semibold">${escapeHtml(r.name)}</a> — ${escapeHtml(r.organization)}${r.effectiveDate ? ` (${escapeHtml(r.effectiveDate)})` : ''}: ${escapeHtml(r.note)}</li>`
                 )
                 .join('\n')}
             </ul>
@@ -1089,36 +1538,35 @@ export async function runPrerender() {
             : ''
         }
 
-        <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-2">
+        <div class="p-5 bg-slate-100/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-bold text-slate-900 uppercase tracking-wider">Methodology, Verification &amp; Limitations</h3>
-            <span class="font-mono text-slate-500">Verified: ${escapeHtml(editorial.eeat?.lastVerifiedDate || editorial.editorialReview?.reviewDate || '2026-11-20')}${editorial.eeat?.taxOrRegulationYear ? ` · ${escapeHtml(editorial.eeat.taxOrRegulationYear)}` : ''}</span>
+            <h3 class="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">Methodology &amp; Limitations</h3>
+            <span class="font-mono text-slate-500 dark:text-slate-400">Updated: ${escapeHtml(editorial.eeat?.lastVerifiedDate || editorial.editorialReview?.reviewDate || '2026-11-20')}${editorial.eeat?.taxOrRegulationYear ? ` · ${escapeHtml(editorial.eeat.taxOrRegulationYear)}` : ''}</span>
           </div>
-          <p class="text-slate-700"><strong>${escapeHtml(editorial.eeat?.authorRole || editorial.editorialReview?.reviewedBy || 'Numeriq Editorial Team')}</strong>${editorial.eeat?.reviewerRole ? ` · Reviewed by ${escapeHtml(editorial.eeat.reviewerRole)}` : ''}</p>
-          <p class="text-slate-600">${escapeHtml(editorial.eeat?.methodology || editorial.editorialReview?.accuracyStandard || '')}</p>
+          <p class="text-slate-700 dark:text-slate-200"><strong>Numeriq</strong></p>
+          <p class="text-slate-600 dark:text-slate-300">${escapeHtml(editorial.eeat?.methodology || editorial.editorialReview?.accuracyStandard || '')}</p>
           ${
             Array.isArray(editorial.eeat?.limitations) && editorial.eeat.limitations.length > 0
-              ? `<ul class="list-disc pl-4 space-y-1 text-slate-600">${editorial.eeat.limitations.map((l: string) => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`
+              ? `<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">${editorial.eeat.limitations.map((l: string) => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`
               : ''
           }
-          <p class="text-slate-500 pt-1 border-t border-slate-200"><strong>Non-Advice Notice:</strong> ${escapeHtml(editorial.eeat?.nonAdviceDisclaimer || 'Outputs are provided strictly for educational and planning illustration; consult a licensed advisor for individualized financial, tax, or legal advice.')} · <a href="/about" class="text-indigo-600 underline">Editorial Standards</a> · <a href="/disclaimer" class="text-indigo-600 underline">Disclaimers</a></p>
+          <p class="text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200 dark:border-slate-800"><strong>Non-Advice Notice:</strong> ${escapeHtml(editorial.eeat?.nonAdviceDisclaimer || 'Outputs are provided strictly for educational and planning illustration; consult a licensed advisor for individualized financial, tax, or legal advice.')} · <a href="/methodology" class="text-blue-700 dark:text-blue-400 underline">Methodology</a> · <a href="/about" class="text-blue-700 dark:text-blue-400 underline">Standards</a> · <a href="/disclaimer" class="text-blue-700 dark:text-blue-400 underline">Disclaimers</a></p>
         </div>
       </section>
     `
       : '';
 
-    const faqsHtml =
-      faqs && faqs.length > 0
-        ? `
-      <section class="mt-8 border-t border-slate-200 pt-6">
-        <h2 class="text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+    const faqsHtml = hasFaqs
+      ? `
+      <section id="faq" class="mt-8 border-t border-slate-200 dark:border-slate-800 pt-6">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           ${faqs
             .map(
               (f: any) => `
-            <details class="p-4 rounded-xl border border-slate-200 bg-white">
-              <summary class="font-semibold text-sm text-slate-900 cursor-pointer">${escapeHtml(f.question)}</summary>
-              <p class="mt-2 text-xs text-slate-600 leading-relaxed">${escapeHtml(f.answer)}</p>
+            <details class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+              <summary class="font-semibold text-sm text-slate-900 dark:text-slate-100 cursor-pointer">${escapeHtml(f.question)}</summary>
+              <p class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(f.answer)}</p>
             </details>
           `
             )
@@ -1126,19 +1574,19 @@ export async function runPrerender() {
         </div>
       </section>
     `
-        : '';
+      : '';
 
     const internalLinksHtml = `
-      <section class="mt-8 border-t border-slate-200 pt-6 space-y-4">
+      <section id="related" class="mt-8 border-t border-slate-200 dark:border-slate-800 pt-6 space-y-4">
         ${
           siblingCalcs.length > 0
             ? `
           <div>
-            <h3 class="text-base font-bold text-slate-900 mb-2">More ${escapeHtml(cat.name)} Tools</h3>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">More ${escapeHtml(cat.name)} Tools</h2>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
               ${siblingCalcs
                 .map(
-                  (s) => `<li><a href="/calculator/${s.slug}" class="text-indigo-700 font-medium hover:underline">${escapeHtml(s.name)}</a></li>`
+                  (s) => `<li class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"><a href="/calculator/${s.slug}" class="text-blue-700 dark:text-blue-400 font-semibold hover:underline block">${escapeHtml(s.name)}</a><span class="text-slate-500 dark:text-slate-400 mt-0.5 block line-clamp-2">${escapeHtml(s.description || '')}</span></li>`
                 )
                 .join('\n')}
             </ul>
@@ -1150,11 +1598,11 @@ export async function runPrerender() {
           relatedGuides.length > 0
             ? `
           <div>
-            <h3 class="text-base font-bold text-slate-900 mb-2">Related Knowledge Hub Guides</h3>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">Related Knowledge Hub Guides</h3>
             <ul class="space-y-1 text-xs">
               ${relatedGuides
                 .map(
-                  (g) => `<li><a href="/guide/${g.slug}" class="text-teal-700 font-medium hover:underline">${escapeHtml(g.title)}</a></li>`
+                  (g) => `<li><a href="/guide/${g.slug}" class="text-blue-700 dark:text-blue-400 font-medium hover:underline">${escapeHtml(g.title)}</a></li>`
                 )
                 .join('\n')}
             </ul>
@@ -1165,67 +1613,70 @@ export async function runPrerender() {
       </section>
     `;
 
-    const schemaGraph: Record<string, any>[] | undefined = baseUrl
-      ? [
-          {
-            '@type': 'WebApplication',
-            '@id': fullUrl,
-            name: calc.name,
-            applicationCategory: 'EducationalApplication',
-            operatingSystem: 'All',
-            url: fullUrl,
-            description: calc.description,
-            inLanguage: ['en-US', 'en-GB', 'en-CA', 'en-AU'],
-            dateModified: editorial?.eeat?.lastVerifiedDate || '2026-11-20',
-            author: { '@type': 'Organization', name: editorial?.eeat?.authorRole || 'Numeriq Editorial Team' },
-            publisher: { '@type': 'Organization', name: 'Numeriq', url: `${baseUrl}/` },
-            publishingPrinciples: `${baseUrl}/about`,
-            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-            ...(calc.formula ? { featureList: `Formula: ${calc.formula}` } : {}),
-          },
-          {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
-              { '@type': 'ListItem', position: 2, name: 'Calculators', item: `${baseUrl}/calculators` },
-              { '@type': 'ListItem', position: 3, name: cat.name, item: `${baseUrl}/category/${cat.slug}` },
-              { '@type': 'ListItem', position: 4, name: calc.name, item: fullUrl },
-            ],
-          },
-        ]
-      : undefined;
+    const schemaGraph: Record<string, any>[] | undefined =
+      calcIsIndexable && baseUrl
+        ? [
+            {
+              '@type': 'WebApplication',
+              '@id': fullUrl,
+              name: calc.name,
+              applicationCategory: 'EducationalApplication',
+              operatingSystem: 'All',
+              url: fullUrl,
+              description: calc.description,
+              inLanguage: ['en-US', 'en-GB', 'en-CA', 'en-AU'],
+              dateModified: editorial?.eeat?.lastVerifiedDate || '2026-11-20',
+              author: { '@type': 'Organization', name: 'Numeriq' },
+              publisher: { '@type': 'Organization', name: 'Numeriq', url: `${baseUrl}/` },
+              publishingPrinciples: `${baseUrl}/about`,
+              offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+              ...(calc.formula ? { featureList: `Formula: ${calc.formula}` } : {}),
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+                { '@type': 'ListItem', position: 2, name: 'Calculators', item: `${baseUrl}/calculators` },
+                { '@type': 'ListItem', position: 3, name: cat.name, item: `${baseUrl}/category/${cat.slug}` },
+                { '@type': 'ListItem', position: 4, name: calc.name, item: fullUrl },
+              ],
+            },
+          ]
+        : undefined;
 
     const calcHtml = renderHtml(templateHtml, {
       title: calcTitle,
       description: calcDesc,
       canonicalPath,
+      isNoindex: !calcIsIndexable,
+      nofollow: !calcIsIndexable,
       schema: schemaGraph,
       bodyHtml: `
-        <article class="max-w-4xl mx-auto px-4 py-8">
-          <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5 flex-wrap">
-            <a href="/">Home</a> / <a href="/calculators">Calculators</a> / <a href="/category/${cat.slug}">${escapeHtml(cat.name)}</a> / <span class="font-semibold text-slate-800">${escapeHtml(calc.name)}</span>
-          </nav>
+        <div class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+          ${STATIC_HEADER_HTML}
+          <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+            <article>
+              <nav aria-label="Breadcrumb" class="text-xs text-slate-500 dark:text-slate-400 mb-4 flex items-center gap-1.5 flex-wrap">
+                <a href="/" class="hover:underline">Home</a> / <a href="/calculators" class="hover:underline">Calculators</a>${calcIsIndexable ? ` / <a href="/category/${cat.slug}" class="hover:underline">${escapeHtml(cat.name)}</a>` : ''} / <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(calc.name)}</span>
+              </nav>
 
-          <header class="border-b border-slate-200 pb-5 mb-6">
-            <span class="text-xs font-semibold text-teal-600 uppercase tracking-wider">${escapeHtml(cat.name)} · Double-Precision Tool</span>
-            <h1 class="text-3xl font-extrabold text-slate-900 mt-1">${escapeHtml(calc.name)}</h1>
-            <p class="text-slate-600 text-sm mt-2 leading-relaxed">${escapeHtml(calc.description)}</p>
-            ${calc.formula ? `<div class="mt-3 p-3 rounded-lg bg-slate-100 font-mono text-xs text-indigo-700">Formula: ${escapeHtml(calc.formula)}</div>` : ''}
-          </header>
+              <header class="border-b border-slate-200 dark:border-slate-800 pb-5 mb-6">
+                <p class="text-xs font-semibold text-blue-700 dark:text-blue-400 uppercase tracking-wider">${escapeHtml(cat.name)} &middot; Double-Precision Tool</p>
+                <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">${escapeHtml(calc.name)}</h1>
+                <p class="text-slate-600 dark:text-slate-300 text-sm mt-2 leading-relaxed">${escapeHtml(calc.description)}</p>
+              </header>
 
-          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs mb-8">
-            <h2 class="text-base font-bold text-slate-900 mb-3">Calculator Parameters</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-              ${inputsListHtml}
-            </div>
-            <p class="text-xs text-slate-500">Executing client-side IEEE 754 double precision interactive computation...</p>
-          </div>
-
-          ${editorialHtml}
-          ${faqsHtml}
-          ${internalLinksHtml}
+              ${staticCalcCardHtml}
+              ${renderReservedAdSlot('post-results', 'min-h-[90px]')}
+              ${tocHtml}
+              ${categoryDisclaimerHtml}
+              ${editorialHtml}
+              ${faqsHtml}
+              ${internalLinksHtml}
+            </article>
+          </main>
           ${STATIC_TRUST_FOOTER_HTML}
-        </article>
+        </div>
       `,
     });
 
@@ -1245,7 +1696,9 @@ export async function runPrerender() {
     const fullUrl = baseUrl ? `${baseUrl}${canonicalPath}` : '';
 
     const contentHtml = markdownToHtml(post.content);
-    const relatedCalc = getRelatedCalculatorForPost(post.slug);
+    const rawRelatedCalc = getRelatedCalculatorForPost(post.slug);
+    const relatedCalc =
+      rawRelatedCalc && isIndexableCalculator(rawRelatedCalc.slug, rawRelatedCalc.category_slug) ? rawRelatedCalc : undefined;
     const updatedDate = String(post.updated_at || post.published_at || post.created_at || '2026-11-20').split('T')[0];
 
     const postHtml = renderHtml(templateHtml, {
@@ -1263,7 +1716,7 @@ export async function runPrerender() {
               url: fullUrl,
               image: `${baseUrl}/og-image.jpg`,
               inLanguage: 'en-US',
-              author: { '@type': 'Organization', name: post.author || 'Numeriq Editorial Team' },
+              author: { '@type': 'Organization', name: 'Numeriq' },
               publisher: {
                 '@type': 'Organization',
                 name: 'Numeriq',
@@ -1293,7 +1746,7 @@ export async function runPrerender() {
             <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">${escapeHtml(post.categories || 'Guide')} · ${post.read_time || 5} min read</span>
             <h1 class="text-3xl font-extrabold text-slate-900 mt-1">${escapeHtml(post.title)}</h1>
             <p class="text-slate-600 text-base mt-2 leading-relaxed">${escapeHtml(post.excerpt)}</p>
-            <div class="mt-3 text-xs text-slate-500">By ${escapeHtml(post.author || 'Numeriq Editorial Team')} · Updated ${escapeHtml(updatedDate)}</div>
+            <div class="mt-3 text-xs text-slate-500">By Numeriq · Updated ${escapeHtml(updatedDate)}</div>
           </header>
 
           ${
@@ -1315,7 +1768,7 @@ export async function runPrerender() {
           </div>
 
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
-            <strong>Editorial &amp; Informational Notice:</strong> Published by Numeriq Editorial Team for educational illustration. Confirm individualized financial, tax, engineering, or health decisions with a qualified professional. <a href="/about" class="text-indigo-600 underline">Editorial Standards</a> · <a href="/disclaimer" class="text-indigo-600 underline">Disclaimers</a> · <a href="/privacy" class="text-indigo-600 underline">Privacy Policy</a>
+            <strong>Editorial &amp; Informational Notice:</strong> Published by Numeriq for educational illustration. Confirm individualized financial, tax, engineering, or health decisions with a qualified professional. <a href="/about" class="text-indigo-600 underline">Editorial Standards</a> · <a href="/disclaimer" class="text-indigo-600 underline">Disclaimers</a> · <a href="/privacy" class="text-indigo-600 underline">Privacy Policy</a>
           </div>
 
           ${STATIC_TRUST_FOOTER_HTML}

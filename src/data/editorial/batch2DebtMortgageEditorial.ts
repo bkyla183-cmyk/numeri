@@ -253,13 +253,13 @@ export const batch2DebtMortgageEditorial: Record<string, EditorialSection> = {
         'Loan retires in 223 months (18.6 yrs) — shaving 77 months (6 years, 5 months) and dropping total interest to $252,597.71.',
       ],
       result: '$106,369.81 Total Interest Saved | 77 Months (6y 5m) Shaved Off',
-      interpretation: 'An extra $350/mo produces a guaranteed 6.5% risk-free pre-tax return on every dollar prepaid, eliminating over $106,369 in lender interest.',
+      interpretation: 'An extra $350/mo produces a fixed 6.5% risk-free pre-tax return on every dollar prepaid, eliminating over $106,369 in lender interest.',
     },
     regulatoryAndStandards: {
       title: 'US Principal-Only Application & International Overpayment Allowances',
       description: 'Reflects servicing rules on extra mortgage curtailments:',
       points: [
-        'True Bi-Weekly vs. Semi-Monthly: Paying half your payment every 2 weeks produces 26 half-payments (= 13 full payments/yr), whereas semi-monthly (1st & 15th) equals only 12 payments/yr.',
+        'True Bi-Weekly vs. Twice-Monthly Schedules: Paying half your payment every 2 weeks produces a bi-weekly (26 half-payments = 13 full payments a year) schedule, whereas paying twice a month on the 1st and 15th equals only 12 full payments a year.',
         'UK/Canadian/Australian Overpayment Caps: Many fixed-rate UK/Canadian mortgages limit penalty-free overpayments to 10%–20% of principal annually—always verify your lender allowance.',
       ],
     },
@@ -278,7 +278,7 @@ export const batch2DebtMortgageEditorial: Record<string, EditorialSection> = {
       explanation: 'If your lender treats an overpayment as advancing your next due date instead of reducing principal immediately, you lose the compounding interest savings—always designate Principal Only.',
     },
     proTips: [
-      'Before accelerating a sub-4% mortgage, compare your mortgage APR against guaranteed after-tax HYSA or index/retirement returns.',
+      'Before accelerating a sub-4% mortgage, compare your mortgage APR against fixed after-tax HYSA or index/retirement returns.',
       'Even if your lender charges fees to set up automated bi-weekly billing, simply adding P&I ÷ 12 monthly yourself achieves identical payoff savings for free.',
     ],
     editorialReview: {
@@ -875,7 +875,7 @@ export const batch2DebtMortgageEditorial: Record<string, EditorialSection> = {
       { name: 'What Is a Balloon Payment? When Is One Allowed?', organization: 'CFPB', url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-a-balloon-payment-when-is-one-allowed-en-104/', effectiveDate: '2026', note: 'Consumer and commercial protections and refinance risks on balloon notes.' },
     ],
     commonMistakes: {
-      title: 'Assuming Balloon Refinancing Is Guaranteed Regardless of Property Value or Rates',
+      title: 'Assuming Balloon Refinancing Is Fixed Regardless of Property Value or Rates',
       explanation: 'If property values fall 15% before Year 5, LTV can exceed lender limits—forcing a large cash paydown at balloon maturity alongside higher refinance rates.',
     },
     proTips: [

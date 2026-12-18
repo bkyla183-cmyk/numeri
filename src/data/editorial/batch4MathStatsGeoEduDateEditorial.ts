@@ -58,7 +58,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Distance = √(6² + 12²) = 13.4164; Midpoint = (5, 9)."
       ],
       "result": "2 slope (m) — Line y = 2x − 1 (Euclidean Distance (d): 13.4164; Y-Intercept (b): -1; Midpoint (M): (5, 9))",
-      "interpretation": "Under the reference inputs, the Two-Point Slope, Distance & Line Equation Calculator yields 2 slope (m). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Two-Point Slope, Distance & Line Equation Calculator yields 2 slope (m)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Two-Point Slope, Distance & Line Equation Methodology & Verification Standard",
@@ -106,10 +106,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Two-Point Slope, Distance & Line Equation",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 2 slope (m)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -187,7 +183,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Focal distance p = 1/(4a) = 0.125 → Focus (2, -2.875)."
       ],
       "result": "(2, -3) vertex — Vertex Form: 2(x − 2)² − 3 (Discriminant (b² − 4ac): 24; Focus Point: (2, -2.875); Directrix Line: y = -3.125)",
-      "interpretation": "Under the reference inputs, the Parabola Vertex, Focus & Completing-the-Square Calculator yields (2, -3) vertex. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Parabola Vertex, Focus & Completing-the-Square Calculator yields (2, -3) vertex."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Parabola Vertex, Focus & Completing-the-Square Methodology & Verification Standard",
@@ -235,10 +231,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Parabola Vertex, Focus & Completing-the-Square",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting (2, -3) vertex."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -325,7 +317,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Δ < 0 (Casus Irreducibilis): Viète trigonometric roots = 1, 2, 3."
       ],
       "result": "1 roots — 3 Distinct Real Roots: 1, 2, 3 (Root x₁: 1; Root x₂: 2; Root x₃: 3)",
-      "interpretation": "Under the reference inputs, the Cubic Equation (ax³ + bx² + cx + d = 0) Solver Calculator yields 1 roots. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Cubic Equation (ax³ + bx² + cx + d = 0) Solver Calculator yields 1 roots."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Cubic Equation (ax³ + bx² + cx + d = 0) Solver Methodology & Verification Standard",
@@ -373,10 +365,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Cubic Equation (ax³ + bx² + cx + d = 0) Solver",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 1 roots."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -454,7 +442,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "S_20 = 20 × (5 + 62) ÷ 2 = 670."
       ],
       "result": "62 a_20 — 20-th Term of Sequence (Sum of First 20 Terms (S_n): 670; Average Term Value: 33.5)",
-      "interpretation": "Under the reference inputs, the Arithmetic Sequence & Partial Sum Calculator yields 62 a_20. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Arithmetic Sequence & Partial Sum Calculator yields 62 a_20."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Arithmetic Sequence & Partial Sum Methodology & Verification Standard",
@@ -502,10 +490,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Arithmetic Sequence & Partial Sum",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 62 a_20."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -583,7 +567,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "S_10 = 23.976563; S_∞ = 12/(1 − 0.5) = 24."
       ],
       "result": "23.976563 S_10 — Finite Geometric Sum (First 10 Terms) (10-th Term (a_10): 0.023438; Infinite Series Sum (S_∞): 24)",
-      "interpretation": "Under the reference inputs, the Geometric Sequence, Finite Sum & Infinite Convergence Calculator yields 23.976563 S_10. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Geometric Sequence, Finite Sum & Infinite Convergence Calculator yields 23.976563 S_10."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Geometric Sequence, Finite Sum & Infinite Convergence Methodology & Verification Standard",
@@ -631,10 +615,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Geometric Sequence, Finite Sum & Infinite Convergence",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 23.976563 S_10."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -691,7 +671,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Iterative Fibonacci yields F_15 = 610 (Next F_16 = 987, φ ≈ 1.618034)."
       ],
       "result": "610 F_15 — 15-th Fibonacci Number (Next Fibonacci F_16: 987; Cumulative Sum Σ F_0..F_15: 1596; Convergence Ratio F_{n+1}/F_n: 1.61803279)",
-      "interpretation": "Under the reference inputs, the Fibonacci Number & Golden Ratio (φ) Calculator yields 610 F_15. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Fibonacci Number & Golden Ratio (φ) Calculator yields 610 F_15."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Fibonacci Number & Golden Ratio (φ) Methodology & Verification Standard",
@@ -739,10 +719,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Fibonacci Number & Golden Ratio (φ)",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 610 F_15."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -830,7 +806,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Product z₁·z₂ = 11 + -2i."
       ],
       "result": "5 ∠ 53.13° Polar z₁ — Polar Form of z₁ = 3 + 4i (z₁ + z₂: 4 + 2i; z₁ × z₂: 11 − 2i; z₁ ÷ z₂: -1 + 2i)",
-      "interpretation": "Under the reference inputs, the Complex Number Arithmetic & Polar Form Calculator yields 5 ∠ 53.13° Polar z₁. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Complex Number Arithmetic & Polar Form Calculator yields 5 ∠ 53.13° Polar z₁."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Complex Number Arithmetic & Polar Form Methodology & Verification Standard",
@@ -878,10 +854,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Complex Number Arithmetic & Polar Form",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 5 ∠ 53.13° Polar z₁."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -979,7 +951,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Cross product = (20, -15, -25); θ = 90°."
       ],
       "result": "0 A · B — Scalar Dot Product (Cross Product (A × B): (20, -15, -25); |A × B| (Parallelogram Area): 35.3553; Angle θ Between Vectors: 90°)",
-      "interpretation": "Under the reference inputs, the 3D Vector Dot Product, Cross Product & Angle Calculator yields 0 A · B. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the 3D Vector Dot Product, Cross Product & Angle Calculator yields 0 A · B."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 3D Vector Dot Product, Cross Product & Angle Methodology & Verification Standard",
@@ -1027,10 +999,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in 3D Vector Dot Product, Cross Product & Angle",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 0 A · B."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -1117,7 +1085,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "λ = (7 ± √9) ÷ 2 → λ₁ = 5, λ₂ = 2."
       ],
       "result": "5, 2 λ₁, λ₂ — Real Eigenvalues (Matrix Trace (λ₁ + λ₂): 7; Matrix Determinant (λ₁ · λ₂): 10; Characteristic Polynomial: λ² − (7)λ + (10) = 0)",
-      "interpretation": "Under the reference inputs, the 2×2 Matrix Eigenvalues, Trace & Determinant Calculator yields 5, 2 λ₁, λ₂. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the 2×2 Matrix Eigenvalues, Trace & Determinant Calculator yields 5, 2 λ₁, λ₂."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 2×2 Matrix Eigenvalues, Trace & Determinant Methodology & Verification Standard",
@@ -1165,10 +1133,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in 2×2 Matrix Eigenvalues, Trace & Determinant",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 5, 2 λ₁, λ₂."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -1235,7 +1199,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Parsed \"255\" in base 10 → Decimal 255 = 0b11111111 = 0xFF."
       ],
       "result": "255 Base 10 — Decimal Value (Binary (Base 2): 11111111; Hexadecimal (Base 16): 0xFF; Octal (Base 8): 0o377)",
-      "interpretation": "Under the reference inputs, the Binary, Octal, Decimal & Hexadecimal Base Converter yields 255 Base 10. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Binary, Octal, Decimal & Hexadecimal Base Converter yields 255 Base 10."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Binary, Octal, Decimal & Hexadecimal Base Methodology & Verification Standard",
@@ -1283,10 +1247,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Binary, Octal, Decimal & Hexadecimal Base",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 255 Base 10."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -1363,7 +1323,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Decomposed 2026 using greedy subtractive Roman symbols → MMXXVI."
       ],
       "result": "MMXXVI Roman — 2026 in Roman Numerals (Decimal Verification: 2026)",
-      "interpretation": "Under the reference inputs, the Roman Numeral to Integer Converter yields MMXXVI Roman. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Roman Numeral to Integer Converter yields MMXXVI Roman."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Roman Numeral to Integer Methodology & Verification Standard",
@@ -1411,10 +1371,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Roman Numeral to Integer",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting MMXXVI Roman."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -1492,7 +1448,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Extended GCD yields multiplicative inverse 38 (17×38 ≡ 1 mod 43)."
       ],
       "result": "17 mod 43 — 17 mod 43 (Modular Inverse (17⁻¹ mod 43): 38; Modular Power (17^3 mod 43): 11)",
-      "interpretation": "Under the reference inputs, the Modulo Remainder, Power Mod & Modular Inverse Calculator yields 17 mod 43. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Modulo Remainder, Power Mod & Modular Inverse Calculator yields 17 mod 43."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Modulo Remainder, Power Mod & Modular Inverse Methodology & Verification Standard",
@@ -1540,10 +1496,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Modulo Remainder, Power Mod & Modular Inverse",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 17 mod 43."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -1601,7 +1553,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Trailing zeros = Σ ⌊10/5^k⌋ = 2."
       ],
       "result": "3628800 10! — Factorial 10! (Double Factorial (10!!): 3840; Trailing Zeros in n!: 2)",
-      "interpretation": "Under the reference inputs, the Factorial (n!), Double Factorial (n!!) & Trailing Zeros Calculator yields 3628800 10!. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Factorial (n!), Double Factorial (n!!) & Trailing Zeros Calculator yields 3628800 10!."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Factorial (n!), Double Factorial (n!!) & Trailing Zeros Methodology & Verification Standard",
@@ -1649,10 +1601,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Factorial (n!), Double Factorial (n!!) & Trailing Zeros",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 3628800 10!."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -1729,7 +1677,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Cross-multiply: 12·x = 18·30 = 540 → x = 45."
       ],
       "result": "45 x — Solved Unknown (12 : 18 = 30 : 45) (Scale Factor (C / A): 2.5×; Cross Product (B × C): 540)",
-      "interpretation": "Under the reference inputs, the Ratio & Proportion Cross-Multiplication Solver (A : B = C : x) Calculator yields 45 x. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Ratio & Proportion Cross-Multiplication Solver (A : B = C : x) Calculator yields 45 x."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Ratio & Proportion Cross-Multiplication Solver (A : B = C : x) Methodology & Verification Standard",
@@ -1777,10 +1725,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Ratio & Proportion Cross-Multiplication Solver (A : B = C : x)",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 45 x."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -1867,7 +1811,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "GCD = 12 → Simplified ratio = 2 : 3 : 5. Total parts = 120."
       ],
       "result": "2 : 3 : 5 simplified — Lowest-Terms Integer Ratio (Share A Allocation: 200 (20%); Share B Allocation: 300 (30%); Share C Allocation: 500 (50%))",
-      "interpretation": "Under the reference inputs, the Ratio Simplifier & Proportional Sharing Calculator yields 2 : 3 : 5 simplified. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Ratio Simplifier & Proportional Sharing Calculator yields 2 : 3 : 5 simplified."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Ratio Simplifier & Proportional Sharing Methodology & Verification Standard",
@@ -1915,10 +1859,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Ratio Simplifier & Proportional Sharing",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 2 : 3 : 5 simplified."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -1985,7 +1925,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "|9.65 − 9.81| ÷ |9.81| × 100% = 1.631%."
       ],
       "result": "1.631 % — Percent Error (Absolute Error: 0.16; Signed Bias (Obs − True): -0.16; Symmetric % Difference: 1.644%)",
-      "interpretation": "Under the reference inputs, the Percent Error & Relative Percent Difference Calculator yields 1.631 %. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Percent Error & Relative Percent Difference Calculator yields 1.631 %."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Percent Error & Relative Percent Difference Methodology & Verification Standard",
@@ -2033,10 +1973,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Percent Error & Relative Percent Difference",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 1.631 %."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -2113,7 +2049,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Reduced by GCD=4: 10/3 = 3.333333."
       ],
       "result": "10/3 reduced improper — Reduced Improper Fraction (Reduced Mixed Number: 3 1/3; Exact Decimal Value: 3.333333; Percentage: 333.33%)",
-      "interpretation": "Under the reference inputs, the Mixed Number to Improper Fraction & Decimal Converter yields 10/3 reduced improper. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Mixed Number to Improper Fraction & Decimal Converter yields 10/3 reduced improper."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Mixed Number to Improper Fraction & Decimal Methodology & Verification Standard",
@@ -2161,10 +2097,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Mixed Number to Improper Fraction & Decimal",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 10/3 reduced improper."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -2231,7 +2163,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "3√(125) = (125)^(1/3) = 5."
       ],
       "result": "5 3th root — Real Principal Root (3√125) (Cube Root (³√x): 5; Verification (root^n): 125)",
-      "interpretation": "Under the reference inputs, the Cube Root & Principal n-th Root Calculator yields 5 3th root. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Cube Root & Principal n-th Root Calculator yields 5 3th root."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Cube Root & Principal n-th Root Methodology & Verification Standard",
@@ -2279,10 +2211,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Cube Root & Principal n-th Root",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 5 3th root."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -2349,7 +2277,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Normalized 0.00045678 to 3 significant figures → 4.57 × 10^-4."
       ],
       "result": "4.57 × 10^-4 3 sig figs — Normalized Scientific Notation (Rounded (3 Sig Figs): 0.000457; E-Notation: 4.57e-4; Order of Magnitude: -4)",
-      "interpretation": "Under the reference inputs, the Scientific Notation & Significant Figures Calculator yields 4.57 × 10^-4 3 sig figs. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Scientific Notation & Significant Figures Calculator yields 4.57 × 10^-4 3 sig figs."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Scientific Notation & Significant Figures Methodology & Verification Standard",
@@ -2397,10 +2325,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Scientific Notation & Significant Figures",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 4.57 × 10^-4 3 sig figs."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -2467,7 +2391,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "θ = 30° = 0.5236 rad → sin = 0.5, cos = 0.866025, tan = 0.57735."
       ],
       "result": "0.5 sin(θ) — Trig Ratios @ 30° (0.5236 rad) (cos(θ): 0.866025; tan(θ): 0.57735; csc(θ) / sec(θ): 2 / 1.154701)",
-      "interpretation": "Under the reference inputs, the Trigonometry (sin, cos, tan, csc, sec, cot) Calculator yields 0.5 sin(θ). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Trigonometry (sin, cos, tan, csc, sec, cot) Calculator yields 0.5 sin(θ)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Trigonometry (sin, cos, tan, csc, sec, cot) Methodology & Verification Standard",
@@ -2515,10 +2439,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Trigonometry (sin, cos, tan, csc, sec, cot)",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 0.5 sin(θ)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -2585,7 +2505,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "arcsin(0.5) = 30° (0.523599 rad)."
       ],
       "result": "30 degrees (°) — arcsin(0.5) (Radians: 0.523599 rad; Multiples of π: 0.1667π rad)",
-      "interpretation": "Under the reference inputs, the Inverse Trigonometry (arcsin, arccos, arctan) Calculator yields 30 degrees (°). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Inverse Trigonometry (arcsin, arccos, arctan) Calculator yields 30 degrees (°)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Inverse Trigonometry (arcsin, arccos, arctan) Methodology & Verification Standard",
@@ -2633,10 +2553,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Inverse Trigonometry (arcsin, arccos, arctan)",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 30 degrees (°)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -2693,7 +2609,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "sinh(1) = 1.175201; cosh(1) = 1.543081; tanh(1) = 0.761594."
       ],
       "result": "1.175201 sinh(x) — Hyperbolic Values at x = 1 (cosh(x): 1.543081; tanh(x): 0.761594)",
-      "interpretation": "Under the reference inputs, the Hyperbolic Functions (sinh, cosh, tanh) Calculator yields 1.175201 sinh(x). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Hyperbolic Functions (sinh, cosh, tanh) Calculator yields 1.175201 sinh(x)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Hyperbolic Functions (sinh, cosh, tanh) Methodology & Verification Standard",
@@ -2741,10 +2657,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Hyperbolic Functions (sinh, cosh, tanh)",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 1.175201 sinh(x)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -2841,7 +2753,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "r = √(3² + 4²) = 5; θ = atan2(4, 3) = 53.13°."
       ],
       "result": "(5, 53.13°) (r, θ) — Polar Coordinates (Radius (r): 5; Angle θ (Radians): 0.9273 rad)",
-      "interpretation": "Under the reference inputs, the Polar (r, θ) ↔ Cartesian (x, y) Coordinate Converter yields (5, 53.13°) (r, θ). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Polar (r, θ) ↔ Cartesian (x, y) Coordinate Converter yields (5, 53.13°) (r, θ)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Polar (r, θ) ↔ Cartesian (x, y) Coordinate Methodology & Verification Standard",
@@ -2889,10 +2801,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Polar (r, θ) ↔ Cartesian (x, y) Coordinate",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting (5, 53.13°) (r, θ)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -2969,7 +2877,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "r_cyl = 5; ρ = 13; Azimuth θ = 53.13°, Polar φ = 22.62°."
       ],
       "result": "(13, 53.13°, 22.62°) Spherical (ρ, θ, φ) — ISO/Physics Spherical Coordinates (Cylindrical (r, θ, z): (5, 53.13°, 12); Radial Distance ρ: 13)",
-      "interpretation": "Under the reference inputs, the 3D Cartesian ↔ Cylindrical ↔ Spherical Coordinate Converter yields (13, 53.13°, 22.62°) Spherical (ρ, θ, φ). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the 3D Cartesian ↔ Cylindrical ↔ Spherical Coordinate Converter yields (13, 53.13°, 22.62°) Spherical (ρ, θ, φ)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 3D Cartesian ↔ Cylindrical ↔ Spherical Coordinate Methodology & Verification Standard",
@@ -3017,10 +2925,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in 3D Cartesian ↔ Cylindrical ↔ Spherical Coordinate",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting (13, 53.13°, 22.62°) Spherical (ρ, θ, φ)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -3117,7 +3021,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "f(2) = 4; f'(2) = 2; f''(2) = 6."
       ],
       "result": "2 f'(2) — Instantaneous Derivative at x = 2 (Function Value f(2): 4; Second Derivative f''(2): 6 (Concave Up); Tangent Line Equation: y = 2x + 0)",
-      "interpretation": "Under the reference inputs, the Cubic Polynomial Derivative & Tangent Line Calculator yields 2 f'(2). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Cubic Polynomial Derivative & Tangent Line Calculator yields 2 f'(2)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Cubic Polynomial Derivative & Tangent Line Methodology & Verification Standard",
@@ -3147,28 +3051,24 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
     },
     "references": [
       {
-        "name": "HM Revenue & Customs (HMRC) Tax Rates, Allowances & Guidance (2026–27)",
-        "organization": "GOV.UK / HMRC",
-        "url": "https://www.gov.uk/government/organisations/hm-revenue-customs",
-        "effectiveDate": "2026–27 UK Tax Year",
-        "note": "Official UK statutory thresholds, reliefs, and PAYE/NIC rules."
+        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
+        "organization": "National Institute of Standards and Technology (NIST)",
+        "url": "https://dlmf.nist.gov/",
+        "effectiveDate": "Active Reference",
+        "note": "Authoritative reference for calculus, polynomial differentiation, and numerical analysis."
       },
       {
-        "name": "MoneyHelper UK Financial Planning Guidance",
-        "organization": "Money and Pensions Service (UK)",
-        "url": "https://www.moneyhelper.org.uk/",
-        "effectiveDate": "2026 Active Guidance",
-        "note": "Independent UK consumer benchmarks on pensions, mortgages, and savings."
+        "name": "Derivative — Wolfram MathWorld",
+        "organization": "Wolfram Research",
+        "url": "https://mathworld.wolfram.com/Derivative.html",
+        "effectiveDate": "Active Reference",
+        "note": "Standard definitions and differentiation rules for algebraic functions."
       }
     ],
     "commonMistakes": [
       {
         "title": "Mixing Incompatible Units or Percentages in Cubic Polynomial Derivative & Tangent Line",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 2 f'(2)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -3265,7 +3165,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "F(4) − F(0) = 84; Simpson’s 1/3 estimate = 84 (exact for degree ≤ 3)."
       ],
       "result": "84 ∫ f(x)dx — Exact Definite Integral [0, 4] (Single-Interval Simpson’s Rule: 84; Mean Value on [a, b]: 21)",
-      "interpretation": "Under the reference inputs, the Polynomial Definite Integral & Simpson’s Rule Calculator yields 84 ∫ f(x)dx. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Polynomial Definite Integral & Simpson’s Rule Calculator yields 84 ∫ f(x)dx."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Polynomial Definite Integral & Simpson’s Rule Methodology & Verification Standard",
@@ -3313,10 +3213,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Polynomial Definite Integral & Simpson’s Rule",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 84 ∫ f(x)dx."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -3413,7 +3309,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "det(A) = -1 → (x, y, z) = (2, 3, -1)."
       ],
       "result": "(2, 3, -1) (x, y, z) — Unique 3×3 Solution Vector (x: 2; y: 3; z: -1)",
-      "interpretation": "Under the reference inputs, the 3×3 Linear System Solver (Cramer’s Rule) Calculator yields (2, 3, -1) (x, y, z). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the 3×3 Linear System Solver (Cramer’s Rule) Calculator yields (2, 3, -1) (x, y, z)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 3×3 Linear System Solver (Cramer’s Rule) Methodology & Verification Standard",
@@ -3461,10 +3357,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in 3×3 Linear System Solver (Cramer’s Rule)",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting (2, 3, -1) (x, y, z)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -3531,7 +3423,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "A=0b101010, B=0b1111 → XOR=37, AND=10, OR=47."
       ],
       "result": "37 0b100101 — Bitwise XOR (A ^ B) (Bitwise AND (A & B): 10 (0b1010); Bitwise OR (A | B): 47 (0b101111); Left Shift (A << 15): 1376256 (0x150000))",
-      "interpretation": "Under the reference inputs, the Bitwise AND, OR, XOR & Bit-Shift Calculator yields 37 0b100101. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Bitwise AND, OR, XOR & Bit-Shift Calculator yields 37 0b100101."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Bitwise AND, OR, XOR & Bit-Shift Methodology & Verification Standard",
@@ -3579,10 +3471,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Bitwise AND, OR, XOR & Bit-Shift",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 37 0b100101."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -3649,7 +3537,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "-42 encoded in 8-bit two's complement = 0b11010110 (0xD6)."
       ],
       "result": "11010110 8-bit — Two’s Complement of -42 (Hexadecimal Word: 0xD6; Unsigned Bit Interpretation: 214)",
-      "interpretation": "Under the reference inputs, the Two’s Complement Signed Binary Converter (8/16/32-Bit) yields 11010110 8-bit. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Two’s Complement Signed Binary Converter (8/16/32-Bit) yields 11010110 8-bit."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Two’s Complement Signed Binary Methodology & Verification Standard",
@@ -3697,10 +3585,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Two’s Complement Signed Binary",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 11010110 8-bit."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -3757,7 +3641,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Float32 binary: 0 10000000 10010010000111111011011 (0x40490FDB)."
       ],
       "result": "0x40490FDB IEEE 754 — 32-Bit Big-Endian Hex Encoding (Sign | Exponent | Mantissa: 0 | 10000000 (exp=1) | 10010010000111111011011; Exact Stored Float32 Value: 3.1415927410125732)",
-      "interpretation": "Under the reference inputs, the IEEE 754 Float32 Single-Precision Binary & Hex Decoder Calculator yields 0x40490FDB IEEE 754. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the IEEE 754 Float32 Single-Precision Binary & Hex Decoder Calculator yields 0x40490FDB IEEE 754."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 IEEE 754 Float32 Single-Precision Binary & Hex Decoder Methodology & Verification Standard",
@@ -3805,10 +3689,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in IEEE 754 Float32 Single-Precision Binary & Hex Decoder",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 0x40490FDB IEEE 754."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -3865,7 +3745,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "For 2.5: Floor=2, Ceiling=3, Trunc=2, Banker's Half-Even=2."
       ],
       "result": "2 round-half-even — Banker’s Round (Half-to-Even) of 2.5 (Floor ⌊x⌋ (Toward −∞): 2; Ceiling ⌈x⌉ (Toward +∞): 3; Truncate (Toward 0): 2)",
-      "interpretation": "Under the reference inputs, the Floor, Ceiling, Truncate & Banker’s Rounding Calculator yields 2 round-half-even. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Floor, Ceiling, Truncate & Banker’s Rounding Calculator yields 2 round-half-even."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Floor, Ceiling, Truncate & Banker’s Rounding Methodology & Verification Standard",
@@ -3913,10 +3793,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Floor, Ceiling, Truncate & Banker’s Rounding",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 2 round-half-even."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -4013,7 +3889,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "t = (14 − 10) ÷ (20 − 10) = 0.4 → y = 160."
       ],
       "result": "160 y(14) — Linearly Interpolated Value (Blend Parameter (t): 0.4; Segment Slope (Δy/Δx): 15)",
-      "interpretation": "Under the reference inputs, the Linear Interpolation (LERP) Calculator yields 160 y(14). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Linear Interpolation (LERP) Calculator yields 160 y(14)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Linear Interpolation (LERP) Methodology & Verification Standard",
@@ -4061,10 +3937,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Linear Interpolation (LERP)",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 160 y(14)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -4141,7 +4013,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "N(8) = 1000 × (1 + 0.12)^8 = 2475.9632 (Continuous e^rt = 2611.6965)."
       ],
       "result": "2475.9632 N(t) — Discrete Exponential Value (Continuous Growth Value (e^rt): 2611.6965; Doubling / Half-Life Time: 6.12 periods (Doubling))",
-      "interpretation": "Under the reference inputs, the Exponential Growth, Decay & Doubling/Half-Life Calculator yields 2475.9632 N(t). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Exponential Growth, Decay & Doubling/Half-Life Calculator yields 2475.9632 N(t)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Exponential Growth, Decay & Doubling/Half-Life Methodology & Verification Standard",
@@ -4189,10 +4061,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Exponential Growth, Decay & Doubling/Half-Life",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 2475.9632 N(t)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -4249,7 +4117,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Tested all factors ≤ √2027 (45): zero divisors found."
       ],
       "result": "PRIME 2027 — 2027 is a Prime Number (Smallest Prime Factor: 2027; Next Prime > n: 2029)",
-      "interpretation": "Under the reference inputs, the Prime Number Checker, Divisors & Next Prime Calculator yields PRIME 2027. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Prime Number Checker, Divisors & Next Prime Calculator yields PRIME 2027."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Prime Number Checker, Divisors & Next Prime Methodology & Verification Standard",
@@ -4297,10 +4165,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Prime Number Checker, Divisors & Next Prime",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting PRIME 2027."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -4387,7 +4251,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "m₁⁻¹ mod m₂ = 3 → Unique x = 17 + 35k."
       ],
       "result": "17 mod 35 — Unique Solution x ≡ 17 (mod 35) (Combined Modulus (m₁ × m₂): 35; Verification: 2 ≡ 2 (mod 5); 3 ≡ 3 (mod 7))",
-      "interpretation": "Under the reference inputs, the Chinese Remainder Theorem (CRT) Congruence Solver Calculator yields 17 mod 35. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Chinese Remainder Theorem (CRT) Congruence Solver Calculator yields 17 mod 35."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Chinese Remainder Theorem (CRT) Congruence Solver Methodology & Verification Standard",
@@ -4435,10 +4299,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Chinese Remainder Theorem (CRT) Congruence Solver",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 17 mod 35."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -4525,7 +4385,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Buy 2 + Get 1 @ 100% off → Pay $80 instead of $120 (33.33% effective discount)."
       ],
       "result": "33.33 % off — True Effective Bundle Discount (Bundle Total Paid: $80 (vs $120); Effective Price Per Item: $26.67; Total Dollar Savings: $40)",
-      "interpretation": "Under the reference inputs, the BOGO & Multi-Tier Bundle Discount Calculator yields 33.33 % off. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the BOGO & Multi-Tier Bundle Discount Calculator yields 33.33 % off."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 BOGO & Multi-Tier Bundle Discount Methodology & Verification Standard",
@@ -4573,10 +4433,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in BOGO & Multi-Tier Bundle Discount",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 33.33 % off."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -4608,7 +4464,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
     ]
   },
   "restaurant-split-bill-tax-tip-calculator": {
-    "overview": "The Group Restaurant Bill Splitter (Pre-Tax Tip & Equal/Custom Shares) Calculator applies the verified analytical model (Tip Calculated on Pre-Tax Subtotal + Tax Added ÷ Diners) to compute split total across 4 diners accurately and deterministically inside your browser—delivering both primary output (57.83 $ / person on benchmark inputs) and multi-metric breakdowns without external data sharing.",
+    "overview": "The Group Restaurant Bill Splitter (Pre-Tax Tip & Equal/Custom Shares) Calculator applies the verified analytical model (Tip Calculated on Pre-Tax Subtotal + Tax Added ÷ Diners) to compute split total across 4 diners accurately and deterministically inside your browser—delivering both primary output (57.83 $ / person on benchmark inputs) and multi-metric breakdowns without external data sharing. Scope: International restaurant dining bill splitter (country-agnostic; enter your local tax and gratuity percentages).",
     "detailedExplanation": "Manual computation of group restaurant bill splitter (pre-tax tip & equal/custom shares) frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Tip Calculated on Pre-Tax Subtotal + Tax Added ÷ Diners directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Grand Total (Subtotal + Tax + Tip): $231.3; Pre-Tax Tip Amount: $36; Sales Tax: $15.3) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
     "formulaDisplay": {
       "formula": "Tip Calculated on Pre-Tax Subtotal + Tax Added ÷ Diners",
@@ -4663,7 +4519,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Subtotal $180 + Tax $15.3 + Tip $36 = $231.3 ÷ 4 = $57.83 each."
       ],
       "result": "57.83 $ / person — Split Total Across 4 Diners (Grand Total (Subtotal + Tax + Tip): $231.3; Pre-Tax Tip Amount: $36; Sales Tax: $15.3)",
-      "interpretation": "Under the reference inputs, the Group Restaurant Bill Splitter (Pre-Tax Tip & Equal/Custom Shares) Calculator yields 57.83 $ / person. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Group Restaurant Bill Splitter (Pre-Tax Tip & Equal/Custom Shares) Calculator yields 57.83 $ / person."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Group Restaurant Bill Splitter (Pre-Tax Tip & Equal/Custom Shares) Methodology & Verification Standard",
@@ -4711,10 +4567,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Group Restaurant Bill Splitter (Pre-Tax Tip & Equal/Custom Shares)",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 57.83 $ / person."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -4801,7 +4653,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Option A = $0.3431/unit vs Option B = $0.2809/unit → Option B saves 18.1%."
       ],
       "result": "Option B 18.1% cheaper/unit — Option B Is Better Value (Option A Unit Price: $0.3431 / unit; Option B Unit Price: $0.2809 / unit)",
-      "interpretation": "Under the reference inputs, the Grocery & Bulk Unit Price Value Comparator Calculator yields Option B 18.1% cheaper/unit. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Grocery & Bulk Unit Price Value Comparator Calculator yields Option B 18.1% cheaper/unit."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Grocery & Bulk Unit Price Value Comparator Methodology & Verification Standard",
@@ -4849,10 +4701,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Grocery & Bulk Unit Price Value Comparator",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting Option B 18.1% cheaper/unit."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -4884,559 +4732,422 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
     ]
   },
   "rectangle-perimeter-diagonal-calculator": {
-    "overview": "The Rectangle Area, Perimeter & Diagonal Calculator applies the verified analytical model (A = L·W   |   P = 2(L+W)   |   d = √(L² + W²)) to compute rectangle area accurately and deterministically inside your browser—delivering both primary output (60 sq units on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of rectangle area, perimeter & diagonal frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates A = L·W   |   P = 2(L+W)   |   d = √(L² + W²) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Perimeter (P): 34; Diagonal (d): 13; Aspect Ratio (L:W): 2.4) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "A rectangle area, perimeter, and diagonal calculator evaluates enclosed planar area (L × W), boundary perimeter 2(L + W), and corner-to-corner diagonal √(L² + W²) from length and width in 64-bit IEEE 754 arithmetic.",
+    "detailedExplanation": "Rectangular floor plans, lumber framing bays, and display panels rely on orthogonal length and width pairs. Squaring corners with the diagonal √(L² + W²) checks rectangularity on site without measuring interior 90° angles directly.",
     "formulaDisplay": {
       "formula": "A = L·W   |   P = 2(L+W)   |   d = √(L² + W²)",
       "variableDefinitions": [
         {
           "symbol": "length",
           "name": "Length (L)",
-          "description": "User-supplied parameter for length (l) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "description": "Longer orthogonal side of the rectangle",
+          "unit": "Length unit"
         },
         {
           "symbol": "width",
           "name": "Width (W)",
-          "description": "User-supplied parameter for width (w) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "description": "Shorter perpendicular side of the rectangle",
+          "unit": "Length unit"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Rectangle Area, Perimeter & Diagonal using the pre-loaded reference inputs (Length (L): 12, Width (W): 5).",
+      "scenario": "Measuring a 12 × 5 rectangular concrete slab to determine surface area, edge formwork length, and diagonal squaring distance.",
       "inputs": [
-        {
-          "name": "Length (L)",
-          "value": "12"
-        },
-        {
-          "name": "Width (W)",
-          "value": "5"
-        }
+        { "name": "Length (L)", "value": "12" },
+        { "name": "Width (W)", "value": "5" }
       ],
       "steps": [
-        "Area = 12×5 = 60; Diagonal = √(12²+5²) = 13."
+        "Multiply length by width: A = 12 × 5 = 60 sq units.",
+        "Sum all four edges: P = 2 × (12 + 5) = 34 linear units.",
+        "Evaluate the 5-12-13 right-triangle diagonal: d = √(12² + 5²) = √169 = 13 units."
       ],
       "result": "60 sq units — Rectangle Area (Perimeter (P): 34; Diagonal (d): 13; Aspect Ratio (L:W): 2.4)",
-      "interpretation": "Under the reference inputs, the Rectangle Area, Perimeter & Diagonal Calculator yields 60 sq units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "A 5 × 12 rectangle forms an exact 5-12-13 Pythagorean triple, making corner-to-corner tape checks straightforward during layout."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Rectangle Area, Perimeter & Diagonal Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Euclidean Rectangle Mensuration Conventions",
+      "description": "Standard planar assumptions applied in rectangle sizing:",
       "points": [
-        "Exact Formula Fidelity: Directly executes A = L·W   |   P = 2(L+W)   |   d = √(L² + W²) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Right-Angle Corners: Formulas assume all four interior vertices equal 90°; skewed parallelograms require angle-based area.",
+        "Uniform Linear Units: Enter both length and width in identical units (such as meters or feet) before interpreting square area."
       ]
     },
     "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
+      "summary": "Compatible with both US Customary (ft, in) and SI metric (m, cm, mm) rectangular takeoffs:",
       "markets": [
         {
           "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
+          "standard": "US Customary linear dimensions (feet, inches) for framing and flooring takeoffs.",
+          "unitsOrCurrency": "US Customary",
+          "effectiveDate": "2026 Reference"
         },
         {
           "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
+          "standard": "ISO metric dimensions (millimeters, centimeters, meters) for architectural CAD layouts.",
+          "unitsOrCurrency": "SI Metric",
+          "effectiveDate": "2026 Reference"
         }
       ]
     },
     "references": [
       {
+        "name": "Wolfram MathWorld Euclidean Geometry Reference",
+        "organization": "Wolfram Research",
+        "url": "https://mathworld.wolfram.com/topics/Geometry.html",
+        "effectiveDate": "2026 Reference",
+        "note": "Closed-form planar rectangle area, perimeter, and diagonal equations."
+      },
+      {
         "name": "NIST Digital Library of Mathematical Functions (DLMF)",
         "organization": "National Institute of Standards and Technology",
         "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
+        "effectiveDate": "2026 Reference",
+        "note": "Elementary algebraic and radical definitions used in Euclidean distance evaluation."
       }
     ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Rectangle Area, Perimeter & Diagonal",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 60 sq units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Confusing Perimeter With Area on Trim vs. Flooring Estimates",
+        "explanation": "Perimeter 2(L + W) sizes linear baseboard or edging, whereas area (L × W) sizes surface tile, paint, or sheet material."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Perimeter (P)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Check both diagonals of a framed rectangle; equal corner-to-corner measurements confirm true 90° corners.",
+      "Divide L by W to inspect the aspect ratio against standard screen or paper proportions."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Computational Geometry Desk",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Follows closed-form Euclidean rectangle equations."
     },
     "eeat": {
-      "authorRole": "Numeriq Computational Geometry Desk",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements A = L·W   |   P = 2(L+W)   |   d = √(L² + W²) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "Numeriq",
+      "methodology": "Evaluates A = L·W, P = 2(L + W), and d = √(L² + W²) in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
-      "taxOrRegulationYear": "2026–2027 Active Standards",
+      "taxOrRegulationYear": "Euclidean Geometry Reference",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Assumes strictly orthogonal 90° corners and planar zero-curvature surfaces.",
+        "Material ordering allowances for saw kerf or waste must be added separately."
       ],
-      "nonAdviceDisclaimer": "This Rectangle Area, Perimeter & Diagonal Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and preliminary geometric calculation; confirm construction measurements on site."
     },
     "relatedCalculatorSlugs": [
-      "annulus-ring-area-calculator",
-      "square-pyramid-volume-calculator",
-      "torus-donut-volume-area-calculator",
-      "right-triangle-sohcahtoa-calculator"
+      "pythagorean-theorem-calculator",
+      "parallelogram-rhombus-calculator",
+      "rectangular-box-cube-volume-calculator",
+      "golden-rectangle-dimensions-calculator"
     ]
   },
   "trapezoid-area-median-calculator": {
-    "overview": "The Trapezoid Area & Midsegment Median Calculator applies the verified analytical model (A = ((a + b) / 2) × h) to compute trapezoid area accurately and deterministically inside your browser—delivering both primary output (66 sq units on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of trapezoid area & midsegment median frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates A = ((a + b) / 2) × h directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Midsegment / Median (m): 11; Isosceles Leg Length (if symmetric): 6.7082) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "A trapezoid area and median calculator computes planar area ((a + b) / 2) × h and midsegment length (a + b) / 2 from two parallel bases and perpendicular height.",
+    "detailedExplanation": "Trapezoidal cross-sections appear in drainage channels, tapered lots, embankments, and pitched roof dormers. Multiplying the midsegment average of the two parallel bases by perpendicular height converts any taper directly into rectangular equivalent area.",
     "formulaDisplay": {
       "formula": "A = ((a + b) / 2) × h",
       "variableDefinitions": [
-        {
-          "symbol": "baseA",
-          "name": "Top Parallel Base (a)",
-          "description": "User-supplied parameter for top parallel base (a) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "baseB",
-          "name": "Bottom Parallel Base (b)",
-          "description": "User-supplied parameter for bottom parallel base (b) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "height",
-          "name": "Perpendicular Height (h)",
-          "description": "User-supplied parameter for perpendicular height (h) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        }
+        { "symbol": "baseA", "name": "Top Parallel Base (a)", "description": "Length of the first parallel side", "unit": "Length unit" },
+        { "symbol": "baseB", "name": "Bottom Parallel Base (b)", "description": "Length of the opposite parallel side", "unit": "Length unit" },
+        { "symbol": "height", "name": "Perpendicular Height (h)", "description": "90° distance separating bases a and b", "unit": "Length unit" }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Trapezoid Area & Midsegment Median using the pre-loaded reference inputs (Top Parallel Base (a): 8, Bottom Parallel Base (b): 14, Perpendicular Height (h): 6).",
+      "scenario": "Evaluating an irrigation trench cross-section with top base a = 8, bottom base b = 14, and vertical depth h = 6.",
       "inputs": [
-        {
-          "name": "Top Parallel Base (a)",
-          "value": "8"
-        },
-        {
-          "name": "Bottom Parallel Base (b)",
-          "value": "14"
-        },
-        {
-          "name": "Perpendicular Height (h)",
-          "value": "6"
-        }
+        { "name": "Top Parallel Base (a)", "value": "8" },
+        { "name": "Bottom Parallel Base (b)", "value": "14" },
+        { "name": "Perpendicular Height (h)", "value": "6" }
       ],
       "steps": [
-        "Median = (8+14)/2 = 11; Area = 11 × 6 = 66."
+        "Average the two parallel bases to find the midsegment: m = (8 + 14) / 2 = 11.",
+        "Multiply midsegment by perpendicular height: A = 11 × 6 = 66 sq units.",
+        "If symmetric (isosceles), each slanted leg equals √(((14 − 8)/2)² + 6²) = √(9 + 36) = 6.7082."
       ],
       "result": "66 sq units — Trapezoid Area (Midsegment / Median (m): 11; Isosceles Leg Length (if symmetric): 6.7082)",
-      "interpretation": "Under the reference inputs, the Trapezoid Area & Midsegment Median Calculator yields 66 sq units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "When base a equals base b, the trapezoid simplifies directly to a rectangle or parallelogram of width a and height h."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Trapezoid Area & Midsegment Median Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Planar Trapezoid Definitions",
+      "description": "Geometric rules governing trapezoidal area:",
       "points": [
-        "Exact Formula Fidelity: Directly executes A = ((a + b) / 2) × h with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Strict Parallelism: Sides a and b must run parallel; non-parallel four-sided parcels require diagonal triangulation.",
+        "Vertical vs. Slant Depth: Height h must be measured perpendicular (90°) between parallel edges, not along a sloped bank."
       ]
     },
     "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
+      "summary": "Supports civil channel, land parcel, and structural profile dimensions in US Customary or SI metric units:",
       "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
+        { "region": "United States", "standard": "US Customary civil and surveying feet/yards.", "unitsOrCurrency": "US Customary", "effectiveDate": "2026 Reference" },
+        { "region": "Global SI / UK / CA / AU", "standard": "SI metric meters and millimeters for structural cross-sections.", "unitsOrCurrency": "SI Metric", "effectiveDate": "2026 Reference" }
       ]
     },
     "references": [
       {
+        "name": "Wolfram MathWorld Euclidean Geometry Reference",
+        "organization": "Wolfram Research",
+        "url": "https://mathworld.wolfram.com/topics/Geometry.html",
+        "effectiveDate": "2026 Reference",
+        "note": "Trapezoid midsegment theorem and parallel-base area identity."
+      },
+      {
         "name": "NIST Digital Library of Mathematical Functions (DLMF)",
         "organization": "National Institute of Standards and Technology",
         "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
+        "effectiveDate": "2026 Reference",
+        "note": "Numerical evaluation conventions for planar polygon equations."
       }
     ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Trapezoid Area & Midsegment Median",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 66 sq units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Entering Slanted Side Length Instead of Perpendicular Height",
+        "explanation": "Multiplying by a sloped side edge overstates true trapezoid area whenever side walls lean inward or outward."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Midsegment / Median (m)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "The median length m = (a + b) / 2 marks the exact horizontal width halfway up the trapezoid.",
+      "Zeroing one base (a = 0) reduces the trapezoid formula smoothly to the triangle area 0.5 × b × h."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Computational Geometry Desk",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Follows closed-form planar trapezoid geometry."
     },
     "eeat": {
-      "authorRole": "Numeriq Computational Geometry Desk",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements A = ((a + b) / 2) × h with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "Numeriq",
+      "methodology": "Evaluates A = ((a + b) / 2) × h and symmetric leg length √(((b − a)/2)² + h²) in 64-bit floating-point math.",
       "lastVerifiedDate": "2026-11-20",
-      "taxOrRegulationYear": "2026–2027 Active Standards",
+      "taxOrRegulationYear": "Euclidean Geometry Reference",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Symmetric leg output assumes an isosceles trapezoid with equal side slopes.",
+        "General irregular quadrilaterals without parallel sides require side-angle or vertex coordinates."
       ],
-      "nonAdviceDisclaimer": "This Trapezoid Area & Midsegment Median Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Educational geometric reference; civil grading plans require licensed survey coordinates."
     },
     "relatedCalculatorSlugs": [
-      "equilateral-triangle-properties-calculator",
-      "great-circle-haversine-distance-calculator",
-      "hexagon-honeycomb-area-calculator",
-      "triangle-area-calculator"
+      "triangle-area-calculator",
+      "parallelogram-rhombus-calculator",
+      "rectangle-perimeter-diagonal-calculator",
+      "brahmagupta-cyclic-quadrilateral-area-circumradius-calculator"
     ]
   },
   "parallelogram-rhombus-calculator": {
-    "overview": "The Parallelogram & Rhombus Area and Diagonals Calculator applies the verified analytical model (Parallelogram: A = b·h = a·b·sin(θ)   |   Rhombus: A = (p·q)/2) to compute parallelogram area accurately and deterministically inside your browser—delivering both primary output (121.2436 sq units on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of parallelogram & rhombus area and diagonals frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Parallelogram: A = b·h = a·b·sin(θ)   |   Rhombus: A = (p·q)/2 directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Perpendicular Height (h): 8.6603; Perimeter: 48; Diagonals (p, q): 12.49, 20.881) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "A parallelogram and rhombus calculator determines enclosed area (a·b·sin θ), perpendicular altitude (a·sin θ), perimeter 2(a + b), and both interior diagonals from side lengths and interior angle.",
+    "detailedExplanation": "Unlike rectangles, parallelograms shear horizontally while keeping opposite edges parallel. As interior angle θ departs from 90°, vertical height h = a·sin(θ) decreases smoothly while one diagonal lengthens and the opposite diagonal shortens via the Law of Cosines.",
     "formulaDisplay": {
       "formula": "Parallelogram: A = b·h = a·b·sin(θ)   |   Rhombus: A = (p·q)/2",
       "variableDefinitions": [
-        {
-          "symbol": "sideA",
-          "name": "Side a",
-          "description": "User-supplied parameter for side a (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "baseB",
-          "name": "Base b",
-          "description": "User-supplied parameter for base b (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "angleDeg",
-          "name": "Interior Angle θ (Degrees)",
-          "description": "User-supplied parameter for interior angle θ (degrees) (validated for range and unit consistency)",
-          "unit": "°"
-        }
+        { "symbol": "sideA", "name": "Side a", "description": "Adjacent slanted edge length", "unit": "Length unit" },
+        { "symbol": "baseB", "name": "Base b", "description": "Reference base edge length", "unit": "Length unit" },
+        { "symbol": "angleDeg", "name": "Interior Angle θ (Degrees)", "description": "Vertex angle between side a and base b (0° < θ < 180°)", "unit": "°" }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Parallelogram & Rhombus Area and Diagonals using the pre-loaded reference inputs (Side a: 10, Base b: 14, Interior Angle θ (Degrees): 60 °).",
+      "scenario": "Finding height, area, and diagonals of a parallelogram with side a = 10, base b = 14, and interior angle θ = 60°.",
       "inputs": [
-        {
-          "name": "Side a",
-          "value": "10"
-        },
-        {
-          "name": "Base b",
-          "value": "14"
-        },
-        {
-          "name": "Interior Angle θ (Degrees)",
-          "value": "60 °"
-        }
+        { "name": "Side a", "value": "10" },
+        { "name": "Base b", "value": "14" },
+        { "name": "Interior Angle θ (Degrees)", "value": "60 °" }
       ],
       "steps": [
-        "h = 10·sin(60°) = 8.6603; Area = 14 × 8.6603 = 121.2436."
+        "Compute perpendicular height: h = 10 × sin(60°) = 8.6603.",
+        "Compute area: A = 14 × 8.6603 = 121.2436 sq units.",
+        "Compute perimeter: P = 2 × (10 + 14) = 48 units, and diagonals p = √(10² + 14² − 2·10·14·cos 60°) = 12.49, q = √(10² + 14² + 2·10·14·cos 60°) = 20.881."
       ],
       "result": "121.2436 sq units — Parallelogram Area (Perpendicular Height (h): 8.6603; Perimeter: 48; Diagonals (p, q): 12.49, 20.881)",
-      "interpretation": "Under the reference inputs, the Parallelogram & Rhombus Area and Diagonals Calculator yields 121.2436 sq units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Setting Side a equal to Base b turns the shape into a rhombus whose diagonals intersect at 90° and satisfy A = (p·q)/2."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Parallelogram & Rhombus Area and Diagonals Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Oblique Quadrilateral Identities",
+      "description": "Properties satisfied by any convex parallelogram:",
       "points": [
-        "Exact Formula Fidelity: Directly executes Parallelogram: A = b·h = a·b·sin(θ)   |   Rhombus: A = (p·q)/2 with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Parallelogram Law: The sum of squared diagonals (p² + q²) always equals 2(a² + b²).",
+        "Angle Bounds: Interior angle θ must lie strictly between 0° and 180° to enclose positive area."
       ]
     },
     "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
+      "summary": "Scale-independent geometry works identically with US Customary or SI metric lengths:",
       "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
+        { "region": "United States", "standard": "Degrees and US Customary linear units for truss and tile layouts.", "unitsOrCurrency": "Degrees / US", "effectiveDate": "2026 Reference" },
+        { "region": "Global SI / UK / CA / AU", "standard": "Degrees and SI metric lengths for mechanical linkage geometry.", "unitsOrCurrency": "Degrees / SI", "effectiveDate": "2026 Reference" }
       ]
     },
     "references": [
       {
+        "name": "Wolfram MathWorld Euclidean Geometry Reference",
+        "organization": "Wolfram Research",
+        "url": "https://mathworld.wolfram.com/topics/Geometry.html",
+        "effectiveDate": "2026 Reference",
+        "note": "Parallelogram area, rhombus diagonal identity, and parallelogram law equations."
+      },
+      {
         "name": "NIST Digital Library of Mathematical Functions (DLMF)",
         "organization": "National Institute of Standards and Technology",
         "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
+        "effectiveDate": "2026 Reference",
+        "note": "Trigonometric sine and cosine definitions for oblique polygon diagonals."
       }
     ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Parallelogram & Rhombus Area and Diagonals",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 121.2436 sq units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Multiplying Side a × Base b Without sin(θ)",
+        "explanation": "Direct multiplication a × b only applies when θ = 90° (a rectangle); shallow angles require the sin(θ) factor."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Perpendicular Height (h)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Cross-check diagonal measurements via p² + q² = 2a² + 2b² whenever checking skewed frames.",
+      "A supplementary exterior angle (180° − θ) produces identical area because sin(180° − θ) = sin(θ)."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Computational Geometry Desk",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Follows trigonometric Euclidean parallelogram identities."
     },
     "eeat": {
-      "authorRole": "Numeriq Computational Geometry Desk",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements Parallelogram: A = b·h = a·b·sin(θ)   |   Rhombus: A = (p·q)/2 with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "Numeriq",
+      "methodology": "Evaluates a·b·sin(θ), perpendicular height a·sin(θ), and Law-of-Cosines diagonals in double precision.",
       "lastVerifiedDate": "2026-11-20",
-      "taxOrRegulationYear": "2026–2027 Active Standards",
+      "taxOrRegulationYear": "Euclidean Geometry Reference",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Interior angle θ must be entered in degrees strictly inside (0°, 180°).",
+        "Assumes opposite sides are strictly parallel and equal in length."
       ],
-      "nonAdviceDisclaimer": "This Parallelogram & Rhombus Area and Diagonals Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Educational geometry calculation tool for study and preliminary design reference."
     },
     "relatedCalculatorSlugs": [
-      "hexagon-honeycomb-area-calculator",
-      "triangle-area-calculator",
-      "cylinder-calculator",
-      "trapezoid-area-median-calculator"
+      "rectangle-perimeter-diagonal-calculator",
+      "trapezoid-area-median-calculator",
+      "law-of-cosines-triangle-solver",
+      "hexagon-honeycomb-area-calculator"
     ]
   },
   "regular-polygon-apothem-calculator": {
-    "overview": "The Regular n-Gon Area, Apothem & Interior Angle Calculator applies the verified analytical model (Apothem r = s / (2·tan(π/n))   |   Area = (n·s²) / (4·tan(π/n))) to compute regular 6-gon area accurately and deterministically inside your browser—delivering both primary output (259.8076 sq units on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of regular n-gon area, apothem & interior angle frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Apothem r = s / (2·tan(π/n))   |   Area = (n·s²) / (4·tan(π/n)) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Apothem (Inradius): 8.6603; Circumradius: 10; Interior / Exterior Angle: 120° / 60°) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "A regular polygon calculator determines enclosed area, apothem (inradius), circumradius, interior vertex angle, and exterior turn angle for any equilateral, equiangular n-gon (n ≥ 3).",
+    "detailedExplanation": "Splitting any regular n-sided polygon from its center into n congruent isosceles triangles connects side length s to inscribed apothem r = s / (2·tan(π/n)) and circumscribed radius R = s / (2·sin(π/n)). As n grows large, both area and perimeter approach a circle of radius r.",
     "formulaDisplay": {
       "formula": "Apothem r = s / (2·tan(π/n))   |   Area = (n·s²) / (4·tan(π/n))",
       "variableDefinitions": [
-        {
-          "symbol": "sides",
-          "name": "Number of Sides (n ≥ 3)",
-          "description": "User-supplied parameter for number of sides (n ≥ 3) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "sideLength",
-          "name": "Side Length (s)",
-          "description": "User-supplied parameter for side length (s) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        }
+        { "symbol": "sides", "name": "Number of Sides (n ≥ 3)", "description": "Integer polygon side count starting at triangle (3)", "unit": "Count" },
+        { "symbol": "sideLength", "name": "Side Length (s)", "description": "Uniform length of each polygon edge", "unit": "Length unit" }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Regular n-Gon Area, Apothem & Interior Angle using the pre-loaded reference inputs (Number of Sides (n ≥ 3): 6, Side Length (s): 10).",
+      "scenario": "Sizing a regular 6-sided hexagon with side length s = 10 to obtain flat-to-flat apothem, circumradius, angles, and total area.",
       "inputs": [
-        {
-          "name": "Number of Sides (n ≥ 3)",
-          "value": "6"
-        },
-        {
-          "name": "Side Length (s)",
-          "value": "10"
-        }
+        { "name": "Number of Sides (n ≥ 3)", "value": "6" },
+        { "name": "Side Length (s)", "value": "10" }
       ],
       "steps": [
-        "Apothem = 10/(2·tan(π/6)) = 8.6603; Area = 259.8076."
+        "Compute central half-angle: π / 6 = 30°.",
+        "Compute apothem (inradius): r = 10 / (2 × tan 30°) = 8.6603.",
+        "Compute total area: A = (6 × 10²) / (4 × tan 30°) = 259.8076 sq units, with circumradius R = 10 and interior angle 120°."
       ],
       "result": "259.8076 sq units — Regular 6-Gon Area (Apothem (Inradius): 8.6603; Circumradius: 10; Interior / Exterior Angle: 120° / 60°)",
-      "interpretation": "Under the reference inputs, the Regular n-Gon Area, Apothem & Interior Angle Calculator yields 259.8076 sq units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "For a regular hexagon (n = 6), circumradius R matches side length s exactly, making layout with a compass straightforward."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Regular n-Gon Area, Apothem & Interior Angle Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Regular Polygon Symmetry Rules",
+      "description": "Key geometric constraints for regular polygons:",
       "points": [
-        "Exact Formula Fidelity: Directly executes Apothem r = s / (2·tan(π/n))   |   Area = (n·s²) / (4·tan(π/n)) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Integer Side Minimum: A closed polygon requires at least n = 3 sides (equilateral triangle).",
+        "Angle Sum Identity: Interior angle equals 180° × (n − 2) / n and always sums with exterior angle (360° / n) to 180°."
       ]
     },
     "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
+      "summary": "Applicable to fastener flats, gazebo framing, tile patterns, and CAD machining in any unit system:",
       "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
+        { "region": "United States", "standard": "Inches and feet for hex-head fasteners, gazebos, and carpentry miter cuts.", "unitsOrCurrency": "US Customary", "effectiveDate": "2026 Reference" },
+        { "region": "Global SI / UK / CA / AU", "standard": "Millimeters and meters for metric fasteners and architectural layouts.", "unitsOrCurrency": "SI Metric", "effectiveDate": "2026 Reference" }
       ]
     },
     "references": [
       {
+        "name": "Wolfram MathWorld Euclidean Geometry Reference",
+        "organization": "Wolfram Research",
+        "url": "https://mathworld.wolfram.com/topics/Geometry.html",
+        "effectiveDate": "2026 Reference",
+        "note": "Regular polygon apothem, circumradius, and trigonometric area derivations."
+      },
+      {
         "name": "NIST Digital Library of Mathematical Functions (DLMF)",
         "organization": "National Institute of Standards and Technology",
         "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
+        "effectiveDate": "2026 Reference",
+        "note": "Circular trigonometric tangent and sine evaluation conventions."
       }
     ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Regular n-Gon Area, Apothem & Interior Angle",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 259.8076 sq units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Setting Miter Saw Angle Equal to Full Interior Angle",
+        "explanation": "A regular hexagon has 120° interior corners, so each board end is cut at half the exterior angle (30° from square, or 60° included miter)."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Apothem (Inradius)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Double the apothem (2 × r) to get the across-flats wrench width of any even-sided polygon.",
+      "Area also equals 0.5 × Perimeter × Apothem for every regular n-gon."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Computational Geometry Desk",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Follows closed-form regular n-gon trigonometric identities."
     },
     "eeat": {
-      "authorRole": "Numeriq Computational Geometry Desk",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements Apothem r = s / (2·tan(π/n))   |   Area = (n·s²) / (4·tan(π/n)) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "Numeriq",
+      "methodology": "Evaluates apothem s/(2·tan(π/n)), circumradius s/(2·sin(π/n)), and area in IEEE 754 arithmetic.",
       "lastVerifiedDate": "2026-11-20",
-      "taxOrRegulationYear": "2026–2027 Active Standards",
+      "taxOrRegulationYear": "Euclidean Geometry Reference",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Assumes all n sides have equal length and all interior angles are congruent.",
+        "Non-integer side counts are rounded or rejected."
       ],
-      "nonAdviceDisclaimer": "This Regular n-Gon Area, Apothem & Interior Angle Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Educational geometry reference; confirm woodworking miter tolerances with test cuts."
     },
     "relatedCalculatorSlugs": [
-      "circle-calculator",
-      "sphere-calculator",
-      "parallelogram-rhombus-calculator",
-      "annulus-ring-area-calculator"
+      "hexagon-honeycomb-area-calculator",
+      "octagon-gazebo-dimensions-calculator",
+      "equilateral-triangle-properties-calculator",
+      "circle-calculator"
     ]
   },
   "ellipse-area-circumference-calculator": {
-    "overview": "The Ellipse Area, Eccentricity & Perimeter Calculator applies the verified analytical model (Area = π·a·b   |   C ≈ π(a+b)[1 + 3h/(10 + √(4 − 3h))]) to compute ellipse area accurately and deterministically inside your browser—delivering both primary output (188.4956 sq units on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of ellipse area, eccentricity & perimeter frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Area = π·a·b   |   C ≈ π(a+b)[1 + 3h/(10 + √(4 − 3h))] directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Circumference (Ramanujan II): 51.054; Linear Eccentricity (e): 0.8; Focal Distance (c): 8) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "An ellipse area, eccentricity, and perimeter calculator computes exact planar area (π·a·b), Ramanujan II circumference approximation, linear eccentricity √(a² − b²)/a, and focal distance c from semi-axes a and b.",
+    "detailedExplanation": "While ellipse area simplifies directly to π·a·b, ellipse perimeter involves a complete elliptic integral of the second kind with no elementary closed form. Srinivasa Ramanujan's second approximation C ≈ π(a + b)[1 + 3h / (10 + √(4 − 3h))] with h = (a − b)² / (a + b)² remains within sub-part-per-million bounds across practical aspect ratios.",
     "formulaDisplay": {
       "formula": "Area = π·a·b   |   C ≈ π(a+b)[1 + 3h/(10 + √(4 − 3h))]",
       "variableDefinitions": [
-        {
-          "symbol": "semiMajor",
-          "name": "Semi-Major Axis (a)",
-          "description": "User-supplied parameter for semi-major axis (a) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "semiMinor",
-          "name": "Semi-Minor Axis (b)",
-          "description": "User-supplied parameter for semi-minor axis (b) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        }
+        { "symbol": "semiMajor", "name": "Semi-Major Axis (a)", "description": "Half of longest ellipse diameter", "unit": "Length unit" },
+        { "symbol": "semiMinor", "name": "Semi-Minor Axis (b)", "description": "Half of shortest ellipse diameter", "unit": "Length unit" }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Ellipse Area, Eccentricity & Perimeter using the pre-loaded reference inputs (Semi-Major Axis (a): 10, Semi-Minor Axis (b): 6).",
+      "scenario": "Evaluating an elliptical arch with semi-major axis a = 10 and semi-minor axis b = 6.",
       "inputs": [
-        {
-          "name": "Semi-Major Axis (a)",
-          "value": "10"
-        },
-        {
-          "name": "Semi-Minor Axis (b)",
-          "value": "6"
-        }
+        { "name": "Semi-Major Axis (a)", "value": "10" },
+        { "name": "Semi-Minor Axis (b)", "value": "6" }
       ],
       "steps": [
-        "Area = π×10×6 = 188.4956; Circumference ≈ 51.054."
+        "Compute exact planar area: A = π × 10 × 6 = 60π = 188.4956 sq units.",
+        "Compute focal distance c = √(10² − 6²) = √64 = 8 and eccentricity e = 8 / 10 = 0.8.",
+        "Evaluate Ramanujan parameter h = (10 − 6)² / (10 + 6)² = 16/256 = 0.0625, yielding perimeter C ≈ 51.054 units."
       ],
       "result": "188.4956 sq units — Ellipse Area (Circumference (Ramanujan II): 51.054; Linear Eccentricity (e): 0.8; Focal Distance (c): 8)",
-      "interpretation": "Under the reference inputs, the Ellipse Area, Eccentricity & Perimeter Calculator yields 188.4956 sq units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "When a equals b, eccentricity drops to 0, both foci merge at the center, and both area and perimeter simplify to a circle."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Ellipse Area, Eccentricity & Perimeter Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Conic Section & Elliptic Perimeter Conventions",
+      "description": "Mathematical definitions used for elliptical curves:",
       "points": [
-        "Exact Formula Fidelity: Directly executes Area = π·a·b   |   C ≈ π(a+b)[1 + 3h/(10 + √(4 − 3h))] with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Semi-Axes vs. Full Axes: Enter half the total length and half the total width (radius equivalents a and b).",
+        "Ramanujan Second Approximation: Tracks the complete elliptic integral E(e) closely even at high eccentricities."
       ]
     },
     "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
+      "summary": "Supports orbital, architectural arch, and optical elliptical layouts in any consistent linear unit:",
       "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
+        { "region": "United States", "standard": "Feet and inches for elliptical ceiling coves, arches, and garden beds.", "unitsOrCurrency": "US Customary", "effectiveDate": "2026 Reference" },
+        { "region": "Global SI / UK / CA / AU", "standard": "Meters, millimeters, and astronomical units for technical curves.", "unitsOrCurrency": "SI Metric", "effectiveDate": "2026 Reference" }
       ]
     },
     "references": [
@@ -5444,53 +5155,49 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "name": "NIST Digital Library of Mathematical Functions (DLMF)",
         "organization": "National Institute of Standards and Technology",
         "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
+        "effectiveDate": "2026 Reference",
+        "note": "Complete elliptic integrals of the second kind and conic section parameterizations."
       },
       {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
+        "name": "Wolfram MathWorld Euclidean Geometry Reference",
+        "organization": "Wolfram Research",
+        "url": "https://mathworld.wolfram.com/topics/Geometry.html",
+        "effectiveDate": "2026 Reference",
+        "note": "Ramanujan ellipse perimeter series and focal eccentricity definitions."
       }
     ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Ellipse Area, Eccentricity & Perimeter",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 188.4956 sq units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Entering Full Major/Minor Diameters Instead of Semi-Axes",
+        "explanation": "Plugging full span 2a and height 2b into semi-axis inputs multiplies calculated area by 4× and perimeter by 2×."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Circumference (Ramanujan II)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Place two pins at distance c = √(a² − b²) from the center on either side with a string of length 2a to scribe a physical ellipse.",
+      "Compare against Circle Area when a approaches b to gauge elongation."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Computational Geometry Desk",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Follows Ramanujan II elliptic perimeter and exact π·a·b area."
     },
     "eeat": {
-      "authorRole": "Numeriq Computational Geometry Desk",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements Area = π·a·b   |   C ≈ π(a+b)[1 + 3h/(10 + √(4 − 3h))] with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "Numeriq",
+      "methodology": "Evaluates π·a·b, focal distance √|a² − b²|, eccentricity e, and Ramanujan II circumference in 64-bit floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
-      "taxOrRegulationYear": "2026–2027 Active Standards",
+      "taxOrRegulationYear": "Analytic Geometry Reference",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Ramanujan II is a close series approximation to the elliptic integral perimeter rather than a finite elementary identity.",
+        "Inputs require positive semi-axis lengths a > 0 and b > 0."
       ],
-      "nonAdviceDisclaimer": "This Ellipse Area, Eccentricity & Perimeter Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Educational analytic geometry reference; structural arch templates require shop layout checks."
     },
     "relatedCalculatorSlugs": [
-      "right-triangle-sohcahtoa-calculator",
+      "ellipsoid-volume-surface-calculator",
+      "circle-calculator",
       "circle-equation-tangent-calculator",
-      "golden-rectangle-dimensions-calculator",
-      "spherical-cap-dome-volume-calculator"
+      "golden-rectangle-dimensions-calculator"
     ]
   },
   "sector-arc-length-chord-calculator": {
@@ -5529,7 +5236,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "θ = 1.5708 rad → Arc = 15.708; Sector Area = 78.5398."
       ],
       "result": "78.5398 sq units — Circular Sector Area (Arc Length (s): 15.708; Chord Length (c): 14.1421; Circular Segment Area: 28.5398)",
-      "interpretation": "Under the reference inputs, the Circle Sector Area, Arc Length & Chord Calculator yields 78.5398 sq units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Circle Sector Area, Arc Length & Chord Calculator yields 78.5398 sq units."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Circle Sector Area, Arc Length & Chord Methodology & Verification Standard",
@@ -5577,10 +5284,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Circle Sector Area, Arc Length & Chord",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 78.5398 sq units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -5647,7 +5350,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Area = π × (10² − 6²) = 201.0619."
       ],
       "result": "201.0619 sq units — Annulus Ring Area (Wall Thickness (R − r): 4; Total Perimeter (Outer + Inner): 100.531)",
-      "interpretation": "Under the reference inputs, the Annulus Ring Area & Pipe Cross-Section Calculator yields 201.0619 sq units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Annulus Ring Area & Pipe Cross-Section Calculator yields 201.0619 sq units."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Annulus Ring Area & Pipe Cross-Section Methodology & Verification Standard",
@@ -5695,10 +5398,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Annulus Ring Area & Pipe Cross-Section",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 201.0619 sq units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -5765,7 +5464,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Slant height l = √(5²+12²) = 13; Volume = 314.1593."
       ],
       "result": "314.1593 cubic units — Cone Volume (Total Surface Area: 282.7433; Lateral Surface Area: 204.2035; Slant Height (l): 13)",
-      "interpretation": "Under the reference inputs, the Right Circular Cone Volume & Surface Area Calculator yields 314.1593 cubic units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Right Circular Cone Volume & Surface Area Calculator yields 314.1593 cubic units."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Right Circular Cone Volume & Surface Area Methodology & Verification Standard",
@@ -5813,10 +5512,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Right Circular Cone Volume & Surface Area",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 314.1593 cubic units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -5893,7 +5588,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "V = (π×10/3)×(8² + 8×4 + 4²) = 1172.8613."
       ],
       "result": "1172.8613 cubic units — Frustum Volume (Total Surface Area: 657.3593; Lateral Area: 406.0319; Slant Height: 10.7703)",
-      "interpretation": "Under the reference inputs, the Truncated Cone (Frustum) Volume & Surface Area Calculator yields 1172.8613 cubic units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Truncated Cone (Frustum) Volume & Surface Area Calculator yields 1172.8613 cubic units."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Truncated Cone (Frustum) Volume & Surface Area Methodology & Verification Standard",
@@ -5941,10 +5636,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Truncated Cone (Frustum) Volume & Surface Area",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 1172.8613 cubic units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -6021,7 +5712,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "V = (10×10×12)/3 = 400; Total Area = 360."
       ],
       "result": "400 cubic units — Pyramid Volume (Total Surface Area: 360; Lateral Face Area: 260)",
-      "interpretation": "Under the reference inputs, the Square & Rectangular Pyramid Volume & Surface Area Calculator yields 400 cubic units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Square & Rectangular Pyramid Volume & Surface Area Calculator yields 400 cubic units."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Square & Rectangular Pyramid Volume & Surface Area Methodology & Verification Standard",
@@ -6069,10 +5760,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Square & Rectangular Pyramid Volume & Surface Area",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 400 cubic units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -6149,7 +5836,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Triangle Area = 0.5×6×4 = 12 × 15 = 180."
       ],
       "result": "180 cubic units — Triangular Prism Volume (Cross-Section Triangle Area: 12; Surface Area (Isosceles Base): 264)",
-      "interpretation": "Under the reference inputs, the Triangular Prism Volume & Surface Area Calculator yields 180 cubic units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Triangular Prism Volume & Surface Area Calculator yields 180 cubic units."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Triangular Prism Volume & Surface Area Methodology & Verification Standard",
@@ -6197,10 +5884,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Triangular Prism Volume & Surface Area",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 180 cubic units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -6277,7 +5960,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "V = 10×6×4 = 240; SA = 248; 3D Diagonal = 12.3288."
       ],
       "result": "240 cubic units — Cuboid Volume (Total Surface Area: 248; 3D Space Diagonal: 12.3288; Total Edge Length: 80)",
-      "interpretation": "Under the reference inputs, the Rectangular Box (Cuboid) Volume, Surface & Space Diagonal Calculator yields 240 cubic units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Rectangular Box (Cuboid) Volume, Surface & Space Diagonal Calculator yields 240 cubic units."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Rectangular Box (Cuboid) Volume, Surface & Space Diagonal Methodology & Verification Standard",
@@ -6325,10 +6008,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Rectangular Box (Cuboid) Volume, Surface & Space Diagonal",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 240 cubic units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -6395,7 +6074,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "V = 2π²(10)(3²) = 1776.5288; SA = 4π²(10)(3) = 1184.3525."
       ],
       "result": "1776.5288 cubic units — Torus Volume (Torus Surface Area: 1184.3525)",
-      "interpretation": "Under the reference inputs, the Torus (Ring) Volume & Surface Area Calculator yields 1776.5288 cubic units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Torus (Ring) Volume & Surface Area Calculator yields 1776.5288 cubic units."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Torus (Ring) Volume & Surface Area Methodology & Verification Standard",
@@ -6443,10 +6122,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Torus (Ring) Volume & Surface Area",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 1776.5288 cubic units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -6523,7 +6198,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "V = (4/3)π×6×4×3 = 301.5929; SA ≈ 231.276."
       ],
       "result": "301.5929 cubic units — Ellipsoid Volume (Knud Thomsen Surface Area: 231.276)",
-      "interpretation": "Under the reference inputs, the Triaxial Ellipsoid Volume & Surface Area Calculator yields 301.5929 cubic units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Triaxial Ellipsoid Volume & Surface Area Calculator yields 301.5929 cubic units."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Triaxial Ellipsoid Volume & Surface Area Methodology & Verification Standard",
@@ -6571,10 +6246,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Triaxial Ellipsoid Volume & Surface Area",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 301.5929 cubic units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -6651,7 +6322,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Law of Cosines yields A=35.43°, B=48.19°, C=96.38°; Area=31.305."
       ],
       "result": "35.43°, 48.19°, 96.38° angles — Solved Interior Angles (A, B, C) (Triangle Area (Heron): 31.305; Perimeter: 28)",
-      "interpretation": "Under the reference inputs, the Oblique Triangle Solver (Law of Cosines & Sines) Calculator yields 35.43°, 48.19°, 96.38° angles. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Oblique Triangle Solver (Law of Cosines & Sines) Calculator yields 35.43°, 48.19°, 96.38° angles."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Oblique Triangle Solver (Law of Cosines & Sines) Methodology & Verification Standard",
@@ -6699,10 +6370,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Oblique Triangle Solver (Law of Cosines & Sines)",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 35.43°, 48.19°, 96.38° angles."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -6769,7 +6436,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Opposite b = 10·tan(35°) = 7.0021; Hypotenuse c = 12.2077."
       ],
       "result": "12.2077 hypotenuse (c) — Solved Right Triangle Hypotenuse (Opposite Leg (b): 7.0021; Complementary Angle β: 55°; Triangle Area: 35.0104)",
-      "interpretation": "Under the reference inputs, the Right Triangle SOHCAHTOA Legs, Angles & Area Solver Calculator yields 12.2077 hypotenuse (c). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Right Triangle SOHCAHTOA Legs, Angles & Area Solver Calculator yields 12.2077 hypotenuse (c)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Right Triangle SOHCAHTOA Legs, Angles & Area Solver Methodology & Verification Standard",
@@ -6817,10 +6484,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Right Triangle SOHCAHTOA Legs, Angles & Area Solver",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 12.2077 hypotenuse (c)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -6877,7 +6540,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "h = 8.6603; Area = (√3/4)×10² = 43.3013."
       ],
       "result": "43.3013 sq units — Equilateral Triangle Area (Altitude Height (h): 8.6603; Incircle Radius (r): 2.8868; Circumcircle Radius (R): 5.7735)",
-      "interpretation": "Under the reference inputs, the Equilateral Triangle Area, Height & Circle Radii Calculator yields 43.3013 sq units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Equilateral Triangle Area, Height & Circle Radii Calculator yields 43.3013 sq units."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Equilateral Triangle Area, Height & Circle Radii Methodology & Verification Standard",
@@ -6925,10 +6588,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Equilateral Triangle Area, Height & Circle Radii",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 43.3013 sq units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -7025,7 +6684,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Centroid = (3, 2); Shoelace Area = 18."
       ],
       "result": "(3, 2) centroid — Triangle Centroid (Center of Mass) (Coordinate Area (Shoelace): 18; Perimeter: 19.4164)",
-      "interpretation": "Under the reference inputs, the 2D Triangle Vertex Centroid & Coordinate Area Calculator yields (3, 2) centroid. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the 2D Triangle Vertex Centroid & Coordinate Area Calculator yields (3, 2) centroid."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 2D Triangle Vertex Centroid & Coordinate Area Methodology & Verification Standard",
@@ -7073,10 +6732,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in 2D Triangle Vertex Centroid & Coordinate Area",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting (3, 2) centroid."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -7173,7 +6828,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Distance from (2,-3) to (5,1) = 5 vs radius 5 → On the Circle Boundary."
       ],
       "result": "On the Circle Boundary d = 5 vs r = 5 — (x − 2)² + (y + 3)² = 25 (Distance from Center to P: 5; General Form Coefficients: x² + y² + (-4)x + (6)y + (-12) = 0)",
-      "interpretation": "Under the reference inputs, the Standard Circle Equation & Point Distance Calculator yields On the Circle Boundary d = 5 vs r = 5. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Standard Circle Equation & Point Distance Calculator yields On the Circle Boundary d = 5 vs r = 5."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Standard Circle Equation & Point Distance Methodology & Verification Standard",
@@ -7221,10 +6876,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Standard Circle Equation & Point Distance",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting On the Circle Boundary d = 5 vs r = 5."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -7311,7 +6962,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Haversine central angle using mean Earth radius 6,371 km yields 5570.22 km (Bearing 51.2°)."
       ],
       "result": "5570.22 km — Great-Circle Geodesic Distance (Statute Miles: 3461.17 mi; Nautical Miles: 3007.68 NM; Initial Forward Azimuth Bearing: 51.2°)",
-      "interpretation": "Under the reference inputs, the Earth Great-Circle Haversine Distance & Bearing Calculator yields 5570.22 km. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Earth Great-Circle Haversine Distance & Bearing Calculator yields 5570.22 km."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Earth Great-Circle Haversine Distance & Bearing Methodology & Verification Standard",
@@ -7359,10 +7010,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Earth Great-Circle Haversine Distance & Bearing",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 5570.22 km."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -7429,7 +7076,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "k = 10/4 = 2.5 → Area scales 6.25×; Volume scales 15.625×."
       ],
       "result": "2.5 × linear (k) — Linear Scale Factor (L₂ / L₁) (Area Scale Factor (k²): 6.25×; Volume / Mass Scale Factor (k³): 15.625×)",
-      "interpretation": "Under the reference inputs, the Geometric Scale Factor (k, k², k³) Calculator yields 2.5 × linear (k). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Geometric Scale Factor (k, k², k³) Calculator yields 2.5 × linear (k)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Geometric Scale Factor (k, k², k³) Methodology & Verification Standard",
@@ -7477,10 +7124,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Geometric Scale Factor (k, k², k³)",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 2.5 × linear (k)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -7537,7 +7180,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Long side = 10 × 1.618034 = 16.1803."
       ],
       "result": "16.1803 long side — Golden Rectangle Long Side (a·φ) (Golden Ratio (φ): 1.618034; Rectangle Area: 161.8034; Sum (a + b): 26.1803)",
-      "interpretation": "Under the reference inputs, the Golden Ratio (φ) Rectangle & Aspect Dimensions Calculator yields 16.1803 long side. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Golden Ratio (φ) Rectangle & Aspect Dimensions Calculator yields 16.1803 long side."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Golden Ratio (φ) Rectangle & Aspect Dimensions Methodology & Verification Standard",
@@ -7585,10 +7228,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Golden Ratio (φ) Rectangle & Aspect Dimensions",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 16.1803 long side."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -7645,7 +7284,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Area = (3√3/2)×8² = 166.2769; Flat-to-Flat = 13.8564."
       ],
       "result": "166.2769 sq units — Regular Hexagon Area (Flat-to-Flat Wrench Width (√3·s): 13.8564; Corner-to-Corner Span (2s): 16; Perimeter (6s): 48)",
-      "interpretation": "Under the reference inputs, the Regular Hexagon Area, Flat-to-Flat & Span Calculator yields 166.2769 sq units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Regular Hexagon Area, Flat-to-Flat & Span Calculator yields 166.2769 sq units."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Regular Hexagon Area, Flat-to-Flat & Span Methodology & Verification Standard",
@@ -7693,10 +7332,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Regular Hexagon Area, Flat-to-Flat & Span",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 166.2769 sq units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -7753,7 +7388,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Area = 2(1+√2)×6² = 173.8234; Flat span = 14.4853."
       ],
       "result": "173.8234 sq units — Regular Octagon Area (Flat-to-Flat Span: 14.4853; Point-to-Point Long Diagonal: 15.6788; Saw Miter Angle (Each Side): 22.5° (135° Interior))",
-      "interpretation": "Under the reference inputs, the Regular Octagon Area, Span & Miter Angle Calculator yields 173.8234 sq units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Regular Octagon Area, Span & Miter Angle Calculator yields 173.8234 sq units."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Regular Octagon Area, Span & Miter Angle Methodology & Verification Standard",
@@ -7801,10 +7436,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Regular Octagon Area, Span & Miter Angle",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 173.8234 sq units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -7871,7 +7502,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "V = (π×4²/3)×(3×10 − 4) = 435.6342; Dome area = 251.3274."
       ],
       "result": "435.6342 cubic units — Spherical Cap Volume (Curved Dome Surface Area: 251.3274; Cap Base Radius (a): 8)",
-      "interpretation": "Under the reference inputs, the Spherical Cap (Dome / Tank Head) Volume & Area Calculator yields 435.6342 cubic units. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Spherical Cap (Dome / Tank Head) Volume & Area Calculator yields 435.6342 cubic units."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Spherical Cap (Dome / Tank Head) Volume & Area Methodology & Verification Standard",
@@ -7919,10 +7550,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Spherical Cap (Dome / Tank Head) Volume & Area",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 435.6342 cubic units."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -7954,21 +7581,39 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
     ]
   },
   "mean-median-mode-range-calculator": {
-    "overview": "The Mean, Median, Mode, Range & MAD Calculator applies the verified analytical model (x̄ = (Σx_i)/n   |   MAD = (1/n)Σ|x_i − x̄|) to compute arithmetic mean (n = 7) accurately and deterministically inside your browser—delivering both primary output (20.2857 mean (x̄) on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of mean, median, mode, range & mad frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates x̄ = (Σx_i)/n   |   MAD = (1/n)Σ|x_i − x̄| directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Median: 18; Mode(s): 18; Range (Max − Min): 18 [12 .. 30]) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Mean, Median, Mode, Range & MAD Calculator summarizes central tendency and spread for any numeric sample. Enter comma- or space-separated values to compute the arithmetic mean (x̄), middle order statistic (median), most frequent value(s) (mode), total span (range), and mean absolute deviation (MAD) in one pass.",
+    "detailedExplanation": "Reporting only an average can hide skewness or extreme values. Pairing the arithmetic mean with the median reveals whether high or low outliers pull the center away from a typical observation, while the mode highlights repeated values or clusters. For spread, the range captures the full gap between minimum and maximum entries, and the Mean Absolute Deviation (MAD) measures the average linear distance of every point from the mean without squaring large deviations.",
     "formulaDisplay": {
-      "formula": "x̄ = (Σx_i)/n   |   MAD = (1/n)Σ|x_i − x̄|",
+      "formula": "x̄ = (Σx_i)/n   |   Range = max(x) − min(x)   |   MAD = (1/n)Σ|x_i − x̄|",
       "variableDefinitions": [
         {
-          "symbol": "dataset",
-          "name": "Comma / Space-Separated Data Values",
-          "description": "User-supplied parameter for comma / space-separated data values (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "x_i",
+          "name": "Observed Data Values",
+          "description": "Individual numeric entries supplied in the comma- or space-separated list",
+          "unit": "Data unit"
+        },
+        {
+          "symbol": "n",
+          "name": "Sample Count",
+          "description": "Total number of finite numeric values parsed from the input list (n ≥ 1)",
+          "unit": "Count"
+        },
+        {
+          "symbol": "x̄",
+          "name": "Arithmetic Mean",
+          "description": "Sum of all observations divided by the sample count n",
+          "unit": "Data unit"
+        },
+        {
+          "symbol": "MAD",
+          "name": "Mean Absolute Deviation",
+          "description": "Average absolute distance |x_i − x̄| between each observation and the mean",
+          "unit": "Data unit"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Mean, Median, Mode, Range & MAD using the pre-loaded reference inputs (Comma / Space-Separated Data Values: 12, 15, 18, 18, 22, 27, 30).",
+      "scenario": "Summarizing a 7-value sample dataset: 12, 15, 18, 18, 22, 27, 30.",
       "inputs": [
         {
           "name": "Comma / Space-Separated Data Values",
@@ -7976,3321 +7621,2508 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         }
       ],
       "steps": [
-        "Sorted n=7: sum=142, mean=20.2857, median=18."
+        "Sort the n = 7 values in ascending order (12, 15, 18, 18, 22, 27, 30) and sum them: Σx_i = 12 + 15 + 18 + 18 + 22 + 27 + 30 = 142, giving mean x̄ = 142 ÷ 7 = 20.2857.",
+        "Read the order statistics from the sorted list: the 4th value is Median = 18, the most frequent value is Mode = 18 (appears twice), and Range = 30 − 12 = 18.",
+        "Compute the absolute deviations from x̄ = 20.2857 (8.2857, 5.2857, 2.2857, 2.2857, 1.7143, 6.7143, 9.7143), sum to 36.2857, and divide by 7 to get MAD = 5.1837."
       ],
-      "result": "20.2857 mean (x̄) — Arithmetic Mean (n = 7) (Median: 18; Mode(s): 18; Range (Max − Min): 18 [12 .. 30])",
-      "interpretation": "Under the reference inputs, the Mean, Median, Mode, Range & MAD Calculator yields 20.2857 mean (x̄). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "Mean x̄ = 20.2857 | Median = 18 | Mode = 18 | Range = 18 | MAD = 5.1837",
+      "interpretation": "Because the mean (20.29) sits slightly above the median and mode (both 18), the dataset exhibits mild right skew driven by the higher values 27 and 30."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Mean, Median, Mode, Range & MAD Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Descriptive Statistics Conventions",
+      "description": "Standard mathematical definitions used for location and dispersion measures:",
       "points": [
-        "Exact Formula Fidelity: Directly executes x̄ = (Σx_i)/n   |   MAD = (1/n)Σ|x_i − x̄| with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Median Order Statistic: For odd n, the median is the middle sorted value; for even n, it is the average of the two central sorted values.",
+        "Mode Handling: Datasets can be unimodal (one peak), multimodal (ties for highest frequency), or have no mode when all entries appear equally often.",
+        "MAD Around the Mean: Mean Absolute Deviation is computed relative to x̄ as (1/n)Σ|x_i − x̄| rather than the median absolute deviation."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Mean, Median, Mode, Range & MAD",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 20.2857 mean (x̄)."
+        "title": "Relying on the Mean Alone for Skewed Distributions",
+        "explanation": "Income, home prices, and response-time samples often contain high outliers that pull the mean upward; compare x̄ against the median before summarizing a typical case."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Confusing MAD with Standard Deviation",
+        "explanation": "MAD averages raw absolute deviations |x_i − x̄|, while standard deviation squares deviations before taking the square root—so standard deviation gives heavier weight to extreme observations."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Median).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Paste numbers separated by commas, spaces, or line breaks directly from spreadsheets to inspect central tendency quickly.",
+      "Pair Range and MAD with the Quartiles, IQR & Tukey Outlier Calculator when screening for extreme values in skewed data."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard arithmetic mean, order-statistic median, frequency mode, range, and mean absolute deviation definitions."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements x̄ = (Σx_i)/n   |   MAD = (1/n)Σ|x_i − x̄| with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates x̄ = (Σx_i)/n, sorted-position median, frequency-table mode, max − min range, and MAD = (1/n)Σ|x_i − x̄| in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Descriptive summaries characterize the entered sample only and do not adjust for sampling bias or missing observations.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Mean, Median, Mode, Range & MAD Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "This Mean, Median, Mode, Range & MAD Calculator is provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "z-score-calculator",
-      "combinations-calculator",
-      "bayes-theorem-calculator",
-      "geometric-harmonic-mean-calculator"
+      "standard-deviation-calculator",
+      "weighted-mean-pooled-sd-calculator",
+      "geometric-harmonic-mean-calculator",
+      "quartiles-iqr-outlier-fence-calculator",
+      "percentile-rank-interpolated-calculator",
+      "z-score-calculator"
     ]
   },
   "weighted-mean-pooled-sd-calculator": {
-    "overview": "The Weighted Mean & Pooled Standard Deviation Calculator applies the verified analytical model (x̄_w = Σ(w_i x_i) / Σw_i   |   s_p = √(((n₁−1)s₁² + (n₂−1)s₂²) / (n₁ + n₂ − 2))) to compute combined weighted mean accurately and deterministically inside your browser—delivering both primary output (78.6 weighted mean on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of weighted mean & pooled standard deviation frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates x̄_w = Σ(w_i x_i) / Σw_i   |   s_p = √(((n₁−1)s₁² + (n₂−1)s₂²) / (n₁ + n₂ − 2)) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Pooled Within-Group SD (s_p): 6.8933; Standardized Effect (Cohen d): 0.943) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Weighted Mean & Pooled Standard Deviation Calculator combines two independent sample groups of unequal size into a single overall mean (x̄_w), a degrees-of-freedom weighted within-group standard deviation (s_p), and standardized Cohen's d. Enter each group's sample count, mean, and sample SD to merge summary statistics without needing raw row-level observations.",
+    "detailedExplanation": "Simply averaging two group means treats a small cohort and a large cohort as equally informative, skewing the combined estimate whenever n₁ ≠ n₂. Weighting each mean by its sample count recovers the true grand mean, while pooling sample variances by (nᵢ − 1) preserves an unbiased within-group dispersion estimate for equal-variance t-tests and effect-size calculations.",
     "formulaDisplay": {
-      "formula": "x̄_w = Σ(w_i x_i) / Σw_i   |   s_p = √(((n₁−1)s₁² + (n₂−1)s₂²) / (n₁ + n₂ − 2))",
+      "formula": "x̄_w = (n₁x̄₁ + n₂x̄₂) / (n₁ + n₂)   |   s_p = √[((n₁−1)s₁² + (n₂−1)s₂²) / (n₁ + n₂ − 2)]",
       "variableDefinitions": [
         {
-          "symbol": "n1",
-          "name": "Group 1 Count / Weight (n₁)",
-          "description": "User-supplied parameter for group 1 count / weight (n₁) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "n₁, n₂",
+          "name": "Group Sample Sizes",
+          "description": "Number of independent observations in Group 1 and Group 2 (each ≥ 2)",
+          "unit": "Count"
         },
         {
-          "symbol": "m1",
-          "name": "Group 1 Mean (x̄₁)",
-          "description": "User-supplied parameter for group 1 mean (x̄₁) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "x̄₁, x̄₂",
+          "name": "Group Means",
+          "description": "Arithmetic sample means reported for Group 1 and Group 2",
+          "unit": "Data unit"
         },
         {
-          "symbol": "s1",
-          "name": "Group 1 Sample SD (s₁)",
-          "description": "User-supplied parameter for group 1 sample sd (s₁) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "s₁, s₂",
+          "name": "Group Sample SDs",
+          "description": "Within-group sample standard deviations using Bessel's (n−1) divisor",
+          "unit": "Data unit"
         },
         {
-          "symbol": "n2",
-          "name": "Group 2 Count / Weight (n₂)",
-          "description": "User-supplied parameter for group 2 count / weight (n₂) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "m2",
-          "name": "Group 2 Mean (x̄₂)",
-          "description": "User-supplied parameter for group 2 mean (x̄₂) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "s_p",
+          "name": "Pooled Standard Deviation",
+          "description": "Combined within-group dispersion weighting variances by degrees of freedom",
+          "unit": "Data unit"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Weighted Mean & Pooled Standard Deviation using the pre-loaded reference inputs (Group 1 Count / Weight (n₁): 30, Group 1 Mean (x̄₁): 82.5, Group 1 Sample SD (s₁): 6.4, Group 2 Count / Weight (n₂): 45, Group 2 Mean (x̄₂): 76).",
+      "scenario": "Combining two exam cohorts: Group 1 (n₁ = 30, x̄₁ = 82.5, s₁ = 6.4) and Group 2 (n₂ = 45, x̄₂ = 76.0, s₂ = 7.2).",
       "inputs": [
         {
-          "name": "Group 1 Count / Weight (n₁)",
-          "value": "30"
+          "name": "Group 1 (n₁, x̄₁, s₁)",
+          "value": "30, 82.5, 6.4"
         },
         {
-          "name": "Group 1 Mean (x̄₁)",
-          "value": "82.5"
-        },
-        {
-          "name": "Group 1 Sample SD (s₁)",
-          "value": "6.4"
-        },
-        {
-          "name": "Group 2 Count / Weight (n₂)",
-          "value": "45"
-        },
-        {
-          "name": "Group 2 Mean (x̄₂)",
-          "value": "76"
+          "name": "Group 2 (n₂, x̄₂, s₂)",
+          "value": "45, 76.0, 7.2"
         }
       ],
       "steps": [
-        "Weighted mean = (30×82.5 + 45×76) ÷ 75 = 78.6; Pooled SD = 6.8933."
+        "Compute the weighted sum of means and divide by total N = 30 + 45 = 75: x̄_w = (30 × 82.5 + 45 × 76.0) / 75 = (2,475 + 3,420) / 75 = 78.6.",
+        "Pool the within-group sums of squares using df = 30 + 45 − 2 = 73: s_p² = [29 × (6.4)² + 44 × (7.2)²] / 73 = (1,187.84 + 2,280.96) / 73 = 47.5178.",
+        "Take the square root for pooled SD s_p = √47.5178 = 6.8933, and divide the mean gap by s_p for Cohen's d = (82.5 − 76.0) / 6.8933 = 0.943."
       ],
-      "result": "78.6 weighted mean — Combined Weighted Mean (Pooled Within-Group SD (s_p): 6.8933; Standardized Effect (Cohen d): 0.943)",
-      "interpretation": "Under the reference inputs, the Weighted Mean & Pooled Standard Deviation Calculator yields 78.6 weighted mean. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "Combined Weighted Mean x̄_w = 78.6 | Pooled SD s_p = 6.8933 | Cohen's d = 0.943",
+      "interpretation": "Because Group 2 has 50% more observations than Group 1, the combined mean (78.6) sits closer to 76.0 than the unweighted midpoint (79.25). A Cohen's d of 0.943 reflects nearly one pooled standard deviation separating the two cohorts."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Weighted Mean & Pooled Standard Deviation Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Pooled Variance & Meta-Analysis Conventions",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes x̄_w = Σ(w_i x_i) / Σw_i   |   s_p = √(((n₁−1)s₁² + (n₂−1)s₂²) / (n₁ + n₂ − 2)) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Weighted Mean vs. Simple Average: x̄_w equals (x̄₁ + x̄₂)/2 only when n₁ = n₂.",
+        "Homogeneity of Variance: Pooled s_p assumes the two groups share comparable underlying variances; use Welch's t-test when s₁ and s₂ differ sharply.",
+        "Within-Group vs. Total Combined SD: s_p excludes between-group mean separation and measures pure within-group scatter."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Weighted Mean & Pooled Standard Deviation",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 78.6 weighted mean."
+        "title": "Averaging Sample Standard Deviations Directly",
+        "explanation": "Standard deviations are not additive; always square them to variances, weight by (nᵢ − 1), sum, divide by total df, and then take the square root."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Using n Instead of (n − 1) as Variance Weights",
+        "explanation": "Sample variances s² are unbiased only when weighted by their degrees of freedom (n₁ − 1) and (n₂ − 1)."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Pooled Within-Group SD (s_p)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Check the ratio s_max / s_min before pooling variances; ratios above 2 suggest unequal group dispersion.",
+      "Use Cohen's d alongside p-values from the Independent Two-Sample t-Test to assess practical magnitude."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements x̄_w = Σ(w_i x_i) / Σw_i   |   s_p = √(((n₁−1)s₁² + (n₂−1)s₂²) / (n₁ + n₂ − 2)) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates x̄_w = (n₁x̄₁ + n₂x̄₂) / (n₁ + n₂)   |   s_p = √[((n₁−1)s₁² + (n₂−1)s₂²) / (n₁ + n₂ − 2)] in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Weighted Mean & Pooled Standard Deviation Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "combinations-calculator",
-      "bayes-theorem-calculator",
-      "geometric-harmonic-mean-calculator",
-      "t-test-two-sample-pvalue-calculator"
+      "mean-median-mode-range-calculator",
+      "standard-deviation-calculator",
+      "t-test-two-sample-pvalue-calculator",
+      "paired-t-test-effect-size-calculator",
+      "one-way-anova-f-test-calculator",
+      "geometric-harmonic-mean-calculator"
     ]
   },
   "geometric-harmonic-mean-calculator": {
-    "overview": "The Arithmetic, Geometric, Harmonic & RMS Mean Calculator applies the verified analytical model (HM ≤ GM ≤ AM ≤ RMS (for positive real numbers)) to compute geometric mean (n = 4) accurately and deterministically inside your browser—delivering both primary output (9.798 geometric mean on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of arithmetic, geometric, harmonic & rms mean frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates HM ≤ GM ≤ AM ≤ RMS (for positive real numbers) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Harmonic Mean (HM): 5.6195; Arithmetic Mean (AM): 15; Quadratic / RMS Mean: 18.8149) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Arithmetic, Geometric, Harmonic & RMS Mean Calculator evaluates all four classic generalized means on a single positive dataset. Use the geometric mean for compound growth factors, the harmonic mean for rates and unit-cost ratios, the arithmetic mean for additive totals, and the root-mean-square (RMS) for signal amplitudes and error magnitudes.",
+    "detailedExplanation": "Different measurement scales require different averages. For additive quantities, the arithmetic mean preserves the sum. For multiplicative ratios (such as annual investment factors), the geometric mean preserves the product. For inverse rates over a fixed numerator (such as speed over equal distances), the harmonic mean prevents slow segments from being underweighted. For any positive non-constant dataset, HM < GM < AM < RMS always holds.",
     "formulaDisplay": {
-      "formula": "HM ≤ GM ≤ AM ≤ RMS (for positive real numbers)",
+      "formula": "GM = (Π x_i)^(1/n)   |   HM = n / Σ(1/x_i)   |   AM = (Σ x_i)/n   |   RMS = √[(Σ x_i²)/n]",
       "variableDefinitions": [
         {
-          "symbol": "dataset",
-          "name": "Positive Comma-Separated Numbers",
-          "description": "User-supplied parameter for positive comma-separated numbers (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "x_i",
+          "name": "Positive Data Values",
+          "description": "Comma- or space-separated positive numbers (x_i > 0 required for GM and HM)",
+          "unit": "Data unit"
+        },
+        {
+          "symbol": "n",
+          "name": "Observation Count",
+          "description": "Total number of positive values parsed from the dataset",
+          "unit": "Count"
+        },
+        {
+          "symbol": "GM / HM",
+          "name": "Geometric & Harmonic Means",
+          "description": "Multiplicative and reciprocal averages for positive ratios and rates",
+          "unit": "Data unit"
+        },
+        {
+          "symbol": "RMS",
+          "name": "Quadratic Mean",
+          "description": "Square root of average squared values, weighting larger magnitudes more heavily",
+          "unit": "Data unit"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Arithmetic, Geometric, Harmonic & RMS Mean using the pre-loaded reference inputs (Positive Comma-Separated Numbers: 2, 8, 18, 32).",
+      "scenario": "Comparing all four generalized means for the dataset: 2, 8, 18, 32 (n = 4).",
       "inputs": [
         {
-          "name": "Positive Comma-Separated Numbers",
+          "name": "Positive Dataset",
           "value": "2, 8, 18, 32"
         }
       ],
       "steps": [
-        "HM (5.62) ≤ GM (9.798) ≤ AM (15) ≤ RMS (18.815)."
+        "Compute the product for Geometric Mean: 2 × 8 × 18 × 32 = 9,216, then take the 4th root: GM = 9,216^(1/4) = 9.798.",
+        "Sum the reciprocals for Harmonic Mean: 1/2 + 1/8 + 1/18 + 1/32 = 0.71181, giving HM = 4 / 0.71181 = 5.6195.",
+        "Compute Arithmetic Mean AM = (2 + 8 + 18 + 32)/4 = 15, and Quadratic Mean RMS = √[(4 + 64 + 324 + 1,024)/4] = √354 = 18.8149."
       ],
-      "result": "9.798 geometric mean — Geometric Mean (n = 4) (Harmonic Mean (HM): 5.6195; Arithmetic Mean (AM): 15; Quadratic / RMS Mean: 18.8149)",
-      "interpretation": "Under the reference inputs, the Arithmetic, Geometric, Harmonic & RMS Mean Calculator yields 9.798 geometric mean. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "GM = 9.798 | HM = 5.6195 | AM = 15 | RMS = 18.8149",
+      "interpretation": "The outputs strictly follow the power-mean inequality: HM (5.62) < GM (9.80) < AM (15.00) < RMS (18.81). The wide gap between HM and RMS highlights strong relative spread across the four entries."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Arithmetic, Geometric, Harmonic & RMS Mean Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Pythagorean & Power-Mean Identities",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes HM ≤ GM ≤ AM ≤ RMS (for positive real numbers) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Strict Ordering: For positive values, HM ≤ GM ≤ AM ≤ RMS, with equality across all four if and only if every observation is identical.",
+        "Domain Constraint: Geometric and harmonic means require strictly positive values (x_i > 0); zeros collapse GM to 0 and make 1/x_i undefined.",
+        "Log-Space Stability: GM = exp[(1/n) Σ ln(x_i)] avoids numeric overflow on large datasets."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Arithmetic, Geometric, Harmonic & RMS Mean",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 9.798 geometric mean."
+        "title": "Using Arithmetic Mean for Multi-Year Percentage Returns",
+        "explanation": "A +50% gain followed by a −50% loss averages to 0% arithmetically, yet leaves you with 0.75× starting value; convert returns to growth factors (1.5 and 0.5) before taking the geometric mean."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Averaging Speeds Over Equal Distances Arithmetically",
+        "explanation": "Driving 100 km at 40 km/h and 100 km at 60 km/h averages 48 km/h (harmonic mean), not 50 km/h."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Harmonic Mean (HM)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "For financial return series, add 1 to each decimal return, take GM, then subtract 1 to get CAGR.",
+      "When evaluating portfolio P/E multiples weighted by dollars invested, use the harmonic mean of individual stock P/E ratios."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements HM ≤ GM ≤ AM ≤ RMS (for positive real numbers) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates GM = (Π x_i)^(1/n)   |   HM = n / Σ(1/x_i)   |   AM = (Σ x_i)/n   |   RMS = √[(Σ x_i²)/n] in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Arithmetic, Geometric, Harmonic & RMS Mean Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "cohens-kappa-interrater-calculator",
-      "skewness-kurtosis-moments-calculator",
-      "cronbach-alpha-reliability-calculator",
-      "z-score-calculator"
+      "mean-median-mode-range-calculator",
+      "weighted-mean-pooled-sd-calculator",
+      "standard-deviation-calculator",
+      "coefficient-of-variation-relative-dispersion-calculator",
+      "moving-average-rmse-mape-forecast-error-calculator",
+      "lognormal-distribution-mean-percentile-calculator"
     ]
   },
   "quartiles-iqr-outlier-fence-calculator": {
-    "overview": "The Quartiles (Q1, Q2, Q3), IQR & Tukey Outlier Calculator applies the verified analytical model (IQR = Q3 − Q1   |   Fences = [Q1 − 1.5·IQR, Q3 + 1.5·IQR]) to compute interquartile range (q3 − q1) accurately and deterministically inside your browser—delivering both primary output (7.75 IQR on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of quartiles (q1, q2, q3), iqr & tukey outlier frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates IQR = Q3 − Q1   |   Fences = [Q1 − 1.5·IQR, Q3 + 1.5·IQR] directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Five-Number Summary: 4 | 9.5 | 13 | 17.25 | 42; Tukey 1.5×IQR Fences: [-2.13, 28.88]; Detected Outliers: 42) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Quartiles (Q1, Q2, Q3), IQR & Tukey Outlier Calculator builds the five-number summary (Min, Q1, Median, Q3, Max), computes the Interquartile Range (IQR = Q3 − Q1), and flags observations outside the Tukey 1.5×IQR inner fences. Use it to inspect skewed distributions and screen candidate outliers without relying on normality assumptions.",
+    "detailedExplanation": "Unlike the arithmetic mean and standard deviation, quartiles and IQR are rank-based (robust) statistics: extreme values at the top or bottom barely shift the middle 50% of the data. John Tukey's box-plot rule defines candidate outliers as any value falling below Q1 − 1.5×IQR or above Q3 + 1.5×IQR, providing a transparent visual and numeric screening threshold.",
     "formulaDisplay": {
-      "formula": "IQR = Q3 − Q1   |   Fences = [Q1 − 1.5·IQR, Q3 + 1.5·IQR]",
+      "formula": "IQR = Q3 − Q1   |   Lower Fence = Q1 − 1.5·IQR   |   Upper Fence = Q3 + 1.5·IQR",
       "variableDefinitions": [
         {
-          "symbol": "dataset",
-          "name": "Comma-Separated Sample Values",
-          "description": "User-supplied parameter for comma-separated sample values (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "Q1, Q2, Q3",
+          "name": "First, Second & Third Quartiles",
+          "description": "25th, 50th (median), and 75th percentile order statistics of the sorted sample",
+          "unit": "Data unit"
+        },
+        {
+          "symbol": "IQR",
+          "name": "Interquartile Range",
+          "description": "Width of the central 50% of observations (Q3 − Q1)",
+          "unit": "Data unit"
+        },
+        {
+          "symbol": "Fences",
+          "name": "Tukey 1.5×IQR Bounds",
+          "description": "Lower and upper screening limits separating typical points from candidate outliers",
+          "unit": "Data unit"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Quartiles (Q1, Q2, Q3), IQR & Tukey Outlier using the pre-loaded reference inputs (Comma-Separated Sample Values: 4, 7, 9, 11, 12, 14, 15, 18, 21, 42).",
+      "scenario": "Inspecting quartiles and Tukey outlier fences for the 10-value dataset: 4, 7, 9, 11, 12, 14, 15, 18, 21, 42.",
       "inputs": [
         {
-          "name": "Comma-Separated Sample Values",
+          "name": "Dataset",
           "value": "4, 7, 9, 11, 12, 14, 15, 18, 21, 42"
         }
       ],
       "steps": [
-        "Q1=9.5, Median=13, Q3=17.25 → IQR=7.75."
+        "Sort the n = 10 observations and locate the five-number summary using linear quantile interpolation: Min = 4, Q1 = 9.5, Median (Q2) = 13, Q3 = 17.25, Max = 42.",
+        "Calculate the Interquartile Range: IQR = Q3 − Q1 = 17.25 − 9.5 = 7.75.",
+        "Compute Tukey's 1.5×IQR fences: Lower = 9.5 − 1.5(7.75) = −2.13 and Upper = 17.25 + 1.5(7.75) = 28.88. Comparing every point against [−2.13, 28.88] flags 42 as an outlier."
       ],
-      "result": "7.75 IQR — Interquartile Range (Q3 − Q1) (Five-Number Summary: 4 | 9.5 | 13 | 17.25 | 42; Tukey 1.5×IQR Fences: [-2.13, 28.88]; Detected Outliers: 42)",
-      "interpretation": "Under the reference inputs, the Quartiles (Q1, Q2, Q3), IQR & Tukey Outlier Calculator yields 7.75 IQR. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "IQR = 7.75 | Five-Number Summary: 4 | 9.5 | 13 | 17.25 | 42 | Outliers: 42",
+      "interpretation": "Half of the observations fall tightly between 9.5 and 17.25 (span of 7.75), while 42 lies more than 13 units past the upper Tukey fence of 28.88 and warrants data-entry or domain review."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Quartiles (Q1, Q2, Q3), IQR & Tukey Outlier Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Tukey Box-Plot & Quartile Conventions",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes IQR = Q3 − Q1   |   Fences = [Q1 − 1.5·IQR, Q3 + 1.5·IQR] with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Inner vs. Outer Fences: 1.5×IQR identifies mild/candidate outliers; 3×IQR identifies far/extreme outliers.",
+        "Interpolation Note: Statistical software uses several slightly different quantile methods (exclusive vs. inclusive median vs. R-7 linear interpolation); small samples can differ slightly at Q1 and Q3.",
+        "Do Not Auto-Delete Outliers: A flagged value may be a genuine extreme observation rather than a recording error."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Quartiles (Q1, Q2, Q3), IQR & Tukey Outlier",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 7.75 IQR."
+        "title": "Discarding Flagged Outliers Without Investigation",
+        "explanation": "In skewed real-world data (such as revenue or ER wait times), valid tail points routinely cross 1.5×IQR; inspect the source before removing any observation."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Applying Z-Score Outlier Rules to Heavily Skewed Data",
+        "explanation": "An extreme value inflates both mean and SD simultaneously (masking itself); IQR fences resist this masking effect."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Five-Number Summary).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Compare (Q3 − Q2) with (Q2 − Q1) for a quick nonparametric check of skewness inside the middle half of your sample.",
+      "Follow up with the Percentile Rank & Interpolated P_k Quantile Calculator to inspect exact deciles (P10, P90) or P95 latency."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements IQR = Q3 − Q1   |   Fences = [Q1 − 1.5·IQR, Q3 + 1.5·IQR] with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates IQR = Q3 − Q1   |   Lower Fence = Q1 − 1.5·IQR   |   Upper Fence = Q3 + 1.5·IQR in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Quartiles (Q1, Q2, Q3), IQR & Tukey Outlier Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "bayes-theorem-calculator",
-      "weighted-mean-pooled-sd-calculator",
-      "t-test-two-sample-pvalue-calculator",
-      "one-way-anova-f-test-calculator"
+      "mean-median-mode-range-calculator",
+      "percentile-rank-interpolated-calculator",
+      "standard-deviation-calculator",
+      "skewness-kurtosis-moments-calculator",
+      "z-score-calculator",
+      "coefficient-of-variation-relative-dispersion-calculator"
     ]
   },
   "percentile-rank-interpolated-calculator": {
-    "overview": "The Percentile Rank & Interpolated P_k Quantile Calculator applies the verified analytical model (NIST / R-7 Linear Interpolation Quantile at k%) to compute 90th percentile value accurately and deterministically inside your browser—delivering both primary output (95.4 P_90 on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of percentile rank & interpolated p_k quantile frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates NIST / R-7 Linear Interpolation Quantile at k% directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Sample Count (n): 10; Interpolated Index (0-based): 8.1) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Percentile Rank & Interpolated P_k Quantile Calculator finds the interpolated value at any target percentile k (0–100) using the standard R-7 linear interpolation rule (identical to Excel PERCENTILE.INC and NumPy/R defaults). Paste a raw numeric list and target k to evaluate exam cutoffs, SLA latency targets (P90, P95, P99), or growth benchmarks.",
+    "detailedExplanation": "When a target percentile falls between two sorted sample observations, simple rounding jumps abruptly across adjacent points. Linear interpolation computes the fractional 0-based index idx = (k / 100) × (n − 1), isolates the floor and ceiling neighbors, and blends them proportionally by the fractional remainder so quantile estimates change smoothly with k.",
     "formulaDisplay": {
-      "formula": "NIST / R-7 Linear Interpolation Quantile at k%",
+      "formula": "idx = (k / 100) · (n − 1)   |   P_k = x_⌊idx⌋ + (idx − ⌊idx⌋) · (x_⌈idx⌉ − x_⌊idx⌋)",
       "variableDefinitions": [
         {
-          "symbol": "dataset",
-          "name": "Comma-Separated Values",
-          "description": "User-supplied parameter for comma-separated values (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "x_(i)",
+          "name": "Sorted Observations",
+          "description": "Ascending 0-indexed sample values x_(0) ≤ x_(1) ≤ … ≤ x_(n−1)",
+          "unit": "Data unit"
         },
         {
-          "symbol": "percentileK",
-          "name": "Target Percentile (0–100)",
-          "description": "User-supplied parameter for target percentile (0–100) (validated for range and unit consistency)",
+          "symbol": "k",
+          "name": "Target Percentile",
+          "description": "Desired cumulative percentage between 0 and 100 (e.g. 90 for P90)",
           "unit": "%"
+        },
+        {
+          "symbol": "idx",
+          "name": "Interpolated 0-Based Index",
+          "description": "Continuous rank position (k/100)·(n−1) spanning [0, n−1]",
+          "unit": "Index"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Percentile Rank & Interpolated P_k Quantile using the pre-loaded reference inputs (Comma-Separated Values: 55, 62, 68, 74, 79, 83, 88, 91, 95, 99, Target Percentile (0–100): 90 %).",
+      "scenario": "Finding the 90th percentile (P90) of 10 sorted exam scores: 55, 62, 68, 74, 79, 83, 88, 91, 95, 99.",
       "inputs": [
         {
-          "name": "Comma-Separated Values",
+          "name": "Dataset (n = 10)",
           "value": "55, 62, 68, 74, 79, 83, 88, 91, 95, 99"
         },
         {
-          "name": "Target Percentile (0–100)",
-          "value": "90 %"
+          "name": "Target Percentile (k)",
+          "value": "90"
         }
       ],
       "steps": [
-        "Sorted n=10; index = 8.1 → P_90 = 95.4."
+        "Sort the n = 10 scores with 0-based indices 0 through 9 (x_(8) = 95, x_(9) = 99).",
+        "Compute the fractional index: idx = (90 / 100) × (10 − 1) = 0.90 × 9 = 8.1.",
+        "Interpolate between x_(8) = 95 and x_(9) = 99 with remainder 0.1: P_90 = 95 + 0.1 × (99 − 95) = 95 + 0.4 = 95.4."
       ],
-      "result": "95.4 P_90 — 90th Percentile Value (Sample Count (n): 10; Interpolated Index (0-based): 8.1)",
-      "interpretation": "Under the reference inputs, the Percentile Rank & Interpolated P_k Quantile Calculator yields 95.4 P_90. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "P_90 = 95.4 (n = 10, 0-based index = 8.1)",
+      "interpretation": "Under linear R-7 interpolation, a score of 95.4 marks the 90th percentile cutoff between the 9th value (95) and the 10th value (99)."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Percentile Rank & Interpolated P_k Quantile Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Hyndman–Fan Type 7 (R-7) Quantile Standard",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes NIST / R-7 Linear Interpolation Quantile at k% with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Software Compatibility: R-7 matches R quantile(type=7), Python numpy.percentile(method='linear'), and Excel PERCENTILE.INC.",
+        "Endpoint Behavior: P_0 always equals the sample minimum and P_100 always equals the sample maximum.",
+        "Small-Sample Tail Uncertainty: Estimating P99 from fewer than 100 observations interpolates near the maximum and carries high sampling variance."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Percentile Rank & Interpolated P_k Quantile",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 95.4 P_90."
+        "title": "Confusing Percentage Score with Percentile Rank",
+        "explanation": "Scoring 85% on a test means answering 85% of items correctly; being at the 85th percentile means scoring at or above roughly 85% of test-takers."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Forgetting 0-Based vs. 1-Based Indexing",
+        "explanation": "In R-7, idx = 8.1 is 0-based (between the 9th and 10th values), equivalent to 1-based position 1 + (k/100)(n−1) = 9.1."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Sample Count (n)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Check P50 (median) alongside P90 and P99 when setting web API or service latency SLAs.",
+      "Use the Normal Distribution Calculator if you want theoretical bell-curve percentiles from μ and σ instead of raw observations."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements NIST / R-7 Linear Interpolation Quantile at k% with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates idx = (k / 100) · (n − 1)   |   P_k = x_⌊idx⌋ + (idx − ⌊idx⌋) · (x_⌈idx⌉ − x_⌊idx⌋) in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Percentile Rank & Interpolated P_k Quantile Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "mean-median-mode-range-calculator",
       "quartiles-iqr-outlier-fence-calculator",
-      "chi-square-goodness-independence-calculator",
-      "poisson-distribution-events-calculator"
+      "mean-median-mode-range-calculator",
+      "z-score-calculator",
+      "normal-distribution-calculator",
+      "standard-deviation-calculator",
+      "skewness-kurtosis-moments-calculator"
     ]
   },
   "t-test-two-sample-pvalue-calculator": {
-    "overview": "The Independent Two-Sample Welch t-Test & p-Value Calculator applies the verified analytical model (t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)) to compute statistically significant (p < 0.05) accurately and deterministically inside your browser—delivering both primary output (2.6108 t (df = 47.6) on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of independent two-sample welch t-test & p-value frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Two-Tailed p-Value: 0.01204; Mean Difference (x̄₁ − x̄₂): 8.5; Standard Error of Difference: 3.2558) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Independent Two-Sample Welch t-Test & p-Value Calculator compares the means of two unrelated groups without assuming equal population variances. Enter each group's mean (x̄), sample standard deviation (s), and sample size (n) to compute the Welch t-statistic, Welch–Satterthwaite degrees of freedom, standard error of difference, and two-tailed p-value.",
+    "detailedExplanation": "The classic Student two-sample t-test pools group variances and can inflate false-positive rates when sample sizes and variances both differ. Welch's t-test instead uses the unpooled standard error √(s₁²/n₁ + s₂²/n₂) and adjusts the degrees of freedom downward via the Welch–Satterthwaite equation, making it the recommended default for comparing two independent continuous samples.",
     "formulaDisplay": {
-      "formula": "t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)",
+      "formula": "t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)   |   df = (v₁ + v₂)² / [v₁²/(n₁−1) + v₂²/(n₂−1)], vᵢ = sᵢ²/nᵢ",
       "variableDefinitions": [
         {
-          "symbol": "m1",
-          "name": "Sample 1 Mean (x̄₁)",
-          "description": "User-supplied parameter for sample 1 mean (x̄₁) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "x̄₁, x̄₂",
+          "name": "Sample Means",
+          "description": "Observed arithmetic means for Group 1 and Group 2",
+          "unit": "Data unit"
         },
         {
-          "symbol": "s1",
-          "name": "Sample 1 SD (s₁)",
-          "description": "User-supplied parameter for sample 1 sd (s₁) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "s₁, s₂",
+          "name": "Sample Standard Deviations",
+          "description": "Within-group sample SDs (positive numbers)",
+          "unit": "Data unit"
         },
         {
-          "symbol": "n1",
-          "name": "Sample 1 Size (n₁ ≥ 2)",
-          "description": "User-supplied parameter for sample 1 size (n₁ ≥ 2) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "n₁, n₂",
+          "name": "Sample Sizes",
+          "description": "Independent observation counts in each group (each ≥ 2)",
+          "unit": "Count"
         },
         {
-          "symbol": "m2",
-          "name": "Sample 2 Mean (x̄₂)",
-          "description": "User-supplied parameter for sample 2 mean (x̄₂) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "s2",
-          "name": "Sample 2 SD (s₂)",
-          "description": "User-supplied parameter for sample 2 sd (s₂) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "df",
+          "name": "Welch Degrees of Freedom",
+          "description": "Effective fractional df bounded between min(n₁−1, n₂−1) and n₁ + n₂ − 2",
+          "unit": "df"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Independent Two-Sample Welch t-Test & p-Value using the pre-loaded reference inputs (Sample 1 Mean (x̄₁): 108.5, Sample 1 SD (s₁): 12, Sample 1 Size (n₁ ≥ 2): 25, Sample 2 Mean (x̄₂): 100, Sample 2 SD (s₂): 11).",
+      "scenario": "Comparing independent treatment (x̄₁ = 108.5, s₁ = 12, n₁ = 25) and control (x̄₂ = 100, s₂ = 11, n₂ = 25) groups.",
       "inputs": [
         {
-          "name": "Sample 1 Mean (x̄₁)",
-          "value": "108.5"
+          "name": "Group 1 (x̄₁, s₁, n₁)",
+          "value": "108.5, 12, 25"
         },
         {
-          "name": "Sample 1 SD (s₁)",
-          "value": "12"
-        },
-        {
-          "name": "Sample 1 Size (n₁ ≥ 2)",
-          "value": "25"
-        },
-        {
-          "name": "Sample 2 Mean (x̄₂)",
-          "value": "100"
-        },
-        {
-          "name": "Sample 2 SD (s₂)",
-          "value": "11"
+          "name": "Group 2 (x̄₂, s₂, n₂)",
+          "value": "100, 11, 25"
         }
       ],
       "steps": [
-        "Welch SE = 3.2558 → t = 2.6108 with df = 47.6 → p = 0.01204."
+        "Compute each variance-over-n term: v₁ = 12²/25 = 5.76 and v₂ = 11²/25 = 4.84. The standard error of difference is SE = √(5.76 + 4.84) = √10.60 = 3.2558.",
+        "Compute Welch's t-statistic: t = (108.5 − 100) / 3.2558 = 8.5 / 3.2558 = 2.6108.",
+        "Compute Welch–Satterthwaite df = (10.60)² / (5.76²/24 + 4.84²/24) = 112.36 / 2.3585 = 47.6, yielding two-tailed p = 0.01204."
       ],
-      "result": "2.6108 t (df = 47.6) — Statistically Significant (p < 0.05) (Two-Tailed p-Value: 0.01204; Mean Difference (x̄₁ − x̄₂): 8.5; Standard Error of Difference: 3.2558)",
-      "interpretation": "Under the reference inputs, the Independent Two-Sample Welch t-Test & p-Value Calculator yields 2.6108 t (df = 47.6). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "t = 2.6108 (df = 47.6) | Two-Tailed p = 0.01204 (p < 0.05)",
+      "interpretation": "At α = 0.05, p = 0.01204 provides evidence against equal population means (mean difference = +8.5 units, SE = 3.26)."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Independent Two-Sample Welch t-Test & p-Value Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Independent Two-Sample Inference Assumptions",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Independence: Observations inside and between the two groups must be independent; use the Paired t-Test for before/after measurements on the same subjects.",
+        "Approximate Normality: By the Central Limit Theorem, sample means approach normality for moderate n even under mild skew; inspect extreme outliers when n < 15.",
+        "Two-Tailed Default: A two-tailed p-value tests H₀: μ₁ = μ₂ against H₁: μ₁ ≠ μ₂ without prespecifying direction."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Independent Two-Sample Welch t-Test & p-Value",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 2.6108 t (df = 47.6)."
+        "title": "Using an Independent t-Test on Paired Before/After Data",
+        "explanation": "Ignoring subject pairing discards within-subject correlation and usually sacrifices statistical power."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Interpreting p < 0.05 as Proof of Large Practical Effect",
+        "explanation": "Very large samples can make tiny, trivial mean differences yield p < 0.01; always inspect the raw mean gap and confidence interval."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Two-Tailed p-Value).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Report t, fractional df, exact p-value, and mean difference ± SE together rather than only 'significant / not significant'.",
+      "For comparing three or more independent group means simultaneously, switch to the One-Way ANOVA F-Test Calculator to control Type I error."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)   |   df = (v₁ + v₂)² / [v₁²/(n₁−1) + v₂²/(n₂−1)], vᵢ = sᵢ²/nᵢ in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Independent Two-Sample Welch t-Test & p-Value Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "pareto-80-20-concentration-calculator",
-      "dice-card-odds-probability-calculator",
-      "standard-deviation-calculator",
-      "permutations-calculator"
+      "paired-t-test-effect-size-calculator",
+      "one-way-anova-f-test-calculator",
+      "weighted-mean-pooled-sd-calculator",
+      "confidence-interval-calculator",
+      "statistical-power-sample-size-mean-test-calculator",
+      "f-distribution-variance-ratio-test-calculator"
     ]
   },
   "paired-t-test-effect-size-calculator": {
-    "overview": "The Paired Samples t-Test & Cohen’s d Effect Size Calculator applies the verified analytical model (t = d̄ / (s_d / √n)   |   Cohen d_z = d̄ / s_d) to compute paired difference significant (p < 0.05) accurately and deterministically inside your browser—delivering both primary output (2.8622 t (df = 19) on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of paired samples t-test & cohen’s d effect size frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates t = d̄ / (s_d / √n)   |   Cohen d_z = d̄ / s_d directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Two-Tailed p-Value: 0.00997; Cohen’s d_z Effect Size: 0.64 (Medium)) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Paired Samples t-Test & Cohen's d Effect Size Calculator tests whether the mean within-pair difference (d̄) differs significantly from zero in before/after, matched-pair, or crossover studies. Provide the average difference, SD of differences (s_d), and number of pairs (n) to calculate t, df = n − 1, two-tailed p-value, and Cohen's d_z.",
+    "detailedExplanation": "Measuring the same subject twice eliminates baseline person-to-person variability from the error term. By reducing each pair (x_after − x_before) to a single difference score d_i, the paired test operates as a one-sample t-test against H₀: μ_d = 0 with n − 1 degrees of freedom, focusing strictly on consistent change across pairs.",
     "formulaDisplay": {
-      "formula": "t = d̄ / (s_d / √n)   |   Cohen d_z = d̄ / s_d",
+      "formula": "t = d̄ / (s_d / √n)   |   df = n − 1   |   d_z = d̄ / s_d",
       "variableDefinitions": [
         {
-          "symbol": "meanDiff",
-          "name": "Mean of Paired Differences (d̄)",
-          "description": "User-supplied parameter for mean of paired differences (d̄) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "d̄",
+          "name": "Mean Pair Difference",
+          "description": "Average of (After − Before) or (Condition A − Condition B) differences",
+          "unit": "Data unit"
         },
         {
-          "symbol": "sdDiff",
-          "name": "SD of Paired Differences (s_d)",
-          "description": "User-supplied parameter for sd of paired differences (s_d) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "s_d",
+          "name": "SD of Differences",
+          "description": "Sample standard deviation computed across the n paired difference scores",
+          "unit": "Data unit"
         },
         {
-          "symbol": "pairsN",
-          "name": "Number of Matched Pairs (n ≥ 2)",
-          "description": "User-supplied parameter for number of matched pairs (n ≥ 2) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "n",
+          "name": "Number of Pairs",
+          "description": "Count of matched pairs (n ≥ 2), not total individual measurements (2n)",
+          "unit": "Pairs"
+        },
+        {
+          "symbol": "d_z",
+          "name": "Cohen's d_z",
+          "description": "Standardized paired effect size equal to d̄ / s_d",
+          "unit": "SD units"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Paired Samples t-Test & Cohen’s d Effect Size using the pre-loaded reference inputs (Mean of Paired Differences (d̄): 4.8, SD of Paired Differences (s_d): 7.5, Number of Matched Pairs (n ≥ 2): 20).",
+      "scenario": "Testing a training intervention across n = 20 participants with mean gain d̄ = 4.8 and difference SD s_d = 7.5.",
       "inputs": [
         {
-          "name": "Mean of Paired Differences (d̄)",
+          "name": "Mean Difference (d̄)",
           "value": "4.8"
         },
         {
-          "name": "SD of Paired Differences (s_d)",
+          "name": "SD of Differences (s_d)",
           "value": "7.5"
         },
         {
-          "name": "Number of Matched Pairs (n ≥ 2)",
+          "name": "Number of Pairs (n)",
           "value": "20"
         }
       ],
       "steps": [
-        "SE = 7.5/√20 = 1.6771; t = 2.8622; p = 0.00997."
+        "Compute the standard error of the paired differences: SE = s_d / √n = 7.5 / √20 = 7.5 / 4.4721 = 1.6771.",
+        "Divide the mean difference by SE to obtain the t-statistic: t = 4.8 / 1.6771 = 2.8622 with df = 20 − 1 = 19.",
+        "Evaluate the two-tailed Student t p-value at df = 19 (p = 0.00997) and Cohen's d_z = 4.8 / 7.5 = 0.64 (medium effect)."
       ],
-      "result": "2.8622 t (df = 19) — Paired Difference Significant (p < 0.05) (Two-Tailed p-Value: 0.00997; Cohen’s d_z Effect Size: 0.64 (Medium))",
-      "interpretation": "Under the reference inputs, the Paired Samples t-Test & Cohen’s d Effect Size Calculator yields 2.8622 t (df = 19). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "t = 2.8622 (df = 19) | Two-Tailed p = 0.00997 | Cohen's d_z = 0.64",
+      "interpretation": "The average +4.8 gain is statistically distinguishable from zero at α = 0.01 (p = 0.00997), with a moderate-to-large standardized within-subject change (d_z = 0.64)."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Paired Samples t-Test & Cohen’s d Effect Size Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Repeated-Measures & Paired Design Notes",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes t = d̄ / (s_d / √n)   |   Cohen d_z = d̄ / s_d with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Normality of Differences: The paired t-test requires the difference scores d_i—not the raw baseline or follow-up scores individually—to be roughly symmetric without severe outliers.",
+        "Pairs Count n: If 20 people are measured twice (40 readings), enter n = 20 pairs (df = 19), never n = 40.",
+        "d_z vs. d_av: Cohen's d_z uses s_d in the denominator, which directly ties to statistical power (t = d_z √n)."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Paired Samples t-Test & Cohen’s d Effect Size",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 2.8622 t (df = 19)."
+        "title": "Entering Raw Group SD Instead of SD of Differences (s_d)",
+        "explanation": "s_d depends on the pre/post correlation r: s_d = √(s₁² + s₂² − 2r s₁ s₂). Using raw s₁ or s₂ ignores pairing correlation."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Doubling Sample Size n to 2n",
+        "explanation": "Degrees of freedom for a paired design are always (number of pairs − 1), not (total readings − 2)."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Two-Tailed p-Value).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "For paired binary outcomes (Yes/No before vs. after), use McNemar's Paired Nominal Chi-Square Calculator instead.",
+      "For three or more repeated measurements per subject on ordinal/skewed data, see the Friedman Repeated-Measures Calculator."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements t = d̄ / (s_d / √n)   |   Cohen d_z = d̄ / s_d with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates t = d̄ / (s_d / √n)   |   df = n − 1   |   d_z = d̄ / s_d in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Paired Samples t-Test & Cohen’s d Effect Size Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "quartiles-iqr-outlier-fence-calculator",
-      "chi-square-goodness-independence-calculator",
-      "poisson-distribution-events-calculator",
-      "exponential-waiting-time-calculator"
+      "t-test-two-sample-pvalue-calculator",
+      "mcnemar-paired-nominal-chi-square-calculator",
+      "friedman-repeated-measures-chi-square-calculator",
+      "confidence-interval-calculator",
+      "weighted-mean-pooled-sd-calculator",
+      "one-sample-z-test-hypothesis-calculator"
     ]
   },
   "chi-square-goodness-independence-calculator": {
-    "overview": "The 2×2 Chi-Square (χ²) Independence & p-Value Calculator applies the verified analytical model (χ² = Σ (Observed − Expected)² / Expected  (df = 1)) to compute significant association (p < 0.05) accurately and deterministically inside your browser—delivering both primary output (13.7143 χ² (df = 1) on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of 2×2 chi-square (χ²) independence & p-value frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates χ² = Σ (Observed − Expected)² / Expected  (df = 1) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Pearson p-Value: 0.00021; Phi Effect Coefficient (φ): 0.3381) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The 2×2 Chi-Square (χ²) Independence & p-Value Calculator tests whether two binary categorical variables are associated across four contingency-table cell counts (a, b, c, d). It computes Pearson's χ² statistic (df = 1), exact expected frequencies under independence, p-value, and the Phi effect-size coefficient (φ).",
+    "detailedExplanation": "Under the null hypothesis of independence, each cell's expected count equals (Row Total × Column Total) / Grand Total. Pearson's chi-square sums squared relative deviations (O − E)² / E across all four cells. Because χ² scales linearly with sample size N, pairing it with φ = √(χ² / N) shows how strong the association is independent of sample size.",
     "formulaDisplay": {
-      "formula": "χ² = Σ (Observed − Expected)² / Expected  (df = 1)",
+      "formula": "χ² = Σ [(O − E)² / E] = N(ad − bc)² / [(a+b)(c+d)(a+c)(b+d)]   |   φ = √(χ² / N)",
       "variableDefinitions": [
         {
-          "symbol": "a",
-          "name": "Row 1 / Col 1 Count (a)",
-          "description": "User-supplied parameter for row 1 / col 1 count (a) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "a, b",
+          "name": "Row 1 Cell Counts",
+          "description": "Observed non-negative integer counts for Group 1 across Outcomes 1 and 2",
+          "unit": "Count"
         },
         {
-          "symbol": "b",
-          "name": "Row 1 / Col 2 Count (b)",
-          "description": "User-supplied parameter for row 1 / col 2 count (b) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "c, d",
+          "name": "Row 2 Cell Counts",
+          "description": "Observed non-negative integer counts for Group 2 across Outcomes 1 and 2",
+          "unit": "Count"
         },
         {
-          "symbol": "c",
-          "name": "Row 2 / Col 1 Count (c)",
-          "description": "User-supplied parameter for row 2 / col 1 count (c) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "E",
+          "name": "Expected Cell Count",
+          "description": "Theoretical count (row total × col total) / N under independence",
+          "unit": "Count"
         },
         {
-          "symbol": "d",
-          "name": "Row 2 / Col 2 Count (d)",
-          "description": "User-supplied parameter for row 2 / col 2 count (d) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "φ",
+          "name": "Phi Coefficient",
+          "description": "Scale-free association strength for 2×2 tables ranging from 0 to 1",
+          "unit": "Dimensionless"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of 2×2 Chi-Square (χ²) Independence & p-Value using the pre-loaded reference inputs (Row 1 / Col 1 Count (a): 45, Row 1 / Col 2 Count (b): 15, Row 2 / Col 1 Count (c): 25, Row 2 / Col 2 Count (d): 35).",
+      "scenario": "Testing a 2×2 table of N = 120 observations: Row 1 (a = 45, b = 15) and Row 2 (c = 25, d = 35).",
       "inputs": [
         {
-          "name": "Row 1 / Col 1 Count (a)",
-          "value": "45"
+          "name": "Row 1 (a, b)",
+          "value": "45, 15 (total 60)"
         },
         {
-          "name": "Row 1 / Col 2 Count (b)",
-          "value": "15"
-        },
-        {
-          "name": "Row 2 / Col 1 Count (c)",
-          "value": "25"
-        },
-        {
-          "name": "Row 2 / Col 2 Count (d)",
-          "value": "35"
+          "name": "Row 2 (c, d)",
+          "value": "25, 35 (total 60)"
         }
       ],
       "steps": [
-        "N=120; χ² = 13.7143, p = 0.00021."
+        "Compute marginal totals: Row totals = 60 and 60, Column totals = 70 and 50, Grand Total N = 120. Expected counts are E_a = E_c = (60×70)/120 = 35 and E_b = E_d = (60×50)/120 = 25.",
+        "Sum (O − E)² / E across the 4 cells: (45−35)²/35 + (15−25)²/25 + (25−35)²/35 + (35−25)²/25 = 2.8571 + 4 + 2.8571 + 4 = 13.7143 (df = 1).",
+        "Evaluate the χ²(1) upper-tail p-value (p = 0.00021) and Phi coefficient φ = √(13.7143 / 120) = 0.3381."
       ],
-      "result": "13.7143 χ² (df = 1) — Significant Association (p < 0.05) (Pearson p-Value: 0.00021; Phi Effect Coefficient (φ): 0.3381)",
-      "interpretation": "Under the reference inputs, the 2×2 Chi-Square (χ²) Independence & p-Value Calculator yields 13.7143 χ² (df = 1). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "χ² = 13.7143 (df = 1) | p = 0.00021 | Phi (φ) = 0.3381",
+      "interpretation": "Row 1 exhibits a 75.0% positive rate vs. 41.7% in Row 2 (p = 0.00021), indicating a statistically significant moderate association (φ = 0.34)."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 2×2 Chi-Square (χ²) Independence & p-Value Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Cochran's Expected-Count Guideline",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes χ² = Σ (Observed − Expected)² / Expected  (df = 1) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Raw Counts Only: Always enter raw frequency counts, never percentages or proportions—scaling a table changes χ² directly.",
+        "Minimum Expected Count: The asymptotic χ² approximation performs well when every expected cell count E ≥ 5; for very small expected counts, Fisher's exact test is preferred.",
+        "Independent Subjects: Each observation may appear in exactly one of the four cells."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in 2×2 Chi-Square (χ²) Independence & p-Value",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 13.7143 χ² (df = 1)."
+        "title": "Entering Percentages Instead of Raw Counts",
+        "explanation": "Converting a sample of N = 20 into percentages artificially treats it as N = 100 and inflates χ² fivefold."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Using Pearson χ² for Paired Before/After Tables",
+        "explanation": "When the same participants appear in rows and columns (e.g. baseline vs. follow-up), use McNemar's test instead."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Pearson p-Value).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Pair χ² with the Odds Ratio & Relative Risk Calculator when reporting 2×2 clinical or conversion tables.",
+      "For tables larger than 2×2, use Cramér's V to measure association strength across general r × c dimensions."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements χ² = Σ (Observed − Expected)² / Expected  (df = 1) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates χ² = Σ [(O − E)² / E] = N(ad − bc)² / [(a+b)(c+d)(a+c)(b+d)]   |   φ = √(χ² / N) in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This 2×2 Chi-Square (χ²) Independence & p-Value Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "mean-median-mode-range-calculator",
-      "quartiles-iqr-outlier-fence-calculator",
-      "paired-t-test-effect-size-calculator",
-      "poisson-distribution-events-calculator"
+      "cramers-v-phi-contingency-association-calculator",
+      "chi-square-exact-p-value-df-calculator",
+      "odds-ratio-relative-risk-calculator",
+      "mcnemar-paired-nominal-chi-square-calculator",
+      "ab-test-sample-size-calculator",
+      "chi-square-trend-cochran-armitage-ordinal-calculator"
     ]
   },
   "one-way-anova-f-test-calculator": {
-    "overview": "The One-Way ANOVA F-Statistic & p-Value Calculator applies the verified analytical model (F = MS_between / MS_within) to compute significant group difference (p < 0.05) accurately and deterministically inside your browser—delivering both primary output (11.7051 F(2, 27) on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of one-way anova f-statistic & p-value frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates F = MS_between / MS_within directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (ANOVA p-Value: 0.00022; Effect Size Eta-Squared (η²): 0.4644; SS_between / SS_within: 846.67 / 976.5) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The One-Way ANOVA F-Statistic & p-Value Calculator compares three independent group means simultaneously from summary statistics (n, x̄, s for each group). It partitions total variation into between-group (SS_between) and within-group (SS_within) components, reporting the F-ratio, numerator/denominator degrees of freedom, p-value, and eta-squared (η²).",
+    "detailedExplanation": "Running separate pairwise t-tests across three or more groups inflates the family-wise false-positive rate. One-way Analysis of Variance (ANOVA) performs a single omnibus F-test comparing mean squared variance between group averages (MS_between) to mean squared variance inside groups (MS_within). Large F-ratios signal that at least one group mean differs from the others.",
     "formulaDisplay": {
-      "formula": "F = MS_between / MS_within",
+      "formula": "F = MS_between / MS_within = [SS_between / (k − 1)] / [SS_within / (N − k)]   |   η² = SS_between / (SS_between + SS_within)",
       "variableDefinitions": [
         {
-          "symbol": "n1",
-          "name": "Group 1 n₁",
-          "description": "User-supplied parameter for group 1 n₁ (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "nᵢ, x̄ᵢ, sᵢ",
+          "name": "Group Summaries",
+          "description": "Sample size, arithmetic mean, and sample SD for each of the k = 3 groups",
+          "unit": "Data unit"
         },
         {
-          "symbol": "m1",
-          "name": "Group 1 Mean",
-          "description": "User-supplied parameter for group 1 mean (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "SS_between",
+          "name": "Between-Group Sum of Squares",
+          "description": "Σ nᵢ (x̄ᵢ − x̄_grand)² measuring separation among group means",
+          "unit": "Unit²"
         },
         {
-          "symbol": "s1",
-          "name": "Group 1 SD",
-          "description": "User-supplied parameter for group 1 sd (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "SS_within",
+          "name": "Within-Group Sum of Squares",
+          "description": "Σ (nᵢ − 1) sᵢ² measuring pooled internal variation across groups",
+          "unit": "Unit²"
         },
         {
-          "symbol": "n2",
-          "name": "Group 2 n₂",
-          "description": "User-supplied parameter for group 2 n₂ (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "m2",
-          "name": "Group 2 Mean",
-          "description": "User-supplied parameter for group 2 mean (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "η²",
+          "name": "Eta-Squared",
+          "description": "Proportion of total variance explained by group membership (0 to 1)",
+          "unit": "Proportion"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of One-Way ANOVA F-Statistic & p-Value using the pre-loaded reference inputs (Group 1 n₁: 10, Group 1 Mean: 84, Group 1 SD: 6, Group 2 n₂: 10, Group 2 Mean: 78).",
+      "scenario": "Comparing three independent groups of n = 10 each: Group 1 (x̄ = 84, s = 6), Group 2 (x̄ = 78, s = 6.5), and Group 3 (x̄ = 91, s = 5.5).",
       "inputs": [
         {
-          "name": "Group 1 n₁",
-          "value": "10"
+          "name": "Group 1 (n₁, x̄₁, s₁)",
+          "value": "10, 84, 6"
         },
         {
-          "name": "Group 1 Mean",
-          "value": "84"
+          "name": "Group 2 (n₂, x̄₂, s₂)",
+          "value": "10, 78, 6.5"
         },
         {
-          "name": "Group 1 SD",
-          "value": "6"
-        },
-        {
-          "name": "Group 2 n₂",
-          "value": "10"
-        },
-        {
-          "name": "Group 2 Mean",
-          "value": "78"
+          "name": "Group 3 (n₃, x̄₃, s₃)",
+          "value": "10, 91, 5.5"
         }
       ],
       "steps": [
-        "MS_between=423.333, MS_within=36.167 → F=11.7051, p=0.00022."
+        "Find the grand mean x̄_grand = (84 + 78 + 91)/3 = 84.3333 and SS_between = 10[(84−84.3333)² + (78−84.3333)² + (91−84.3333)²] = 846.67, giving MS_between = 846.67 / (3−1) = 423.33.",
+        "Pool within-group sums of squares: SS_within = 9(6² + 6.5² + 5.5²) = 9(36 + 42.25 + 30.25) = 976.50, giving MS_within = 976.50 / (30−3) = 36.1667.",
+        "Compute F(2, 27) = 423.33 / 36.1667 = 11.7051 (p = 0.00022) and effect size η² = 846.67 / (846.67 + 976.50) = 0.4644."
       ],
-      "result": "11.7051 F(2, 27) — Significant Group Difference (p < 0.05) (ANOVA p-Value: 0.00022; Effect Size Eta-Squared (η²): 0.4644; SS_between / SS_within: 846.67 / 976.5)",
-      "interpretation": "Under the reference inputs, the One-Way ANOVA F-Statistic & p-Value Calculator yields 11.7051 F(2, 27). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "F(2, 27) = 11.7051 | p = 0.00022 | η² = 0.4644",
+      "interpretation": "Group differences explain 46.4% of total score variance (η² = 0.4644), and p = 0.00022 rejects equal population means across all three groups."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 One-Way ANOVA F-Statistic & p-Value Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "One-Way ANOVA Assumptions & Follow-Up",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes F = MS_between / MS_within with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Omnibus Nature: A significant F-test indicates at least one pair differs, not that every pair differs; follow up with post-hoc tests (e.g., Tukey HSD or Bonferroni-adjusted t-tests).",
+        "Homogeneity of Variances: Standard ANOVA assumes similar population variances across groups.",
+        "Independence & Normality: Groups must be independent samples with approximately normal residuals."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in One-Way ANOVA F-Statistic & p-Value",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 11.7051 F(2, 27)."
+        "title": "Concluding All Pairs Differ After One Significant F-Test",
+        "explanation": "Two identical groups and one shifted group will still yield a significant omnibus F; run adjusted pairwise comparisons to locate which means differ."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Running Unadjusted Multiple t-Tests Instead of Post-Hoc Controls",
+        "explanation": "Apply Bonferroni or Šidák alpha corrections when running multiple follow-up tests."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (ANOVA p-Value).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Use the Bonferroni & Šidák Alpha Calculator right after a significant ANOVA to set pairwise significance thresholds.",
+      "Verify that group SDs are comparable using the Two-Sample F-Test Variance Ratio Calculator."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements F = MS_between / MS_within with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates F = MS_between / MS_within = [SS_between / (k − 1)] / [SS_within / (N − k)]   |   η² = SS_between / (SS_between + SS_within) in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This One-Way ANOVA F-Statistic & p-Value Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "bayes-theorem-calculator",
+      "t-test-two-sample-pvalue-calculator",
+      "bonferroni-sidak-multiple-testing-alpha-calculator",
+      "f-distribution-variance-ratio-test-calculator",
+      "friedman-repeated-measures-chi-square-calculator",
       "weighted-mean-pooled-sd-calculator",
-      "percentile-rank-interpolated-calculator",
-      "chi-square-goodness-independence-calculator"
+      "linear-regression-calculator"
     ]
   },
   "binomial-distribution-probability-calculator": {
-    "overview": "The Binomial Distribution P(X=k) & P(X≤k) Calculator applies the verified analytical model (P(X = k) = C(n, k) · p^k · (1 − p)^(n − k)) to compute exact binomial probability p(x = 6) accurately and deterministically inside your browser—delivering both primary output (16.8609 % on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of binomial distribution p(x=k) & p(x≤k) frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates P(X = k) = C(n, k) · p^k · (1 − p)^(n − k) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Cumulative P(X ≤ 6): 78.5782%; Upper Tail P(X ≥ 6): 38.2827%; Mean & Standard Deviation: μ = 5, σ = 1.936) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Binomial Distribution P(X=k) & P(X≤k) Calculator computes exact point probabilities, cumulative left-tail P(X ≤ k), and upper-tail P(X ≥ k) for n independent Bernoulli trials with constant success probability p. It also reports the distribution mean (μ = np) and standard deviation (σ = √[np(1−p)]).",
+    "detailedExplanation": "Whenever an experiment repeats a fixed number of independent yes/no trials—such as coin flips, quality-control pass/fail inspections, email opens, or free-throw attempts—the total number of successes X follows a Binomial(n, p) distribution. Combining the binomial coefficient C(n, k) with p^k (1−p)^(n−k) accounts for every sequence that produces exactly k successes.",
     "formulaDisplay": {
-      "formula": "P(X = k) = C(n, k) · p^k · (1 − p)^(n − k)",
+      "formula": "P(X = k) = C(n, k) · p^k · (1 − p)^(n − k)   |   μ = np   |   σ = √[np(1 − p)]",
       "variableDefinitions": [
         {
-          "symbol": "trialsN",
-          "name": "Number of Trials (n)",
-          "description": "User-supplied parameter for number of trials (n) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "n",
+          "name": "Number of Trials",
+          "description": "Fixed count of independent yes/no trials (integer n ≥ 1)",
+          "unit": "Trials"
         },
         {
-          "symbol": "successK",
-          "name": "Target Successes (0 ≤ k ≤ n)",
-          "description": "User-supplied parameter for target successes (0 ≤ k ≤ n) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "k",
+          "name": "Target Successes",
+          "description": "Exact integer number of successes (0 ≤ k ≤ n)",
+          "unit": "Count"
         },
         {
-          "symbol": "probP",
-          "name": "Single-Trial Success Probability (p)",
-          "description": "User-supplied parameter for single-trial success probability (p) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "p",
+          "name": "Success Probability",
+          "description": "Constant probability of success on each individual trial (0 ≤ p ≤ 1)",
+          "unit": "Probability"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Binomial Distribution P(X=k) & P(X≤k) using the pre-loaded reference inputs (Number of Trials (n): 20, Target Successes (0 ≤ k ≤ n): 6, Single-Trial Success Probability (p): 0.25).",
+      "scenario": "Finding the probability of k = 6 successes in n = 20 independent trials when single-trial probability is p = 0.25.",
       "inputs": [
         {
-          "name": "Number of Trials (n)",
+          "name": "Trials (n)",
           "value": "20"
         },
         {
-          "name": "Target Successes (0 ≤ k ≤ n)",
+          "name": "Successes (k)",
           "value": "6"
         },
         {
-          "name": "Single-Trial Success Probability (p)",
+          "name": "Probability (p)",
           "value": "0.25"
         }
       ],
       "steps": [
-        "P(X=6) = C(20,6)×0.25^6×0.75^14 = 0.168609."
+        "Count the distinct sequences with 6 successes in 20 trials: C(20, 6) = 20! / (6! × 14!) = 38,760.",
+        "Multiply by the probability of each specific sequence: 38,760 × (0.25)^6 × (0.75)^14 = 38,760 × 0.00024414 × 0.0178179 = 0.168609 (16.8609%).",
+        "Sum lower terms for P(X ≤ 6) = 78.5782%, upper terms for P(X ≥ 6) = 38.2827%, mean μ = 20 × 0.25 = 5, and SD σ = √(5 × 0.75) = 1.936."
       ],
-      "result": "16.8609 % — Exact Binomial Probability P(X = 6) (Cumulative P(X ≤ 6): 78.5782%; Upper Tail P(X ≥ 6): 38.2827%; Mean & Standard Deviation: μ = 5, σ = 1.936)",
-      "interpretation": "Under the reference inputs, the Binomial Distribution P(X=k) & P(X≤k) Calculator yields 16.8609 %. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "P(X = 6) = 16.8609% | P(X ≤ 6) = 78.5782% | P(X ≥ 6) = 38.2827%",
+      "interpretation": "Notice P(X ≤ 6) + P(X ≥ 6) = 116.8609% because both inclusive tails contain P(X = 6) = 16.8609%. For strictly greater than 6, compute P(X > 6) = 1 − P(X ≤ 6) = 21.4218%."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Binomial Distribution P(X=k) & P(X≤k) Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Binomial Model Conditions (BINS)",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes P(X = k) = C(n, k) · p^k · (1 − p)^(n − k) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Binary Outcomes: Every trial produces exactly one of two outcomes (success or failure).",
+        "Independence: One trial's outcome does not change the probability of another; for sampling without replacement from a small finite pool, use the Hypergeometric Distribution.",
+        "Fixed n & Same p: Trial count n is fixed in advance and p stays constant across all trials."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Binomial Distribution P(X=k) & P(X≤k)",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 16.8609 %."
+        "title": "Confusing P(X ≥ k) with 1 − P(X ≤ k)",
+        "explanation": "Because binomial counts are discrete, 1 − P(X ≤ k) equals P(X ≥ k + 1), omitting k itself. Subtract P(X ≤ k − 1) to include k."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Using Binomial When Sampling Without Replacement From a Small Lot",
+        "explanation": "When sample size n exceeds ~5–10% of population N, trial probability shifts after each draw; switch to the Hypergeometric Calculator."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Cumulative P(X ≤ 6)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "When n is very large and p is very small (e.g., rare defects with fixed λ = np), compare with the Poisson Distribution Calculator.",
+      "To build a confidence interval around an observed binomial proportion k/n, use the Wilson Score Proportion CI Calculator."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements P(X = k) = C(n, k) · p^k · (1 − p)^(n − k) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates P(X = k) = C(n, k) · p^k · (1 − p)^(n − k)   |   μ = np   |   σ = √[np(1 − p)] in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Binomial Distribution P(X=k) & P(X≤k) Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
+      "combinations-calculator",
+      "poisson-distribution-events-calculator",
       "hypergeometric-sampling-probability-calculator",
-      "margin-of-error-survey-size-calculator",
-      "sensitivity-specificity-roc-calculator",
-      "pareto-80-20-concentration-calculator"
+      "geometric-negative-binomial-calculator",
+      "wilson-score-proportion-ci-calculator",
+      "normal-distribution-calculator"
     ]
   },
   "poisson-distribution-events-calculator": {
-    "overview": "The Poisson Distribution P(X=k) & Cumulative Events Calculator applies the verified analytical model (P(X = k) = (λ^k · e^−λ) / k!) to compute poisson p(x = 6 | λ = 4.5) accurately and deterministically inside your browser—delivering both primary output (12.812 % on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of poisson distribution p(x=k) & cumulative events frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates P(X = k) = (λ^k · e^−λ) / k! directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Cumulative P(X ≤ 6): 83.1051%; Upper Tail P(X > 6): 16.8949%; Std Deviation (√λ): 2.1213) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Poisson Distribution P(X=k) & Cumulative Events Calculator models the probability of observing exactly k independent events inside a fixed interval of time, area, or volume given an average rate λ. It returns point probability P(X = k), cumulative P(X ≤ k), upper tail P(X > k), and standard deviation √λ.",
+    "detailedExplanation": "Named after Siméon Denis Poisson, this discrete distribution describes count processes such as customer arrivals per minute, website errors per hour, or surface defects per square meter when events occur randomly at a steady mean rate λ without clustering. Its defining property is equidispersion: the variance equals the mean (σ² = λ).",
     "formulaDisplay": {
-      "formula": "P(X = k) = (λ^k · e^−λ) / k!",
+      "formula": "P(X = k) = (λ^k · e^(−λ)) / k!   |   μ = λ   |   σ = √λ",
       "variableDefinitions": [
         {
-          "symbol": "lambda",
-          "name": "Mean Event Rate (λ > 0)",
-          "description": "User-supplied parameter for mean event rate (λ > 0) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "λ",
+          "name": "Average Event Rate",
+          "description": "Expected number of events per observed interval (λ > 0)",
+          "unit": "Events / interval"
         },
         {
           "symbol": "k",
-          "name": "Observed Event Count (k ≥ 0)",
-          "description": "User-supplied parameter for observed event count (k ≥ 0) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "name": "Observed Event Count",
+          "description": "Target non-negative integer count (k = 0, 1, 2, …)",
+          "unit": "Events"
+        },
+        {
+          "symbol": "e",
+          "name": "Euler's Number",
+          "description": "Base of the natural logarithm (≈ 2.718281828)",
+          "unit": "Constant"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Poisson Distribution P(X=k) & Cumulative Events using the pre-loaded reference inputs (Mean Event Rate (λ > 0): 4.5, Observed Event Count (k ≥ 0): 6).",
+      "scenario": "Evaluating the probability of k = 6 support tickets arriving in an hour when the average rate is λ = 4.5 tickets/hour.",
       "inputs": [
         {
-          "name": "Mean Event Rate (λ > 0)",
+          "name": "Average Rate (λ)",
           "value": "4.5"
         },
         {
-          "name": "Observed Event Count (k ≥ 0)",
+          "name": "Target Count (k)",
           "value": "6"
         }
       ],
       "steps": [
-        "P(X=6) = 4.5^6·e^−4.5/6! = 0.12812."
+        "Compute the numerator terms: λ^k = 4.5^6 = 8,303.7656 and e^(−4.5) = 0.011109.",
+        "Divide by k! = 6! = 720: P(X = 6) = (8,303.7656 × 0.011109) / 720 = 0.12812 (12.812%).",
+        "Sum k = 0 through 6 for P(X ≤ 6) = 83.1051%, take complement for P(X > 6) = 16.8949%, and compute σ = √4.5 = 2.1213."
       ],
-      "result": "12.812 % — Poisson P(X = 6 | λ = 4.5) (Cumulative P(X ≤ 6): 83.1051%; Upper Tail P(X > 6): 16.8949%; Std Deviation (√λ): 2.1213)",
-      "interpretation": "Under the reference inputs, the Poisson Distribution P(X=k) & Cumulative Events Calculator yields 12.812 %. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "P(X = 6) = 12.812% | P(X ≤ 6) = 83.1051% | P(X > 6) = 16.8949%",
+      "interpretation": "Six or fewer tickets occur in about 83.1% of hours, while surges above 6 tickets happen roughly 16.9% of the time (about 1 in 6 hours)."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Poisson Distribution P(X=k) & Cumulative Events Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Poisson Process Scaling & Overdispersion",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes P(X = k) = (λ^k · e^−λ) / k! with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Interval Scaling: Multiply λ proportionally when changing the window length (e.g., 4.5/hour equals 9.0 per 2 hours or 2.25 per 30 minutes).",
+        "Equidispersion Check: Real count data with variance much larger than its mean (overdispersion) violates pure Poisson assumptions.",
+        "Link to Exponential Waiting Time: If counts per interval are Poisson(λ), the gap between consecutive events is Exponential(λ)."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Poisson Distribution P(X=k) & Cumulative Events",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 12.812 %."
+        "title": "Mismatched Time Units Between λ and k",
+        "explanation": "If λ is given per hour and you want the probability of k events in 15 minutes, first scale λ by 0.25 before evaluating."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Assuming Events Are Independent During Bursts",
+        "explanation": "Cascading server failures or rush-hour arrivals cluster together and produce heavier tails than a constant-rate Poisson model."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Cumulative P(X ≤ 6)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Use the Exponential Waiting Time Calculator to convert the same rate λ into probabilities for time gaps between arrivals.",
+      "For manufacturing defect monitoring over time, pair with the c-Chart & u-Chart Defects Control Limits Calculator."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements P(X = k) = (λ^k · e^−λ) / k! with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates P(X = k) = (λ^k · e^(−λ)) / k!   |   μ = λ   |   σ = √λ in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Poisson Distribution P(X=k) & Cumulative Events Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "mean-median-mode-range-calculator",
-      "quartiles-iqr-outlier-fence-calculator",
-      "paired-t-test-effect-size-calculator",
-      "binomial-distribution-probability-calculator"
+      "exponential-waiting-time-calculator",
+      "binomial-distribution-probability-calculator",
+      "c-chart-defects-per-unit-poisson-limits-calculator",
+      "mm1-queue-utilization-wait-time-little-calculator",
+      "geometric-negative-binomial-calculator",
+      "hypergeometric-sampling-probability-calculator"
     ]
   },
   "hypergeometric-sampling-probability-calculator": {
-    "overview": "The Hypergeometric Sampling Without Replacement Calculator applies the verified analytical model (P(X = k) = C(K, k) · C(N − K, n − k) / C(N, n)) to compute exact draw probability p(x = 2) accurately and deterministically inside your browser—delivering both primary output (27.428 % on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of hypergeometric sampling without replacement frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates P(X = k) = C(K, k) · C(N − K, n − k) / C(N, n) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Expected Successes in Draw: 1.25; Odds Against (1 in X): 1 in 3.65) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Hypergeometric Sampling Without Replacement Calculator computes the exact probability of drawing k target items in a sample of size n from a finite population of size N containing K target items, without putting drawn items back. Use it for card-hand probabilities, lot acceptance quality sampling, and audit draws.",
+    "detailedExplanation": "When items are sampled without replacement, each draw alters the remaining proportion of target items in the population—so trials are dependent and the binomial formula is only an approximation. The hypergeometric formula counts favorable ways to choose k targets from K and (n − k) non-targets from (N − K), divided by all C(N, n) equally likely samples.",
     "formulaDisplay": {
-      "formula": "P(X = k) = C(K, k) · C(N − K, n − k) / C(N, n)",
+      "formula": "P(X = k) = [C(K, k) · C(N − K, n − k)] / C(N, n)   |   E[X] = n · (K / N)",
       "variableDefinitions": [
         {
-          "symbol": "popN",
-          "name": "Population Size (N)",
-          "description": "User-supplied parameter for population size (n) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "N",
+          "name": "Population Size",
+          "description": "Total finite pool of items (e.g., 52 cards or lot size)",
+          "unit": "Items"
         },
         {
-          "symbol": "successPopK",
-          "name": "Success States in Population (K)",
-          "description": "User-supplied parameter for success states in population (k) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "K",
+          "name": "Successes in Population",
+          "description": "Total target items in the population (0 ≤ K ≤ N)",
+          "unit": "Items"
         },
         {
-          "symbol": "drawsN",
-          "name": "Sample Draws (n)",
-          "description": "User-supplied parameter for sample draws (n) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "n",
+          "name": "Sample Draws",
+          "description": "Number of items drawn without replacement (0 ≤ n ≤ N)",
+          "unit": "Draws"
         },
         {
-          "symbol": "targetK",
-          "name": "Target Successes in Sample (k)",
-          "description": "User-supplied parameter for target successes in sample (k) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "k",
+          "name": "Target Successes Drawn",
+          "description": "Desired number of target items inside the draw",
+          "unit": "Count"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Hypergeometric Sampling Without Replacement using the pre-loaded reference inputs (Population Size (N): 52, Success States in Population (K): 13, Sample Draws (n): 5, Target Successes in Sample (k): 2).",
+      "scenario": "Drawing exactly k = 2 hearts in a 5-card poker hand (n = 5) from a standard 52-card deck (N = 52, K = 13 hearts).",
       "inputs": [
         {
-          "name": "Population Size (N)",
+          "name": "Population (N)",
           "value": "52"
         },
         {
-          "name": "Success States in Population (K)",
+          "name": "Target Items in Pop (K)",
           "value": "13"
         },
         {
-          "name": "Sample Draws (n)",
+          "name": "Draws (n)",
           "value": "5"
         },
         {
-          "name": "Target Successes in Sample (k)",
+          "name": "Target Drawn (k)",
           "value": "2"
         }
       ],
       "steps": [
-        "C(13,2)·C(39,3) ÷ C(52,5) = 0.27428 (27.428%)."
+        "Count ways to choose 2 hearts from 13 and 3 non-hearts from 39: C(13, 2) = 78 and C(39, 3) = 9,139, giving 78 × 9,139 = 712,842 favorable hands.",
+        "Count all possible 5-card hands from 52 cards: C(52, 5) = 2,598,960.",
+        "Divide favorable hands by total hands: P(X = 2) = 712,842 / 2,598,960 = 0.27428 (27.428%, or odds against of 1 in 3.65), with E[X] = 5 × 13/52 = 1.25 hearts."
       ],
-      "result": "27.428 % — Exact Draw Probability P(X = 2) (Expected Successes in Draw: 1.25; Odds Against (1 in X): 1 in 3.65)",
-      "interpretation": "Under the reference inputs, the Hypergeometric Sampling Without Replacement Calculator yields 27.428 %. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "P(X = 2) = 27.428% | Expected Successes = 1.25 | 1 in 3.65",
+      "interpretation": "Just over one in four 5-card hands contains exactly 2 hearts—slightly different from the binomial with-replacement estimate (26.37%) because drawing a heart shrinks the remaining heart fraction."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Hypergeometric Sampling Without Replacement Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Valid Domain Bounds for Hypergeometric Counts",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes P(X = k) = C(K, k) · C(N − K, n − k) / C(N, n) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Feasible k Range: Target k must satisfy max(0, n − (N − K)) ≤ k ≤ min(n, K); otherwise P(X = k) = 0.",
+        "Finite Population Variance: Hypergeometric variance is smaller than binomial variance by the finite-population correction factor (N − n)/(N − 1).",
+        "Large-N Convergence: When N is very large relative to n (typically n / N < 0.05), hypergeometric closely approaches Binomial(n, K/N)."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Hypergeometric Sampling Without Replacement",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 27.428 %."
+        "title": "Using Binomial Probabilities for Card Decks or Small Audits",
+        "explanation": "Sampling 5 cards from 52 removes nearly 10% of the deck; ignoring non-replacement visibly distorts multi-hit odds."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Swapping K (Population Targets) and n (Sample Size)",
+        "explanation": "Even though the PMF is algebraically symmetric in K and n, mixing them up mislabels expected counts and feasibility limits."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Expected Successes in Draw).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Pair with the Combinations (nCr) Calculator to inspect individual C(K, k) and C(N, n) terms separately.",
+      "In quality control, set k = 0 to compute the probability a sample inspection misses all K defective items in a batch."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements P(X = k) = C(K, k) · C(N − K, n − k) / C(N, n) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates P(X = k) = [C(K, k) · C(N − K, n − k)] / C(N, n)   |   E[X] = n · (K / N) in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Hypergeometric Sampling Without Replacement Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "expected-value-variance-discrete-calculator",
-      "wilson-score-proportion-ci-calculator",
-      "confidence-interval-calculator",
-      "ab-test-sample-size-calculator"
+      "combinations-calculator",
+      "permutations-calculator",
+      "binomial-distribution-probability-calculator",
+      "bayes-theorem-calculator",
+      "dice-card-odds-probability-calculator",
+      "chi-square-goodness-independence-calculator"
     ]
   },
   "geometric-negative-binomial-calculator": {
-    "overview": "The Geometric Distribution (First Success Trial) Calculator applies the verified analytical model (P(X = k) = (1 − p)^(k − 1) · p   |   P(X ≤ k) = 1 − (1 − p)^k) to compute first success on trial #4 accurately and deterministically inside your browser—delivering both primary output (10.24 % on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of geometric distribution (first success trial) frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates P(X = k) = (1 − p)^(k − 1) · p   |   P(X ≤ k) = 1 − (1 − p)^k directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (At Least One Success Within 4 Trials: 59.04%; Expected Trials Until First Success (1/p): 5) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Geometric Distribution (First Success Trial) Calculator computes the probability that the very first success in a sequence of independent Bernoulli trials happens on exact trial k, plus the cumulative probability of achieving at least one success within k trials and the expected waiting time (1/p) until first success.",
+    "detailedExplanation": "Whereas the binomial distribution fixes the number of trials n and counts successes, the geometric distribution fixes the target at 1 success and counts how many independent attempts are needed to reach it. For the first success to land on trial k, the first (k − 1) trials must all fail—giving (1 − p)^(k − 1) × p.",
     "formulaDisplay": {
-      "formula": "P(X = k) = (1 − p)^(k − 1) · p   |   P(X ≤ k) = 1 − (1 − p)^k",
+      "formula": "P(X = k) = (1 − p)^(k − 1) · p   |   P(X ≤ k) = 1 − (1 − p)^k   |   E[X] = 1 / p",
       "variableDefinitions": [
         {
-          "symbol": "probP",
-          "name": "Success Probability Per Trial (0 < p ≤ 1)",
-          "description": "User-supplied parameter for success probability per trial (0 < p ≤ 1) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "p",
+          "name": "Single-Trial Success Probability",
+          "description": "Constant probability of success per independent attempt (0 < p ≤ 1)",
+          "unit": "Probability"
         },
         {
-          "symbol": "trialK",
-          "name": "Trial Number of First Success (k ≥ 1)",
-          "description": "User-supplied parameter for trial number of first success (k ≥ 1) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "k",
+          "name": "First-Success Trial Number",
+          "description": "Positive integer trial index when first success occurs (k ≥ 1)",
+          "unit": "Trial #"
+        },
+        {
+          "symbol": "E[X]",
+          "name": "Expected Trials",
+          "description": "Long-run average number of trials required including the successful one (1/p)",
+          "unit": "Trials"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Geometric Distribution (First Success Trial) using the pre-loaded reference inputs (Success Probability Per Trial (0 < p ≤ 1): 0.2, Trial Number of First Success (k ≥ 1): 4).",
+      "scenario": "A sales outreach sequence has a p = 0.20 (20%) independent reply rate; finding the probability that the first reply arrives on attempt k = 4.",
       "inputs": [
         {
-          "name": "Success Probability Per Trial (0 < p ≤ 1)",
+          "name": "Success Probability (p)",
           "value": "0.2"
         },
         {
-          "name": "Trial Number of First Success (k ≥ 1)",
+          "name": "First-Success Trial (k)",
           "value": "4"
         }
       ],
       "steps": [
-        "P(X=4) = (1−0.2)^3×0.2 = 10.24%; P(X≤4) = 59.04%."
+        "Compute the probability of k − 1 = 3 consecutive failures: (1 − 0.2)^3 = 0.8^3 = 0.512.",
+        "Multiply by the probability of success on trial 4: P(X = 4) = 0.512 × 0.2 = 0.1024 (10.24%).",
+        "Compute cumulative probability P(X ≤ 4) = 1 − 0.8^4 = 1 − 0.4096 = 59.04%, and expected trials E[X] = 1 / 0.2 = 5."
       ],
-      "result": "10.24 % — First Success on Trial #4 (At Least One Success Within 4 Trials: 59.04%; Expected Trials Until First Success (1/p): 5)",
-      "interpretation": "Under the reference inputs, the Geometric Distribution (First Success Trial) Calculator yields 10.24 %. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "P(X = 4) = 10.24% | P(X ≤ 4) = 59.04% | E[X] = 5 trials",
+      "interpretation": "There is a 10.24% chance the first reply happens specifically on attempt #4, and a 59.04% chance at least one reply arrives within the first 4 attempts."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Geometric Distribution (First Success Trial) Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Memoryless Property & Convention Note",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes P(X = k) = (1 − p)^(k − 1) · p   |   P(X ≤ k) = 1 − (1 − p)^k with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Trial-Count Convention (k ≥ 1): This calculator counts total trials up to and including the first success; some textbooks count failures before the first success (k' = k − 1 ≥ 0).",
+        "Memoryless Property: Past failures do not increase the odds of the next independent trial—P(X > s + t | X > s) = P(X > t).",
+        "Right Skew: Even when E[X] = 1/p = 5, the single most probable outcome is always k = 1."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Geometric Distribution (First Success Trial)",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 10.24 %."
+        "title": "Falling for the Gambler's Fallacy",
+        "explanation": "After 10 independent misses at p = 0.20, the probability that attempt #11 succeeds is still 0.20—not higher."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Confusing 'Trials Including Success' vs. 'Failures Before Success'",
+        "explanation": "Expected total trials are 1/p, whereas expected failures before the first success are (1 − p)/p."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (At Least One Success Within 4 Trials).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "To find how many attempts yield a 90% cumulative chance of at least one success, solve k = ⌈ln(0.10) / ln(1 − p)⌉.",
+      "For continuous waiting time instead of discrete trial counts, switch to the Exponential Waiting Time Calculator."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements P(X = k) = (1 − p)^(k − 1) · p   |   P(X ≤ k) = 1 − (1 − p)^k with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates P(X = k) = (1 − p)^(k − 1) · p   |   P(X ≤ k) = 1 − (1 − p)^k   |   E[X] = 1 / p in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Geometric Distribution (First Success Trial) Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "quartiles-iqr-outlier-fence-calculator",
-      "paired-t-test-effect-size-calculator",
       "binomial-distribution-probability-calculator",
-      "exponential-waiting-time-calculator"
+      "exponential-waiting-time-calculator",
+      "poisson-distribution-events-calculator",
+      "coupon-collector-expected-draws-calculator",
+      "hypergeometric-sampling-probability-calculator",
+      "birthday-paradox-collision-probability-calculator"
     ]
   },
   "exponential-waiting-time-calculator": {
-    "overview": "The Exponential Distribution Waiting Time & Survival Calculator applies the verified analytical model (P(T ≤ t) = 1 − e^(−λt),  Mean = 1 / λ) to compute event occurs within t ≤ 5 accurately and deterministically inside your browser—delivering both primary output (71.3495 % on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of exponential distribution waiting time & survival frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates P(T ≤ t) = 1 − e^(−λt),  Mean = 1 / λ directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Survival Probability P(T > 5): 28.6505%; Mean Time Between Events (1/λ): 4; Median Waiting Time (ln 2 / λ): 2.7726) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Exponential Distribution Waiting Time & Survival Calculator evaluates the probability that an event occurs within time t (CDF: F(t) = 1 − e^(−λt)) or survives past time t (R(t) = e^(−λt)) for a constant hazard rate λ. It also computes mean time between events (1/λ) and median waiting time (ln 2 / λ).",
+    "detailedExplanation": "The exponential distribution is the continuous counterpart to the geometric distribution and describes inter-arrival times in a Poisson process—such as time between incoming calls, radioactive decay intervals, or constant-hazard component lifetimes. Because λ does not vary with age, it is the only continuous distribution that is memoryless.",
     "formulaDisplay": {
-      "formula": "P(T ≤ t) = 1 − e^(−λt),  Mean = 1 / λ",
+      "formula": "F(t) = P(T ≤ t) = 1 − e^(−λt)   |   S(t) = P(T > t) = e^(−λt)   |   μ = 1/λ",
       "variableDefinitions": [
         {
-          "symbol": "rateLambda",
-          "name": "Arrival / Hazard Rate (λ events/unit time)",
-          "description": "User-supplied parameter for arrival / hazard rate (λ events/unit time) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "λ",
+          "name": "Rate / Hazard Parameter",
+          "description": "Constant average number of events per unit time (λ > 0)",
+          "unit": "1 / time"
         },
         {
-          "symbol": "timeT",
-          "name": "Target Time Threshold (t ≥ 0)",
-          "description": "User-supplied parameter for target time threshold (t ≥ 0) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "t",
+          "name": "Elapsed Time Threshold",
+          "description": "Non-negative waiting-time cutoff in the same time unit as λ (t ≥ 0)",
+          "unit": "Time"
+        },
+        {
+          "symbol": "μ",
+          "name": "Mean Waiting Time (MTBF)",
+          "description": "Average time between consecutive events equal to 1 / λ",
+          "unit": "Time"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Exponential Distribution Waiting Time & Survival using the pre-loaded reference inputs (Arrival / Hazard Rate (λ events/unit time): 0.25, Target Time Threshold (t ≥ 0): 5).",
+      "scenario": "Evaluating waiting time up to t = 5 minutes when events arrive at constant rate λ = 0.25 per minute (mean gap = 4 min).",
       "inputs": [
         {
-          "name": "Arrival / Hazard Rate (λ events/unit time)",
-          "value": "0.25"
+          "name": "Rate Parameter (λ)",
+          "value": "0.25 per min"
         },
         {
-          "name": "Target Time Threshold (t ≥ 0)",
-          "value": "5"
+          "name": "Time Threshold (t)",
+          "value": "5 min"
         }
       ],
       "steps": [
-        "CDF = 1 − exp(−0.25×5) = 71.3495%."
+        "Multiply rate by time: λt = 0.25 × 5 = 1.25.",
+        "Evaluate survival probability beyond t = 5: S(5) = e^(−1.25) = 0.286505 (28.6505%), and cumulative arrival probability F(5) = 1 − 0.286505 = 0.713495 (71.3495%).",
+        "Compute mean waiting time μ = 1 / 0.25 = 4 minutes and median waiting time ln(2) / 0.25 = 0.69315 / 0.25 = 2.7726 minutes."
       ],
-      "result": "71.3495 % — Event Occurs Within t ≤ 5 (Survival Probability P(T > 5): 28.6505%; Mean Time Between Events (1/λ): 4; Median Waiting Time (ln 2 / λ): 2.7726)",
-      "interpretation": "Under the reference inputs, the Exponential Distribution Waiting Time & Survival Calculator yields 71.3495 %. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "P(T ≤ 5) = 71.3495% | Survival P(T > 5) = 28.6505% | Mean = 4 | Median = 2.7726",
+      "interpretation": "More than 71% of intervals end within 5 minutes, yet the median (2.77 min) is well below the mean (4.00 min) because occasional long waits pull the average upward."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Exponential Distribution Waiting Time & Survival Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Reliability & Waiting-Time Properties",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes P(T ≤ t) = 1 − e^(−λt),  Mean = 1 / λ with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Rate vs. Scale Parameter: Always enter rate λ = 1 / μ (events per unit time), not mean μ directly.",
+        "63.2% Rule at the Mean: At t = μ = 1/λ, F(μ) = 1 − e^(−1) ≈ 63.21% of events have already occurred—not 50%.",
+        "Constant Hazard Assumption: Exponential modeling fits random memoryless failures, not wear-out aging (which requires Weibull modeling)."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Exponential Distribution Waiting Time & Survival",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 71.3495 %."
+        "title": "Entering Mean Time (μ) Where Rate (λ = 1/μ) Is Expected",
+        "explanation": "If mean time between failures is 4 hours, λ = 0.25/hour. Entering 4 instead of 0.25 assumes 4 failures per hour."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Assuming Half of Events Happen Before the Mean",
+        "explanation": "Due to right skew, 50% of waits finish by the median (0.693 × mean), while 63.2% finish by the mean itself."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Survival Probability P(T > 5)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Use the same rate λ in the Poisson Distribution Calculator to see the distribution of event counts per unit window.",
+      "Pair with the Single-Server M/M/1 Queueing Calculator when modeling both exponential arrivals (λ) and service times (μ)."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements P(T ≤ t) = 1 − e^(−λt),  Mean = 1 / λ with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates F(t) = P(T ≤ t) = 1 − e^(−λt)   |   S(t) = P(T > t) = e^(−λt)   |   μ = 1/λ in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Exponential Distribution Waiting Time & Survival Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
+      "poisson-distribution-events-calculator",
+      "geometric-negative-binomial-calculator",
+      "mm1-queue-utilization-wait-time-little-calculator",
+      "lognormal-distribution-mean-percentile-calculator",
       "normal-distribution-calculator",
-      "geometric-harmonic-mean-calculator",
-      "t-test-two-sample-pvalue-calculator",
-      "one-way-anova-f-test-calculator"
+      "binomial-distribution-probability-calculator"
     ]
   },
   "margin-of-error-survey-size-calculator": {
-    "overview": "The Survey Sample Size & Finite-Population Margin of Error Calculator applies the verified analytical model (n₀ = Z²·p(1−p) / E²   |   n_adj = n₀ / (1 + (n₀ − 1)/N)) to compute required minimum sample size accurately and deterministically inside your browser—delivering both primary output (1068 respondents on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of survey sample size & finite-population margin of error frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates n₀ = Z²·p(1−p) / E²   |   n_adj = n₀ / (1 + (n₀ − 1)/N) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Uncorrected Infinite Sample Size (n₀): 1068; Population Correction Applied: Infinite Population) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Survey Sample Size & Finite-Population Margin of Error Calculator uses Cochran's formula to determine how many completed survey responses are needed for a target margin of error (E%), confidence level (Z*), and expected proportion (p). Leave population size at 0 for large/infinite populations, or enter N to apply the finite-population correction (FPC).",
+    "detailedExplanation": "Margin of error scales inversely with √n—so cutting survey error in half requires four times as many responses, not twice as many. When the true population proportion p is unknown prior to polling, setting p = 0.5 maximizes p(1 − p) = 0.25 and provides the conservative worst-case minimum sample size.",
     "formulaDisplay": {
-      "formula": "n₀ = Z²·p(1−p) / E²   |   n_adj = n₀ / (1 + (n₀ − 1)/N)",
+      "formula": "n₀ = Z² · p(1 − p) / E²   |   n_FPC = n₀ / [1 + (n₀ − 1) / N]",
       "variableDefinitions": [
         {
-          "symbol": "marginPct",
-          "name": "Desired Margin of Error (±%)",
-          "description": "User-supplied parameter for desired margin of error (±%) (validated for range and unit consistency)",
-          "unit": "%"
+          "symbol": "E",
+          "name": "Margin of Error",
+          "description": "Target half-width of the confidence interval as a decimal (e.g. 0.03 for ±3%)",
+          "unit": "Proportion"
         },
         {
-          "symbol": "confidenceZ",
-          "name": "Confidence Level",
-          "description": "User-supplied parameter for confidence level (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "Z",
+          "name": "Critical Z-Score",
+          "description": "Normal multiplier for confidence level (1.645 for 90%, 1.96 for 95%, 2.576 for 99%)",
+          "unit": "Z-Score"
         },
         {
-          "symbol": "propP",
-          "name": "Expected Proportion (0.50 = Conservative Max)",
-          "description": "User-supplied parameter for expected proportion (0.50 = conservative max) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "p",
+          "name": "Expected Proportion",
+          "description": "Anticipated share selecting an option; use 0.5 for conservative sizing",
+          "unit": "Proportion"
         },
         {
-          "symbol": "popSize",
-          "name": "Total Population Size (0 = Infinite)",
-          "description": "User-supplied parameter for total population size (0 = infinite) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "N",
+          "name": "Population Size (optional)",
+          "description": "Total target population (0 = infinite population without FPC)",
+          "unit": "People"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Survey Sample Size & Finite-Population Margin of Error using the pre-loaded reference inputs (Desired Margin of Error (±%): 3 %, Confidence Level: 1.96, Expected Proportion (0.50 = Conservative Max): 0.5, Total Population Size (0 = Infinite): 0).",
+      "scenario": "Planning a national poll (infinite population) with ±3% margin of error, 95% confidence (Z = 1.96), and conservative proportion p = 0.5.",
       "inputs": [
         {
-          "name": "Desired Margin of Error (±%)",
-          "value": "3 %"
+          "name": "Margin of Error (E)",
+          "value": "3% (0.03)"
         },
         {
-          "name": "Confidence Level",
-          "value": "1.96"
+          "name": "Confidence Level (Z)",
+          "value": "95% (Z = 1.96)"
         },
         {
-          "name": "Expected Proportion (0.50 = Conservative Max)",
+          "name": "Expected Proportion (p)",
           "value": "0.5"
         },
         {
-          "name": "Total Population Size (0 = Infinite)",
-          "value": "0"
+          "name": "Population Size (N)",
+          "value": "0 (Infinite)"
         }
       ],
       "steps": [
-        "n₀ = (1.96² × 0.5 × 0.5) ÷ (0.03²) = 1067.1 → 1068 respondents."
+        "Square the critical Z-score and multiply by maximum variance p(1 − p): (1.96)² × 0.5 × 0.5 = 3.8416 × 0.25 = 0.9604.",
+        "Divide by squared margin of error E² = (0.03)² = 0.0009: n₀ = 0.9604 / 0.0009 = 1,067.11.",
+        "Round up to the next whole respondent so the margin of error stays at or below ±3%: n = 1,068 completed responses."
       ],
-      "result": "1068 respondents — Required Minimum Sample Size (Uncorrected Infinite Sample Size (n₀): 1068; Population Correction Applied: Infinite Population)",
-      "interpretation": "Under the reference inputs, the Survey Sample Size & Finite-Population Margin of Error Calculator yields 1068 respondents. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "1,068 respondents (uncorrected n₀ = 1,068; infinite population)",
+      "interpretation": "Whether surveying a city of 500,000 or a country of 300 million, roughly 1,068 randomly sampled responses yield a ±3% margin of error at 95% confidence. Remember to invite more people to account for expected non-response."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Survey Sample Size & Finite-Population Margin of Error Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Survey Planning & Response-Rate Adjustments",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes n₀ = Z²·p(1−p) / E²   |   n_adj = n₀ / (1 + (n₀ − 1)/N) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Completed Responses vs. Invites: Divide n by your expected response rate (e.g., 1,068 / 0.20 = 5,340 invitations sent).",
+        "Subgroup Analysis: If you plan to cross-tabulate results by region or age bracket at ±3% each, size each subgroup separately.",
+        "Sampling Bias Is Not Included: Margin of error quantifies random sampling variance only—not wording bias or non-response bias."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Survey Sample Size & Finite-Population Margin of Error",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 1068 respondents."
+        "title": "Using Total Invitations Sent Instead of Completed Responses",
+        "explanation": "Cochran's n represents completed, usable surveys; a 10% response rate requires sending 10× as many invitations."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Forgetting Always to Round Up",
+        "explanation": "Rounding 1,067.11 down to 1,067 leaves the margin of error slightly wider than ±3.00%."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Uncorrected Infinite Sample Size (n₀)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Use p = 0.5 whenever a survey contains multiple questions with unknown response splits.",
+      "For sizing two-arm online experiments comparing conversion rates, use the A/B Test Sample Size & Power Calculator instead."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements n₀ = Z²·p(1−p) / E²   |   n_adj = n₀ / (1 + (n₀ − 1)/N) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates n₀ = Z² · p(1 − p) / E²   |   n_FPC = n₀ / [1 + (n₀ − 1) / N] in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Survey Sample Size & Finite-Population Margin of Error Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "one-way-anova-f-test-calculator",
-      "hypergeometric-sampling-probability-calculator",
-      "pearson-spearman-correlation-calculator",
-      "cohens-kappa-interrater-calculator"
+      "confidence-interval-calculator",
+      "wilson-score-proportion-ci-calculator",
+      "ab-test-sample-size-calculator",
+      "agresti-coull-binomial-confidence-interval-calculator",
+      "statistical-power-sample-size-mean-test-calculator",
+      "normal-distribution-calculator"
     ]
   },
   "pearson-spearman-correlation-calculator": {
-    "overview": "The Pearson Correlation (r), Covariance & 95% CI Calculator applies the verified analytical model (r = Σ(x−x̄)(y−ȳ) / √(Σ(x−x̄)² · Σ(y−ȳ)²)) to compute correlation coefficient (r² = 0.9903) accurately and deterministically inside your browser—delivering both primary output (0.9951 Pearson r on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of pearson correlation (r), covariance & 95% ci frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates r = Σ(x−x̄)(y−ȳ) / √(Σ(x−x̄)² · Σ(y−ȳ)²) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Sample Covariance Cov(X, Y): 341; Two-Tailed p-Value (H₀: ρ = 0): 3.571e-5) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Pearson Correlation (r), Covariance & 95% CI Calculator measures the direction and strength of linear association between paired numeric lists X and Y. It outputs Pearson's r (−1 to +1), coefficient of determination R², unbiased sample covariance Cov(X, Y), and the two-tailed t-test p-value for H₀: ρ = 0.",
+    "detailedExplanation": "Sample covariance Cov(X, Y) reveals whether X and Y move together, but its raw magnitude depends on measurement units (meters vs. centimeters). Dividing covariance by the product of sample standard deviations (s_x s_y) produces dimensionless Pearson r, where +1 indicates a ideal upward line, −1 a ideal downward line, and 0 no linear trend.",
     "formulaDisplay": {
-      "formula": "r = Σ(x−x̄)(y−ȳ) / √(Σ(x−x̄)² · Σ(y−ȳ)²)",
+      "formula": "r = Σ[(x_i − x̄)(y_i − ȳ)] / √[Σ(x_i − x̄)² · Σ(y_i − ȳ)²]   |   Cov(X, Y) = Σ[(x_i − x̄)(y_i − ȳ)] / (n − 1)",
       "variableDefinitions": [
         {
-          "symbol": "xVals",
-          "name": "X Values (comma-separated)",
-          "description": "User-supplied parameter for x values (comma-separated) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "x_i, y_i",
+          "name": "Paired Numeric Lists",
+          "description": "Two equal-length comma- or space-separated lists (n ≥ 3 pairs)",
+          "unit": "Data units"
         },
         {
-          "symbol": "yVals",
-          "name": "Y Values (comma-separated, equal count)",
-          "description": "User-supplied parameter for y values (comma-separated, equal count) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "r",
+          "name": "Pearson Correlation",
+          "description": "Scale-free linear association coefficient bounded on [−1, +1]",
+          "unit": "Dimensionless"
+        },
+        {
+          "symbol": "R²",
+          "name": "Explained Variance",
+          "description": "Square of Pearson r indicating fraction of variance shared linearly",
+          "unit": "Proportion"
+        },
+        {
+          "symbol": "Cov(X,Y)",
+          "name": "Sample Covariance",
+          "description": "Unbiased co-variation using (n − 1) denominator in X·Y units",
+          "unit": "X·Y units"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Pearson Correlation (r), Covariance & 95% CI using the pre-loaded reference inputs (X Values (comma-separated): 10, 20, 30, 40, 50, 60, Y Values (comma-separated, equal count): 14, 23, 35, 42, 56, 61).",
+      "scenario": "Evaluating linear correlation for 6 paired observations: X = [10, 20, 30, 40, 50, 60] and Y = [14, 23, 35, 42, 56, 61].",
       "inputs": [
         {
-          "name": "X Values (comma-separated)",
+          "name": "X Values",
           "value": "10, 20, 30, 40, 50, 60"
         },
         {
-          "name": "Y Values (comma-separated, equal count)",
+          "name": "Y Values",
           "value": "14, 23, 35, 42, 56, 61"
         }
       ],
       "steps": [
-        "n=6: Pearson r = 0.9951, R² = 0.9903, t(4) = 20.164."
+        "Compute means x̄ = 35 and ȳ = 38.5, and centered cross-product sum S_xy = Σ(x_i − 35)(y_i − 38.5) = 1,705. Divide by (n − 1) = 5 for sample covariance Cov(X, Y) = 341.",
+        "Compute centered sums of squares S_xx = 1,750 and S_yy = 1,677.5, then calculate Pearson r = 1,705 / √(1,750 × 1,677.5) = 1,705 / 1,713.37 = 0.9951.",
+        "Square r for R² = (0.9951)² = 0.9903, and test H₀: ρ = 0 with t = r√[(n−2)/(1−r²)] = 20.17 (df = 4), yielding two-tailed p = 3.571×10⁻⁵."
       ],
-      "result": "0.9951 Pearson r — Correlation Coefficient (R² = 0.9903) (Sample Covariance Cov(X, Y): 341; Two-Tailed p-Value (H₀: ρ = 0): 3.571e-5)",
-      "interpretation": "Under the reference inputs, the Pearson Correlation (r), Covariance & 95% CI Calculator yields 0.9951 Pearson r. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "r = 0.9951 | R² = 0.9903 | Cov(X, Y) = 341 | p = 3.571e-5",
+      "interpretation": "X and Y show a very strong positive linear association: 99.03% of the variation in Y is accounted for by a straight-line relationship with X."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Pearson Correlation (r), Covariance & 95% CI Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Correlation Interpretation Guardrails",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes r = Σ(x−x̄)(y−ȳ) / √(Σ(x−x̄)² · Σ(y−ȳ)²) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Linearity Only: Pearson r can be near 0 for strong U-shaped or sinusoidal curves; always inspect a scatter plot.",
+        "Correlation ≠ Causation: A strong r may reflect a confounding variable, reverse causality, or shared time trend.",
+        "Outlier Sensitivity: A single extreme bivariate outlier can turn an unrelated cloud into a high r (or mask a real trend)."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Pearson Correlation (r), Covariance & 95% CI",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 0.9951 Pearson r."
+        "title": "Mismatched Pair Ordering Between X and Y",
+        "explanation": "Sorting X and Y independently destroys the pairing and artificially pushes r toward +1."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Treating Cov(X, Y) = 341 as Stronger Than Cov = 3.41 Across Different Units",
+        "explanation": "Covariance changes when you rescale units; always use dimensionless r to compare strength across datasets."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Sample Covariance Cov(X, Y)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Need the actual prediction equation ŷ = b₀ + b₁x and residual standard error? Open the Linear Regression Calculator.",
+      "For checking whether predictor correlations destabilize a multiple regression model, see the VIF Multicollinearity Calculator."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements r = Σ(x−x̄)(y−ȳ) / √(Σ(x−x̄)² · Σ(y−ȳ)²) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates r = Σ[(x_i − x̄)(y_i − ȳ)] / √[Σ(x_i − x̄)² · Σ(y_i − ȳ)²]   |   Cov(X, Y) = Σ[(x_i − x̄)(y_i − ȳ)] / (n − 1) in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified statistician for formal inference or regulated reporting."
       ],
-      "nonAdviceDisclaimer": "This Pearson Correlation (r), Covariance & 95% CI Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "odds-ratio-relative-risk-calculator",
-      "six-sigma-dpmo-cpk-calculator",
-      "expected-value-variance-discrete-calculator",
-      "wilson-score-proportion-ci-calculator"
+      "linear-regression-calculator",
+      "variance-inflation-factor-vif-multicollinearity-calculator",
+      "bivariate-normal-conditional-mean-variance-calculator",
+      "standard-deviation-calculator",
+      "cramers-v-phi-contingency-association-calculator",
+      "one-way-anova-f-test-calculator"
     ]
   },
   "odds-ratio-relative-risk-calculator": {
-    "overview": "The Clinical 2×2 Odds Ratio, Relative Risk & NNT Calculator applies the verified analytical model (OR = (a·d)/(b·c)   |   RR = [a/(a+b)] / [c/(c+d)]   |   NNT = 1 / ARR) to compute odds ratio (95% ci: 0.25–0.82) accurately and deterministically inside your browser—delivering both primary output (0.451 Odds Ratio on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of clinical 2×2 odds ratio, relative risk & nnt frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates OR = (a·d)/(b·c)   |   RR = [a/(a+b)] / [c/(c+d)]   |   NNT = 1 / ARR directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Relative Risk (RR): 0.5; Absolute Risk Reduction (ARR): 9%; Number Needed to Treat (NNT): 11.1) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The 2×2 Odds Ratio, Relative Risk & NNT Calculator compares binary event rates between a treatment (or exposed) group and a control group. Enter the four raw cell counts—events and non-events in each arm—to compute the Odds Ratio (OR) with its 95% Woolf confidence interval, Relative Risk (RR), Absolute Risk Reduction (ARR), and Number Needed to Treat (NNT).",
+    "detailedExplanation": "Odds and risks measure the same 2×2 table differently: risk divides events by total group size, while odds divide events by non-events. When an outcome is rare (roughly under 10%), OR and RR are numerically close; when an outcome is common, OR exaggerates the apparent magnitude of relative risk. Pairing relative ratios with ARR and NNT keeps baseline event frequency visible.",
     "formulaDisplay": {
-      "formula": "OR = (a·d)/(b·c)   |   RR = [a/(a+b)] / [c/(c+d)]   |   NNT = 1 / ARR",
+      "formula": "OR = (a·d) / (b·c)   |   RR = [a/(a+b)] / [c/(c+d)]   |   ARR = R_ctrl − R_treat   |   NNT = 1 / ARR",
       "variableDefinitions": [
         {
-          "symbol": "treatEvent",
-          "name": "Treatment Group: Events (a)",
-          "description": "User-supplied parameter for treatment group: events (a) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "a, b",
+          "name": "Treatment Event / Non-Event",
+          "description": "Observed counts of outcome present (a) and absent (b) in the treatment arm",
+          "unit": "Count"
         },
         {
-          "symbol": "treatNoEvent",
-          "name": "Treatment Group: Non-Events (b)",
-          "description": "User-supplied parameter for treatment group: non-events (b) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "c, d",
+          "name": "Control Event / Non-Event",
+          "description": "Observed counts of outcome present (c) and absent (d) in the control arm",
+          "unit": "Count"
         },
         {
-          "symbol": "ctrlEvent",
-          "name": "Control Group: Events (c)",
-          "description": "User-supplied parameter for control group: events (c) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "OR, RR",
+          "name": "Odds Ratio & Risk Ratio",
+          "description": "Ratio of group odds (OR) and ratio of group event probabilities (RR)",
+          "unit": "Ratio"
         },
         {
-          "symbol": "ctrlNoEvent",
-          "name": "Control Group: Non-Events (d)",
-          "description": "User-supplied parameter for control group: non-events (d) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "NNT",
+          "name": "Number Needed to Treat",
+          "description": "Reciprocal of absolute risk reduction (1 / |ARR|) for one fewer event",
+          "unit": "Subjects"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Clinical 2×2 Odds Ratio, Relative Risk & NNT using the pre-loaded reference inputs (Treatment Group: Events (a): 18, Treatment Group: Non-Events (b): 182, Control Group: Events (c): 36, Control Group: Non-Events (d): 164).",
+      "scenario": "Comparing an intervention group (18 events, 182 non-events; n = 200) against a control group (36 events, 164 non-events; n = 200).",
       "inputs": [
         {
-          "name": "Treatment Group: Events (a)",
-          "value": "18"
+          "name": "Treatment Arm (a, b)",
+          "value": "18 events, 182 non-events"
         },
         {
-          "name": "Treatment Group: Non-Events (b)",
-          "value": "182"
-        },
-        {
-          "name": "Control Group: Events (c)",
-          "value": "36"
-        },
-        {
-          "name": "Control Group: Non-Events (d)",
-          "value": "164"
+          "name": "Control Arm (c, d)",
+          "value": "36 events, 164 non-events"
         }
       ],
       "steps": [
-        "EER=9% vs CER=18% → RR=0.5, OR=0.451, NNT=11.1."
+        "Compute group event risks: R_treat = 18 / 200 = 9.0% and R_ctrl = 36 / 200 = 18.0%, giving Relative Risk RR = 0.09 / 0.18 = 0.50.",
+        "Compute group odds (18/182 vs. 36/164) and Odds Ratio: OR = (18 × 164) / (182 × 36) = 2,952 / 6,552 = 0.451 (95% Woolf CI: 0.25–0.82).",
+        "Compute Absolute Risk Reduction ARR = 18.0% − 9.0% = 9.0% (0.09) and Number Needed to Treat NNT = 1 / 0.09 = 11.1."
       ],
-      "result": "0.451 Odds Ratio — Odds Ratio (95% CI: 0.25–0.82) (Relative Risk (RR): 0.5; Absolute Risk Reduction (ARR): 9%; Number Needed to Treat (NNT): 11.1)",
-      "interpretation": "Under the reference inputs, the Clinical 2×2 Odds Ratio, Relative Risk & NNT Calculator yields 0.451 Odds Ratio. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "OR = 0.451 (95% CI: 0.25–0.82) | RR = 0.5 | ARR = 9% | NNT = 11.1",
+      "interpretation": "The intervention halves the relative event rate (RR = 0.50) and lowers absolute risk by 9 percentage points, meaning roughly 11 to 12 individuals treated correspond to one fewer event over the study period. For educational statistical analysis only—not medical advice."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Clinical 2×2 Odds Ratio, Relative Risk & NNT Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Study Design & Zero-Cell Conventions",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes OR = (a·d)/(b·c)   |   RR = [a/(a+b)] / [c/(c+d)]   |   NNT = 1 / ARR with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Cohort / Randomized Studies vs. Case-Control: Both RR and OR are valid in cohort and randomized designs; case-control studies fix disease counts by design, so only OR should be reported.",
+        "Null Value = 1.0: An OR or RR of 1.0 indicates no difference between arms; a 95% CI excluding 1.0 corresponds to p < 0.05.",
+        "Zero-Cell Handling: If any cell equals 0, Haldane–Anscombe continuity adds 0.5 to every cell to avoid division by zero."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Clinical 2×2 Odds Ratio, Relative Risk & NNT",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 0.451 Odds Ratio."
+        "title": "Reading an Odds Ratio as a Relative Risk for Common Outcomes",
+        "explanation": "When baseline risk is 40–50%, an OR of 0.45 does NOT mean a 55% risk reduction; always compute RR directly when cohort denominators are known."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Reporting Relative Risk Without Baseline Risk or ARR",
+        "explanation": "A 50% relative reduction looks identical whether risk drops from 20% to 10% (NNT = 10) or from 0.2% to 0.1% (NNT = 1,000)."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Relative Risk (RR)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Always pair OR/RR with the 2×2 Chi-Square Independence Calculator to inspect the accompanying χ² statistic and p-value.",
+      "For educational study planning only—discuss health-related findings with a qualified professional."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements OR = (a·d)/(b·c)   |   RR = [a/(a+b)] / [c/(c+d)]   |   NNT = 1 / ARR with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates OR = (a·d) / (b·c)   |   RR = [a/(a+b)] / [c/(c+d)]   |   ARR = R_ctrl − R_treat   |   NNT = 1 / ARR in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified professional for formal inference or regulated decisions."
       ],
-      "nonAdviceDisclaimer": "This Clinical 2×2 Odds Ratio, Relative Risk & NNT Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "t-test-two-sample-pvalue-calculator",
-      "one-way-anova-f-test-calculator",
-      "hypergeometric-sampling-probability-calculator",
-      "margin-of-error-survey-size-calculator"
+      "chi-square-goodness-independence-calculator",
+      "sensitivity-specificity-roc-calculator",
+      "bayes-theorem-calculator",
+      "logistic-regression-log-odds-probability-wald-calculator",
+      "wilson-score-proportion-ci-calculator",
+      "mcnemar-paired-nominal-chi-square-calculator"
     ]
   },
   "sensitivity-specificity-roc-calculator": {
-    "overview": "The Diagnostic Test Sensitivity, Specificity, F1 & Likelihood Ratio Calculator applies the verified analytical model (Sens = TP/(TP+FN)   |   Spec = TN/(TN+FP)   |   LR+ = Sens/(1−Spec)) to compute sensitivity 92% / specificity 92.5% accurately and deterministically inside your browser—delivering both primary output (92 % Sensitivity on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of diagnostic test sensitivity, specificity, f1 & likelihood ratio frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Sens = TP/(TP+FN)   |   Spec = TN/(TN+FP)   |   LR+ = Sens/(1−Spec) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Specificity (TNR): 92.5%; PPV (Precision) / NPV: 86% / 95.9%; F1 Score / LR+ / LR−: F1=0.889 | LR+=12.27 | LR−=0.086) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Diagnostic Test Sensitivity, Specificity, F1 & Likelihood Ratio Calculator evaluates a 2×2 binary classification confusion matrix from True Positives (TP), False Negatives (FN), False Positives (FP), and True Negatives (TN). It outputs sensitivity (recall), specificity, positive/negative predictive values (PPV, NPV), F1 score, and likelihood ratios (LR+, LR−).",
+    "detailedExplanation": "A single overall accuracy percentage can mislead when classes are imbalanced—a model that always predicts negative achieves 99% accuracy on a 1% prevalence dataset while missing every positive case. Separating sensitivity (true positive rate) from specificity (true negative rate), precision (PPV), F1 score, and prevalence-independent likelihood ratios reveals the true trade-off between missed detections and false alarms.",
     "formulaDisplay": {
-      "formula": "Sens = TP/(TP+FN)   |   Spec = TN/(TN+FP)   |   LR+ = Sens/(1−Spec)",
+      "formula": "Sens = TP/(TP+FN)   |   Spec = TN/(TN+FP)   |   PPV = TP/(TP+FP)   |   F1 = 2TP/(2TP+FP+FN)",
       "variableDefinitions": [
         {
-          "symbol": "tp",
-          "name": "True Positives (TP)",
-          "description": "User-supplied parameter for true positives (tp) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "TP, FN",
+          "name": "True Positives / False Negatives",
+          "description": "Actual positive cases correctly flagged (TP) vs. missed (FN)",
+          "unit": "Count"
         },
         {
-          "symbol": "fn",
-          "name": "False Negatives (FN)",
-          "description": "User-supplied parameter for false negatives (fn) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "FP, TN",
+          "name": "False Positives / True Negatives",
+          "description": "Actual negative cases falsely flagged (FP) vs. cleared (TN)",
+          "unit": "Count"
         },
         {
-          "symbol": "fp",
-          "name": "False Positives (FP)",
-          "description": "User-supplied parameter for false positives (fp) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "LR+, LR−",
+          "name": "Likelihood Ratios",
+          "description": "LR+ = Sens/(1−Spec) and LR− = (1−Sens)/Spec quantifying odds shifts",
+          "unit": "Ratio"
         },
         {
-          "symbol": "tn",
-          "name": "True Negatives (TN)",
-          "description": "User-supplied parameter for true negatives (tn) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "F1",
+          "name": "F1 Score",
+          "description": "Harmonic mean of PPV (precision) and Sensitivity (recall)",
+          "unit": "0–1"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Diagnostic Test Sensitivity, Specificity, F1 & Likelihood Ratio using the pre-loaded reference inputs (True Positives (TP): 92, False Negatives (FN): 8, False Positives (FP): 15, True Negatives (TN): 185).",
+      "scenario": "Evaluating a binary classifier confusion matrix with TP = 92, FN = 8, FP = 15, TN = 185 (total N = 300).",
       "inputs": [
         {
-          "name": "True Positives (TP)",
-          "value": "92"
+          "name": "Actual Positives (TP, FN)",
+          "value": "92 TP, 8 FN"
         },
         {
-          "name": "False Negatives (FN)",
-          "value": "8"
-        },
-        {
-          "name": "False Positives (FP)",
-          "value": "15"
-        },
-        {
-          "name": "True Negatives (TN)",
-          "value": "185"
+          "name": "Actual Negatives (FP, TN)",
+          "value": "15 FP, 185 TN"
         }
       ],
       "steps": [
-        "TP=92, FN=8, FP=15, TN=185 → Sens=92%, Spec=92.5%, F1=0.889."
+        "Compute Sensitivity (TPR) = 92 / (92 + 8) = 92.0% and Specificity (TNR) = 185 / (185 + 15) = 92.5%.",
+        "Compute predictive values: PPV (Precision) = 92 / (92 + 15) = 86.0% and NPV = 185 / (185 + 8) = 95.9%.",
+        "Compute F1 = 2(92) / (184 + 15 + 8) = 0.889, LR+ = 0.92 / (1 − 0.925) = 12.27, and LR− = (1 − 0.92) / 0.925 = 0.086."
       ],
-      "result": "92 % Sensitivity — Sensitivity 92% / Specificity 92.5% (Specificity (TNR): 92.5%; PPV (Precision) / NPV: 86% / 95.9%; F1 Score / LR+ / LR−: F1=0.889 | LR+=12.27 | LR−=0.086)",
-      "interpretation": "Under the reference inputs, the Diagnostic Test Sensitivity, Specificity, F1 & Likelihood Ratio Calculator yields 92 % Sensitivity. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "Sensitivity = 92% | Specificity = 92.5% | PPV = 86% | NPV = 95.9% | F1 = 0.889",
+      "interpretation": "The test detects 92% of positives and clears 92.5% of negatives in this sample (33.3% prevalence). A positive result multiplies prior odds by LR+ = 12.27; note that PPV changes sharply if applied to a much lower-prevalence population."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Diagnostic Test Sensitivity, Specificity, F1 & Likelihood Ratio Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Prevalence Dependence & Classification Notes",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes Sens = TP/(TP+FN)   |   Spec = TN/(TN+FP)   |   LR+ = Sens/(1−Spec) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Intrinsic vs. Prevalence-Dependent Metrics: Sensitivity, specificity, LR+, and LR− do not depend directly on sample prevalence; PPV and NPV depend heavily on it.",
+        "F1 Score Limitation: F1 ignores True Negatives (TN), making it ideal for rare-positive retrieval tasks where TN dominates.",
+        "Educational Use: Intended for statistical and machine-learning evaluation, not individual medical diagnosis."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Diagnostic Test Sensitivity, Specificity, F1 & Likelihood Ratio",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 92 % Sensitivity."
+        "title": "Swapping False Positives (FP) and False Negatives (FN)",
+        "explanation": "FN belongs to actual positives (lowering sensitivity); FP belongs to actual negatives (lowering specificity and PPV)."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Applying High-Prevalence Lab PPV to Low-Prevalence Screening",
+        "explanation": "At 1% real-world prevalence instead of 33%, the exact same 92% sensitive / 92.5% specific test yields a much lower PPV."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Specificity (TNR)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Plug your sensitivity, specificity, and real-world prevalence into the Bayes' Theorem Calculator to recompute PPV for a different population.",
+      "For evaluating agreement between two human raters without a ground-truth label, use Cohen's Kappa."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements Sens = TP/(TP+FN)   |   Spec = TN/(TN+FP)   |   LR+ = Sens/(1−Spec) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates Sens = TP/(TP+FN)   |   Spec = TN/(TN+FP)   |   PPV = TP/(TP+FP)   |   F1 = 2TP/(2TP+FP+FN) in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified professional for formal inference or regulated decisions."
       ],
-      "nonAdviceDisclaimer": "This Diagnostic Test Sensitivity, Specificity, F1 & Likelihood Ratio Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "exponential-waiting-time-calculator",
+      "bayes-theorem-calculator",
       "odds-ratio-relative-risk-calculator",
-      "pareto-80-20-concentration-calculator",
-      "dice-card-odds-probability-calculator"
+      "cohens-kappa-interrater-calculator",
+      "chi-square-goodness-independence-calculator",
+      "logistic-regression-log-odds-probability-wald-calculator",
+      "geometric-harmonic-mean-calculator"
     ]
   },
   "cohens-kappa-interrater-calculator": {
-    "overview": "The Cohen’s Kappa (κ) Inter-Rater Reliability Calculator applies the verified analytical model (κ = (P_o − P_e) / (1 − P_e)) to compute cohen’s kappa (substantial agreement) accurately and deterministically inside your browser—delivering both primary output (0.7981 κ on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of cohen’s kappa (κ) inter-rater reliability frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates κ = (P_o − P_e) / (1 − P_e) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Observed Agreement (P_o): 90%; Chance-Expected Agreement (P_e): 50.48%) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Cohen's Kappa (κ) Inter-Rater Reliability Calculator quantifies chance-adjusted agreement between two raters classifying the same items into binary categories (Yes/No). Enter the four 2×2 agreement counts to compute observed agreement (P_o), chance-expected agreement (P_e), and Cohen's κ on the scale from −1 to +1.",
+    "detailedExplanation": "Raw percent agreement overstates consistency whenever one category dominates—if two raters each label 95% of items 'No' completely at random, they still agree on over 90% of items by chance alone. Cohen's kappa subtracts expected random agreement (P_e) derived from the raters' marginal totals and divides by the maximum possible non-chance agreement (1 − P_e).",
     "formulaDisplay": {
-      "formula": "κ = (P_o − P_e) / (1 − P_e)",
+      "formula": "κ = (P_o − P_e) / (1 − P_e)   |   P_o = (a + d)/N   |   P_e = [(a+b)(a+c) + (c+d)(b+d)] / N²",
       "variableDefinitions": [
         {
-          "symbol": "bothYes",
-          "name": "Both Raters Say YES (a)",
-          "description": "User-supplied parameter for both raters say yes (a) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "a, d",
+          "name": "Agreement Cells",
+          "description": "Items rated Yes by both raters (a) and No by both raters (d)",
+          "unit": "Items"
         },
         {
-          "symbol": "r1YesR2No",
-          "name": "Rater 1 YES / Rater 2 NO (b)",
-          "description": "User-supplied parameter for rater 1 yes / rater 2 no (b) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "b, c",
+          "name": "Disagreement Cells",
+          "description": "Items where Rater 1 says Yes / Rater 2 says No (b) and vice versa (c)",
+          "unit": "Items"
         },
         {
-          "symbol": "r1NoR2Yes",
-          "name": "Rater 1 NO / Rater 2 YES (c)",
-          "description": "User-supplied parameter for rater 1 no / rater 2 yes (c) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "P_o",
+          "name": "Observed Agreement",
+          "description": "Raw fraction of items where both raters assign the same label",
+          "unit": "Proportion"
         },
         {
-          "symbol": "bothNo",
-          "name": "Both Raters Say NO (d)",
-          "description": "User-supplied parameter for both raters say no (d) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "P_e",
+          "name": "Chance Agreement",
+          "description": "Expected agreement if both raters labeled independently with their marginal rates",
+          "unit": "Proportion"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Cohen’s Kappa (κ) Inter-Rater Reliability using the pre-loaded reference inputs (Both Raters Say YES (a): 40, Rater 1 YES / Rater 2 NO (b): 6, Rater 1 NO / Rater 2 YES (c): 4, Both Raters Say NO (d): 50).",
+      "scenario": "Evaluating two reviewers grading N = 100 items: Both Yes = 40, R1 Yes / R2 No = 6, R1 No / R2 Yes = 4, Both No = 50.",
       "inputs": [
         {
-          "name": "Both Raters Say YES (a)",
-          "value": "40"
+          "name": "Both Yes (a) / Both No (d)",
+          "value": "40 / 50"
         },
         {
-          "name": "Rater 1 YES / Rater 2 NO (b)",
-          "value": "6"
-        },
-        {
-          "name": "Rater 1 NO / Rater 2 YES (c)",
-          "value": "4"
-        },
-        {
-          "name": "Both Raters Say NO (d)",
-          "value": "50"
+          "name": "Disagreements (b, c)",
+          "value": "6 (R1 Yes), 4 (R2 Yes)"
         }
       ],
       "steps": [
-        "P_o=0.9, P_e=0.5048 → κ = (0.9−0.5048)/(1−0.5048) = 0.7981."
+        "Compute observed agreement: P_o = (40 + 50) / 100 = 0.90 (90.0%).",
+        "Compute marginal probabilities (R1 Yes = 0.46, R2 Yes = 0.44; R1 No = 0.54, R2 No = 0.56) and chance agreement: P_e = (0.46 × 0.44) + (0.54 × 0.56) = 0.2024 + 0.3024 = 0.5048 (50.48%).",
+        "Substitute into Cohen's formula: κ = (0.90 − 0.5048) / (1 − 0.5048) = 0.3952 / 0.4952 = 0.7981."
       ],
-      "result": "0.7981 κ — Cohen’s Kappa (Substantial Agreement) (Observed Agreement (P_o): 90%; Chance-Expected Agreement (P_e): 50.48%)",
-      "interpretation": "Under the reference inputs, the Cohen’s Kappa (κ) Inter-Rater Reliability Calculator yields 0.7981 κ. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "κ = 0.7981 (Substantial Agreement) | P_o = 90% | P_e = 50.48%",
+      "interpretation": "The raters achieve 79.8% of the possible agreement above pure chance, right at the border between 'substantial' (0.61–0.80) and 'almost ideal' (0.81–1.00) under Landis–Koch guidelines."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Cohen’s Kappa (κ) Inter-Rater Reliability Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Landis–Koch Interpretation Bands & Paradox",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes κ = (P_o − P_e) / (1 − P_e) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Common Benchmarks: < 0 poor (worse than chance), 0.01–0.20 slight, 0.21–0.40 fair, 0.41–0.60 moderate, 0.61–0.80 substantial, 0.81–1.00 near-complete.",
+        "Prevalence Paradox: When one class makes up >95% of items, P_e approaches 1 and κ can look surprisingly low despite high raw agreement P_o.",
+        "Fixed Two-Rater Scope: Unweighted Cohen's κ covers two raters on nominal labels; use Fleiss' κ for 3+ raters or Cronbach's α for continuous multi-item scales."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Cohen’s Kappa (κ) Inter-Rater Reliability",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 0.7981 κ."
+        "title": "Using Cohen's Kappa When Testing Against Ground Truth",
+        "explanation": "If one column is a known gold-standard label, report sensitivity, specificity, and F1 score rather than symmetric inter-rater κ."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Ignoring Marginal Rater Bias (b vs. c)",
+        "explanation": "Very lopsided disagreements (e.g., b = 15, c = 1) indicate one rater is systematically stricter; inspect McNemar's test alongside κ."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Observed Agreement (P_o)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Always report κ together with raw percent agreement (P_o) and the 2×2 marginal totals so readers can spot prevalence effects.",
+      "Run McNemar's Paired Nominal Chi-Square Calculator on the same 2×2 table to test whether one rater labels 'Yes' significantly more often."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements κ = (P_o − P_e) / (1 − P_e) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates κ = (P_o − P_e) / (1 − P_e)   |   P_o = (a + d)/N   |   P_e = [(a+b)(a+c) + (c+d)(b+d)] / N² in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified professional for formal inference or regulated decisions."
       ],
-      "nonAdviceDisclaimer": "This Cohen’s Kappa (κ) Inter-Rater Reliability Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "hypergeometric-sampling-probability-calculator",
-      "margin-of-error-survey-size-calculator",
+      "mcnemar-paired-nominal-chi-square-calculator",
+      "cronbach-alpha-reliability-calculator",
       "sensitivity-specificity-roc-calculator",
-      "skewness-kurtosis-moments-calculator"
-    ]
-  },
-  "six-sigma-dpmo-cpk-calculator": {
-    "overview": "The Six Sigma Process Capability (Cp, Cpk) & DPMO Calculator applies the verified analytical model (Cpk = min((USL − μ)/(3σ), (μ − LSL)/(3σ))) to compute capable process (cpk ≥ 1.33) accurately and deterministically inside your browser—delivering both primary output (1.5 Cpk on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of six sigma process capability (cp, cpk) & dpmo frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Cpk = min((USL − μ)/(3σ), (μ − LSL)/(3σ)) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Potential Capability (Cp): 1.667; Expected Defects Per Million (DPMO): 3; Short-Term Sigma Level (Z): 4.5σ) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
-    "formulaDisplay": {
-      "formula": "Cpk = min((USL − μ)/(3σ), (μ − LSL)/(3σ))",
-      "variableDefinitions": [
-        {
-          "symbol": "usl",
-          "name": "Upper Specification Limit (USL)",
-          "description": "User-supplied parameter for upper specification limit (usl) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "lsl",
-          "name": "Lower Specification Limit (LSL)",
-          "description": "User-supplied parameter for lower specification limit (lsl) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "mean",
-          "name": "Process Mean (μ)",
-          "description": "User-supplied parameter for process mean (μ) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "sd",
-          "name": "Within-Process Std Dev (σ > 0)",
-          "description": "User-supplied parameter for within-process std dev (σ > 0) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        }
-      ]
-    },
-    "workedExample": {
-      "scenario": "Standard benchmark evaluation of Six Sigma Process Capability (Cp, Cpk) & DPMO using the pre-loaded reference inputs (Upper Specification Limit (USL): 10.5, Lower Specification Limit (LSL): 9.5, Process Mean (μ): 10.05, Within-Process Std Dev (σ > 0): 0.1).",
-      "inputs": [
-        {
-          "name": "Upper Specification Limit (USL)",
-          "value": "10.5"
-        },
-        {
-          "name": "Lower Specification Limit (LSL)",
-          "value": "9.5"
-        },
-        {
-          "name": "Process Mean (μ)",
-          "value": "10.05"
-        },
-        {
-          "name": "Within-Process Std Dev (σ > 0)",
-          "value": "0.1"
-        }
-      ],
-      "steps": [
-        "Cpu=1.5, Cpl=1.833 → Cpk=1.5, DPMO=3."
-      ],
-      "result": "1.5 Cpk — Capable Process (Cpk ≥ 1.33) (Potential Capability (Cp): 1.667; Expected Defects Per Million (DPMO): 3; Short-Term Sigma Level (Z): 4.5σ)",
-      "interpretation": "Under the reference inputs, the Six Sigma Process Capability (Cp, Cpk) & DPMO Calculator yields 1.5 Cpk. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
-    },
-    "regulatoryAndStandards": {
-      "title": "2026–2027 Six Sigma Process Capability (Cp, Cpk) & DPMO Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
-      "points": [
-        "Exact Formula Fidelity: Directly executes Cpk = min((USL − μ)/(3σ), (μ − LSL)/(3σ)) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
-      ]
-    },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
-    "commonMistakes": [
-      {
-        "title": "Mixing Incompatible Units or Percentages in Six Sigma Process Capability (Cp, Cpk) & DPMO",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 1.5 Cpk."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
-      }
-    ],
-    "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Potential Capability (Cp)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
-    ],
-    "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
-      "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
-    },
-    "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements Cpk = min((USL − μ)/(3σ), (μ − LSL)/(3σ)) with validated input bounds, unit normalization, and exact step generation.",
-      "lastVerifiedDate": "2026-11-20",
-      "taxOrRegulationYear": "2026–2027 Active Standards",
-      "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
-      ],
-      "nonAdviceDisclaimer": "This Six Sigma Process Capability (Cp, Cpk) & DPMO Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
-    },
-    "relatedCalculatorSlugs": [
-      "mean-median-mode-range-calculator",
-      "quartiles-iqr-outlier-fence-calculator",
-      "paired-t-test-effect-size-calculator",
-      "binomial-distribution-probability-calculator"
+      "chi-square-goodness-independence-calculator",
+      "cramers-v-phi-contingency-association-calculator",
+      "spearman-brown-split-half-reliability-calculator"
     ]
   },
   "pareto-80-20-concentration-calculator": {
-    "overview": "The Pareto 80/20 Concentration & Gini Inequality Calculator applies the verified analytical model (Cumulative Share of Sorted Descending Contributions & Gini Index) to compute top 2 of 10 items drive 68% accurately and deterministically inside your browser—delivering both primary output (68 % from top 20% on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of pareto 80/20 concentration & gini inequality frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Cumulative Share of Sorted Descending Contributions & Gini Index directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Gini Concentration Coefficient: 0.624; Total Pooled Sum: 1000) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Pareto 80/20 Concentration & Gini Inequality Calculator ranks any list of non-negative contributions (sales by SKU, defects by cause, traffic by page, or costs by vendor) from largest to smallest to measure what percentage of the total sum comes from the top 20% of items, alongside the companion Gini concentration coefficient.",
+    "detailedExplanation": "Vilfredo Pareto observed that a small share of causes frequently accounts for a disproportionate share of total output—popularly summarized as the 80/20 rule. Sorting raw magnitudes descending and computing cumulative shares reveals whether your actual distribution is mildly uneven (e.g., 40/20), close to classic Pareto (70–85% from the top 20%), or extreme power-law concentration.",
     "formulaDisplay": {
-      "formula": "Cumulative Share of Sorted Descending Contributions & Gini Index",
+      "formula": "Top-20% Share = [Σ_{i=1}^{⌈0.2n⌉} x_(i,desc)] / Σ x_i × 100%",
       "variableDefinitions": [
         {
-          "symbol": "valuesList",
-          "name": "Comma-Separated Segment Totals (Revenue / Defects)",
-          "description": "User-supplied parameter for comma-separated segment totals (revenue / defects) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "x_i",
+          "name": "Item Magnitudes",
+          "description": "Comma- or space-separated non-negative values (revenues, defects, hours, clicks)",
+          "unit": "Value unit"
+        },
+        {
+          "symbol": "n",
+          "name": "Item Count",
+          "description": "Total number of ranked entities or categories",
+          "unit": "Items"
+        },
+        {
+          "symbol": "k",
+          "name": "Top 20% Cutoff Count",
+          "description": "Number of top-ranked items forming the top 20% slice",
+          "unit": "Items"
+        },
+        {
+          "symbol": "G",
+          "name": "Gini Coefficient",
+          "description": "Overall concentration index from 0 (equal) toward 1 (single-item dominance)",
+          "unit": "0–1"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Pareto 80/20 Concentration & Gini Inequality using the pre-loaded reference inputs (Comma-Separated Segment Totals (Revenue / Defects): 420, 260, 120, 80, 45, 30, 20, 15, 6, 4).",
+      "scenario": "Evaluating revenue concentration across 10 accounts: 420, 260, 120, 80, 45, 30, 20, 15, 6, 4.",
       "inputs": [
         {
-          "name": "Comma-Separated Segment Totals (Revenue / Defects)",
+          "name": "Item Values (n = 10)",
           "value": "420, 260, 120, 80, 45, 30, 20, 15, 6, 4"
         }
       ],
       "steps": [
-        "Top 2 entries account for 680 of 1000 (68%); Gini = 0.624."
+        "Sum all 10 non-negative values: Σx_i = 420 + 260 + 120 + 80 + 45 + 30 + 20 + 15 + 6 + 4 = 1,000.",
+        "Identify the top 20% slice: 0.20 × 10 = 2 items (420 and 260), summing to 680.",
+        "Divide top-slice sum by total: 680 / 1,000 = 68.0% from top 20%, with companion Gini concentration coefficient G = 0.624."
       ],
-      "result": "68 % from top 20% — Top 2 of 10 Items Drive 68% (Gini Concentration Coefficient: 0.624; Total Pooled Sum: 1000)",
-      "interpretation": "Under the reference inputs, the Pareto 80/20 Concentration & Gini Inequality Calculator yields 68 % from top 20%. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "68% from top 20% (Top 2 of 10 items) | Gini = 0.624 | Total = 1,000",
+      "interpretation": "Just 2 of 10 items generate 68% of the pooled total, while the bottom 5 items combined contribute only 7.5%—highlighting clear leverage from prioritizing the top tier."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Pareto 80/20 Concentration & Gini Inequality Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Pareto Chart & Discrete Cutoff Notes",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes Cumulative Share of Sorted Descending Contributions & Gini Index with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Empirical Rule, Not Law: Real datasets rarely land on exactly 80.0%; shares of 60%–90% are all common signs of strong concentration.",
+        "Discrete Sample Rounding: When n is not a multiple of 5, the top-20% item count rounds to a whole integer number of entries.",
+        "Non-Negative Values Required: Pareto shares require magnitudes ≥ 0 so cumulative proportions remain monotonically increasing."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Pareto 80/20 Concentration & Gini Inequality",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 68 % from top 20%."
+        "title": "Including Negative Values (e.g., Net Profit Losses) in Pareto Shares",
+        "explanation": "Negative values distort the total denominator and can make the top 20% appear to exceed 100% of total sum."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Ignoring the Long Tail's Strategic Role",
+        "explanation": "In retail or support, low-volume items can still anchor customer retention or hide emerging safety defects."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Gini Concentration Coefficient).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "For comparing inequality across income datasets directly via Lorenz curve area, open the Gini Coefficient & Lorenz Curve Calculator.",
+      "When evaluating competitive market concentration using percentage shares, pair with the Herfindahl–Hirschman Index (HHI) Calculator."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements Cumulative Share of Sorted Descending Contributions & Gini Index with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates Top-20% Share = [Σ_{i=1}^{⌈0.2n⌉} x_(i,desc)] / Σ x_i × 100% in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified professional for formal inference or regulated decisions."
       ],
-      "nonAdviceDisclaimer": "This Pareto 80/20 Concentration & Gini Inequality Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "expected-value-variance-discrete-calculator",
-      "wilson-score-proportion-ci-calculator",
-      "confidence-interval-calculator",
-      "ab-test-sample-size-calculator"
+      "gini-coefficient-lorenz-inequality-calculator",
+      "herfindahl-hirschman-hhi-concentration-calculator",
+      "quartiles-iqr-outlier-fence-calculator",
+      "percentile-rank-interpolated-calculator",
+      "skewness-kurtosis-moments-calculator",
+      "mean-median-mode-range-calculator"
     ]
   },
   "skewness-kurtosis-moments-calculator": {
-    "overview": "The Sample Skewness & Excess Kurtosis Moments Calculator applies the verified analytical model (Adjusted Fisher-Pearson Skewness (G₁) & Sample Excess Kurtosis (G₂)) to compute right-skewed (positive tail) accurately and deterministically inside your browser—delivering both primary output (1.9457 G₁ skewness on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of sample skewness & excess kurtosis moments frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Adjusted Fisher-Pearson Skewness (G₁) & Sample Excess Kurtosis (G₂) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Sample Excess Kurtosis (G₂): 4.6635; Tail Shape: Leptokurtic (Heavy Tails)) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Sample Skewness & Excess Kurtosis Moments Calculator measures distribution asymmetry (adjusted Fisher–Pearson skewness G₁) and tail heaviness (excess kurtosis G₂ relative to a normal bell curve) from raw observations. Use it to check normality assumptions before applying parametric t-tests, ANOVA, or Z-scores.",
+    "detailedExplanation": "While mean and standard deviation describe center and spread, higher standardized moments capture shape. Skewness G₁ equals 0 for symmetric data, is positive when a long right tail pulls the mean above the median, and is negative for left-skewed data. Excess kurtosis G₂ subtracts 3 from raw kurtosis so a normal distribution sits at 0, positive values indicate heavy/outlier-prone tails (leptokurtic), and negative values indicate lighter shoulders/tails (platykurtic).",
     "formulaDisplay": {
-      "formula": "Adjusted Fisher-Pearson Skewness (G₁) & Sample Excess Kurtosis (G₂)",
+      "formula": "G₁ = [n / ((n−1)(n−2))] · Σ[(x_i − x̄)/s]³   |   G₂ = excess sample kurtosis (normal = 0)",
       "variableDefinitions": [
         {
-          "symbol": "dataset",
-          "name": "Comma-Separated Values (n ≥ 4)",
-          "description": "User-supplied parameter for comma-separated values (n ≥ 4) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "x_i",
+          "name": "Raw Data Values",
+          "description": "Numeric observations (n ≥ 4 required for adjusted excess kurtosis G₂)",
+          "unit": "Data unit"
+        },
+        {
+          "symbol": "G₁",
+          "name": "Adjusted Skewness",
+          "description": "Bias-adjusted third standardized moment matching Excel SKEW() and SciPy",
+          "unit": "Dimensionless"
+        },
+        {
+          "symbol": "G₂",
+          "name": "Excess Kurtosis",
+          "description": "Bias-adjusted fourth moment minus 3 (normal bell curve = 0)",
+          "unit": "Dimensionless"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Sample Skewness & Excess Kurtosis Moments using the pre-loaded reference inputs (Comma-Separated Values (n ≥ 4): 10, 12, 13, 14, 14, 15, 16, 18, 28).",
+      "scenario": "Evaluating shape moments for the 9-value sample: 10, 12, 13, 14, 14, 15, 16, 18, 28.",
       "inputs": [
         {
-          "name": "Comma-Separated Values (n ≥ 4)",
+          "name": "Dataset (n = 9)",
           "value": "10, 12, 13, 14, 14, 15, 16, 18, 28"
         }
       ],
       "steps": [
-        "n=9: Adjusted G₁ = 1.9457, Sample Excess Kurtosis G₂ = 4.6635."
+        "Compute sample mean x̄ = 140 / 9 = 15.5556 and sample SD s = 5.1988 across n = 9 observations.",
+        "Standardize each observation z_i = (x_i − x̄)/s, cube and sum them, and apply the finite-sample factor n/[(n−1)(n−2)] = 9/56 to get skewness G₁ = 1.9457.",
+        "Sum fourth powers z_i⁴ and apply the adjusted Fisher–Pearson excess kurtosis formula to obtain G₂ = 4.6635 (leptokurtic / heavy tail)."
       ],
-      "result": "1.9457 G₁ skewness — Right-Skewed (Positive Tail) (Sample Excess Kurtosis (G₂): 4.6635; Tail Shape: Leptokurtic (Heavy Tails))",
-      "interpretation": "Under the reference inputs, the Sample Skewness & Excess Kurtosis Moments Calculator yields 1.9457 G₁ skewness. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "Skewness G₁ = 1.9457 (Right-Skewed) | Excess Kurtosis G₂ = 4.6635 (Leptokurtic)",
+      "interpretation": "The single high value (28) creates strong positive right skew (G₁ = +1.95) and heavy tail weight (G₂ = +4.66). For summaries of this sample, pair median and IQR with mean and SD."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Sample Skewness & Excess Kurtosis Moments Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Standard Shape Thresholds & Moment Definitions",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes Adjusted Fisher-Pearson Skewness (G₁) & Sample Excess Kurtosis (G₂) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Skewness Sign: G₁ > 0 right-skewed (positive tail); G₁ ≈ 0 symmetric; G₁ < 0 left-skewed (negative tail).",
+        "Excess vs. Raw Kurtosis: Excess kurtosis = raw kurtosis − 3, so Normal has excess kurtosis 0 (raw = 3).",
+        "Small-Sample Sensitivity: Cubing and raising deviations to the 4th power makes G₁ and G₂ noisy on small n; interpret cautiously when n < 30."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Sample Skewness & Excess Kurtosis Moments",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 1.9457 G₁ skewness."
+        "title": "Confusing Excess Kurtosis (0 for Normal) with Raw Kurtosis (3 for Normal)",
+        "explanation": "Always check which convention a software package reports before labeling a distribution platykurtic or leptokurtic."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Treating Kurtosis Purely as 'Peak Sharpness'",
+        "explanation": "Kurtosis is dominated by extreme tail deviations (4th power of |z| > 1), not just the height of the central peak."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Sample Excess Kurtosis (G₂)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Check if a single outlier drives high G₁/G₂ using the Quartiles, IQR & Tukey Outlier Calculator.",
+      "For strictly positive, right-skewed datasets (such as asset prices or wait times), consider modeling with the Lognormal Distribution Calculator."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements Adjusted Fisher-Pearson Skewness (G₁) & Sample Excess Kurtosis (G₂) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates G₁ = [n / ((n−1)(n−2))] · Σ[(x_i − x̄)/s]³   |   G₂ = excess sample kurtosis (normal = 0) in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified professional for formal inference or regulated decisions."
       ],
-      "nonAdviceDisclaimer": "This Sample Skewness & Excess Kurtosis Moments Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "paired-t-test-effect-size-calculator",
-      "binomial-distribution-probability-calculator",
-      "geometric-negative-binomial-calculator",
-      "pearson-spearman-correlation-calculator"
+      "standard-deviation-calculator",
+      "quartiles-iqr-outlier-fence-calculator",
+      "normal-distribution-calculator",
+      "lognormal-distribution-mean-percentile-calculator",
+      "mean-median-mode-range-calculator",
+      "z-score-calculator"
     ]
   },
   "expected-value-variance-discrete-calculator": {
-    "overview": "The Discrete Random Variable E[X] & Variance Calculator applies the verified analytical model (E[X] = Σ x_i·p_i   |   Var(X) = Σ (x_i − E[X])²·p_i) to compute expected value accurately and deterministically inside your browser—delivering both primary output (10 E[X] on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of discrete random variable e[x] & variance frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates E[X] = Σ x_i·p_i   |   Var(X) = Σ (x_i − E[X])²·p_i directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Variance Var(X): 920; Standard Deviation σ: 30.3315) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Discrete Random Variable E[X] & Variance Calculator computes the probability-weighted mean (expected value E[X]), variance Var(X), and standard deviation σ for any finite discrete probability distribution. Enter matching comma-separated lists of numeric outcomes x_i and probabilities p_i (summing to 1) to evaluate games, warranties, risk payoffs, or decision trees.",
+    "detailedExplanation": "Unlike a sample average that gives every observation weight 1/n, a discrete random variable weights each possible payoff x_i by its exact probability p_i. Expected value E[X] represents the long-run average outcome over many independent repeats, while standard deviation σ = √Var(X) quantifies volatility around that average.",
     "formulaDisplay": {
-      "formula": "E[X] = Σ x_i·p_i   |   Var(X) = Σ (x_i − E[X])²·p_i",
+      "formula": "E[X] = Σ x_i p_i   |   Var(X) = Σ (x_i − E[X])² p_i = E[X²] − (E[X])²   |   σ = √Var(X)",
       "variableDefinitions": [
         {
-          "symbol": "outcomes",
-          "name": "Outcomes x_i (comma-separated)",
-          "description": "User-supplied parameter for outcomes x_i (comma-separated) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "x_i",
+          "name": "Outcome Values",
+          "description": "Finite numeric payoff or state values (can include negative losses)",
+          "unit": "Value unit"
         },
         {
-          "symbol": "probs",
-          "name": "Probabilities p_i (sum = 1)",
-          "description": "User-supplied parameter for probabilities p_i (sum = 1) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "p_i",
+          "name": "Outcome Probabilities",
+          "description": "Non-negative probabilities aligned with x_i such that Σ p_i = 1",
+          "unit": "Probability"
+        },
+        {
+          "symbol": "E[X]",
+          "name": "Expected Value (μ)",
+          "description": "Long-run probability-weighted average outcome",
+          "unit": "Value unit"
+        },
+        {
+          "symbol": "σ",
+          "name": "Standard Deviation",
+          "description": "Square root of variance Var(X) in original outcome units",
+          "unit": "Value unit"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Discrete Random Variable E[X] & Variance using the pre-loaded reference inputs (Outcomes x_i (comma-separated): 0, 10, 50, 200, Probabilities p_i (sum = 1): 0.70, 0.20, 0.08, 0.02).",
+      "scenario": "Evaluating a discrete prize payout with outcomes $0 (70%), $10 (20%), $50 (8%), and $200 (2%).",
       "inputs": [
         {
-          "name": "Outcomes x_i (comma-separated)",
+          "name": "Outcomes (x_i)",
           "value": "0, 10, 50, 200"
         },
         {
-          "name": "Probabilities p_i (sum = 1)",
+          "name": "Probabilities (p_i)",
           "value": "0.70, 0.20, 0.08, 0.02"
         }
       ],
       "steps": [
-        "E[X] = 10; Var(X) = 920; σ = 30.3315."
+        "Verify probabilities sum to 1.00 (0.70 + 0.20 + 0.08 + 0.02 = 1.00) and compute E[X] = 0(0.70) + 10(0.20) + 50(0.08) + 200(0.02) = 0 + 2 + 4 + 4 = 10.",
+        "Compute E[X²] = 0²(0.70) + 10²(0.20) + 50²(0.08) + 200²(0.02) = 0 + 20 + 200 + 800 = 1,020, so Var(X) = E[X²] − (E[X])² = 1,020 − 10² = 920.",
+        "Take the square root for standard deviation: σ = √920 = 30.3315."
       ],
-      "result": "10 E[X] — Expected Value (Variance Var(X): 920; Standard Deviation σ: 30.3315)",
-      "interpretation": "Under the reference inputs, the Discrete Random Variable E[X] & Variance Calculator yields 10 E[X]. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "E[X] = 10 | Var(X) = 920 | Standard Deviation σ = 30.3315",
+      "interpretation": "Over many independent plays the average payout converges toward 10, yet individual plays carry high volatility (σ = 30.33) because 70% of outcomes pay 0 while a rare 2% outcome pays 200."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Discrete Random Variable E[X] & Variance Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Probability Mass Function Axioms",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes E[X] = Σ x_i·p_i   |   Var(X) = Σ (x_i − E[X])²·p_i with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Non-Negativity: Every probability must satisfy 0 ≤ p_i ≤ 1.",
+        "Unit Sum: Valid discrete distributions satisfy Σ p_i = 1 (probabilities entered as decimals, not percentages).",
+        "Linearity of Expectation: E[aX + b] = a·E[X] + b, whereas Var(aX + b) = a²·Var(X)."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Discrete Random Variable E[X] & Variance",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 10 E[X]."
+        "title": "Using the Sample (n − 1) Divisor on Known Probabilities",
+        "explanation": "A theoretical PMF divides by Σ p_i = 1, never (n − 1); Bessel's correction applies only to raw empirical samples."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Expecting E[X] to Be a Possible Single-Trial Outcome",
+        "explanation": "A fair 6-sided die has E[X] = 3.5 even though you can never roll 3.5 on a single toss."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Variance Var(X)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Subtract ticket cost from every payoff (or subtract cost directly from E[X]) to compare net expected profit.",
+      "Compare two investments with equal E[X] by checking which has lower σ or using the Coefficient of Variation Calculator."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements E[X] = Σ x_i·p_i   |   Var(X) = Σ (x_i − E[X])²·p_i with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates E[X] = Σ x_i p_i   |   Var(X) = Σ (x_i − E[X])² p_i = E[X²] − (E[X])²   |   σ = √Var(X) in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified professional for formal inference or regulated decisions."
       ],
-      "nonAdviceDisclaimer": "This Discrete Random Variable E[X] & Variance Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "geometric-harmonic-mean-calculator",
-      "t-test-two-sample-pvalue-calculator",
-      "one-way-anova-f-test-calculator",
-      "hypergeometric-sampling-probability-calculator"
+      "standard-deviation-calculator",
+      "binomial-distribution-probability-calculator",
+      "poisson-distribution-events-calculator",
+      "dice-card-odds-probability-calculator",
+      "coefficient-of-variation-relative-dispersion-calculator",
+      "weighted-mean-pooled-sd-calculator"
     ]
   },
   "dice-card-odds-probability-calculator": {
-    "overview": "The Multi-Die Sum Probability & Fair Odds Calculator applies the verified analytical model (Exact Generating-Function Enumeration for n d-Sided Dice) to compute exact probability p(sum = 7) on 2d6 accurately and deterministically inside your browser—delivering both primary output (16.667 % on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of multi-die sum probability & fair odds frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Exact Generating-Function Enumeration for n d-Sided Dice directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (At Least 7 P(Sum ≥ 7): 58.333%; Matching / Total Outcomes: 6 / 36; Expected Mean Sum: 7) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Multi-Die Sum Probability & Fair Odds Calculator computes the exact probability of rolling a target sum k—or at least k (P(Sum ≥ k))—when tossing d fair s-sided dice simultaneously. It enumerates all matching combinations out of s^d equally likely ordered outcomes and reports the expected mean sum d(s + 1)/2.",
+    "detailedExplanation": "Because each fair die shows 1 through s independently, the total sample space contains s^d equally likely ordered tuples. Multiple tuples can produce the same sum (for instance, 1+6, 2+5, 3+4, 4+3, 5+2, and 6+1 all give 7 on 2d6). Dynamic programming counts exact favorable tuples without brute-force simulation error, forming a symmetric triangle for 2 dice and an increasingly bell-shaped curve for 3 or more dice.",
     "formulaDisplay": {
-      "formula": "Exact Generating-Function Enumeration for n d-Sided Dice",
+      "formula": "P(Sum = k) = Count(d, s, k) / s^d   |   E[Sum] = d · (s + 1) / 2",
       "variableDefinitions": [
         {
-          "symbol": "numDice",
-          "name": "Number of Dice (1–8)",
-          "description": "User-supplied parameter for number of dice (1–8) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "d",
+          "name": "Number of Dice",
+          "description": "Positive integer count of identical fair dice rolled together",
+          "unit": "Dice"
         },
         {
-          "symbol": "sides",
-          "name": "Sides per Die (4–20)",
-          "description": "User-supplied parameter for sides per die (4–20) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "s",
+          "name": "Sides per Die",
+          "description": "Number of equally likely faces numbered 1 through s (e.g., 6, 10, 20)",
+          "unit": "Faces"
         },
         {
-          "symbol": "targetSum",
-          "name": "Target Sum Value",
-          "description": "User-supplied parameter for target sum value (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "k",
+          "name": "Target Sum",
+          "description": "Integer total between minimum d and maximum d × s",
+          "unit": "Sum"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Multi-Die Sum Probability & Fair Odds using the pre-loaded reference inputs (Number of Dice (1–8): 2, Sides per Die (4–20): 6, Target Sum Value: 7).",
+      "scenario": "Rolling d = 2 standard 6-sided dice (2d6) and evaluating the probability of exact sum k = 7.",
       "inputs": [
         {
-          "name": "Number of Dice (1–8)",
+          "name": "Number of Dice (d)",
           "value": "2"
         },
         {
-          "name": "Sides per Die (4–20)",
+          "name": "Sides per Die (s)",
           "value": "6"
         },
         {
-          "name": "Target Sum Value",
+          "name": "Target Sum (k)",
           "value": "7"
         }
       ],
       "steps": [
-        "6 of 36 permutations equal 7 → 16.667%."
+        "Compute total equally likely ordered outcomes: s^d = 6² = 36, with expected mean sum E[Sum] = 2 × (6 + 1) / 2 = 7.",
+        "Count ordered pairs summing to 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) — 6 matching outcomes.",
+        "Divide favorable outcomes by total: P(Sum = 7) = 6 / 36 = 16.667%, and cumulative upper tail P(Sum ≥ 7) = 21 / 36 = 58.333%."
       ],
-      "result": "16.667 % — Exact Probability P(Sum = 7) on 2d6 (At Least 7 P(Sum ≥ 7): 58.333%; Matching / Total Outcomes: 6 / 36; Expected Mean Sum: 7)",
-      "interpretation": "Under the reference inputs, the Multi-Die Sum Probability & Fair Odds Calculator yields 16.667 %. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "P(Sum = 7) = 16.667% (6 / 36) | P(Sum ≥ 7) = 58.333% | Expected Sum = 7",
+      "interpretation": "Seven is the peak (mode) of 2d6, occurring 1 in 6 rolls—six times more often than rolling snake eyes (2) or boxcars (12), each at 1/36 (2.78%)."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Multi-Die Sum Probability & Fair Odds Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Symmetry & Central Limit Behavior",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes Exact Generating-Function Enumeration for n d-Sided Dice with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Range Bounds: Any target sum below d or above d·s has probability 0%.",
+        "Mirror Symmetry: P(Sum = k) always equals P(Sum = d(s + 1) − k); on 2d6, P(4) = P(10) = 3/36.",
+        "Normal Tendency: As d increases, the discrete sum distribution approaches a bell curve with variance d(s² − 1)/12."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Multi-Die Sum Probability & Fair Odds",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 16.667 %."
+        "title": "Treating Unordered Pairs as Equally Likely",
+        "explanation": "Rolling (2,5) and (5,2) are two distinct physical outcomes, while (4,4) occurs in only one way—ignoring order miscalculates odds."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Forgetting P(Sum ≥ k) Includes k Itself",
+        "explanation": "For strictly greater than 7 on 2d6, subtract P(7): P(Sum > 7) = 58.333% − 16.667% = 41.667% (15/36)."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (At Least 7 P(Sum ≥ 7)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "For comparing 2d6 vs. 1d12 in tabletop RPGs, remember 2d6 clusters near 7 while 1d12 is flat across 1–12.",
+      "Explore card-deck draw probabilities without replacement using the Hypergeometric Sampling Calculator."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements Exact Generating-Function Enumeration for n d-Sided Dice with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates P(Sum = k) = Count(d, s, k) / s^d   |   E[Sum] = d · (s + 1) / 2 in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified professional for formal inference or regulated decisions."
       ],
-      "nonAdviceDisclaimer": "This Multi-Die Sum Probability & Fair Odds Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "standard-deviation-calculator",
+      "dice-sum-exact-combinatorial-probability-calculator",
+      "expected-value-variance-discrete-calculator",
+      "hypergeometric-sampling-probability-calculator",
+      "combinations-calculator",
       "permutations-calculator",
-      "linear-regression-calculator",
-      "mean-median-mode-range-calculator"
+      "binomial-distribution-probability-calculator"
     ]
   },
   "cronbach-alpha-reliability-calculator": {
-    "overview": "The Cronbach’s Alpha (α) & Spearman-Brown Reliability Calculator applies the verified analytical model (α = (k / (k − 1)) × (1 − Σσ_i² / σ_total²)) to compute good reliability accurately and deterministically inside your browser—delivering both primary output (0.8333 α on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of cronbach’s alpha (α) & spearman-brown reliability frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates α = (k / (k − 1)) × (1 − Σσ_i² / σ_total²) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Sum of Item Variances: 12; Mean Inter-Item Covariance: 0.4) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Cronbach's Alpha (α) & Internal Consistency Calculator evaluates how consistently a set of k survey, quiz, or psychometric items measures the same underlying construct. Enter the number of items (k), average item variance, and total composite score variance (s_T²) to compute Cronbach's α, the sum of item variances, and mean inter-item covariance.",
+    "detailedExplanation": "If items on a multi-question questionnaire are unrelated noise, total score variance s_T² simply equals the sum of individual item variances Σ s_i²—making α = 0. When items share positive covariance because they tap a common trait, s_T² grows much larger than Σ s_i², pushing α toward 1.0. Because α also rises mechanically as more items k are added, interpret it alongside mean inter-item covariance.",
     "formulaDisplay": {
-      "formula": "α = (k / (k − 1)) × (1 − Σσ_i² / σ_total²)",
+      "formula": "α = [k / (k − 1)] · [1 − (Σ s_i² / s_T²)]   |   c̄ = (s_T² − Σ s_i²) / [k(k − 1)]",
       "variableDefinitions": [
         {
-          "symbol": "numItems",
-          "name": "Number of Scale Items (k ≥ 2)",
-          "description": "User-supplied parameter for number of scale items (k ≥ 2) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "k",
+          "name": "Number of Scale Items",
+          "description": "Count of questions/items combined into the total score (k ≥ 2)",
+          "unit": "Items"
         },
         {
-          "symbol": "avgItemVar",
-          "name": "Average Single-Item Variance (σ̄_i²)",
-          "description": "User-supplied parameter for average single-item variance (σ̄_i²) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "s̄_i²",
+          "name": "Average Item Variance",
+          "description": "Mean variance across the k individual items (Σ s_i² = k · s̄_i²)",
+          "unit": "Score²"
         },
         {
-          "symbol": "totalScoreVar",
-          "name": "Total Composite Scale Variance (σ_total²)",
-          "description": "User-supplied parameter for total composite scale variance (σ_total²) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "s_T²",
+          "name": "Total Score Variance",
+          "description": "Variance of participants' summed total scores across all k items",
+          "unit": "Score²"
+        },
+        {
+          "symbol": "c̄",
+          "name": "Mean Inter-Item Covariance",
+          "description": "Average pairwise covariance among distinct items",
+          "unit": "Score²"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Cronbach’s Alpha (α) & Spearman-Brown Reliability using the pre-loaded reference inputs (Number of Scale Items (k ≥ 2): 10, Average Single-Item Variance (σ̄_i²): 1.2, Total Composite Scale Variance (σ_total²): 48).",
+      "scenario": "Evaluating a k = 10-item questionnaire with average item variance 1.2 and total composite score variance s_T² = 48.",
       "inputs": [
         {
-          "name": "Number of Scale Items (k ≥ 2)",
+          "name": "Number of Items (k)",
           "value": "10"
         },
         {
-          "name": "Average Single-Item Variance (σ̄_i²)",
+          "name": "Average Item Variance",
           "value": "1.2"
         },
         {
-          "name": "Total Composite Scale Variance (σ_total²)",
+          "name": "Total Score Variance (s_T²)",
           "value": "48"
         }
       ],
       "steps": [
-        "α = (10/9)×(1 − 12/48) = 0.8333."
+        "Multiply item count by average variance to obtain the sum of item variances: Σ s_i² = 10 × 1.2 = 12.",
+        "Apply Cronbach's alpha formula: α = [10 / (10 − 1)] × (1 − 12 / 48) = (10 / 9) × 0.75 = 0.8333.",
+        "Compute mean inter-item covariance: c̄ = (48 − 12) / (10 × 9) = 36 / 90 = 0.40."
       ],
-      "result": "0.8333 α — Good Reliability (Sum of Item Variances: 12; Mean Inter-Item Covariance: 0.4)",
-      "interpretation": "Under the reference inputs, the Cronbach’s Alpha (α) & Spearman-Brown Reliability Calculator yields 0.8333 α. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "α = 0.8333 (Good Reliability) | Σ s_i² = 12 | Mean Covariance = 0.40",
+      "interpretation": "An alpha of 0.833 indicates good internal consistency across the 10 items, with positive average pairwise covariance (0.40) driving 75% of the total score variance."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Cronbach’s Alpha (α) & Spearman-Brown Reliability Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Psychometric Reliability Guidelines",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes α = (k / (k − 1)) × (1 − Σσ_i² / σ_total²) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Common Rules of Thumb: 0.70–0.79 acceptable for research, 0.80–0.89 good, ≥ 0.90 high (though > 0.95 can indicate redundant questions).",
+        "Reverse-Scored Items: Always reverse-code negatively worded Likert questions before summing total scores, or α can collapse or turn negative.",
+        "Not a Proof of Unidimensionality: A long test mixing two subscales can still post a high α simply because k is large."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Cronbach’s Alpha (α) & Spearman-Brown Reliability",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 0.8333 α."
+        "title": "Forgetting to Reverse-Code Negatively Worded Survey Items",
+        "explanation": "Unreversed items create negative covariances with other items, shrinking s_T² below Σ s_i² and dragging α down (even below 0)."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Chasing α > 0.95 by Repeating Nearly Identical Questions",
+        "explanation": "Excessively high alpha often signals redundant wording rather than broader construct coverage."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Sum of Item Variances).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Want to predict how α changes if you double or halve the number of questions? Open the Spearman-Brown Prophecy Calculator.",
+      "For two human raters assigning binary categories rather than multi-item scores, use Cohen's Kappa."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements α = (k / (k − 1)) × (1 − Σσ_i² / σ_total²) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates α = [k / (k − 1)] · [1 − (Σ s_i² / s_T²)]   |   c̄ = (s_T² − Σ s_i²) / [k(k − 1)] in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified professional for formal inference or regulated decisions."
       ],
-      "nonAdviceDisclaimer": "This Cronbach’s Alpha (α) & Spearman-Brown Reliability Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "margin-of-error-survey-size-calculator",
-      "sensitivity-specificity-roc-calculator",
-      "pareto-80-20-concentration-calculator",
-      "dice-card-odds-probability-calculator"
+      "spearman-brown-split-half-reliability-calculator",
+      "cohens-kappa-interrater-calculator",
+      "standard-deviation-calculator",
+      "pearson-spearman-correlation-calculator",
+      "weighted-mean-pooled-sd-calculator",
+      "confidence-interval-calculator"
     ]
   },
   "wilson-score-proportion-ci-calculator": {
-    "overview": "The Wilson Score Proportion Confidence Interval Calculator applies the verified analytical model ((p̂ + z²/2n ± z√(p̂(1−p̂)/n + z²/4n²)) / (1 + z²/n)) to compute wilson lower bound: 71.49% accurately and deterministically inside your browser—delivering both primary output (71.49% – 91.66% Wilson CI on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of wilson score proportion confidence interval frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates (p̂ + z²/2n ± z√(p̂(1−p̂)/n + z²/4n²)) / (1 + z²/n) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Sample Proportion (p̂): 84%; Wilson Adjusted Center: 81.57%) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Wilson Score Proportion Confidence Interval Calculator computes asymmetric lower and upper confidence bounds for an observed binomial proportion p̂ = x / n. Unlike the textbook Wald interval (p̂ ± Z√[p̂(1−p̂)/n]), the Wilson score interval never overshoots [0%, 100%] and stays informative even on small samples or extreme rates near 0% or 100%.",
+    "detailedExplanation": "The classic Wald interval breaks down badly when x = 0 (collapsing to [0, 0] with zero width!) or when n is small. Edwin Bidwell Wilson's 1927 score interval solves the quadratic equation for all true proportions p consistent with p̂, shrinking the interval center slightly toward 0.50 and naturally skewing bounds inward away from 0% and 100%. Its lower bound is also widely used to rank items with upvote/downvote ratings.",
     "formulaDisplay": {
-      "formula": "(p̂ + z²/2n ± z√(p̂(1−p̂)/n + z²/4n²)) / (1 + z²/n)",
+      "formula": "Center = (p̂ + Z²/(2n)) / (1 + Z²/n)   |   Half-Width = [Z / (1 + Z²/n)] · √[p̂(1−p̂)/n + Z²/(4n²)]",
       "variableDefinitions": [
         {
-          "symbol": "successes",
-          "name": "Successes / Upvotes (x)",
-          "description": "User-supplied parameter for successes / upvotes (x) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "x",
+          "name": "Observed Successes",
+          "description": "Integer number of positive outcomes (0 ≤ x ≤ n)",
+          "unit": "Count"
         },
         {
-          "symbol": "trials",
-          "name": "Total Trials (n ≥ 1)",
-          "description": "User-supplied parameter for total trials (n ≥ 1) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "n",
+          "name": "Total Trials",
+          "description": "Total independent observations (n ≥ 1)",
+          "unit": "Trials"
         },
         {
-          "symbol": "zScore",
-          "name": "Confidence Level",
-          "description": "User-supplied parameter for confidence level (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "Z",
+          "name": "Critical Z-Score",
+          "description": "Normal quantile for desired confidence (1.645, 1.96, 2.576)",
+          "unit": "Z-Score"
+        },
+        {
+          "symbol": "p̂",
+          "name": "Sample Proportion",
+          "description": "Raw observed ratio x / n before Wilson center shrinkage",
+          "unit": "Proportion"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Wilson Score Proportion Confidence Interval using the pre-loaded reference inputs (Successes / Upvotes (x): 42, Total Trials (n ≥ 1): 50, Confidence Level: 1.96).",
+      "scenario": "Computing the 95% Wilson score confidence interval for x = 42 positive ratings out of n = 50 total reviews (Z = 1.96).",
       "inputs": [
         {
-          "name": "Successes / Upvotes (x)",
+          "name": "Successes (x)",
           "value": "42"
         },
         {
-          "name": "Total Trials (n ≥ 1)",
+          "name": "Trials (n)",
           "value": "50"
         },
         {
-          "name": "Confidence Level",
-          "value": "1.96"
+          "name": "Critical Z-Score",
+          "value": "1.96 (95% CI)"
         }
       ],
       "steps": [
-        "Observed 42/50 (84%) → Wilson CI = [71.49%, 91.66%]."
+        "Compute raw proportion p̂ = 42 / 50 = 0.84 (84.0%) and denominator factor 1 + Z²/n = 1 + 3.8416/50 = 1.07683.",
+        "Compute the Wilson-adjusted center: (0.84 + 3.8416/100) / 1.07683 = 0.878416 / 1.07683 = 0.8157 (81.57%).",
+        "Compute half-width (1.96 / 1.07683) × √[(0.84×0.16)/50 + 3.8416/10,000] = 0.10085, giving [71.49%, 91.66%]."
       ],
-      "result": "71.49% – 91.66% Wilson CI — Wilson Lower Bound: 71.49% (Sample Proportion (p̂): 84%; Wilson Adjusted Center: 81.57%)",
-      "interpretation": "Under the reference inputs, the Wilson Score Proportion Confidence Interval Calculator yields 71.49% – 91.66% Wilson CI. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "71.49% – 91.66% Wilson CI (Lower Bound: 71.49% | p̂ = 84% | Center = 81.57%)",
+      "interpretation": "Because p̂ = 84% sits closer to 100% than 50%, the Wilson center shifts slightly inward to 81.57% and keeps the upper tail tighter (+7.66 pp above p̂) than the lower tail (−12.51 pp below p̂)."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Wilson Score Proportion Confidence Interval Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Wilson vs. Wald & Agresti–Coull Intervals",
+      "description": "Key mathematical definitions and assumptions:",
       "points": [
-        "Exact Formula Fidelity: Directly executes (p̂ + z²/2n ± z√(p̂(1−p̂)/n + z²/4n²)) / (1 + z²/n) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
+        "Boundary Safety: Wilson bounds always remain strictly inside [0, 1] for every valid x and n, including x = 0 and x = n.",
+        "Ranking by Lower Bound: Sorting products or comments by the Wilson lower bound prevents a 2-of-2 (100%) item from outranking a 42-of-50 (84%) item.",
+        "Large-n Equivalence: As n grows large with moderate p̂, Wilson, Wald, and Agresti–Coull converge toward the same interval."
       ]
     },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
-      ]
-    },
-    "references": [
-      {
-        "name": "NIST Digital Library of Mathematical Functions (DLMF)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://dlmf.nist.gov/",
-        "effectiveDate": "2026 Active Reference",
-        "note": "Formal mathematical definitions, special functions, probability distributions, and numerical stability."
-      },
-      {
-        "name": "IEEE 754 Floating-Point Arithmetic & ISO Mathematical Notation",
-        "organization": "ISO / IEEE Standards",
-        "url": "https://www.iso.org/",
-        "effectiveDate": "2026 Active Standard",
-        "note": "Double-precision numerical computation standards for algebraic, geometric, and statistical algorithms."
-      }
-    ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Wilson Score Proportion Confidence Interval",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 71.49% – 91.66% Wilson CI."
+        "title": "Using the Wald Formula on 0/20 or 20/20 Outcomes",
+        "explanation": "Wald yields zero width ([0%, 0%]) when x = 0; Wilson yields [0%, 16.1%] at 95% confidence, properly reflecting sampling uncertainty."
       },
       {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Expecting Symmetric Margin of Error Around p̂",
+        "explanation": "Wilson intervals are symmetric around the adjusted center (81.57%), not around raw p̂ (84.0%)."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Sample Proportion (p̂)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Compare against the Agresti–Coull 'add two successes and two failures' shortcut in the Agresti–Coull Binomial CI Calculator.",
+      "Need to pick n before collecting survey data? Use the Survey Sample Size & Margin of Error Calculator."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Biostatistics & Analytics Team",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
+      "accuracyStandard": "Standard textbook probability and statistics formulas in 64-bit IEEE 754 arithmetic."
     },
     "eeat": {
-      "authorRole": "Numeriq Biostatistics & Analytics Team",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements (p̂ + z²/2n ± z√(p̂(1−p̂)/n + z²/4n²)) / (1 + z²/n) with validated input bounds, unit normalization, and exact step generation.",
+      "authorRole": "Numeriq",
+      "reviewerRole": "",
+      "methodology": "Evaluates Center = (p̂ + Z²/(2n)) / (1 + Z²/n)   |   Half-Width = [Z / (1 + Z²/n)] · √[p̂(1−p̂)/n + Z²/(4n²)] in 64-bit IEEE 754 floating-point arithmetic.",
       "lastVerifiedDate": "2026-11-20",
       "taxOrRegulationYear": "2026–2027 Active Standards",
       "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
+        "Outputs depend on user-supplied sample summaries and assume the underlying statistical conditions listed above are met.",
+        "Educational and analytical tool only—consult a qualified professional for formal inference or regulated decisions."
       ],
-      "nonAdviceDisclaimer": "This Wilson Score Proportion Confidence Interval Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "Provided for educational and analytical reference."
     },
     "relatedCalculatorSlugs": [
-      "standard-deviation-calculator",
-      "permutations-calculator",
-      "linear-regression-calculator",
-      "mean-median-mode-range-calculator"
+      "agresti-coull-binomial-confidence-interval-calculator",
+      "confidence-interval-calculator",
+      "binomial-distribution-probability-calculator",
+      "margin-of-error-survey-size-calculator",
+      "ab-test-sample-size-calculator",
+      "beta-distribution-mean-cdf-credible-calculator"
     ]
   },
   "add-subtract-days-weeks-date-calculator": {
-    "overview": "The Date Add & Subtract Days, Weeks, Months & Years Calculator applies the verified analytical model (Target Date = Start Date ± (Years, Months, Weeks, Days)) to compute resulting calendar date accurately and deterministically inside your browser—delivering both primary output (2027-03-07 Sunday on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of date add & subtract days, weeks, months & years frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Target Date = Start Date ± (Years, Months, Weeks, Days) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Total Elapsed Calendar Days: 107 days; Start Weekday: Friday) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "Use the Date Add & Subtract Calculator to shift any Gregorian calendar date forward or backward by years, months, weeks, and days. Enter a Start Date (YYYY-MM-DD), choose add or subtract, and supply component offsets to plan contract renewals, warranty expirations, or project schedules. A common mistake is assuming every month equals 30 days, which misses 28-, 29-, and 31-day month boundaries.",
+    "detailedExplanation": "Manual calendar projection frequently drifts when spans cross February or 31-day months. This calculator shifts calendar year and month components first on UTC dates, then adds or subtracts weeks (7 days each) and remaining days, reporting the resulting weekday and total elapsed calendar days.",
     "formulaDisplay": {
-      "formula": "Target Date = Start Date ± (Years, Months, Weeks, Days)",
+      "formula": "Target Date = Start Date ± (Years, Months, Weeks × 7 + Days)",
       "variableDefinitions": [
         {
           "symbol": "startDate",
           "name": "Start Date",
-          "description": "User-supplied parameter for start date (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "description": "Anchor calendar date in YYYY-MM-DD format",
+          "unit": "Date"
         },
         {
           "symbol": "operation",
           "name": "Operation",
-          "description": "User-supplied parameter for operation (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "description": "Direction to shift the calendar date (add or subtract)",
+          "unit": "add / subtract"
         },
         {
           "symbol": "years",
           "name": "Years",
-          "description": "User-supplied parameter for years (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "description": "Whole Gregorian calendar years to add or subtract",
+          "unit": "Years"
         },
         {
           "symbol": "months",
           "name": "Months",
-          "description": "User-supplied parameter for months (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "description": "Whole calendar months to add or subtract before days",
+          "unit": "Months"
         },
         {
           "symbol": "weeks",
           "name": "Weeks",
-          "description": "User-supplied parameter for weeks (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "description": "Seven-day weeks to add or subtract",
+          "unit": "Weeks"
+        },
+        {
+          "symbol": "days",
+          "name": "Days",
+          "description": "Individual calendar days to add or subtract",
+          "unit": "Days"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Date Add & Subtract Days, Weeks, Months & Years using the pre-loaded reference inputs (Start Date: 2026-11-20, Operation: add, Years: 0, Months: 3, Weeks: 0).",
+      "scenario": "Adding 3 months and 15 days to the fixed reference date 2026-11-20 (Friday).",
       "inputs": [
         {
           "name": "Start Date",
@@ -11301,376 +10133,259 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
           "value": "add"
         },
         {
-          "name": "Years",
-          "value": "0"
+          "name": "Years / Months",
+          "value": "0 years, 3 months"
         },
         {
-          "name": "Months",
-          "value": "3"
-        },
-        {
-          "name": "Weeks",
-          "value": "0"
+          "name": "Weeks / Days",
+          "value": "0 weeks, 15 days"
         }
       ],
       "steps": [
-        "Shifted 2026-11-20 by +(0y, 3m, 0w, 15d) → 2027-03-07 (Sunday)."
+        "Start from 2026-11-20 (Friday) and add 0 years and 3 calendar months to reach 2027-02-20 (92 days elapsed across Nov, Dec, Jan, and Feb).",
+        "Add 0 weeks and 15 calendar days to 2027-02-20; because 2027 is a common year (February has 28 days), 8 days complete February and 7 days roll into March.",
+        "Arrive at 2027-03-07 (Sunday), for a total elapsed span of 92 + 15 = 107 calendar days."
       ],
-      "result": "2027-03-07 Sunday — Resulting Calendar Date (Total Elapsed Calendar Days: 107 days; Start Weekday: Friday)",
-      "interpretation": "Under the reference inputs, the Date Add & Subtract Days, Weeks, Months & Years Calculator yields 2027-03-07 Sunday. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "2027-03-07 Sunday (Total Elapsed Calendar Days: 107 days; Start Weekday: Friday)",
+      "interpretation": "Notice February 2027 has 28 days (not a leap year), so 2027-02-20 + 15 days lands on March 7 rather than March 6."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Date Add & Subtract Days, Weeks, Months & Years Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Gregorian Calendar Component Shifting Rules",
+      "description": "Conventions used when adding or subtracting mixed date intervals:",
       "points": [
-        "Exact Formula Fidelity: Directly executes Target Date = Start Date ± (Years, Months, Weeks, Days) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
-      ]
-    },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
+        "Component Order: Years and months are applied before weeks and days so calendar anniversaries align predictably.",
+        "UTC Midnight Evaluation: Pure UTC date arithmetic avoids 23-hour spring-forward and 25-hour fall-back daylight-saving errors.",
+        "Month-End Rollover: Check month-end dates (such as January 31 + 1 month) when contracts require clamping to the last day of February instead of rolling into March."
       ]
     },
     "references": [
       {
-        "name": "ISO 8601 Date and Time Interchange Standard & Gregorian Rules",
-        "organization": "International Organization for Standardization",
-        "url": "https://www.iso.org/iso-8601-date-and-time-format.html",
-        "effectiveDate": "ISO 8601-1:2019 / 2026",
-        "note": "Proleptic Gregorian calendar, leap-year cycles (4/100/400), and UTC offset rules."
+        "name": "Calendar date — Gregorian date arithmetic and month lengths",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Calendar_date",
+        "note": "Covers standard Gregorian calendar date components and international notation."
       },
       {
-        "name": "NIST Time and Frequency Division (UTC / Time Zone Standards)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://www.nist.gov/pml/time-and-frequency-division",
-        "effectiveDate": "2026 Active UTC",
-        "note": "Precision civil timekeeping, business-day counting, and international time zone coordination."
+        "name": "Leap Year Rules — Gregorian 4 / 100 / 400 Cycle",
+        "organization": "timeanddate.com",
+        "url": "https://www.timeanddate.com/date/leapyear.html",
+        "note": "Explains how common (28-day Feb) and leap (29-day Feb) years change projected dates."
       }
     ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Date Add & Subtract Days, Weeks, Months & Years",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 2027-03-07 Sunday."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Approximating Months as 30 Days Each",
+        "explanation": "Using 3 × 30 = 90 days instead of 3 calendar months from 2026-11-20 misses 2 days (actual Nov 20 to Feb 20 is 92 days)."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Total Elapsed Calendar Days).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Use the Business Days Calculator instead if your deadline counts Monday–Friday working days excluding holidays.",
+      "Double-check the returned weekday when scheduling deliveries, filings, or payment due dates."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Chronometry & Scheduling Desk",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
-    },
-    "eeat": {
-      "authorRole": "Numeriq Chronometry & Scheduling Desk",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements Target Date = Start Date ± (Years, Months, Weeks, Days) with validated input bounds, unit normalization, and exact step generation.",
-      "lastVerifiedDate": "2026-11-20",
-      "taxOrRegulationYear": "2026–2027 Active Standards",
-      "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
-      ],
-      "nonAdviceDisclaimer": "This Date Add & Subtract Days, Weeks, Months & Years Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "accuracyStandard": "Uses UTC proleptic Gregorian calendar arithmetic."
     },
     "relatedCalculatorSlugs": [
-      "pace-eta-arrival-time-calculator",
-      "dog-cat-pet-age-human-years-calculator",
-      "sunrise-solar-noon-daylight-calculator",
-      "working-hours-per-year-fte-calculator"
+      "days-between-dates-calculator",
+      "business-days-calculator",
+      "age-calculator",
+      "iso-week-number-day-of-year-calculator",
+      "time-zone-calculator",
+      "unix-epoch-timestamp-converter"
     ]
   },
   "time-duration-hms-calculator": {
-    "overview": "The Time Duration (HH:MM:SS) Adder & Subtractor Calculator applies the verified analytical model (Total Seconds = (h₁±h₂)×3600 + (m₁±m₂)×60 + (s₁±s₂)) to compute net time duration accurately and deterministically inside your browser—delivering both primary output (04:21:15 HH:MM:SS on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of time duration (hh:mm:ss) adder & subtractor frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Total Seconds = (h₁±h₂)×3600 + (m₁±m₂)×60 + (s₁±s₂) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Decimal Hours: 4.3542; Total Minutes: 261.25; Total Seconds: 15675) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Time Duration (HH:MM:SS) Calculator adds or subtracts two sexagesimal durations entered as hours, minutes, and seconds, returning the combined HH:MM:SS result alongside decimal hours, total minutes, and total seconds. Use it for audio/video runtimes, race splits, lab logs, or flight times. A common mistake is adding minutes and seconds in base-10 instead of carrying every 60 units.",
+    "detailedExplanation": "Because minutes and seconds follow a base-60 (sexagesimal) system, adding raw digits produces invalid values like 03:80:75. Converting both durations into total seconds first, applying addition or subtraction, and decomposing back via integer division by 3,600 and 60 yields normalized HH:MM:SS totals.",
     "formulaDisplay": {
-      "formula": "Total Seconds = (h₁±h₂)×3600 + (m₁±m₂)×60 + (s₁±s₂)",
+      "formula": "Total Seconds = (h₁ ± h₂) × 3,600 + (m₁ ± m₂) × 60 + (s₁ ± s₂)",
       "variableDefinitions": [
         {
-          "symbol": "h1",
-          "name": "Time 1 Hours",
-          "description": "User-supplied parameter for time 1 hours (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "m1",
-          "name": "Time 1 Minutes",
-          "description": "User-supplied parameter for time 1 minutes (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
-        },
-        {
-          "symbol": "s1",
-          "name": "Time 1 Seconds",
-          "description": "User-supplied parameter for time 1 seconds (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "h₁, m₁, s₁",
+          "name": "First Duration",
+          "description": "Hours, minutes, and seconds of the starting duration",
+          "unit": "h / m / s"
         },
         {
           "symbol": "op",
           "name": "Operation",
-          "description": "User-supplied parameter for operation (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "description": "Choose add (+) or subtract (−) between the two durations",
+          "unit": "add / subtract"
         },
         {
-          "symbol": "h2",
-          "name": "Time 2 Hours",
-          "description": "User-supplied parameter for time 2 hours (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "symbol": "h₂, m₂, s₂",
+          "name": "Second Duration",
+          "description": "Hours, minutes, and seconds of the second duration",
+          "unit": "h / m / s"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Time Duration (HH:MM:SS) Adder & Subtractor using the pre-loaded reference inputs (Time 1 Hours: 2, Time 1 Minutes: 45, Time 1 Seconds: 30, Operation: add, Time 2 Hours: 1).",
+      "scenario": "Adding two durations: 02:45:30 and 01:35:45.",
       "inputs": [
         {
-          "name": "Time 1 Hours",
-          "value": "2"
-        },
-        {
-          "name": "Time 1 Minutes",
-          "value": "45"
-        },
-        {
-          "name": "Time 1 Seconds",
-          "value": "30"
+          "name": "Duration 1",
+          "value": "2h 45m 30s"
         },
         {
           "name": "Operation",
           "value": "add"
         },
         {
-          "name": "Time 2 Hours",
-          "value": "1"
+          "name": "Duration 2",
+          "value": "1h 35m 45s"
         }
       ],
       "steps": [
-        "9930s + 5745s = 15675s = 04:21:15."
+        "Convert each duration to total seconds: 02:45:30 = (2 × 3,600) + (45 × 60) + 30 = 9,930 s; 01:35:45 = (1 × 3,600) + (35 × 60) + 45 = 5,745 s.",
+        "Sum total seconds: 9,930 + 5,745 = 15,675 seconds.",
+        "Decompose 15,675 s into HH:MM:SS: ⌊15,675 / 3,600⌋ = 4h (remainder 1,275 s), ⌊1,275 / 60⌋ = 21m, remainder 15s → 04:21:15 (261.25 min; 4.3542 decimal hours)."
       ],
-      "result": "04:21:15 HH:MM:SS — Net Time Duration (Decimal Hours: 4.3542; Total Minutes: 261.25; Total Seconds: 15675)",
-      "interpretation": "Under the reference inputs, the Time Duration (HH:MM:SS) Adder & Subtractor Calculator yields 04:21:15 HH:MM:SS. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "04:21:15 HH:MM:SS (Decimal Hours: 4.3542; Total Minutes: 261.25; Total Seconds: 15,675)",
+      "interpretation": "Both seconds (30 + 45 = 75s = 1m 15s) and minutes (45 + 35 + 1 = 81m = 1h 21m) carry forward cleanly in base-60."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Time Duration (HH:MM:SS) Adder & Subtractor Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Sexagesimal Timekeeping & Base-10 Conversion",
+      "description": "Standard relations between time units:",
       "points": [
-        "Exact Formula Fidelity: Directly executes Total Seconds = (h₁±h₂)×3600 + (m₁±m₂)×60 + (s₁±s₂) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
-      ]
-    },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
+        "Base-60 Decomposition: 1 hour = 60 minutes = 3,600 seconds; remainders stay within 0–59 for minutes and seconds.",
+        "Decimal Hours: Total seconds divided by 3,600 produces base-10 hours ready for spreadsheets or billing.",
+        "Clock vs. Duration: This tool measures elapsed duration, not wall-clock time-of-day across DST changes."
       ]
     },
     "references": [
       {
-        "name": "ISO 8601 Date and Time Interchange Standard & Gregorian Rules",
-        "organization": "International Organization for Standardization",
-        "url": "https://www.iso.org/iso-8601-date-and-time-format.html",
-        "effectiveDate": "ISO 8601-1:2019 / 2026",
-        "note": "Proleptic Gregorian calendar, leap-year cycles (4/100/400), and UTC offset rules."
+        "name": "Sexagesimal — Base-60 arithmetic in timekeeping",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sexagesimal",
+        "note": "Explains the base-60 numeral system governing minutes and seconds per hour."
       },
       {
-        "name": "NIST Time and Frequency Division (UTC / Time Zone Standards)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://www.nist.gov/pml/time-and-frequency-division",
-        "effectiveDate": "2026 Active UTC",
-        "note": "Precision civil timekeeping, business-day counting, and international time zone coordination."
+        "name": "Hour — Definition and subdivision into 3,600 SI seconds",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hour",
+        "note": "Covers the standard 60-minute, 3,600-second equivalence accepted alongside the SI."
       }
     ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Time Duration (HH:MM:SS) Adder & Subtractor",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 04:21:15 HH:MM:SS."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Adding Minutes in Base-10",
+        "explanation": "Adding 45 minutes and 35 minutes as 0.45 + 0.35 = 0.80 produces 48 minutes instead of 1 hour 20 minutes (80 minutes)."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Decimal Hours).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "To compute shift duration between clock-in and clock-out times with an unpaid lunch break, use the Hours Calculator.",
+      "For payroll billing rates applied to HH:MM totals, use the Decimal Hours Timesheet Converter."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Chronometry & Scheduling Desk",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
-    },
-    "eeat": {
-      "authorRole": "Numeriq Chronometry & Scheduling Desk",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements Total Seconds = (h₁±h₂)×3600 + (m₁±m₂)×60 + (s₁±s₂) with validated input bounds, unit normalization, and exact step generation.",
-      "lastVerifiedDate": "2026-11-20",
-      "taxOrRegulationYear": "2026–2027 Active Standards",
-      "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
-      ],
-      "nonAdviceDisclaimer": "This Time Duration (HH:MM:SS) Adder & Subtractor Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "accuracyStandard": "Uses integer-second base-60 decomposition."
     },
     "relatedCalculatorSlugs": [
-      "chronological-age-month-day-precision-calculator",
-      "days-between-dates-calculator",
+      "hours-calculator",
+      "decimal-hours-timesheet-converter",
       "time-zone-calculator",
-      "iso-week-number-day-of-year-calculator"
+      "unix-epoch-timestamp-converter",
+      "days-between-dates-calculator",
+      "business-days-calculator"
     ]
   },
   "unix-epoch-timestamp-converter": {
-    "overview": "The Unix Epoch Timestamp (Seconds / ms) to UTC Converter applies the verified analytical model (Seconds since 1970-01-01T00:00:00Z (UTC)) to compute parsed second epoch accurately and deterministically inside your browser—delivering both primary output (2026-11-20T00:00:00.000Z ISO-8601 UTC on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of unix epoch timestamp (seconds / ms) to utc frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Seconds since 1970-01-01T00:00:00Z (UTC) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Unix Seconds: 1795132800; Unix Milliseconds: 1795132800000; RFC 2822 UTC String: Fri, 20 Nov 2026 00:00:00 GMT) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Unix Epoch Timestamp Converter translates POSIX timestamps (seconds or milliseconds) since 1970-01-01T00:00:00Z into ISO-8601 UTC and RFC 2822 strings. Enter a 10-digit second timestamp or 13-digit millisecond timestamp for debugging APIs, database records, JWT expiry claims, and server logs. A common mistake is feeding millisecond values into a seconds-only parser, producing dates thousands of years in the future.",
+    "detailedExplanation": "Unix (POSIX) time counts elapsed non-leap seconds since the epoch 1970-01-01T00:00:00Z, assigning every day 86,400 seconds. Values with magnitude ≥ 10¹² are automatically treated as milliseconds (as returned by JavaScript Date.now()), while smaller values are treated as seconds.",
     "formulaDisplay": {
-      "formula": "Seconds since 1970-01-01T00:00:00Z (UTC)",
+      "formula": "UTC Instant = 1970-01-01T00:00:00Z + unixSeconds × 1,000 ms",
       "variableDefinitions": [
         {
           "symbol": "unixTs",
-          "name": "Unix Timestamp (Seconds or Milliseconds)",
-          "description": "User-supplied parameter for unix timestamp (seconds or milliseconds) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "name": "Unix Timestamp",
+          "description": "Signed numeric epoch value in seconds (10 digits) or milliseconds (13 digits)",
+          "unit": "s or ms"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Unix Epoch Timestamp (Seconds / ms) to UTC using the pre-loaded reference inputs (Unix Timestamp (Seconds or Milliseconds): 1795132800).",
+      "scenario": "Converting the default Unix timestamp 1795132800 seconds into an ISO-8601 UTC timestamp.",
       "inputs": [
         {
-          "name": "Unix Timestamp (Seconds or Milliseconds)",
+          "name": "Unix Timestamp",
           "value": "1795132800"
         }
       ],
       "steps": [
-        "Epoch 1795132800 (s) = Fri, 20 Nov 2026 00:00:00 GMT."
+        "Detect unit magnitude: |1795132800| < 10¹², so the input is interpreted as Unix seconds.",
+        "Convert to milliseconds for Date formatting: 1,795,132,800 × 1,000 = 1,795,132,800,000 ms (20,777 whole 86,400-second days since 1970-01-01).",
+        "Format in UTC: 2026-11-20T00:00:00.000Z (RFC 2822: Fri, 20 Nov 2026 00:00:00 GMT)."
       ],
-      "result": "2026-11-20T00:00:00.000Z ISO-8601 UTC — Parsed Second Epoch (Unix Seconds: 1795132800; Unix Milliseconds: 1795132800000; RFC 2822 UTC String: Fri, 20 Nov 2026 00:00:00 GMT)",
-      "interpretation": "Under the reference inputs, the Unix Epoch Timestamp (Seconds / ms) to UTC Converter yields 2026-11-20T00:00:00.000Z ISO-8601 UTC. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "2026-11-20T00:00:00.000Z ISO-8601 UTC (Unix Seconds: 1795132800; Milliseconds: 1795132800000)",
+      "interpretation": "As another benchmark, 1700000000 seconds corresponds to 2023-11-14T22:13:20.000Z."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Unix Epoch Timestamp (Seconds / ms) to UTC Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "POSIX Epoch & RFC 3339 / ISO-8601 Standards",
+      "description": "Key conventions for machine-readable timestamps:",
       "points": [
-        "Exact Formula Fidelity: Directly executes Seconds since 1970-01-01T00:00:00Z (UTC) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
-      ]
-    },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
+        "Fixed Day Length: POSIX Unix time treats every UTC day as 86,400 seconds and excludes leap seconds.",
+        "Seconds vs. Milliseconds: JWT exp/iat claims and Linux epoch logs use seconds; JavaScript, Java, and many JSON APIs use milliseconds.",
+        "Year 2038 Limit: Legacy signed 32-bit counters overflow at 2,147,483,647 s (2038-01-19T03:14:07Z); 64-bit timestamps extend far beyond."
       ]
     },
     "references": [
       {
-        "name": "ISO 8601 Date and Time Interchange Standard & Gregorian Rules",
-        "organization": "International Organization for Standardization",
-        "url": "https://www.iso.org/iso-8601-date-and-time-format.html",
-        "effectiveDate": "ISO 8601-1:2019 / 2026",
-        "note": "Proleptic Gregorian calendar, leap-year cycles (4/100/400), and UTC offset rules."
+        "name": "Unix time — POSIX epoch definition and leap-second handling",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Unix_time",
+        "note": "Documents the 1970-01-01T00:00:00Z epoch, 86,400-second days, and the Year 2038 boundary."
       },
       {
-        "name": "NIST Time and Frequency Division (UTC / Time Zone Standards)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://www.nist.gov/pml/time-and-frequency-division",
-        "effectiveDate": "2026 Active UTC",
-        "note": "Precision civil timekeeping, business-day counting, and international time zone coordination."
+        "name": "RFC 3339 — Date and Time on the Internet: Timestamps",
+        "organization": "Internet Engineering Task Force (IETF)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc3339",
+        "note": "Defines the ISO-8601 Internet timestamp profile formatted in UTC (Z suffix)."
       }
     ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Unix Epoch Timestamp (Seconds / ms) to UTC",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 2026-11-20T00:00:00.000Z ISO-8601 UTC."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Confusing Local Browser Time with UTC",
+        "explanation": "Unix timestamps are timezone-independent instants referenced to UTC; printing them in local time shifts the date unless UTC is requested."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Unix Seconds).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Use the Time Zone Calculator after converting to UTC if you need the corresponding local wall-clock time with DST rules.",
+      "Negative Unix timestamps represent dates prior to January 1, 1970 UTC."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Chronometry & Scheduling Desk",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
-    },
-    "eeat": {
-      "authorRole": "Numeriq Chronometry & Scheduling Desk",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements Seconds since 1970-01-01T00:00:00Z (UTC) with validated input bounds, unit normalization, and exact step generation.",
-      "lastVerifiedDate": "2026-11-20",
-      "taxOrRegulationYear": "2026–2027 Active Standards",
-      "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
-      ],
-      "nonAdviceDisclaimer": "This Unix Epoch Timestamp (Seconds / ms) to UTC Converter is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "accuracyStandard": "Follows POSIX epoch to UTC ISO-8601 / RFC 3339 formatting."
     },
     "relatedCalculatorSlugs": [
+      "time-zone-calculator",
+      "iso-week-number-day-of-year-calculator",
+      "days-between-dates-calculator",
+      "add-subtract-days-weeks-date-calculator",
       "time-duration-hms-calculator",
-      "weekly-timesheet-overtime-hours-calculator",
-      "countdown-event-milestones-calculator",
-      "meeting-time-overlap-global-teams-calculator"
+      "age-calculator"
     ]
   },
   "iso-week-number-day-of-year-calculator": {
-    "overview": "The ISO-8601 Week Number, Day of Year & Leap Year Calculator applies the verified analytical model (ISO Week 1 = First Week Containing January 4th (Mon–Sun)) to compute iso-8601 week number accurately and deterministically inside your browser—delivering both primary output (Week 47 ISO 2026 on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of iso-8601 week number, day of year & leap year frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates ISO Week 1 = First Week Containing January 4th (Mon–Sun) directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Day of Year (Ordinal): 324 of 365 (41 left); Weekday & Quarter: Friday · Q4; 2026 Leap Year Status: No (365 days)) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The ISO-8601 Week Number & Day of Year Calculator determines the international Monday–Sunday ISO week number, ISO week-numbering year, ordinal day of year (1–365 or 366), calendar quarter, weekday, and leap-year status for any date. Use it for manufacturing schedules, logistics, and European/global fiscal reporting. A common mistake is assuming January 1 is always ISO Week 1—if it falls on Friday–Sunday, it belongs to the last week of the prior year.",
+    "detailedExplanation": "Under ISO-8601, weeks start on Monday and end on Sunday. Week 1 of any year is the week containing the first Thursday of the Gregorian year (equivalently, the week containing January 4). This ensures every ISO week has seven complete days and avoids partial stub weeks.",
     "formulaDisplay": {
-      "formula": "ISO Week 1 = First Week Containing January 4th (Mon–Sun)",
+      "formula": "ISO Week = 1 + ⌊(Thursday_of_Week − Jan_1_of_Thursday_Year) / 7 days⌋",
       "variableDefinitions": [
         {
           "symbol": "date",
           "name": "Calendar Date",
-          "description": "User-supplied parameter for calendar date (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "description": "Gregorian date in YYYY-MM-DD format",
+          "unit": "Date"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of ISO-8601 Week Number, Day of Year & Leap Year using the pre-loaded reference inputs (Calendar Date: 2026-11-20).",
+      "scenario": "Finding the ISO-8601 week number and ordinal day for the fixed reference date 2026-11-20.",
       "inputs": [
         {
           "name": "Calendar Date",
@@ -11678,217 +10393,155 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         }
       ],
       "steps": [
-        "2026-11-20 is ISO Week 47 (2026), Day 324 of 365."
+        "Determine the weekday of 2026-11-20: Friday (ISO weekday 5 of 7), in calendar quarter Q4.",
+        "Sum days elapsed in common year 2026 (365 days; not divisible by 4): Jan–Oct = 304 days, plus 20 days in November = ordinal day 324 of 365 (41 days left).",
+        "Shift to the Thursday of that ISO week (2026-11-19, day 323) and compute week index: 1 + ⌊(323 − 1) / 7⌋ = Week 47 of ISO 2026."
       ],
-      "result": "Week 47 ISO 2026 — ISO-8601 Week Number (Day of Year (Ordinal): 324 of 365 (41 left); Weekday & Quarter: Friday · Q4; 2026 Leap Year Status: No (365 days))",
-      "interpretation": "Under the reference inputs, the ISO-8601 Week Number, Day of Year & Leap Year Calculator yields Week 47 ISO 2026. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "Week 47 ISO 2026 (Day of Year: 324 of 365, 41 left; Friday · Q4; Not a leap year)",
+      "interpretation": "ISO 2026 begins Week 1 on Monday 2025-12-29 (because 2026-01-01 is a Thursday), placing 2026-11-20 cleanly in Week 47."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 ISO-8601 Week Number, Day of Year & Leap Year Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "ISO-8601 Week Date & Ordinal Date Conventions",
+      "description": "International week-numbering rules:",
       "points": [
-        "Exact Formula Fidelity: Directly executes ISO Week 1 = First Week Containing January 4th (Mon–Sun) with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
-      ]
-    },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
+        "Monday Start: Every ISO week runs Monday (day 1) through Sunday (day 7), unlike US Sunday–Saturday calendars.",
+        "52 vs. 53 Weeks: Most years have 52 ISO weeks; years starting on Thursday (or leap years starting on Wednesday) have 53 ISO weeks.",
+        "Ordinal Dates: Days are numbered 001 (January 1) through 365 in common years or 366 in leap years."
       ]
     },
     "references": [
       {
-        "name": "ISO 8601 Date and Time Interchange Standard & Gregorian Rules",
-        "organization": "International Organization for Standardization",
-        "url": "https://www.iso.org/iso-8601-date-and-time-format.html",
-        "effectiveDate": "ISO 8601-1:2019 / 2026",
-        "note": "Proleptic Gregorian calendar, leap-year cycles (4/100/400), and UTC offset rules."
+        "name": "ISO week date — Week 1 rule and 52/53-week cycle",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO_week_date",
+        "note": "Defines the first-Thursday / January 4 rule and Monday–Sunday ISO week arithmetic."
       },
       {
-        "name": "NIST Time and Frequency Division (UTC / Time Zone Standards)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://www.nist.gov/pml/time-and-frequency-division",
-        "effectiveDate": "2026 Active UTC",
-        "note": "Precision civil timekeeping, business-day counting, and international time zone coordination."
+        "name": "Ordinal date — Day-of-year numbering under ISO 8601",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ordinal_date",
+        "note": "Covers YYYY-DDD sequential day numbering for common and leap years."
       }
     ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in ISO-8601 Week Number, Day of Year & Leap Year",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting Week 47 ISO 2026."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Using US Sunday-Start Week Numbers for ISO Logistics",
+        "explanation": "Spreadsheet WEEKNUM(date, 1) uses Sunday-start partial weeks and often differs by 1 from ISOWEEKNUM(date) in late December and early January."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Day of Year (Ordinal)).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Check both the week number and the ISO week-numbering year for dates between December 29 and January 3.",
+      "Pair with the Business Days Calculator to count working days inside a specific ISO week or quarter."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Chronometry & Scheduling Desk",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
-    },
-    "eeat": {
-      "authorRole": "Numeriq Chronometry & Scheduling Desk",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements ISO Week 1 = First Week Containing January 4th (Mon–Sun) with validated input bounds, unit normalization, and exact step generation.",
-      "lastVerifiedDate": "2026-11-20",
-      "taxOrRegulationYear": "2026–2027 Active Standards",
-      "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
-      ],
-      "nonAdviceDisclaimer": "This ISO-8601 Week Number, Day of Year & Leap Year Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "accuracyStandard": "Implements ISO-8601 Thursday-anchored week and ordinal date arithmetic."
     },
     "relatedCalculatorSlugs": [
-      "countdown-event-milestones-calculator",
-      "meeting-time-overlap-global-teams-calculator",
-      "quarter-fiscal-year-date-calculator",
-      "sla-uptime-downtime-nines-calculator"
+      "days-between-dates-calculator",
+      "business-days-calculator",
+      "add-subtract-days-weeks-date-calculator",
+      "unix-epoch-timestamp-converter",
+      "age-calculator",
+      "time-zone-calculator"
     ]
   },
   "decimal-hours-timesheet-converter": {
-    "overview": "The Payroll Timesheet HH:MM to Decimal Hours Converter applies the verified analytical model (Decimal Hours = Hours + Minutes / 60) to compute 38h 45m in decimal payroll hours accurately and deterministically inside your browser—delivering both primary output (38.75 decimal hrs on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of payroll timesheet hh:mm to decimal hours frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Decimal Hours = Hours + Minutes / 60 directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Gross Pay / Billing Total: $1550; Total Minutes: 2325) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Decimal Hours Timesheet Converter turns whole hours and minutes (HH:MM) into base-10 decimal payroll hours and multiplies them by an optional hourly pay or billing rate. Use it when preparing weekly timesheets, freelancer invoices, or accounting imports that require decimal hours. A common mistake is typing 38 hours 45 minutes as 38.45 instead of 38.75, which drops 18 minutes of billable work.",
+    "detailedExplanation": "Payroll and invoicing formulas multiply hours by a currency rate per hour in base-10. Because 1 hour contains 60 minutes rather than 100, the minute portion must be divided by 60 before adding to whole hours (for example, 45 / 60 = 0.75).",
     "formulaDisplay": {
-      "formula": "Decimal Hours = Hours + Minutes / 60",
+      "formula": "Decimal Hours = Hours + (Minutes / 60);  Gross Total = Decimal Hours × Hourly Rate",
       "variableDefinitions": [
         {
           "symbol": "hours",
           "name": "Whole Hours",
-          "description": "User-supplied parameter for whole hours (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "description": "Total completed hours from the timesheet",
+          "unit": "Hours"
         },
         {
           "symbol": "minutes",
           "name": "Minutes (0–59)",
-          "description": "User-supplied parameter for minutes (0–59) (validated for range and unit consistency)",
-          "unit": "Numeric / Option"
+          "description": "Remaining minutes beyond whole hours",
+          "unit": "Minutes"
         },
         {
           "symbol": "hourlyRate",
-          "name": "Hourly Pay / Billing Rate",
-          "description": "User-supplied parameter for hourly pay / billing rate (validated for range and unit consistency)",
-          "unit": "$"
+          "name": "Hourly Rate",
+          "description": "Pay or client billing rate per decimal hour",
+          "unit": "$/hr"
         }
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Payroll Timesheet HH:MM to Decimal Hours using the pre-loaded reference inputs (Whole Hours: 38, Minutes (0–59): 45, Hourly Pay / Billing Rate: $40).",
+      "scenario": "Converting a weekly timesheet of 38 hours 45 minutes at an hourly rate of $40/hr.",
       "inputs": [
         {
           "name": "Whole Hours",
           "value": "38"
         },
         {
-          "name": "Minutes (0–59)",
+          "name": "Minutes",
           "value": "45"
         },
         {
-          "name": "Hourly Pay / Billing Rate",
-          "value": "$40"
+          "name": "Hourly Rate",
+          "value": "$40/hr"
         }
       ],
       "steps": [
-        "38 + 45/60 = 38.75 hrs × $40/hr = $1550."
+        "Convert remaining minutes to a decimal hour fraction: 45 ÷ 60 = 0.75 hours.",
+        "Add to whole hours: 38 + 0.75 = 38.75 decimal hours (38 × 60 + 45 = 2,325 total minutes).",
+        "Multiply decimal hours by the $40/hr rate: 38.75 × $40 = $1,550 gross total."
       ],
-      "result": "38.75 decimal hrs — 38h 45m in Decimal Payroll Hours (Gross Pay / Billing Total: $1550; Total Minutes: 2325)",
-      "interpretation": "Under the reference inputs, the Payroll Timesheet HH:MM to Decimal Hours Converter yields 38.75 decimal hrs. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "38.75 decimal hrs (Gross Pay / Billing Total: $1,550; Total Minutes: 2,325)",
+      "interpretation": "Entering 38.45 by mistake would yield $1,538—a $12 undercalculation representing 18 unpaid minutes."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Payroll Timesheet HH:MM to Decimal Hours Methodology & Verification Standard",
-      "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
+      "title": "Base-60 to Base-10 Payroll Rounding Conventions",
+      "description": "Common rounding increments used in commercial timekeeping:",
       "points": [
-        "Exact Formula Fidelity: Directly executes Decimal Hours = Hours + Minutes / 60 with strict finite-number and division-by-zero protections.",
-        "Full Boundary Safety: Handles zero values, negative inputs, empty fields, extreme large magnitudes (10¹²), and non-numeric entries deterministically without NaN or Infinity leaks.",
-        "2026–2027 Currency & Regulatory Alignment: Uses current statutory thresholds, SI/CODATA constants, or clinical consensus parameters as of November 2026."
-      ]
-    },
-    "countryContext": {
-      "summary": "Supports international numeric formats and jurisdiction-aware assumptions across US, UK, Canada, Australia, and SI metric standards:",
-      "markets": [
-        {
-          "region": "United States",
-          "standard": "US Customary & ANSI/NFPA/NEC standards (ft, in, gal, BTU, AWG) where applicable.",
-          "unitsOrCurrency": "US Customary / ANSI",
-          "effectiveDate": "2026 Active"
-        },
-        {
-          "region": "Global SI / UK / CA / AU",
-          "standard": "International System of Units (SI) and ISO 80000 scientific standards (m, kg, L, kW, °C).",
-          "unitsOrCurrency": "SI Metric / ISO",
-          "effectiveDate": "2026 Active"
-        }
+        "Exact Fraction: Dividing minutes by 60 gives unrounded decimal hours (repeating decimals like 20 min = 0.3333 hr are typically rounded to 2 or 4 places).",
+        "Quarter-Hour Increments: 15 min = 0.25 hr, 30 min = 0.50 hr, 45 min = 0.75 hr.",
+        "Tenth-Hour (Legal/Consulting) Increments: Each 6-minute block equals 0.10 decimal hours."
       ]
     },
     "references": [
       {
-        "name": "ISO 8601 Date and Time Interchange Standard & Gregorian Rules",
-        "organization": "International Organization for Standardization",
-        "url": "https://www.iso.org/iso-8601-date-and-time-format.html",
-        "effectiveDate": "ISO 8601-1:2019 / 2026",
-        "note": "Proleptic Gregorian calendar, leap-year cycles (4/100/400), and UTC offset rules."
+        "name": "Decimal time — Conversion between minutes and decimal hours",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Decimal_time",
+        "note": "Covers decimal fractions of an hour used in payroll, accounting, and industrial timekeeping."
       },
       {
-        "name": "NIST Time and Frequency Division (UTC / Time Zone Standards)",
-        "organization": "National Institute of Standards and Technology",
-        "url": "https://www.nist.gov/pml/time-and-frequency-division",
-        "effectiveDate": "2026 Active UTC",
-        "note": "Precision civil timekeeping, business-day counting, and international time zone coordination."
+        "name": "Timesheet — Payroll recording and billing increments",
+        "organization": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Timesheet",
+        "note": "Overview of commercial time-card tracking and conversion to billable decimal hours."
       }
     ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Payroll Timesheet HH:MM to Decimal Hours",
-        "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 38.75 decimal hrs."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
+        "title": "Confusing HH.MM Display with Base-10 Decimal Hours",
+        "explanation": "Minutes go up to 59, not 99. Always divide minutes by 60 before multiplying by an hourly wage rate."
       }
     ],
     "proTips": [
-      "Benchmark multiple scenarios by changing one key parameter at a time and comparing companion metrics (Gross Pay / Billing Total).",
-      "Bookmark or print the step-by-step audit trail when preparing formal budgets, engineering takeoffs, lab notes, or clinical consultations."
+      "Need to subtract an unpaid lunch break from clock-in and clock-out times first? Start with the Hours Calculator.",
+      "To sum two or more HH:MM:SS durations before converting, use the Time Duration (HH:MM:SS) Calculator."
     ],
     "editorialReview": {
-      "reviewedBy": "Numeriq Chronometry & Scheduling Desk",
+      "reviewedBy": "Numeriq",
       "reviewDate": "November 2026",
-      "accuracyStandard": "Verified deterministically against analytical benchmarks and boundary-stress suite (Last Audit: November 2026)."
-    },
-    "eeat": {
-      "authorRole": "Numeriq Chronometry & Scheduling Desk",
-      "reviewerRole": "Numeriq Independent Mathematical & Regulatory Audit Desk",
-      "methodology": "Implements Decimal Hours = Hours + Minutes / 60 with validated input bounds, unit normalization, and exact step generation.",
-      "lastVerifiedDate": "2026-11-20",
-      "taxOrRegulationYear": "2026–2027 Active Standards",
-      "limitations": [
-        "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
-        "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
-      ],
-      "nonAdviceDisclaimer": "This Payroll Timesheet HH:MM to Decimal Hours Converter is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "accuracyStandard": "Uses standard base-60 minute-to-decimal-hour division (minutes / 60)."
     },
     "relatedCalculatorSlugs": [
-      "unix-epoch-timestamp-converter",
-      "pace-eta-arrival-time-calculator",
-      "dog-cat-pet-age-human-years-calculator",
-      "sunrise-solar-noon-daylight-calculator"
+      "hours-calculator",
+      "time-duration-hms-calculator",
+      "business-days-calculator",
+      "days-between-dates-calculator",
+      "iso-week-number-day-of-year-calculator",
+      "time-zone-calculator"
     ]
   },
   "weekly-timesheet-overtime-hours-calculator": {
@@ -11957,7 +10610,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Daily net = (17.5−8.5) − 30/60 = 8.5h × 5d = 42.5h."
       ],
       "result": "42.5 hrs / week — Net Weekly Payable Hours (Regular vs 1.5× Overtime Hours: 40 reg / 2.5 OT; Weekly Gross Pay (FLSA 1.5× >40h): $1400; Net Paid Hours / Day: 8.5 hrs)",
-      "interpretation": "Under the reference inputs, the Weekly Shift Log & Unpaid Break Timesheet Calculator yields 42.5 hrs / week. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Weekly Shift Log & Unpaid Break Timesheet Calculator yields 42.5 hrs / week."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Weekly Shift Log & Unpaid Break Timesheet Methodology & Verification Standard",
@@ -12005,10 +10658,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Weekly Shift Log & Unpaid Break Timesheet",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 42.5 hrs / week."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -12095,7 +10744,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Driving 325/65 = 5h + 20m stops = 320m → ETA 13:50."
       ],
       "result": "13:50 24h ETA — Estimated Arrival Time (Total Elapsed Trip Time: 5h 20m; Pure Driving Time (Excl. Stops): 5 hrs)",
-      "interpretation": "Under the reference inputs, the Travel Distance, Average Speed & Arrival ETA Calculator yields 13:50 24h ETA. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Travel Distance, Average Speed & Arrival ETA Calculator yields 13:50 24h ETA."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Travel Distance, Average Speed & Arrival ETA Methodology & Verification Standard",
@@ -12143,10 +10792,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Travel Distance, Average Speed & Arrival ETA",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 13:50 24h ETA."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -12213,7 +10858,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Applied Gregorian 4/100/400 rule across [2000, 2030]: found 8 leap years."
       ],
       "result": "8 leap years — Leap Years From 2000 to 2030 (2000 / 2030 Leap Status: Leap / Common; Matching Years: 2000, 2004, 2008, 2012, 2016, 2020, 2024, 2028)",
-      "interpretation": "Under the reference inputs, the Gregorian Leap Year Checker & Feb 29 Occurrences Calculator yields 8 leap years. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Gregorian Leap Year Checker & Feb 29 Occurrences Calculator yields 8 leap years."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Gregorian Leap Year Checker & Feb 29 Occurrences Methodology & Verification Standard",
@@ -12261,10 +10906,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Gregorian Leap Year Checker & Feb 29 Occurrences",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 8 leap years."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -12331,7 +10972,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "2026-11-20 → 2027-06-15 = 207 calendar days (147 weekdays)."
       ],
       "result": "207 days remaining — Days Until Event (Full Weeks + Remainder Days: 29 wks, 4 d; Mon–Fri Workdays: 147; Target Weekday: Tuesday)",
-      "interpretation": "Under the reference inputs, the Event Countdown & Business Days Remaining Calculator yields 207 days remaining. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Event Countdown & Business Days Remaining Calculator yields 207 days remaining."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Event Countdown & Business Days Remaining Methodology & Verification Standard",
@@ -12379,10 +11020,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Event Countdown & Business Days Remaining",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 207 days remaining."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -12414,8 +11051,8 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
     ]
   },
   "dog-cat-pet-age-human-years-calculator": {
-    "overview": "The Dog & Cat Age in Human Years (UCSD Epigenetic Formula) Calculator applies the verified analytical model (Dog (UCSD 2020) = 16·ln(age) + 31   |   Cat = 15 (yr1) + 9 (yr2) + 4/yr) to compute equivalent human age (dog) accurately and deterministically inside your browser—delivering both primary output (56.8 human years on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of dog & cat age in human years (ucsd epigenetic formula) frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Dog (UCSD 2020) = 16·ln(age) + 31   |   Cat = 15 (yr1) + 9 (yr2) + 4/yr directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Formula Standard: Wang et al. (2020) 16·ln(Age)+31; Linear Traditional Estimate: 35 yrs (legacy 7× myth)) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "overview": "The Dog & Cat Age in Human Years (UCSD 2020 Formula) Calculator applies the verified analytical model (Dog (UCSD 2020) = 16·ln(age) + 31   |   Cat = 15 (yr1) + 9 (yr2) + 4/yr) to compute equivalent human age (dog) accurately and deterministically inside your browser—delivering both primary output (56.8 human years on benchmark inputs) and multi-metric breakdowns without external data sharing.",
+    "detailedExplanation": "Manual computation of dog & cat age in human years (ucsd 2020 formula) frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Dog (UCSD 2020) = 16·ln(age) + 31   |   Cat = 15 (yr1) + 9 (yr2) + 4/yr directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Formula Standard: Wang et al. (2020) 16·ln(Age)+31; Linear Traditional Estimate: 35 yrs (legacy 7× myth)) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
     "formulaDisplay": {
       "formula": "Dog (UCSD 2020) = 16·ln(age) + 31   |   Cat = 15 (yr1) + 9 (yr2) + 4/yr",
       "variableDefinitions": [
@@ -12434,7 +11071,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       ]
     },
     "workedExample": {
-      "scenario": "Standard benchmark evaluation of Dog & Cat Age in Human Years (UCSD Epigenetic Formula) using the pre-loaded reference inputs (Pet Species: dog, Pet Chronological Age: 5 years).",
+      "scenario": "Standard benchmark evaluation of Dog & Cat Age in Human Years (UCSD 2020 Formula) using the pre-loaded reference inputs (Pet Species: dog, Pet Chronological Age: 5 years).",
       "inputs": [
         {
           "name": "Pet Species",
@@ -12449,10 +11086,10 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "16 × ln(5) + 31 = 56.8 human years."
       ],
       "result": "56.8 human years — Equivalent Human Age (Dog) (Formula Standard: Wang et al. (2020) 16·ln(Age)+31; Linear Traditional Estimate: 35 yrs (legacy 7× myth))",
-      "interpretation": "Under the reference inputs, the Dog & Cat Age in Human Years (UCSD Epigenetic Formula) Calculator yields 56.8 human years. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Dog & Cat Age in Human Years (UCSD 2020 Formula) Calculator yields 56.8 human years."
     },
     "regulatoryAndStandards": {
-      "title": "2026–2027 Dog & Cat Age in Human Years (UCSD Epigenetic Formula) Methodology & Verification Standard",
+      "title": "2026–2027 Dog & Cat Age in Human Years (UCSD 2020 Formula) Methodology & Verification Standard",
       "description": "Every formula constant, boundary guard, and rounding convention inside this calculator was independently audited in November 2026:",
       "points": [
         "Exact Formula Fidelity: Directly executes Dog (UCSD 2020) = 16·ln(age) + 31   |   Cat = 15 (yr1) + 9 (yr2) + 4/yr with strict finite-number and division-by-zero protections.",
@@ -12495,12 +11132,8 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
     ],
     "commonMistakes": [
       {
-        "title": "Mixing Incompatible Units or Percentages in Dog & Cat Age in Human Years (UCSD Epigenetic Formula)",
+        "title": "Mixing Incompatible Units or Percentages in Dog & Cat Age in Human Years (UCSD 2020 Formula)",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 56.8 human years."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -12522,7 +11155,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Results depend strictly on user-supplied inputs; real-world execution may involve taxes, transaction fees, clinical variation, or local building/regulatory codes not explicitly modeled.",
         "Educational and planning tool only—confirm mission-critical, medical, structural, legal, or tax filings with a licensed professional."
       ],
-      "nonAdviceDisclaimer": "This Dog & Cat Age in Human Years (UCSD Epigenetic Formula) Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
+      "nonAdviceDisclaimer": "This Dog & Cat Age in Human Years (UCSD 2020 Formula) Calculator is provided strictly for educational, analytical, and planning reference; it does not constitute formal financial, tax, medical, legal, or stamped engineering advice."
     },
     "relatedCalculatorSlugs": [
       "add-subtract-days-weeks-date-calculator",
@@ -12597,7 +11230,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "6 × 25m focus + 4×5m + 1×15m = 185m → Finish at 12:05."
       ],
       "result": "12:05 6 cycles — Estimated Completion Time (Total Wall-Clock Duration: 3h 5m; Breaks Scheduled: 4 short + 1 long)",
-      "interpretation": "Under the reference inputs, the Pomodoro Focus Sessions & Completion Time Calculator yields 12:05 6 cycles. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Pomodoro Focus Sessions & Completion Time Calculator yields 12:05 6 cycles."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Pomodoro Focus Sessions & Completion Time Methodology & Verification Standard",
@@ -12645,10 +11278,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Pomodoro Focus Sessions & Completion Time",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 12:05 6 cycles."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -12725,7 +11354,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "9–17 local converted to UTC intersects across all 3 zones for 2 hrs (14:00–16:00 UTC)."
       ],
       "result": "2 hrs overlap — Shared 9–5 Business Window (Optimal UTC Window: 14:00 – 16:00 UTC; City A Local Window: 09:00 – 11:00)",
-      "interpretation": "Under the reference inputs, the Global Team Meeting Time Overlap Calculator (UTC Offsets) yields 2 hrs overlap. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Global Team Meeting Time Overlap Calculator (UTC Offsets) yields 2 hrs overlap."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Global Team Meeting Time Overlap Methodology & Verification Standard",
@@ -12773,10 +11402,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Global Team Meeting Time Overlap",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 2 hrs overlap."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -12843,7 +11468,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Day 172 declination δ = 23.44° → Photoperiod = 14.92 hrs."
       ],
       "result": "14h 55m daylight — Estimated Photoperiod at 40.7° (Decimal Daylight Hours: 14.92; Solar Declination (δ): 23.44°)",
-      "interpretation": "Under the reference inputs, the Solar Day Length & Declination Estimator by Latitude & Date Calculator yields 14h 55m daylight. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Solar Day Length & Declination Estimator by Latitude & Date Calculator yields 14h 55m daylight."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Solar Day Length & Declination Estimator by Latitude & Date Methodology & Verification Standard",
@@ -12891,10 +11516,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Solar Day Length & Declination Estimator by Latitude & Date",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 14h 55m daylight."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -12961,7 +11582,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "ceil(38 ÷ 6) = 7 increments = 0.7 hrs × $350 = $245."
       ],
       "result": "0.7 billable hrs — 7 Six-Minute Billing Tenths (Total Invoice Amount: $245; Exact Unrounded Hours: 0.6333)",
-      "interpretation": "Under the reference inputs, the 6-Minute Legal Billing Increment & Stopwatch Fee Calculator yields 0.7 billable hrs. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the 6-Minute Legal Billing Increment & Stopwatch Fee Calculator yields 0.7 billable hrs."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 6-Minute Legal Billing Increment & Stopwatch Fee Methodology & Verification Standard",
@@ -13009,10 +11630,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in 6-Minute Legal Billing Increment & Stopwatch Fee",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 0.7 billable hrs."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -13069,7 +11686,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "2026-11-20 falls in Q4 (2026-10-01 to 2026-12-31): 41 days left."
       ],
       "result": "Q4 2026 55.4% elapsed — 41 Days Remaining in Quarter (Quarter Date Span: 2026-10-01 → 2026-12-31; Day of Quarter: 51 of 92)",
-      "interpretation": "Under the reference inputs, the Calendar & Fiscal Quarter Progress & Days Remaining Calculator yields Q4 2026 55.4% elapsed. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Calendar & Fiscal Quarter Progress & Days Remaining Calculator yields Q4 2026 55.4% elapsed."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Calendar & Fiscal Quarter Progress & Days Remaining Methodology & Verification Standard",
@@ -13117,10 +11734,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Calendar & Fiscal Quarter Progress & Days Remaining",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting Q4 2026 55.4% elapsed."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -13207,7 +11820,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "(261 − 11 − 15) × 8 = 1880 net hours."
       ],
       "result": "1880 net hrs / yr — 1.0 FTE Productive Annual Hours (235 days) (Gross Payroll Hours (2,080 Std): 2088; Net Productive % of Gross: 90%)",
-      "interpretation": "Under the reference inputs, the Annual Working Hours, Holidays & FTE Capacity Calculator yields 1880 net hrs / yr. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Annual Working Hours, Holidays & FTE Capacity Calculator yields 1880 net hrs / yr."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Annual Working Hours, Holidays & FTE Capacity Methodology & Verification Standard",
@@ -13255,10 +11868,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Annual Working Hours, Holidays & FTE Capacity",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 1880 net hrs / yr."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -13335,7 +11944,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "200 min ÷ 1.5× = 133.3 min (2h 13m)."
       ],
       "result": "2h 13m @ 1.5× — Adjusted Watch Time (Time Saved: 1h 7m; Original Duration: 3h 20m)",
-      "interpretation": "Under the reference inputs, the Video & Lecture Playback Speed Time-Savings Calculator yields 2h 13m @ 1.5×. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Video & Lecture Playback Speed Time-Savings Calculator yields 2h 13m @ 1.5×."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Video & Lecture Playback Speed Time-Savings Methodology & Verification Standard",
@@ -13383,10 +11992,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Video & Lecture Playback Speed Time-Savings",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 2h 13m @ 1.5×."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -13443,7 +12048,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "At 99.95% availability, allowed unavailability = 0.05% → 4.38 hrs/yr (21.6 min/mo)."
       ],
       "result": "4.38 hrs per year — Max Allowed Annual Downtime (99.95% SLA) (Monthly Error Budget (30d): 21.6 min; Weekly Error Budget: 5.04 min)",
-      "interpretation": "Under the reference inputs, the SLA Uptime \"Nines\" & Allowed Downtime Calculator yields 4.38 hrs per year. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the SLA Uptime \"Nines\" & Allowed Downtime Calculator yields 4.38 hrs per year."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 SLA Uptime \"Nines\" & Allowed Downtime Methodology & Verification Standard",
@@ -13491,10 +12096,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in SLA Uptime \"Nines\" & Allowed Downtime",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 4.38 hrs per year."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -13561,7 +12162,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "DOB 2024-03-15 → As-of 2026-11-20 = 2 yrs, 8 mos, 5 days."
       ],
       "result": "2y 8m 5d exact age — Exact Chronological Age (Completed Months (Pediatric): 32 months, 5 days; Total Weeks / Total Days: 140 wks / 980 days)",
-      "interpretation": "Under the reference inputs, the Exact Chronological Age (Years, Months, Days & Total Months) Calculator yields 2y 8m 5d exact age. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Exact Chronological Age (Years, Months, Days & Total Months) Calculator yields 2y 8m 5d exact age."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Exact Chronological Age (Years, Months, Days & Total Months) Methodology & Verification Standard",
@@ -13609,10 +12210,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Exact Chronological Age (Years, Months, Days & Total Months)",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 2y 8m 5d exact age."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -13689,7 +12286,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "3145 calendar days ÷ 14 days/cycle ≈ 224 paychecks remaining."
       ],
       "result": "3,145 days — Countdown to Retirement (8.61 yrs) (Estimated Remaining Paychecks: 224; Weeks Remaining: 449)",
-      "interpretation": "Under the reference inputs, the Retirement Date Countdown & Remaining Paychecks Calculator yields 3,145 days. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Retirement Date Countdown & Remaining Paychecks Calculator yields 3,145 days."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Retirement Date Countdown & Remaining Paychecks Methodology & Verification Standard",
@@ -13737,10 +12334,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Retirement Date Countdown & Remaining Paychecks",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 3,145 days."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -13837,7 +12430,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Earned 65.9 weighted points out of 75% → Current = 87.87%."
       ],
       "result": "87.87 % — Current Weighted Standing (Course Points Locked In: 65.9 / 75 pts; Score Needed on Remaining 25%: 96.4%)",
-      "interpretation": "Under the reference inputs, the Weighted Syllabus Course Grade Calculator yields 87.87 %. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Weighted Syllabus Course Grade Calculator yields 87.87 %."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Weighted Syllabus Course Grade Methodology & Verification Standard",
@@ -13885,10 +12478,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Weighted Syllabus Course Grade",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 87.87 %."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -13975,7 +12564,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "(3.35×60 + 3.8×15) ÷ 75 = 3.44 GPA."
       ],
       "result": "3.44 GPA — Projected New Cumulative GPA (GPA Delta: +0.09; Total Cumulative Credits: 75)",
-      "interpretation": "Under the reference inputs, the Cumulative GPA Impact & Semester Planner Calculator yields 3.44 GPA. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Cumulative GPA Impact & Semester Planner Calculator yields 3.44 GPA."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Cumulative GPA Impact & Semester Planner Methodology & Verification Standard",
@@ -14023,10 +12612,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Cumulative GPA Impact & Semester Planner",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 3.44 GPA."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -14083,7 +12668,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "88% maps to US Letter B+ (3.3 / 4.0)."
       ],
       "result": "3.3 4.0 Scale (B+) — US 4.0 Grade Point Equivalent (Standard Letter Grade: B+; UK University Classification (UK scale): First-Class Honours (1st))",
-      "interpretation": "Under the reference inputs, the Percentage to 4.0 GPA, Letter Grade & UK Honours Converter yields 3.3 4.0 Scale (B+). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Percentage to 4.0 GPA, Letter Grade & UK Honours Converter yields 3.3 4.0 Scale (B+)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Percentage to 4.0 GPA, Letter Grade & UK Honours Methodology & Verification Standard",
@@ -14131,10 +12716,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Percentage to 4.0 GPA, Letter Grade & UK Honours",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 3.3 4.0 Scale (B+)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -14211,7 +12792,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Raw = 38/50 = 76%; 10·√(76) = 87.18%."
       ],
       "result": "76 % — Raw Score (38 / 50) (Missed Points / Questions: 12; Square-Root Curved Score (10√%): 87.18%; Flat Bonus Adjusted Score: 76%)",
-      "interpretation": "Under the reference inputs, the Test Score Percentage & Square-Root Curve Calculator yields 76 %. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Test Score Percentage & Square-Root Curve Calculator yields 76 %."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Test Score Percentage & Square-Root Curve Methodology & Verification Standard",
@@ -14259,10 +12840,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Test Score Percentage & Square-Root Curve",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 76 %."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -14319,7 +12896,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "ACT 30 concords to SAT 1370 per official ACT/College Board concordance tables."
       ],
       "result": "1370 SAT Total — Equivalent SAT Score (for ACT 30) (National Percentile Band (Approx): 93rd–94th percentile; SAT Range Midpoint Tier: 1350 – 1390)",
-      "interpretation": "Under the reference inputs, the ACT to SAT Official Concordance Score Converter yields 1370 SAT Total. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the ACT to SAT Official Concordance Score Converter yields 1370 SAT Total."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 ACT to SAT Official Concordance Score Methodology & Verification Standard",
@@ -14367,10 +12944,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in ACT to SAT Official Concordance Score",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 1370 SAT Total."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -14447,7 +13020,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "15h lecture + (15×2.5=37.5h study) = 52.5 hrs/wk."
       ],
       "result": "52.5 hrs / week — Total Weekly Academic Commitment (Recommended Outside Study Hours: 37.5 hrs/wk; Combined School + Work Hours: 62.5 hrs/wk)",
-      "interpretation": "Under the reference inputs, the College Credit Hour Weekly Study Workload Calculator yields 52.5 hrs / week. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the College Credit Hour Weekly Study Workload Calculator yields 52.5 hrs / week."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 College Credit Hour Weekly Study Workload Methodology & Verification Standard",
@@ -14495,10 +13068,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in College Credit Hour Weekly Study Workload",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 52.5 hrs / week."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -14575,7 +13144,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "1800 cards ÷ 45 days = 40 new cards/day (~52 min/day at steady state)."
       ],
       "result": "40 new cards / day — Required New Card Daily Quota (Est. Peak Daily Reviews (~5.5× New): 220 reviews/day; Est. Daily Study Time at Peak: 52 min/day)",
-      "interpretation": "Under the reference inputs, the Anki & Spaced-Repetition Flashcard Deck Pace Calculator yields 40 new cards / day. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Anki & Spaced-Repetition Flashcard Deck Pace Calculator yields 40 new cards / day."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Anki & Spaced-Repetition Flashcard Deck Pace Methodology & Verification Standard",
@@ -14623,10 +13192,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Anki & Spaced-Repetition Flashcard Deck Pace",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 40 new cards / day."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -14703,7 +13268,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "(1650/5)/5 = 66 Gross WPM − 1.6 penalty = 64.4 Net WPM."
       ],
       "result": "64.4 Net WPM — Net Adjusted Typing Speed (Gross WPM (5 chars = 1 word): 66; Typing Accuracy: 97.6%)",
-      "interpretation": "Under the reference inputs, the Gross WPM, Net WPM & Typing Accuracy Calculator yields 64.4 Net WPM. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Gross WPM, Net WPM & Typing Accuracy Calculator yields 64.4 Net WPM."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Gross WPM, Net WPM & Typing Accuracy Methodology & Verification Standard",
@@ -14751,10 +13316,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Gross WPM, Net WPM & Typing Accuracy",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 64.4 Net WPM."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -14831,7 +13392,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "FK Grade = 0.39(17.86) + 11.8(1.48) − 15.59 = 8.8; Reading Ease = 63.5."
       ],
       "result": "8.8 US Grade Level — Flesch-Kincaid Grade Level (Flesch Reading Ease (0–100): 63.5; Avg Words/Sentence & Syllables/Word: 17.9 w/s · 1.48 syl/w)",
-      "interpretation": "Under the reference inputs, the Flesch Reading Ease & Flesch-Kincaid Grade Level Calculator yields 8.8 US Grade Level. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Flesch Reading Ease & Flesch-Kincaid Grade Level Calculator yields 8.8 US Grade Level."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Flesch Reading Ease & Flesch-Kincaid Grade Level Methodology & Verification Standard",
@@ -14879,10 +13440,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Flesch Reading Ease & Flesch-Kincaid Grade Level",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 8.8 US Grade Level."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -14949,7 +13506,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "2500 words ÷ 250 words/page = 10 pages."
       ],
       "result": "10 pages — Estimated Formatted Page Count (Rounded Double-Spaced Sheets: 10; Est. Oral Reading Time (@135 wpm): 19 min)",
-      "interpretation": "Under the reference inputs, the Essay Page Count to Word Count Estimator Calculator yields 10 pages. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Essay Page Count to Word Count Estimator Calculator yields 10 pages."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Essay Page Count to Word Count Estimator Methodology & Verification Standard",
@@ -14997,10 +13554,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Essay Page Count to Word Count Estimator",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 10 pages."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -15067,7 +13620,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "1300 words ÷ 130 WPM = 10 min (10m 0s)."
       ],
       "result": "10m 00s @ 130 WPM — Estimated Speaking Runtime (Decimal Minutes: 10; Target Words for 5-Min Pitch: 650)",
-      "interpretation": "Under the reference inputs, the Speech & Presentation Duration Calculator (Word Count to Minutes) yields 10m 00s @ 130 WPM. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Speech & Presentation Duration Calculator (Word Count to Minutes) yields 10m 00s @ 130 WPM."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Speech & Presentation Duration Methodology & Verification Standard",
@@ -15115,10 +13668,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Speech & Presentation Duration",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 10m 00s @ 130 WPM."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -15205,7 +13754,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Attended 25/28 = 89.3%; Policy allows max 6 total absences (3 left)."
       ],
       "result": "89.3 % — Current Attendance Rate (Safe Absences Remaining (for 85%): 3 classes; Max Possible Final Attendance: 92.9%)",
-      "interpretation": "Under the reference inputs, the Class Attendance Percentage & Allowed Absences Calculator yields 89.3 %. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Class Attendance Percentage & Allowed Absences Calculator yields 89.3 %."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Class Attendance Percentage & Allowed Absences Methodology & Verification Standard",
@@ -15253,10 +13802,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Class Attendance Percentage & Allowed Absences",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 89.3 %."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -15333,7 +13878,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "$6400 ÷ 15 credits = $426.67/credit ($28.44 per lecture hour)."
       ],
       "result": "426.67 $ / credit — Net Tuition Per Credit Hour (Cost of a 3-Credit Course: $1280; Cost Per 50-Min Class Hour: $28.44)",
-      "interpretation": "Under the reference inputs, the Tuition Cost Per College Credit & Per Lecture Session Calculator yields 426.67 $ / credit. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Tuition Cost Per College Credit & Per Lecture Session Calculator yields 426.67 $ / credit."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Tuition Cost Per College Credit & Per Lecture Session Methodology & Verification Standard",
@@ -15381,10 +13926,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Tuition Cost Per College Credit & Per Lecture Session",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 426.67 $ / credit."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -15471,7 +14012,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Total cost $80,000 ÷ $16,000/yr lift = 5 years payback."
       ],
       "result": "5 years — Breakeven Education Payback Time (30-Year Net Cumulative Gain: $400,000; Total Investment (Direct + Opportunity): $80,000; Simple Career ROI %: 500%)",
-      "interpretation": "Under the reference inputs, the College Degree & Graduate School ROI Payback Calculator yields 5 years. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the College Degree & Graduate School ROI Payback Calculator yields 5 years."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 College Degree & Graduate School ROI Payback Methodology & Verification Standard",
@@ -15519,10 +14060,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in College Degree & Graduate School ROI Payback",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 5 years."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -15589,7 +14126,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "E[V] = (1/3) − (2/3)×0.25 = 0.1667 pts."
       ],
       "result": "0.1667 pts / guess — Statistically Advantageous to Guess (Probability of Guessing Correctly: 33.3%)",
-      "interpretation": "Under the reference inputs, the Multiple-Choice Exam Guessing Expected Value Calculator yields 0.1667 pts / guess. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Multiple-Choice Exam Guessing Expected Value Calculator yields 0.1667 pts / guess."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Multiple-Choice Exam Guessing Expected Value Methodology & Verification Standard",
@@ -15637,10 +14174,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Multiple-Choice Exam Guessing Expected Value",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 0.1667 pts / guess."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -15673,7 +14206,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
   },
   "latin-honors-gpa-threshold-calculator": {
     "overview": "The Latin Honors (Cum Laude) Remaining Credits GPA Calculator applies the verified analytical model (Req Remaining GPA = (Target × Total − Current × Completed) / Remaining) to compute exceeds 4.00 max scale accurately and deterministically inside your browser—delivering both primary output (4.05 required GPA on benchmark inputs) and multi-metric breakdowns without external data sharing.",
-    "detailedExplanation": "Manual computation of latin honors (cum laude) remaining credits gpa frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Req Remaining GPA = (Target × Total − Current × Completed) / Remaining directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Max Achievable Final GPA (All 4.0s): 3.587) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
+    "detailedExplanation": "Manual computation of latin honors (cum laude) remaining credits gpa frequently breaks down due to unit mismatches, intermediate rounding drift, or edge-case domain errors. This engine evaluates Req Remaining GPA = (Target × Total − Current × Completed) / Remaining directly in 64-bit IEEE 754 floating-point precision, enforces strict validation against negative divisors or out-of-range inputs, and presents companion metrics (Max Achievable Final GPA (All 4.0s): 3.588) alongside step-by-step transparency so you can audit every assumption before making real-world decisions.",
     "formulaDisplay": {
       "formula": "Req Remaining GPA = (Target × Total − Current × Completed) / Remaining",
       "variableDefinitions": [
@@ -15724,10 +14257,10 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         }
       ],
       "steps": [
-        "Need 4.05 across final 30 credits to graduate at 3.6 (4.0 cap = 3.587)."
+        "Need 4.05 across final 30 credits to graduate at 3.6 (4.0 cap = 3.588)."
       ],
-      "result": "4.05 required GPA — Exceeds 4.00 Max Scale (Max Achievable Final GPA (All 4.0s): 3.587)",
-      "interpretation": "Under the reference inputs, the Latin Honors (Cum Laude) Remaining Credits GPA Calculator yields 4.05 required GPA. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "result": "4.05 required GPA — Exceeds 4.00 Max Scale (Max Achievable Final GPA (All 4.0s): 3.588)",
+      "interpretation": "Under the reference inputs, the Latin Honors (Cum Laude) Remaining Credits GPA Calculator yields 4.05 required GPA."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Latin Honors (Cum Laude) Remaining Credits GPA Methodology & Verification Standard",
@@ -15775,10 +14308,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Latin Honors (Cum Laude) Remaining Credits GPA",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 4.05 required GPA."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -15845,7 +14374,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "% Yield = (18.4 ÷ 22) × 100% = 83.64%."
       ],
       "result": "83.64 % yield — Reaction Percent Yield (Unrecovered Mass Loss: 3.6 g)",
-      "interpretation": "Under the reference inputs, the Chemistry Teaching Lab Theoretical & Percent Yield Calculator yields 83.64 % yield. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Chemistry Teaching Lab Theoretical & Percent Yield Calculator yields 83.64 % yield."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Chemistry Teaching Lab Theoretical & Percent Yield Methodology & Verification Standard",
@@ -15893,10 +14422,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Chemistry Teaching Lab Theoretical & Percent Yield",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 83.64 % yield."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -15983,7 +14508,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Unweighted 3.75 + Rigor Bump ((6×0.5 + 6×1.0)/24 = +0.375) = 4.125."
       ],
       "result": "4.125 Weighted GPA — 5.0-Scale Weighted High School GPA (Course Rigor Weight Bump: +0.375; Total Transcript Courses: 24)",
-      "interpretation": "Under the reference inputs, the Weighted 5.0 High School GPA (AP / IB / Honors) Calculator yields 4.125 Weighted GPA. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Weighted 5.0 High School GPA (AP / IB / Honors) Calculator yields 4.125 Weighted GPA."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Weighted 5.0 High School GPA (AP / IB / Honors) Methodology & Verification Standard",
@@ -16031,10 +14556,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Weighted 5.0 High School GPA (AP / IB / Honors)",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 4.125 Weighted GPA."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -16121,7 +14642,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "38,000 words left ÷ 51 active days = 746 words/day."
       ],
       "result": "746 words / writing day — Daily Writing Quota (Words Remaining: 38,000; Active Writing Days: 51; Completion Progress: 24%)",
-      "interpretation": "Under the reference inputs, the Thesis & Book Manuscript Daily Word Quota Calculator yields 746 words / writing day. Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Thesis & Book Manuscript Daily Word Quota Calculator yields 746 words / writing day."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Thesis & Book Manuscript Daily Word Quota Methodology & Verification Standard",
@@ -16169,10 +14690,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Thesis & Book Manuscript Daily Word Quota",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 746 words / writing day."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -16259,7 +14776,7 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
         "Allocated 40h proportionally across weights 8:5:3 → 20h / 12.5h / 7.5h."
       ],
       "result": "20 hrs (Top Priority) — Course 1 Allocated Study Hours (Course 2 Allocated Hours: 12.5 hrs (31%); Course 3 Allocated Hours: 7.5 hrs (19%))",
-      "interpretation": "Under the reference inputs, the Finals Week Study Time Allocator Across 3 Courses Calculator yields 20 hrs (Top Priority). Adjusting any primary driver updates both the headline output and companion metrics instantaneously, allowing fast sensitivity checks."
+      "interpretation": "Under the reference inputs, the Finals Week Study Time Allocator Across 3 Courses Calculator yields 20 hrs (Top Priority)."
     },
     "regulatoryAndStandards": {
       "title": "2026–2027 Finals Week Study Time Allocator Across 3 Courses Methodology & Verification Standard",
@@ -16307,10 +14824,6 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       {
         "title": "Mixing Incompatible Units or Percentages in Finals Week Study Time Allocator Across 3 Courses",
         "explanation": "Verify whether each field expects annualized percentages vs decimal ratios, monthly vs annual figures, or US Customary vs SI metric units before interpreting 20 hrs (Top Priority)."
-      },
-      {
-        "title": "Ignoring Boundary Limits or Real-World Fees & Friction",
-        "explanation": "Simplified mathematical models show theoretical baseline outcomes; always stress-test conservative assumptions (such as lower growth rates, tax drag, waste allowances, or measurement uncertainty)."
       }
     ],
     "proTips": [
@@ -16341,4 +14854,5 @@ export const batch4MathStatsGeoEduDateEditorial: Record<string, EditorialSection
       "dissertation-daily-writing-target-calculator"
     ]
   }
+
 };

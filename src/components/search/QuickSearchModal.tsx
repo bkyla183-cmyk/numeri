@@ -2,27 +2,83 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Search, Calculator, BookOpen, X, ArrowRight } from 'lucide-react';
 import { CalculatorItem, BlogPost } from '../../types';
 
+interface SearchIndexCalculatorEntry {
+  id: string;
+  title: string;
+  slug: string;
+  category: string;
+  categorySlug: string;
+  description: string;
+  isPopular?: boolean;
+}
+
+interface SearchIndexPostEntry {
+  id: string;
+  title: string;
+  slug: string;
+  category: string;
+  tags: string;
+  readTime: number;
+}
+
+interface StaticSearchIndex {
+  generatedAt: string;
+  counts: {
+    calculators: number;
+    posts: number;
+  };
+  calculators: SearchIndexCalculatorEntry[];
+  posts: SearchIndexPostEntry[];
+}
+
 interface Props {
   isOpen: boolean;
   onClose: () => void;
-  calculators: CalculatorItem[];
-  posts: BlogPost[];
+  calculators?: CalculatorItem[];
+  posts?: BlogPost[];
   onSelectCalculator: (slug: string) => void;
   onSelectPost: (slug: string) => void;
   onOpenShortcuts?: () => void;
 }
 
+// Module-level cache so /search-index.json is fetched at most once per session
+let cachedSearchIndex: StaticSearchIndex | null = null;
+let pendingFetchPromise: Promise<StaticSearchIndex | null> | null = null;
+
+async function loadStaticSearchIndex(): Promise<StaticSearchIndex | null> {
+  if (cachedSearchIndex) return cachedSearchIndex;
+  if (pendingFetchPromise) return pendingFetchPromise;
+
+  pendingFetchPromise = fetch('/search-index.json')
+    .then(async (res) => {
+      if (!res.ok) return null;
+      const data = (await res.json()) as StaticSearchIndex;
+      if (data && Array.isArray(data.calculators) && Array.isArray(data.posts)) {
+        cachedSearchIndex = data;
+        return data;
+      }
+      return null;
+    })
+    .catch(() => null)
+    .finally(() => {
+      pendingFetchPromise = null;
+    });
+
+  return pendingFetchPromise;
+}
+
 export const QuickSearchModal: React.FC<Props> = ({
   isOpen,
   onClose,
-  calculators,
-  posts,
+  calculators = [],
+  posts = [],
   onSelectCalculator,
   onSelectPost,
   onOpenShortcuts,
 }) => {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [staticIndex, setStaticIndex] = useState<StaticSearchIndex | null>(() => cachedSearchIndex);
   const inputRef = useRef<HTMLInputElement>(null);
   const didNavigateRef = useRef(false);
 
@@ -31,6 +87,15 @@ export const QuickSearchModal: React.FC<Props> = ({
       setQuery('');
       setActiveIndex(0);
       return;
+    }
+
+    let cancelled = false;
+    if (!cachedSearchIndex) {
+      loadStaticSearchIndex().then((loaded) => {
+        if (!cancelled && loaded) {
+          setStaticIndex(loaded);
+        }
+      });
     }
 
     didNavigateRef.current = false;
@@ -49,6 +114,7 @@ export const QuickSearchModal: React.FC<Props> = ({
 
     window.addEventListener('keydown', handleRefocusAltS);
     return () => {
+      cancelled = true;
       window.clearTimeout(focusTimer);
       window.removeEventListener('keydown', handleRefocusAltS);
       if (!didNavigateRef.current && previouslyFocused && document.contains(previouslyFocused)) {
@@ -57,37 +123,94 @@ export const QuickSearchModal: React.FC<Props> = ({
     };
   }, [isOpen]);
 
+  const fallbackCalcs = useMemo<SearchIndexCalculatorEntry[]>(
+    () =>
+      calculators.map((c) => ({
+        id: c.id,
+        title: c.name,
+        slug: c.slug,
+        category: c.category_slug.replace(/-/g, ' '),
+        categorySlug: c.category_slug,
+        description: c.description,
+        ...(c.is_popular ? { isPopular: true } : {}),
+      })),
+    [calculators]
+  );
+
+  const fallbackPosts = useMemo<SearchIndexPostEntry[]>(
+    () =>
+      posts.map((p) => ({
+        id: String(p.id),
+        title: String(p.title || ''),
+        slug: String(p.slug || ''),
+        category: String(p.categories || 'Guides'),
+        tags: String(p.tags || ''),
+        readTime: Number(p.read_time) || 6,
+      })),
+    [posts]
+  );
+
+  const indexedCalcs = staticIndex?.calculators ?? fallbackCalcs;
+  const indexedPosts = staticIndex?.posts ?? fallbackPosts;
+
   const q = query.trim().toLowerCase();
 
-  const matchingCalcs = useMemo(
-    () =>
-      q
-        ? calculators
-            .filter(
-              (c) =>
-                c.name.toLowerCase().includes(q) ||
-                c.description.toLowerCase().includes(q) ||
-                c.category_slug.toLowerCase().includes(q)
-            )
-            .slice(0, 6)
-        : calculators.filter((c) => c.is_popular).slice(0, 5),
-    [q, calculators]
-  );
+  const matchingCalcs = useMemo(() => {
+    if (!q) {
+      return indexedCalcs.filter((c) => c.isPopular).slice(0, 5);
+    }
 
-  const matchingPosts = useMemo(
-    () =>
-      q
-        ? posts
-            .filter(
-              (p) =>
-                p.title.toLowerCase().includes(q) ||
-                p.excerpt.toLowerCase().includes(q) ||
-                p.tags?.toLowerCase().includes(q)
-            )
-            .slice(0, 5)
-        : posts.slice(0, 3),
-    [q, posts]
-  );
+    const scored: Array<{ item: SearchIndexCalculatorEntry; score: number }> = [];
+    for (const c of indexedCalcs) {
+      const titleLower = c.title.toLowerCase();
+      const catLower = c.category.toLowerCase();
+      const catSlugLower = c.categorySlug.toLowerCase();
+      const slugLower = c.slug.toLowerCase();
+      const descLower = c.description.toLowerCase();
+
+      let score = 0;
+      if (titleLower.startsWith(q)) score = 100;
+      else if (titleLower.includes(q)) score = 80;
+      else if (slugLower.includes(q)) score = 65;
+      else if (catLower.includes(q) || catSlugLower.includes(q)) score = 50;
+      else if (descLower.includes(q)) score = 30;
+
+      if (score > 0) {
+        if (c.isPopular) score += 5;
+        scored.push({ item: c, score });
+      }
+    }
+
+    scored.sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
+    return scored.slice(0, 6).map((entry) => entry.item);
+  }, [q, indexedCalcs]);
+
+  const matchingPosts = useMemo(() => {
+    if (!q) {
+      return indexedPosts.slice(0, 3);
+    }
+
+    const scored: Array<{ item: SearchIndexPostEntry; score: number }> = [];
+    for (const p of indexedPosts) {
+      const titleLower = p.title.toLowerCase();
+      const catLower = p.category.toLowerCase();
+      const slugLower = p.slug.toLowerCase();
+      const tagsLower = p.tags.toLowerCase();
+
+      let score = 0;
+      if (titleLower.startsWith(q)) score = 100;
+      else if (titleLower.includes(q)) score = 80;
+      else if (slugLower.includes(q)) score = 60;
+      else if (catLower.includes(q) || tagsLower.includes(q)) score = 45;
+
+      if (score > 0) {
+        scored.push({ item: p, score });
+      }
+    }
+
+    scored.sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
+    return scored.slice(0, 5).map((entry) => entry.item);
+  }, [q, indexedPosts]);
 
   const combinedResults = useMemo(
     () => [
@@ -104,6 +227,12 @@ export const QuickSearchModal: React.FC<Props> = ({
   if (!isOpen) return null;
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      onClose();
+      return;
+    }
     if (combinedResults.length === 0) return;
 
     if (e.key === 'ArrowDown') {
@@ -148,7 +277,7 @@ export const QuickSearchModal: React.FC<Props> = ({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={`Search all ${calculators.length} calculators and ${posts.length} guides...`}
+            placeholder={`Search all ${indexedCalcs.length} calculators and ${indexedPosts.length} guides...`}
             aria-label="Search calculators and guides"
             className="w-full bg-transparent text-sm sm:text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
           />
@@ -191,16 +320,21 @@ export const QuickSearchModal: React.FC<Props> = ({
                           : 'hover:bg-slate-100 dark:hover:bg-slate-800/80'
                       }`}
                     >
-                      <div>
-                        <h4
-                          className={`text-sm font-semibold ${
-                            isActive
-                              ? 'text-indigo-600 dark:text-indigo-400'
-                              : 'text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400'
-                          }`}
-                        >
-                          {calc.name}
-                        </h4>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <p
+                            className={`text-sm font-semibold truncate ${
+                              isActive
+                                ? 'text-indigo-600 dark:text-indigo-400'
+                                : 'text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400'
+                            }`}
+                          >
+                            {calc.title}
+                          </p>
+                          <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500 shrink-0 capitalize">
+                            · {calc.category}
+                          </span>
+                        </div>
                         <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
                           {calc.description}
                         </p>
@@ -247,20 +381,20 @@ export const QuickSearchModal: React.FC<Props> = ({
                           : 'hover:bg-slate-100 dark:hover:bg-slate-800/80'
                       }`}
                     >
-                      <div>
-                        <h4
-                          className={`text-sm font-semibold ${
+                      <div className="min-w-0">
+                        <p
+                          className={`text-sm font-semibold truncate ${
                             isActive
                               ? 'text-emerald-600 dark:text-emerald-400'
                               : 'text-slate-900 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400'
                           }`}
                         >
                           {post.title}
-                        </h4>
+                        </p>
                         <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
-                          <span>{post.categories}</span>
+                          <span>{post.category}</span>
                           <span aria-hidden="true">·</span>
-                          <span>{post.read_time} min read</span>
+                          <span>{post.readTime} min read</span>
                         </div>
                       </div>
                       <ArrowRight
@@ -312,4 +446,3 @@ export const QuickSearchModal: React.FC<Props> = ({
     </div>
   );
 };
-

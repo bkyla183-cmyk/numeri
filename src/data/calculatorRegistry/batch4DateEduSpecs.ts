@@ -1,10 +1,10 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError, parseLocalDate } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 2): number => {
   if (!Number.isFinite(n)) return 0;
-  const r = Number(n.toFixed(d));
-  return Object.is(r, -0) ? 0 : r;
+  return roundHalfUp(n, d);
 };
 
 const formatDateIso = (d: Date): string => {
@@ -360,10 +360,10 @@ export const batch4DateEduSpecs: CalculatorSpec[] = [
     },
   },
 
-  // 735. Epigenetic Dog & Cat Age Calculator
+  // 735. Dog & Cat Age Calculator (UCSD 2020 Formula)
   {
     slug: 'dog-cat-pet-age-human-years-calculator',
-    title: 'Dog & Cat Age in Human Years (UCSD Epigenetic Formula) Calculator',
+    title: 'Dog & Cat Age in Human Years (UCSD 2020 Formula) Calculator',
     category: 'date-time',
     formulaDisplay: 'Dog (UCSD 2020) = 16·ln(age) + 31   |   Cat = 15 (yr1) + 9 (yr2) + 4/yr',
     inputs: [
@@ -373,7 +373,7 @@ export const batch4DateEduSpecs: CalculatorSpec[] = [
         type: 'select',
         defaultValue: 'dog',
         options: [
-          { label: 'Dog (UCSD Epigenetic Formula)', value: 'dog' },
+          { label: 'Dog (UCSD 2020 Labrador Study Formula)', value: 'dog' },
           { label: 'Cat (AAFP / AAHA Life Stage)', value: 'cat' },
         ],
       },

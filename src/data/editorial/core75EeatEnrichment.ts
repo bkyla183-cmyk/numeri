@@ -1,4 +1,20 @@
 import type { EditorialEEAT, EditorialReference, EditorialSection } from '../calculatorEditorial.ts';
+import { EXACT_SLUG_REFERENCES, resolveSpecificReferences, sanitizeClaimWording } from './verifiedFormulaReferences.ts';
+import relatedSlugsRaw from './relatedSlugsCompleted.json';
+import slugCategoryMapRaw from '../catalog/slugCategoryMap.json';
+
+const COMPLETED_CATEGORIES = new Set([
+  'finance',
+  'math',
+  'health-fitness',
+  'unit-converters',
+  'business-tax',
+  'home-tech',
+  'science',
+  'geometry',
+]);
+const relatedSlugsMap = relatedSlugsRaw as Record<string, string[]>;
+const slugCategoryMap = slugCategoryMapRaw as Record<string, string>;
 
 interface DomainEeatTemplate {
   references: EditorialReference[];
@@ -61,7 +77,7 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
       taxOrRegulationYear: '2026–2027 Tax & Accounting Schedules',
       limitations: [
         'Illustrative estimates exclude itemized deductions, state-specific surtaxes, or custom local municipal sales/VAT exemptions unless entered.',
-        'Always reconcile final tax filings against official IRS Form 1040, HMRC Self Assessment, or CPA worksheets.',
+        'Always reconcile final tax filings against official national tax authority forms or CPA worksheets.',
       ],
       nonAdviceDisclaimer: 'Educational tax and margin illustration only; not formal tax, payroll, or legal accounting advice.',
     },
@@ -169,7 +185,7 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
         'Population formulas cannot directly separate lean skeletal muscle from visceral adipose tissue or account for individual metabolic conditions.',
         'Gestational and ovulation estimates assume regular cycles unless adjusted clinically by ultrasound.',
       ],
-      nonAdviceDisclaimer: 'Health and wellness educational calculator only; never replace individualized diagnosis or care from a licensed physician (MD) or registered dietitian.',
+      nonAdviceDisclaimer: 'Health and wellness educational calculator for general information only; outputs do not replace medical advice or care from a licensed physician (MD) or registered dietitian.',
     },
   },
   'unit-converters': {
@@ -323,6 +339,13 @@ const SLUG_SPECIFIC_REFS: Record<string, EditorialReference[]> = {
       effectiveDate: 'Active Clinical Committee Opinion',
       note: '280-day (40-week) gestational age calculation from LMP and cycle-length adjustment.',
     },
+    {
+      name: 'Pregnancy — MedlinePlus (NIH)',
+      organization: 'U.S. National Library of Medicine',
+      url: 'https://medlineplus.gov/pregnancy.html',
+      effectiveDate: 'Active Reference',
+      note: 'NIH consumer health overview of prenatal milestones and gestational age tracking.',
+    },
   ],
   'ovulation-calculator': [
     {
@@ -331,6 +354,13 @@ const SLUG_SPECIFIC_REFS: Record<string, EditorialReference[]> = {
       url: 'https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/',
       effectiveDate: '2026 Clinical Reference',
       note: 'Luteal-phase timing (~14 days prior to next cycle) and 6-day fertile window physiology.',
+    },
+    {
+      name: 'Pregnancy — MedlinePlus (NIH)',
+      organization: 'U.S. National Library of Medicine',
+      url: 'https://medlineplus.gov/pregnancy.html',
+      effectiveDate: 'Active Reference',
+      note: 'NIH reference on conception timing and prenatal planning.',
     },
   ],
   'body-fat-calculator': [
@@ -342,6 +372,166 @@ const SLUG_SPECIFIC_REFS: Record<string, EditorialReference[]> = {
       note: 'Logarithmic waist, neck, hip, and height equations validated against hydrostatic densitometry.',
     },
   ],
+  'gross-margin-calculator': [
+    {
+      name: 'Manage Your Business Finances',
+      organization: 'U.S. Small Business Administration (SBA)',
+      url: 'https://www.sba.gov/business-guide/manage-your-business/manage-your-finances',
+      effectiveDate: 'Active Guidance',
+      note: 'Financial statement fundamentals including revenue, cost of goods sold, and gross profit margin.',
+    },
+    {
+      name: 'Profit Margin — Wikipedia',
+      organization: 'Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/Profit_margin',
+      effectiveDate: 'Active Reference',
+      note: 'Standard accounting definitions distinguishing gross margin from markup percentage.',
+    },
+  ],
+  'break-even-calculator': [
+    {
+      name: 'Calculate Your Startup Costs',
+      organization: 'U.S. Small Business Administration (SBA)',
+      url: 'https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs',
+      effectiveDate: 'Active Guidance',
+      note: 'Fixed vs. variable cost classification and break-even planning for small businesses.',
+    },
+    {
+      name: 'Break-even (Economics) — Wikipedia',
+      organization: 'Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/Break-even_(economics)',
+      effectiveDate: 'Active Reference',
+      note: 'Algebraic derivation of unit and revenue break-even points using contribution margin.',
+    },
+  ],
+  'target-heart-rate-calculator': [
+    {
+      name: 'Heart Rate — Wikipedia',
+      organization: 'Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/Heart_rate',
+      effectiveDate: 'Active Reference',
+      note: 'Physiological basis of maximal heart rate estimates (220 − age, Tanaka) and Karvonen reserve zones.',
+    },
+    {
+      name: 'Exercise and Physical Fitness — MedlinePlus',
+      organization: 'U.S. National Library of Medicine',
+      url: 'https://medlineplus.gov/exerciseandphysicalfitness.html',
+      effectiveDate: 'Active Reference',
+      note: 'Consumer guidance on aerobic intensity zones and cardiovascular exercise safety.',
+    },
+  ],
+  'running-pace-calculator': [
+    {
+      name: 'Exercise and Physical Fitness — MedlinePlus',
+      organization: 'U.S. National Library of Medicine',
+      url: 'https://medlineplus.gov/exerciseandphysicalfitness.html',
+      effectiveDate: 'Active Reference',
+      note: 'Aerobic conditioning context for distance running pace and split planning.',
+    },
+    {
+      name: 'NIST Guide for the Use of the International System of Units (SP 811)',
+      organization: 'National Institute of Standards and Technology (NIST)',
+      url: 'https://www.nist.gov/pml/special-publication-811',
+      effectiveDate: 'Active Standard',
+      note: 'Exact mile-to-kilometer conversion factor (1 mile = 1.609344 km) for min/mi vs. min/km splits.',
+    },
+  ],
+  'water-intake-calculator': [
+    {
+      name: 'Fluid and Electrolyte Balance — MedlinePlus',
+      organization: 'U.S. National Library of Medicine',
+      url: 'https://medlineplus.gov/fluidandelectrolytebalance.html',
+      effectiveDate: 'Active Reference',
+      note: 'Clinical overview of daily hydration needs, sweat loss, and electrolyte homeostasis.',
+    },
+    {
+      name: 'DRI Calculator for Healthcare Professionals — USDA NAL',
+      organization: 'U.S. Department of Agriculture (USDA)',
+      url: 'https://www.nal.usda.gov/human-nutrition-and-food-safety/dri-calculator',
+      effectiveDate: 'Active Reference',
+      note: 'Dietary Reference Intakes for total daily water intake by body size and activity level.',
+    },
+  ],
+  'concrete-calculator': [
+    {
+      name: 'NIST Guide for the Use of the International System of Units (SP 811)',
+      organization: 'National Institute of Standards and Technology (NIST)',
+      url: 'https://www.nist.gov/pml/special-publication-811',
+      effectiveDate: 'Active Standard',
+      note: 'Exact volume conversion factors (27 ft³ = 1 yd³ = 0.764555 m³) for slab and footing takeoffs.',
+    },
+    {
+      name: 'NIST Approximate Conversions from U.S. Customary Measures to Metric',
+      organization: 'National Institute of Standards and Technology (NIST)',
+      url: 'https://www.nist.gov/pml/owm/approximate-conversions-us-customary-measures-metric',
+      effectiveDate: 'Active Reference',
+      note: 'Standard linear, area, and cubic volume conversion factors used in construction estimating.',
+    },
+  ],
+  'paint-calculator': [
+    {
+      name: 'NIST Guide for the Use of the International System of Units (SP 811)',
+      organization: 'National Institute of Standards and Technology (NIST)',
+      url: 'https://www.nist.gov/pml/special-publication-811',
+      effectiveDate: 'Active Standard',
+      note: 'Area and liquid volume conversions (1 US gallon = 3.78541 L) for wall coating coverage.',
+    },
+    {
+      name: 'NIST Approximate Conversions from U.S. Customary Measures to Metric',
+      organization: 'National Institute of Standards and Technology (NIST)',
+      url: 'https://www.nist.gov/pml/owm/approximate-conversions-us-customary-measures-metric',
+      effectiveDate: 'Active Reference',
+      note: 'Standard ft²-to-m² surface area conversion conventions for interior/exterior paint estimates.',
+    },
+  ],
+  'solar-panel-calculator': [
+    {
+      name: 'Homeowner’s Guide to Going Solar',
+      organization: 'U.S. Department of Energy (Energy.gov)',
+      url: 'https://www.energy.gov/eere/solar/homeowners-guide-going-solar',
+      effectiveDate: 'Active Guidance',
+      note: 'Residential photovoltaic sizing, roof irradiance factors, and utility net-metering considerations.',
+    },
+    {
+      name: 'Energy Saver — U.S. Department of Energy',
+      organization: 'U.S. Department of Energy (Energy.gov)',
+      url: 'https://www.energy.gov/energysaver/energy-saver',
+      effectiveDate: 'Active Guidance',
+      note: 'Residential electricity consumption benchmarks and system derating principles.',
+    },
+  ],
+  'electricity-cost-calculator': [
+    {
+      name: 'Energy Saver — U.S. Department of Energy',
+      organization: 'U.S. Department of Energy (Energy.gov)',
+      url: 'https://www.energy.gov/energysaver/energy-saver',
+      effectiveDate: 'Active Guidance',
+      note: 'Appliance kilowatt-hour (kWh) energy calculation and utility cost estimation guidance.',
+    },
+    {
+      name: 'NIST Guide for the Use of the International System of Units (SP 811)',
+      organization: 'National Institute of Standards and Technology (NIST)',
+      url: 'https://www.nist.gov/pml/special-publication-811',
+      effectiveDate: 'Active Standard',
+      note: 'Exact power and energy unit definitions (1 kWh = 1,000 W × 1 h = 3.6 MJ).',
+    },
+  ],
+  'subnet-calculator': [
+    {
+      name: 'RFC 4632 — Classless Inter-Domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan',
+      organization: 'Internet Engineering Task Force (IETF)',
+      url: 'https://www.rfc-editor.org/rfc/rfc4632',
+      effectiveDate: 'Active Standard',
+      note: 'Authoritative specification for IPv4 CIDR prefix notation, subnet masks, and host address ranges.',
+    },
+    {
+      name: 'IETF Datatracker: RFC 4632 (CIDR)',
+      organization: 'Internet Engineering Task Force (IETF)',
+      url: 'https://datatracker.ietf.org/doc/html/rfc4632',
+      effectiveDate: 'Active Standard',
+      note: 'IETF companion document covering prefix aggregation and subnet bitmask boundaries.',
+    },
+  ],
 };
 
 export function enrichCoreEditorial(
@@ -349,24 +539,199 @@ export function enrichCoreEditorial(
   categorySlug: string,
   editorial: EditorialSection
 ): EditorialSection {
-  if (editorial.references && editorial.references.length > 0 && editorial.eeat) {
-    return editorial;
-  }
-
   const domain = DOMAIN_EEAT[categorySlug] || DOMAIN_EEAT.math;
   const specificRefs = SLUG_SPECIFIC_REFS[slug] || [];
-  const mergedRefs =
+  const filteredDomainRefs = domain.references.filter((r) => {
+    if (r.url === 'https://www.gov.uk/vat-rates' && !/vat/i.test(slug)) return false;
+    if (/rfc4632/i.test(r.url) && !/subnet|cidr|ip/i.test(slug)) return false;
+    if (/energysaver/i.test(r.url) && /concrete|paint|subnet/i.test(slug)) return false;
+    if (
+      (/healthyweight|obesity/i.test(r.url)) &&
+      /due-date|ovulation|target-heart-rate|running-pace|water-intake/i.test(slug)
+    ) {
+      return false;
+    }
+    return true;
+  });
+  const baseRefs =
     editorial.references && editorial.references.length > 0
       ? editorial.references
-      : [...specificRefs, ...domain.references];
+      : specificRefs.length >= 2 || (specificRefs.length > 0 && /due-date|ovulation|subnet/i.test(slug))
+        ? specificRefs
+        : [...specificRefs, ...filteredDomainRefs];
 
-  return {
+  let result: EditorialSection = {
     ...editorial,
-    references: mergedRefs,
+    references: baseRefs,
     eeat: editorial.eeat || {
       ...domain.eeat,
-      authorRole: editorial.editorialReview?.reviewedBy || domain.eeat.authorRole,
+      authorRole: 'Numeriq',
+      reviewerRole: '',
       lastVerifiedDate: '2026-11-20',
     },
+  };
+
+  if (categorySlug === 'health-fitness' && result.eeat) {
+    const currentDisclaimer = result.eeat.nonAdviceDisclaimer || '';
+    if (!/(medical\s+advice|licensed\s+physician|healthcare)/i.test(currentDisclaimer)) {
+      result = {
+        ...result,
+        eeat: {
+          ...result.eeat,
+          nonAdviceDisclaimer: DOMAIN_EEAT['health-fitness'].eeat.nonAdviceDisclaimer,
+        },
+      };
+    }
+  }
+
+  if (!COMPLETED_CATEGORIES.has(categorySlug) && !EXACT_SLUG_REFERENCES[slug]) {
+    const cleanMistakes = Array.isArray(result.commonMistakes)
+      ? result.commonMistakes.map((m) => ({
+          title: sanitizeClaimWording(m.title),
+          explanation: sanitizeClaimWording(m.explanation),
+        }))
+      : result.commonMistakes
+        ? {
+            title: sanitizeClaimWording(result.commonMistakes.title),
+            explanation: sanitizeClaimWording(result.commonMistakes.explanation),
+          }
+        : result.commonMistakes;
+    return {
+      ...result,
+      overview: sanitizeClaimWording(result.overview),
+      detailedExplanation: sanitizeClaimWording(result.detailedExplanation),
+      workedExample: result.workedExample
+        ? {
+            ...result.workedExample,
+            scenario: sanitizeClaimWording(result.workedExample.scenario),
+            steps: (result.workedExample.steps || []).map(sanitizeClaimWording),
+            result: sanitizeClaimWording(result.workedExample.result),
+            interpretation: sanitizeClaimWording(result.workedExample.interpretation),
+          }
+        : result.workedExample,
+      commonMistakes: cleanMistakes,
+      proTips: (result.proTips || []).map(sanitizeClaimWording),
+      regulatoryAndStandards: result.regulatoryAndStandards
+        ? {
+            title: sanitizeClaimWording(result.regulatoryAndStandards.title),
+            description: sanitizeClaimWording(result.regulatoryAndStandards.description),
+            points: (result.regulatoryAndStandards.points || []).map(sanitizeClaimWording),
+          }
+        : result.regulatoryAndStandards,
+      references: (result.references || []).map((r) => ({ ...r, note: sanitizeClaimWording(r.note) })),
+      editorialReview: result.editorialReview
+        ? {
+            ...result.editorialReview,
+            reviewedBy: 'Numeriq',
+            accuracyStandard: sanitizeClaimWording(result.editorialReview.accuracyStandard),
+          }
+        : result.editorialReview,
+      eeat: result.eeat
+        ? {
+            ...result.eeat,
+            authorRole: 'Numeriq',
+            reviewerRole: '',
+            methodology: sanitizeClaimWording(result.eeat.methodology),
+            limitations: (result.eeat.limitations || []).map(sanitizeClaimWording),
+            nonAdviceDisclaimer: sanitizeClaimWording(result.eeat.nonAdviceDisclaimer),
+          }
+        : result.eeat,
+    };
+  }
+
+  // 1. Formula-specific HTTP-200 verified references (replaces blocked iso.org & generic index/homepages)
+  const verifiedRefs = resolveSpecificReferences(slug, categorySlug, result.references);
+
+  // 2. Ensure 6 tailored same-category internal relatedCalculatorSlugs
+  const existingRel = Array.isArray(result.relatedCalculatorSlugs)
+    ? result.relatedCalculatorSlugs.filter(
+        (s) => s && s !== slug && (!categorySlug || slugCategoryMap[s] === categorySlug)
+      )
+    : [];
+  const semanticRel = (relatedSlugsMap[slug] || []).filter(
+    (s) => s !== slug && !existingRel.includes(s) && (!categorySlug || slugCategoryMap[s] === categorySlug)
+  );
+  const finalRelated = [...existingRel, ...semanticRel].slice(0, 6);
+
+  // 3. Ensure workedExample has at least 3 explicit mathematical steps without fabricating values
+  let workedExample = result.workedExample;
+  if (workedExample) {
+    const rawSteps = Array.isArray(workedExample.steps)
+      ? workedExample.steps.map(sanitizeClaimWording)
+      : [];
+    const finalSteps = [...rawSteps];
+    if (finalSteps.length < 3) {
+      const inputsSummary = (workedExample.inputs || [])
+        .map((inp) => `${inp.name} = ${inp.value}`)
+        .join(', ');
+      if (inputsSummary && finalSteps.length < 3) {
+        finalSteps.unshift(`Identify baseline inputs: ${inputsSummary}.`);
+      }
+      if (finalSteps.length < 3 && result.formulaDisplay?.formula) {
+        finalSteps.splice(
+          1,
+          0,
+          `Substitute the inputs into the governing formula: ${result.formulaDisplay.formula}.`
+        );
+      }
+      if (finalSteps.length < 3 && workedExample.result) {
+        finalSteps.push(`Evaluate the expression to obtain ${sanitizeClaimWording(workedExample.result)}.`);
+      }
+    }
+    workedExample = {
+      ...workedExample,
+      scenario: sanitizeClaimWording(workedExample.scenario),
+      steps: finalSteps,
+      result: sanitizeClaimWording(workedExample.result),
+      interpretation: sanitizeClaimWording(workedExample.interpretation),
+    };
+  }
+
+  // 4. Sanitize unqualified claim words across editorial fields
+  const commonMistakes = Array.isArray(result.commonMistakes)
+    ? result.commonMistakes.map((m) => ({
+        title: sanitizeClaimWording(m.title),
+        explanation: sanitizeClaimWording(m.explanation),
+      }))
+    : result.commonMistakes
+      ? {
+          title: sanitizeClaimWording(result.commonMistakes.title),
+          explanation: sanitizeClaimWording(result.commonMistakes.explanation),
+        }
+      : result.commonMistakes;
+
+  return {
+    ...result,
+    overview: sanitizeClaimWording(result.overview),
+    detailedExplanation: sanitizeClaimWording(result.detailedExplanation),
+    workedExample,
+    commonMistakes,
+    proTips: (result.proTips || []).map(sanitizeClaimWording),
+    regulatoryAndStandards: result.regulatoryAndStandards
+      ? {
+          title: sanitizeClaimWording(result.regulatoryAndStandards.title),
+          description: sanitizeClaimWording(result.regulatoryAndStandards.description),
+          points: (result.regulatoryAndStandards.points || []).map(sanitizeClaimWording),
+        }
+      : result.regulatoryAndStandards,
+    references: verifiedRefs.map((r) => ({ ...r, note: sanitizeClaimWording(r.note) })),
+    relatedCalculatorSlugs: finalRelated,
+    editorialReview: result.editorialReview
+      ? {
+          ...result.editorialReview,
+          reviewedBy: 'Numeriq',
+          accuracyStandard: sanitizeClaimWording(result.editorialReview.accuracyStandard),
+        }
+      : result.editorialReview,
+    eeat: result.eeat
+      ? {
+          ...result.eeat,
+          authorRole: 'Numeriq',
+          reviewerRole: '',
+          methodology: sanitizeClaimWording(result.eeat.methodology),
+          limitations: (result.eeat.limitations || []).map(sanitizeClaimWording),
+          nonAdviceDisclaimer: sanitizeClaimWording(result.eeat.nonAdviceDisclaimer),
+        }
+      : result.eeat,
   };
 }

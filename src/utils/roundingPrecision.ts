@@ -1,3 +1,7 @@
+import { formatFixedHalfUp, roundHalfUp } from './decimalRounding.ts';
+
+export { formatFixedHalfUp, roundHalfUp };
+
 export type RoundingPrecision = 'auto' | 0 | 1 | 2 | 3 | 4 | 5;
 
 export const ROUNDING_PRECISION_OPTIONS: readonly RoundingPrecision[] = [
@@ -63,10 +67,8 @@ export function formatNumberWithPrecision(
     useGrouping = true,
   } = options;
 
-  const cleanZero = (n: number) => (Object.is(n, -0) || n === 0 ? 0 : n);
-
   if (precision === 'auto') {
-    const rounded = cleanZero(Number(value.toFixed(autoDecimals)));
+    const rounded = roundHalfUp(value, autoDecimals);
     if (trimTrailingZeros) {
       return useGrouping
         ? rounded.toLocaleString('en-US', {
@@ -82,8 +84,7 @@ export function formatNumberWithPrecision(
     });
   }
 
-  const factor = Math.pow(10, precision);
-  const rounded = cleanZero(Math.round((value + Number.EPSILON) * factor) / factor);
+  const rounded = roundHalfUp(value, precision);
   return rounded.toLocaleString('en-US', {
     minimumFractionDigits: precision,
     maximumFractionDigits: precision,
@@ -102,8 +103,7 @@ export function formatCurrencyWithPrecision(
 ): string {
   if (!Number.isFinite(value)) return 'Out of Range';
   const decimals = precision === 'auto' ? autoDecimals : precision;
-  const factor = Math.pow(10, decimals);
-  const roundedAbs = Math.round((Math.abs(value) + Number.EPSILON) * factor) / factor;
+  const roundedAbs = roundHalfUp(Math.abs(value), decimals);
   const formatted = roundedAbs.toLocaleString('en-US', {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
@@ -161,9 +161,10 @@ export function formatGenericOutputWithPrecision(
   if (!Number.isFinite(parsed)) return str;
 
   const signedNum = leadSign === '-' && parsed >= 0 ? -parsed : parsed;
-  const formattedNum = formatNumberWithPrecision(Math.abs(signedNum), precision, {
+  const roundedAbs = roundHalfUp(Math.abs(signedNum), precision);
+  const formattedNum = formatNumberWithPrecision(roundedAbs, precision, {
     useGrouping: true,
   });
-  const signOut = signedNum < 0 ? '-' : leadSign === '+' ? '+' : '';
+  const signOut = signedNum < 0 && roundedAbs > 0 ? '-' : leadSign === '+' ? '+' : '';
   return `${signOut}${currencySym}${formattedNum}${suffix || ''}`;
 }

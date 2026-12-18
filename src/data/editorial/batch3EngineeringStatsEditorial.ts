@@ -309,7 +309,7 @@ export const batch3EngineeringStatsEditorial: Record<string, EditorialSection> =
     detailedExplanation:
       'Running short by three tiles on installation day often means dye-lot shading mismatches because ceramic and porcelain batches vary slightly between kiln runs. This planner scales net room area by layout complexity (10%–20% cut waste), rounds both total tiles and full boxes safely upward, and estimates grout pounds using tile perimeter ratio, joint width, and 3/8-inch standard tile depth.',
     formulaDisplay: {
-      formula: 'OrderArea = L×W × (1 + Waste%)   |   Boxes = ceil(OrderArea ÷ BoxSqFt)',
+      formula: 'Tiles = ceil[Area(1+Waste) ÷ (L×W)] | Boxes = ceil(OrderSqFt ÷ BoxSqFt) | Grout_lb ≈ [(L+W)/(L·W)]·Joint·0.375"·(100/12)·OrderSqFt·1.1',
       variableDefinitions: [
         { symbol: 'L × W', name: 'Net Floor Dimensions', description: 'Room length and width in feet', unit: 'ft' },
         { symbol: 'Waste%', name: 'Pattern Cut Waste', description: '10% grid, 15% diagonal/herringbone, 20% tight alcoves', unit: '%' },
@@ -328,7 +328,7 @@ export const batch3EngineeringStatsEditorial: Record<string, EditorialSection> =
         'Grout Joint Estimate at 0.125" width × 3/8" tile depth = 11.3 lb (5.1 kg) grout (one standard 25 lb bag covers comfortably).',
       ],
       result: '15 Boxes Needed (106 Tiles · 211.2 ft² w/ 10% Waste · ~11.3 lb Grout)',
-      interpretation: 'Ordering 15 full boxes (225 ft² boxed) guarantees matching kiln dye lots plus spare attic tiles for future plumbing repairs.',
+      interpretation: 'Ordering 15 full boxes (225 ft² boxed) supports matching kiln dye lots plus spare attic tiles for future plumbing repairs.',
     },
     regulatoryAndStandards: {
       title: 'TCNA Handbook & ANSI A108 Grout/Tile Installation Standards',
@@ -348,7 +348,7 @@ export const batch3EngineeringStatsEditorial: Record<string, EditorialSection> =
     },
     references: [
       { name: 'TCNA Handbook for Ceramic, Glass, and Stone Tile Installation', organization: 'Tile Council of North America (TCNA)', url: 'https://tcnatile.com/', effectiveDate: '2026', note: 'Industry guidelines for waste allowances, grout joint widths, and lippage tolerances.' },
-      { name: 'National Tile Contractors Association Reference', organization: 'NTCA', url: 'https://www.tile-assn.com/', effectiveDate: '2026', note: 'Best practices for large-format tile layout and thin-set mortar selection.' },
+      { name: 'National Tile Contractors Association Reference', organization: 'NTCA', url: 'https://www.tile-assn.com/', effectiveDate: '2026', note: 'Standard practices for large-format tile layout and thin-set mortar selection.' },
     ],
     commonMistakes: {
       title: 'Rounding Down Partial Cartons or Neglecting 15%–20% Waste on Diagonal & Herringbone Patterns',
@@ -457,7 +457,7 @@ export const batch3EngineeringStatsEditorial: Record<string, EditorialSection> =
     overview:
       'The Electric Vehicle (EV) Charging Time & Cost Calculator determines charging duration (hours & minutes), wall-to-battery energy drawn (accounting for ~90% charger conversion efficiency), session electricity cost, miles/km of range added, and energy cost per 100 miles.',
     detailedExplanation:
-      'Charging an EV is never 100% lossless: roughly 8%–12% of alternating-current wall electricity dissipates as heat in the onboard AC-to-DC rectifier, battery thermal conditioning, and cooling fans. Measuring Grid kWh = Net Battery kWh ÷ Efficiency% ensures both your charging duration and electric bill projection reflect real-world smart-meter usage—and lets you instantly compare home Level 2 charging ($0.12–$0.18/kWh) against pricey DC fast-charging corridors ($0.45–$0.65/kWh).',
+      'Charging an EV is never 100% lossless: roughly 8%–12% of alternating-current wall electricity dissipates as heat in the onboard AC-to-DC rectifier, battery thermal conditioning, and cooling fans. Measuring Grid kWh = Net Battery kWh ÷ Efficiency% ensures both your charging duration and electric bill projection reflect real-world smart-meter usage—and lets you directly compare home Level 2 charging ($0.12–$0.18/kWh) against pricey DC fast-charging corridors ($0.45–$0.65/kWh).',
     formulaDisplay: {
       formula: 'Grid_kWh = [Capacity × (Target% − Start%)] ÷ η   |   Time_hrs = Grid_kWh ÷ Charger_kW',
       variableDefinitions: [
@@ -533,7 +533,7 @@ export const batch3EngineeringStatsEditorial: Record<string, EditorialSection> =
     overview:
       'The A/B Test Sample Size & Statistical Power Calculator solves the exact two-proportion Z-test sample size per variant, total required traffic across A & B, target lift rate, and estimated test duration in days using Acklam’s high-precision inverse Normal CDF.',
     detailedExplanation:
-      'Peeking at an A/B experiment after 3 days and stopping the moment p < 0.05 creates massive false-positive rates ("winner’s curse"). Pre-registering a statistically powered sample size anchored on your Baseline Conversion Rate (p₁), Minimum Detectable Effect (relative lift), Significance Level (1 − α, typically 95%), and Statistical Power (1 − β, typically 80%) guarantees your experiment can reliably detect real product gains without hallucinating random noise.',
+      'Peeking at an A/B experiment after 3 days and stopping the moment p < 0.05 creates massive false-positive rates ("winner’s curse"). Pre-registering a statistically powered sample size anchored on your Baseline Conversion Rate (p₁), Minimum Detectable Effect (relative lift), Significance Level (1 − α, typically 95%), and Statistical Power (1 − β, typically 80%) supports your experiment can reliably detect real product gains without hallucinating random noise.',
     formulaDisplay: {
       formula: 'n = [Z_(1−α/2)·√(2·p̄·q̄) + Z_(1−β)·√(p₁q₁ + p₂q₂)]² ÷ (p₂ − p₁)²',
       variableDefinitions: [
@@ -561,7 +561,7 @@ export const batch3EngineeringStatsEditorial: Record<string, EditorialSection> =
       description: 'Implements gold-standard experimentation sample sizing:',
       points: [
         'Pooled Null + Unpooled Alt Formula: Matches rigorous biostatistics (Casagrande/Fleiss normal approximation without continuity correction) and enterprise A/B engines.',
-        'Weekly Cycle Rule: Even if sample size completes in 4 days, product experimentation best practices recommend running full 7- or 14-day increments to avoid weekday/weekend bias.',
+        'Weekly Cycle Rule: Even if sample size completes in 4 days, product experimentation standard practices recommend running full 7- or 14-day increments to avoid weekday/weekend bias.',
         'Relative vs. Absolute Lift: A "+15% relative lift" on 4.0% equals +0.60 percentage points (4.6%), NOT 19.0%.',
       ],
     },
@@ -600,7 +600,7 @@ export const batch3EngineeringStatsEditorial: Record<string, EditorialSection> =
       ],
       nonAdviceDisclaimer: 'Statistical planning estimator only; account for multiple testing (Bonferroni/FDR) when running simultaneous A/B/C/D variants.',
     },
-    relatedCalculatorSlugs: ['confidence-interval-calculator', 'bayes-theorem-calculator', 'normal-distribution-calculator', 'saas-ltv-cac-calculator'],
+    relatedCalculatorSlugs: ['margin-of-error-survey-size-calculator', 'confidence-interval-calculator', 't-test-two-sample-pvalue-calculator', 'chi-square-goodness-independence-calculator', 'z-score-calculator', 'normal-distribution-calculator'],
   },
 
   'linear-regression-calculator': {
@@ -674,7 +674,7 @@ export const batch3EngineeringStatsEditorial: Record<string, EditorialSection> =
       ],
       nonAdviceDisclaimer: 'Statistical modeling tool only; verify residual assumptions and avoid blind out-of-sample extrapolation.',
     },
-    relatedCalculatorSlugs: ['standard-deviation-calculator', 'ab-test-sample-size-calculator', 'normal-distribution-calculator', 'z-score-calculator'],
+    relatedCalculatorSlugs: ['pearson-spearman-correlation-calculator', 'standard-deviation-calculator', 'confidence-interval-calculator', 'one-way-anova-f-test-calculator', 'mean-median-mode-range-calculator', 'z-score-calculator'],
   },
 
   'bayes-theorem-calculator': {
@@ -748,7 +748,7 @@ export const batch3EngineeringStatsEditorial: Record<string, EditorialSection> =
       ],
       nonAdviceDisclaimer: 'Statistical probability teaching and planning tool only; interpret diagnostic laboratory tests exclusively with your physician.',
     },
-    relatedCalculatorSlugs: ['ab-test-sample-size-calculator', 'normal-distribution-calculator', 'binomial-distribution-probability-calculator', 'confidence-interval-calculator'],
+    relatedCalculatorSlugs: ['binomial-distribution-probability-calculator', 'combinations-calculator', 'permutations-calculator', 'hypergeometric-sampling-probability-calculator', 'poisson-distribution-events-calculator', 'chi-square-goodness-independence-calculator'],
   },
 
   'normal-distribution-calculator': {
@@ -821,7 +821,7 @@ export const batch3EngineeringStatsEditorial: Record<string, EditorialSection> =
       ],
       nonAdviceDisclaimer: 'Statistical computation tool only; verify normality assumptions and degrees of freedom in formal scientific studies.',
     },
-    relatedCalculatorSlugs: ['z-score-calculator', 'standard-deviation-calculator', 'confidence-interval-calculator', 'ab-test-sample-size-calculator'],
+    relatedCalculatorSlugs: ['z-score-calculator', 'standard-deviation-calculator', 'confidence-interval-calculator', 'percentile-rank-interpolated-calculator', 't-test-two-sample-pvalue-calculator', 'binomial-distribution-probability-calculator'],
   },
 
   'matrix-calculator': {
@@ -853,7 +853,7 @@ export const batch3EngineeringStatsEditorial: Record<string, EditorialSection> =
     },
     regulatoryAndStandards: {
       title: 'Exact Cofactor Adjugate Linear Algebra Verification',
-      description: 'Guarantees algebraically clean 2×2 and 3×3 results:',
+      description: 'Yields algebraically clean 2×2 and 3×3 results:',
       points: [
         'Singularity Threshold: Protects against division by zero whenever |det(A)| ≤ 10⁻¹² and clearly labels singular non-invertible matrices.',
         'Dynamic Dimension Switcher: Selecting "2 × 2 Matrix" cleanly hides unused Row 3 / Column 3 inputs.',
@@ -901,7 +901,7 @@ export const batch3EngineeringStatsEditorial: Record<string, EditorialSection> =
     overview:
       'The GCD, LCM & Prime Factorization Calculator computes the Greatest Common Divisor (GCD), Least Common Multiple (LCM), coprime status, and canonical prime-power factorizations for two or more positive integers up to 10¹² using Euclid’s algorithm.',
     detailedExplanation:
-      'Any integer greater than 1 decomposes uniquely into a product of prime powers (the Fundamental Theorem of Arithmetic). Computing GCD via Euclid’s repeated remainder division takes logarithmic steps—instantly simplifying fractions, synchronizing periodic gears/schedules via LCM = (a ÷ GCD) × b, and decomposing numbers into canonical prime exponents.',
+      'Any integer greater than 1 decomposes uniquely into a product of prime powers (the Fundamental Theorem of Arithmetic). Computing GCD via Euclid’s repeated remainder division takes logarithmic steps—rapidly simplifying fractions, synchronizing periodic gears/schedules via LCM = (a ÷ GCD) × b, and decomposing numbers into canonical prime exponents.',
     formulaDisplay: {
       formula: 'GCD(a, b) = GCD(b, a mod b)   |   LCM(a, b) = (a ÷ GCD(a, b)) × b',
       variableDefinitions: [

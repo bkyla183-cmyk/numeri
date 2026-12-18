@@ -1,16 +1,13 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 2): number => {
   if (!Number.isFinite(n)) return 0;
-  const r = Number(n.toFixed(d));
-  return Object.is(r, -0) ? 0 : r;
+  return roundHalfUp(n, d);
 };
 
-const money = (n: number): string => {
-  const v = fmt(n, 2);
-  return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-};
+const money = (n: number): string => formatNumberHalfUp(n, 2, { minDecimals: 2 });
 
 export const batch4FinanceSpecs: CalculatorSpec[] = [
   // 551. Annuity Payout Calculator
@@ -509,40 +506,6 @@ export const batch4FinanceSpecs: CalculatorSpec[] = [
     },
   },
 
-  // 561. Treynor Ratio Calculator
-  {
-    slug: 'treynor-ratio-calculator',
-    title: 'Treynor Ratio Calculator',
-    category: 'finance',
-    formulaDisplay: 'Treynor = (Rp − Rf) / βp',
-    inputs: [
-      { id: 'portfolioReturnPct', label: 'Portfolio Annual Return (Rp)', type: 'number', unit: '%', defaultValue: 12.5, min: -100, max: 500, step: 0.1 },
-      { id: 'riskFreePct', label: 'Risk-Free Rate (Rf)', type: 'number', unit: '%', defaultValue: 4.1, min: -5, max: 50, step: 0.1 },
-      { id: 'beta', label: 'Portfolio Beta (β)', type: 'number', defaultValue: 1.15, min: -10, max: 10, step: 0.05 },
-    ],
-    calculate: (v) => {
-      const rp = parseNum(v.portfolioReturnPct);
-      const rf = parseNum(v.riskFreePct);
-      const beta = parseNum(v.beta);
-      if (Number.isNaN(rp) || Number.isNaN(rf) || Number.isNaN(beta)) return calcError('Enter valid numeric inputs.');
-      if (beta === 0) return calcError('Portfolio beta cannot be zero for Treynor ratio.');
-      const treynor = (rp - rf) / beta;
-      return {
-        primaryValue: fmt(treynor, 2),
-        primaryUnit: '% per β',
-        primaryLabel: 'Treynor Reward-to-Volatility',
-        secondaryOutputs: [
-          { label: 'Excess Portfolio Return', value: `${fmt(rp - rf, 2)}%` },
-          { label: 'Decimal Treynor Ratio', value: fmt(treynor / 100, 4) },
-        ],
-        steps: [
-          `Excess return = ${rp}% − ${rf}% = ${fmt(rp - rf, 2)}%.`,
-          `Treynor Ratio = ${fmt(rp - rf, 2)}% ÷ ${beta} = ${fmt(treynor, 2)}% per unit β.`,
-        ],
-      };
-    },
-  },
-
   // 562. Weighted Portfolio Beta Calculator
   {
     slug: 'portfolio-beta-calculator',
@@ -763,35 +726,47 @@ export const batch4FinanceSpecs: CalculatorSpec[] = [
 
       const m1 = pia * adjFactor(a1);
       const m2 = pia * adjFactor(a2);
+      // Exact undiscounted (0% COLA / real-dollar) breakeven age:
+      // independent of PIA because PIA cancels from m1 / (m2 - m1).
+      const realBreakevenAge = a2 + ((a2 - a1) * m1) / (m2 - m1);
+
       let cum1 = 0;
       let cum2 = 0;
+      let cum2At85 = 0;
       let breakevenAge = 100;
       let found = false;
-      for (let m = 0; m <= (100 - a1) * 12; m++) {
+      const maxMonths = (100 - a1) * 12;
+      const monthsTo85 = (85 - a1) * 12;
+      for (let m = 0; m < maxMonths; m++) {
         const curAge = a1 + m / 12;
         const yrFactor = Math.pow(1 + cola, Math.floor(m / 12));
         cum1 += m1 * yrFactor;
         if (curAge >= a2) cum2 += m2 * yrFactor;
+        if (m + 1 === monthsTo85) cum2At85 = cum2;
         if (curAge > a2 && cum2 >= cum1 && !found) {
           breakevenAge = curAge;
           found = true;
-          break;
         }
       }
+      const colaLabel = cola > 0 ? `${fmt(cola * 100, 1)}% COLA` : '0% COLA, real';
       return {
-        primaryValue: fmt(breakevenAge, 1),
+        primaryValue: fmt(cola > 0 ? breakevenAge : realBreakevenAge, 1),
         primaryUnit: 'years old',
-        primaryLabel: `Breakeven Age (${a1} vs ${a2})`,
+        primaryLabel: `Breakeven Age (${a1} vs ${a2}, ${colaLabel})`,
         secondaryOutputs: [
           { label: `Monthly @ Age ${a1}`, value: `$${money(m1)}` },
           { label: `Monthly @ Age ${a2}`, value: `$${money(m2)}` },
+          { label: 'Undiscounted (0% COLA) Breakeven', value: `${fmt(realBreakevenAge, 1)} years old` },
           { label: 'Monthly Boost from Waiting', value: `+${fmt(((m2 - m1) / m1) * 100, 1)}%` },
-          { label: 'Cumulative @ Age 85 (Later)', value: `$${money(m2 * 12 * (85 - a2) * (cola > 0 ? 1.15 : 1))}` },
+          { label: 'Cumulative @ Age 85 (Later)', value: `$${money(cum2At85)}` },
         ],
         steps: [
-          `Age ${a1} SSA factor = ${fmt(adjFactor(a1) * 100, 2)}% → $${money(m1)}/mo.`,
-          `Age ${a2} SSA factor = ${fmt(adjFactor(a2) * 100, 2)}% → $${money(m2)}/mo.`,
-          `With ${fmt(cola * 100, 1)}% COLA, cumulative benefits equalize around age ${fmt(breakevenAge, 1)}.`,
+          `Age ${a1} adjustment factor = ${fmt(adjFactor(a1) * 100, 2)}% → $${money(m1)}/mo (before COLA).`,
+          `Age ${a2} adjustment factor = ${fmt(adjFactor(a2) * 100, 2)}% → $${money(m2)}/mo (before COLA).`,
+          `Undiscounted (0% COLA) breakeven = ${a2} + (${a2 - a1} × $${money(m1)}) ÷ ($${money(m2)} − $${money(m1)}) = ${fmt(realBreakevenAge, 1)} years (independent of PIA because PIA cancels out).`,
+          cola > 0
+            ? `With ${fmt(cola * 100, 1)}% annual nominal COLA compounding both benefits, nominal cumulative payouts cross earlier at age ${fmt(breakevenAge, 1)} (0% discount rate).`
+            : `At 0% COLA and 0% discount rate, nominal and real breakeven ages are both ${fmt(realBreakevenAge, 1)} years.`,
         ],
       };
     },
@@ -1113,7 +1088,7 @@ export const batch4FinanceSpecs: CalculatorSpec[] = [
     slug: 'fha-mortgage-mip-calculator',
     title: 'FHA Mortgage Payment & MIP Calculator',
     category: 'finance',
-    formulaDisplay: 'Financed Base = Base Loan × 1.0175 (1.75% UFMIP)',
+    formulaDisplay: 'Financed Loan = Base × 1.0175 (1.75% UFMIP)  |  Monthly Total = P&I(Financed, r, n) + (Base × Annual_MIP% ÷ 12)',
     inputs: [
       { id: 'homePrice', label: 'Home Purchase Price', type: 'number', prefix: '$', defaultValue: 380000, min: 10000, max: 1e9, step: 5000 },
       { id: 'downPaymentPct', label: 'Down Payment', type: 'number', unit: '%', defaultValue: 3.5, min: 3.5, max: 50, step: 0.5 },
@@ -1515,7 +1490,7 @@ export const batch4FinanceSpecs: CalculatorSpec[] = [
     slug: 'reverse-mortgage-hecm-calculator',
     title: 'HECM Reverse Mortgage Principal Limit Calculator',
     category: 'finance',
-    formulaDisplay: 'Net Proceeds = min(Value, FHA Limit) × PLF − Existing Mortgage − Closing Costs',
+    formulaDisplay: 'Net = max(0, min(Value, $1,209,750) × PLF − Debt − Fees); PLF = clamp(0.28..0.75, 0.42 + 0.0085·(Age−62) − 0.04·(Rate−5.5))',
     inputs: [
       { id: 'homeValue', label: 'Appraised Home Value', type: 'number', prefix: '$', defaultValue: 550000, min: 50000, max: 1e10, step: 10000 },
       { id: 'youngestAge', label: 'Youngest Borrower Age (Min 62)', type: 'number', unit: 'yrs', defaultValue: 72, min: 62, max: 99, step: 1 },
@@ -2088,7 +2063,7 @@ export const batch4FinanceSpecs: CalculatorSpec[] = [
     slug: 'australian-fhss-super-calculator',
     title: 'Australia First Home Super Saver (FHSS) Calculator',
     category: 'finance',
-    formulaDisplay: 'Max $15,000/yr ($50,000 total) taxed at 15% vs Marginal Tax Rate',
+    formulaDisplay: 'Eligible = Σ[(min(Contrib, $15k/yr, $50k Cap) × 0.85) × (1 + SIC)]  |  Release = Eligible × (1 − max(0, MTR − 30%))',
     inputs: [
       { id: 'annualVoluntaryContrib', label: 'Annual Concessional Super Sacrifice (Max A$15k)', type: 'number', prefix: 'A$', defaultValue: 15000, min: 0, max: 15000, step: 500 },
       { id: 'years', label: 'Contribution Years', type: 'number', unit: 'years', defaultValue: 3, min: 1, max: 10, step: 1 },
@@ -2135,7 +2110,7 @@ export const batch4FinanceSpecs: CalculatorSpec[] = [
     slug: 'kiwisaver-retirement-projection-calculator',
     title: 'New Zealand KiwiSaver Projection Calculator (2026)',
     category: 'finance',
-    formulaDisplay: 'Annual Inflow = Employee + Employer (net ESCT) + Annual Govt Credit',
+    formulaDisplay: 'Annual Inflow = Employee + Employer×0.825 (17.5% ESCT) + min($260.72, 25%·Emp if Salary ≤ $180k)',
     inputs: [
       { id: 'currentBalance', label: 'Current KiwiSaver Balance', type: 'number', prefix: 'NZ$', defaultValue: 35000, min: 0, max: 1e9, step: 1000 },
       { id: 'salary', label: 'Gross Annual Salary', type: 'number', prefix: 'NZ$', defaultValue: 85000, min: 0, max: 1e8, step: 2000 },
@@ -2265,5 +2240,5 @@ export const batch4FinanceSpecs: CalculatorSpec[] = [
         ],
       };
     },
-  },
+  }
 ];

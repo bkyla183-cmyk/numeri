@@ -1,18 +1,16 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 2): number => {
   if (!Number.isFinite(n)) return 0;
-  const rounded = Number(n.toFixed(d));
-  return Object.is(rounded, -0) ? 0 : rounded;
+  return roundHalfUp(n, d);
 };
 
 const fmtCurrency = (n: number, sym = '$'): string => {
-  const abs = Math.abs(n).toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-  return n < 0 ? `-${sym}${abs}` : `${sym}${abs}`;
+  const r = roundHalfUp(n, 2);
+  const abs = formatNumberHalfUp(Math.abs(r), 2, { minDecimals: 2 });
+  return r < 0 ? `-${sym}${abs}` : `${sym}${abs}`;
 };
 
 // Complete IRS Publication 590-B Table III (Uniform Lifetime Table) for ages 72-120+
@@ -222,7 +220,9 @@ export const batch1FinanceSpecs: CalculatorSpec[] = [
       const nonMortgageDebt = auto + stud + cc;
       const liquidNetWorth = liquidAssets - nonMortgageDebt;
       const debtToAssetPct = totalAssets > 0 ? (totalLiabilities / totalAssets) * 100 : null;
-      const homeEquity = Math.max(0, re - mort);
+      const rawHomeEquity = re - mort;
+      const homeEquity = Math.max(0, rawHomeEquity);
+      const isUnderwater = rawHomeEquity < 0;
 
       return {
         primaryValue: fmt(netWorth, 2),
@@ -232,7 +232,11 @@ export const batch1FinanceSpecs: CalculatorSpec[] = [
           { label: 'Total Liabilities', value: fmtCurrency(totalLiabilities) },
           { label: 'Liquid Assets (Cash + Inv)', value: fmtCurrency(liquidAssets) },
           { label: 'Liquid Net Worth', value: fmtCurrency(liquidNetWorth) },
-          { label: 'Net Home Equity', value: fmtCurrency(homeEquity) },
+          {
+            label: 'Net Home Equity',
+            value: fmtCurrency(homeEquity),
+            ...(isUnderwater ? { unit: `(floored at $0; ${fmtCurrency(rawHomeEquity)} included in Net Worth)` } : {}),
+          },
           { label: 'Debt-to-Asset Ratio', value: debtToAssetPct === null ? 'N/A (0 Assets)' : fmt(debtToAssetPct, 2), unit: debtToAssetPct === null ? '' : '%' },
         ],
         steps: [
@@ -240,6 +244,9 @@ export const batch1FinanceSpecs: CalculatorSpec[] = [
           `Total Liabilities = ${fmtCurrency(mort)} + ${fmtCurrency(auto)} + ${fmtCurrency(stud)} + ${fmtCurrency(cc)} = ${fmtCurrency(totalLiabilities)}.`,
           `Total Net Worth = ${fmtCurrency(totalAssets)} − ${fmtCurrency(totalLiabilities)} = ${fmtCurrency(netWorth)}.`,
           `Liquid Net Worth = ${fmtCurrency(liquidAssets)} (Liquid Assets) − ${fmtCurrency(nonMortgageDebt)} (Non-Mortgage Debt) = ${fmtCurrency(liquidNetWorth)}.`,
+          ...(isUnderwater
+            ? [`Net Home Equity is floored at $0.00; the full ${fmtCurrency(rawHomeEquity)} shortfall is reflected in Total Net Worth.`]
+            : []),
         ],
       };
     },
@@ -634,7 +641,7 @@ export const batch1FinanceSpecs: CalculatorSpec[] = [
     slug: 'cost-of-living-comparison-calculator',
     title: 'Cost of Living Comparison Calculator',
     category: 'finance',
-    formulaDisplay: 'Composite Index = Σ(Weight_j × Ratio_j)  |  Equivalent Salary = Salary × (Composite ÷ 100)',
+    formulaDisplay: 'Composite Index = Σ(Weight_j × Ratio_j) ÷ ΣWeight_j  |  Equivalent Salary = Salary × (Composite ÷ 100)',
     inputs: [
       { id: 'currentSalary', label: 'Current Annual Income / Salary', defaultValue: 85000, type: 'number', min: 0, max: 100000000, step: 1000, unit: '$' },
       {

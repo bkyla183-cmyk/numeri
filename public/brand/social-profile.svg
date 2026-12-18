@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" fill="none" role="img" aria-label="NUMERIQ Social Profile Avatar">
+  <defs>
+    <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M 72 0 L 0 0 0 72" fill="none" stroke="#2563EB" stroke-opacity="0.16" stroke-width="1.5" />
+    </pattern>
+  </defs>
+  <rect width="1080" height="1080" fill="#102A56" />
+  <rect width="1080" height="1080" fill="url(#grid)" />
+  <circle cx="540" cy="540" r="340" stroke="#2563EB" stroke-opacity="0.24" stroke-width="2" />
+  <circle cx="540" cy="540" r="440" stroke="#06B6D4" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="8 12" />
+  <rect x="315" y="325" width="98" height="430" rx="14" fill="#FFFFFF" />
+  <path d="M322 325H421.4L756 755H656.6L322 325Z" fill="#FFFFFF" />
+  <rect x="667" y="460" width="98" height="295" rx="14" fill="#FFFFFF" />
+  <rect x="667" y="325" width="98" height="98" rx="14" fill="#06B6D4" />
+</svg>

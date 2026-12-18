@@ -1,8 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRightLeft, Copy, Check, RotateCcw } from 'lucide-react';
 import { FormulaHoverHighlight } from './FormulaHoverHighlight';
 import { useRoundingPrecision } from '../../context/RoundingPrecisionContext';
 import { formatNumberWithPrecision } from '../../utils/roundingPrecision';
+import {
+  getParamEnum,
+  getParamNumberString,
+  useCalculatorShare,
+  useReportShareParams,
+} from '../../context/CalculatorShareContext';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 type UnitCategory = 'length' | 'weight' | 'temperature' | 'volume' | 'speed' | 'area';
 
@@ -65,13 +72,57 @@ const UNIT_DATA: Record<UnitCategory, Record<string, UnitDefinition>> = {
   },
 };
 
+const UNIT_CATEGORIES = ['length', 'weight', 'temperature', 'volume', 'speed', 'area'] as const;
+
 export const UnitConverterCalculator: React.FC = () => {
-  const [category, setCategory] = useState<UnitCategory>('length');
-  const [fromUnit, setFromUnit] = useState<string>('m');
-  const [toUnit, setToUnit] = useState<string>('ft');
-  const [amount, setAmount] = useState<string>('10');
+  const { readSearchParams, urlSearchVersion } = useCalculatorShare();
+  const initialSp = readSearchParams();
+
+  const initialCategory = getParamEnum(initialSp, 'cat', UNIT_CATEGORIES, 'length');
+  const initialUnitKeys = Object.keys(UNIT_DATA[initialCategory]);
+
+  const [category, setCategory] = useState<UnitCategory>(initialCategory);
+  const [fromUnit, setFromUnit] = useState<string>(() => {
+    const rawFrom = initialSp?.get('from') || '';
+    return rawFrom in UNIT_DATA[initialCategory] ? rawFrom : initialUnitKeys[0];
+  });
+  const [toUnit, setToUnit] = useState<string>(() => {
+    const rawTo = initialSp?.get('to') || '';
+    if (rawTo in UNIT_DATA[initialCategory]) return rawTo;
+    return initialCategory === 'length' && 'ft' in UNIT_DATA.length
+      ? 'ft'
+      : initialUnitKeys[1] || initialUnitKeys[0];
+  });
+  const [amount, setAmount] = useState<string>(() => getParamNumberString(initialSp, 'val', '10'));
   const [copied, setCopied] = useState<boolean>(false);
   const { precision } = useRoundingPrecision();
+
+  useEffect(() => {
+    if (urlSearchVersion === 0) return;
+    const sp = readSearchParams();
+    if (!sp) return;
+    const nextCat = getParamEnum(sp, 'cat', UNIT_CATEGORIES, 'length');
+    const keys = Object.keys(UNIT_DATA[nextCat]);
+    const rawFrom = sp.get('from') || '';
+    const rawTo = sp.get('to') || '';
+    setCategory(nextCat);
+    setFromUnit(rawFrom in UNIT_DATA[nextCat] ? rawFrom : keys[0]);
+    setToUnit(
+      rawTo in UNIT_DATA[nextCat]
+        ? rawTo
+        : nextCat === 'length' && 'ft' in UNIT_DATA.length
+          ? 'ft'
+          : keys[1] || keys[0]
+    );
+    setAmount(getParamNumberString(sp, 'val', '10'));
+  }, [urlSearchVersion, readSearchParams]);
+
+  useReportShareParams({
+    cat: category,
+    from: fromUnit,
+    to: toUnit,
+    val: amount,
+  });
 
   const units = UNIT_DATA[category];
 
@@ -120,14 +171,14 @@ export const UnitConverterCalculator: React.FC = () => {
       precision === 'auto'
         ? Math.abs(convertedVal) >= 10000 || (Math.abs(convertedVal) > 0 && Math.abs(convertedVal) < 0.001)
           ? convertedVal.toExponential(4)
-          : parseFloat(convertedVal.toFixed(6)).toString()
+          : roundHalfUp(convertedVal, 6).toString()
         : formatNumberWithPrecision(convertedVal, precision, { useGrouping: true });
 
     const linearFactor = category !== 'temperature' ? toDef.fromBase(fromDef.toBase(1)) : 1;
     const linearFactorFormatted =
       Math.abs(linearFactor) >= 10000 || (Math.abs(linearFactor) > 0 && Math.abs(linearFactor) < 0.001)
         ? linearFactor.toExponential(4)
-        : parseFloat(linearFactor.toFixed(6)).toString();
+        : roundHalfUp(linearFactor, 6).toString();
 
     const tempFormulaMap: Record<string, string> = {
       'c->f': 'T_out = T_in × 9/5 + 32',

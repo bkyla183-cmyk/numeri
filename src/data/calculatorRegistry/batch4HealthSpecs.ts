@@ -1,10 +1,10 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError, parseLocalDate } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 2): number => {
   if (!Number.isFinite(n)) return 0;
-  const r = Number(n.toFixed(d));
-  return Object.is(r, -0) ? 0 : r;
+  return roundHalfUp(n, d);
 };
 
 const addDaysIso = (d: Date, days: number): string => {
@@ -277,47 +277,6 @@ export const batch4HealthSpecs: CalculatorSpec[] = [
     },
   },
 
-  // 774. MELD-Na Liver Score Calculator
-  {
-    slug: 'meld-na-liver-score-calculator',
-    title: 'MELD-Na Liver Disease Severity Score Calculator',
-    category: 'health-fitness',
-    formulaDisplay: 'MELD_i = 9.57·ln(Cr) + 3.78·ln(Bili) + 11.20·ln(INR) + 6.43',
-    inputs: [
-      { id: 'creatinine', label: 'Serum Creatinine (1.0–4.0 mg/dL cap)', type: 'number', unit: 'mg/dL', defaultValue: 1.4, min: 0.2, max: 15, step: 0.1 },
-      { id: 'bilirubin', label: 'Total Bilirubin (min 1.0 mg/dL)', type: 'number', unit: 'mg/dL', defaultValue: 2.8, min: 0.1, max: 60, step: 0.2 },
-      { id: 'inr', label: 'INR (min 1.0)', type: 'number', defaultValue: 1.6, min: 0.8, max: 15, step: 0.1 },
-      { id: 'sodium', label: 'Serum Sodium (125–137 mEq/L)', type: 'number', unit: 'mEq/L', defaultValue: 132, min: 100, max: 165, step: 1 },
-      { id: 'dialysis', label: 'Dialysis ≥2× in Past Week?', type: 'select', defaultValue: 'no', options: [{ label: 'No', value: 'no' }, { label: 'Yes (Cr set to 4.0)', value: 'yes' }] },
-    ],
-    calculate: (v) => {
-      const [crIn, biliIn, inrIn, naIn] = [v.creatinine, v.bilirubin, v.inr, v.sodium].map(parseNum);
-      const dial = String(v.dialysis || 'no') === 'yes';
-      if ([crIn, biliIn, inrIn, naIn].some(Number.isNaN) || crIn <= 0 || biliIn <= 0 || inrIn <= 0 || naIn <= 0) return calcError('Enter positive lab values.');
-      const cr = dial ? 4.0 : Math.min(4.0, Math.max(1.0, crIn));
-      const bili = Math.max(1.0, biliIn);
-      const inr = Math.max(1.0, inrIn);
-      const na = Math.min(137, Math.max(125, naIn));
-      const meldRaw = Math.round(9.57 * Math.log(cr) + 3.78 * Math.log(bili) + 11.2 * Math.log(inr) + 6.43);
-      const meld = Math.min(40, Math.max(6, meldRaw));
-      let meldNa = meld;
-      if (meld > 11) {
-        meldNa = Math.round(meld + 1.32 * (137 - na) - 0.033 * meld * (137 - na));
-      }
-      meldNa = Math.min(40, Math.max(6, meldNa));
-      return {
-        primaryValue: meldNa,
-        primaryUnit: 'MELD-Na points',
-        primaryLabel: `MELD-Na Score (Range 6–40)`,
-        secondaryOutputs: [
-          { label: 'Classic MELD (Pre-Sodium)', value: meld },
-          { label: '90-Day Mortality Tier (Est.)', value: meldNa < 10 ? '~1.9%' : meldNa < 20 ? '~6.0%' : meldNa < 30 ? '~19.6%' : meldNa < 40 ? '~52.6%' : '>71%' },
-        ],
-        steps: [`Bounded labs (Cr=${cr}, Bili=${bili}, INR=${inr}, Na=${na}) → Classic MELD = ${meld}, MELD-Na = ${meldNa}.`],
-      };
-    },
-  },
-
   // 775. Serum Anion Gap & Winter's Formula
   {
     slug: 'anion-gap-delta-ratio-calculator',
@@ -467,35 +426,6 @@ export const batch4HealthSpecs: CalculatorSpec[] = [
           { label: 'RR Interval', value: `${fmt(rr, 3)} sec` },
         ],
         steps: [`RR = 60/${hr} = ${fmt(rr, 3)}s → Bazett = ${Math.round(bazett)} ms; Fridericia = ${Math.round(fridericia)} ms.`],
-      };
-    },
-  },
-
-  // 780. Wells Criteria DVT Score
-  {
-    slug: 'wells-dvt-pulmonary-embolism-calculator',
-    title: 'Wells Criteria DVT Clinical Probability Score Calculator',
-    category: 'health-fitness',
-    formulaDisplay: 'Sum of Clinical Criteria (−2 to +9 pts) for DVT Risk Stratification',
-    inputs: [
-      { id: 'activeCancer', label: 'Active Cancer (tx within 6 mo / palliative)', type: 'select', defaultValue: '0', options: [{ label: 'No (0)', value: '0' }, { label: 'Yes (+1)', value: '1' }] },
-      { id: 'bedriddenOrSurgery', label: 'Bedridden ≥3d or Major Surgery ≤12w', type: 'select', defaultValue: '0', options: [{ label: 'No (0)', value: '0' }, { label: 'Yes (+1)', value: '1' }] },
-      { id: 'calfSwelling', label: 'Calf Swelling >3 cm vs Asymptomatic Leg', type: 'select', defaultValue: '1', options: [{ label: 'No (0)', value: '0' }, { label: 'Yes (+1)', value: '1' }] },
-      { id: 'pittingEdema', label: 'Pitting Edema Confined to Symptomatic Leg', type: 'select', defaultValue: '1', options: [{ label: 'No (0)', value: '0' }, { label: 'Yes (+1)', value: '1' }] },
-      { id: 'localizedTenderness', label: 'Localized Deep Venous System Tenderness', type: 'select', defaultValue: '0', options: [{ label: 'No (0)', value: '0' }, { label: 'Yes (+1)', value: '1' }] },
-      { id: 'altDx', label: 'Alternative Diagnosis At Least As Likely As DVT', type: 'select', defaultValue: '0', options: [{ label: 'No (0)', value: '0' }, { label: 'Yes (−2)', value: '-2' }] },
-    ],
-    calculate: (v) => {
-      const pts = [v.activeCancer, v.bedriddenOrSurgery, v.calfSwelling, v.pittingEdema, v.localizedTenderness, v.altDx]
-        .map((x) => parseNum(x || 0))
-        .reduce((a, b) => a + (Number.isNaN(b) ? 0 : b), 0);
-      const tier = pts >= 3 ? 'High Probability (≥3 pts; ~53%–75% prevalence)' : pts >= 1 ? 'Moderate Probability (1–2 pts; ~17%)' : 'Low Probability (≤0 pts; ~5%)';
-      return {
-        primaryValue: pts,
-        primaryUnit: 'Wells pts',
-        primaryLabel: tier,
-        secondaryOutputs: [{ label: 'Two-Tier Rule', value: pts >= 2 ? 'DVT Likely (≥2) → Compression Ultrasound' : 'DVT Unlikely (<2) → High-Sensitivity D-dimer' }],
-        steps: [`Summed Wells clinical predictors = ${pts} points (${tier}).`],
       };
     },
   },
@@ -785,7 +715,7 @@ export const batch4HealthSpecs: CalculatorSpec[] = [
     slug: 'step-count-calories-distance-calculator',
     title: 'Daily Steps to Distance & Calories Burned Calculator',
     category: 'health-fitness',
-    formulaDisplay: 'Stride ≈ Height × 0.414   |   Kcal ≈ 0.04 × Weight_kg/70 × Steps',
+    formulaDisplay: 'Stride = (Height_cm ÷ 100) × 0.414; Dist_km = Steps × Stride ÷ 1,000; Kcal = Dist_km × Weight_kg × 0.65',
     inputs: [
       { id: 'steps', label: 'Daily Step Count', type: 'number', defaultValue: 10000, min: 100, max: 150000, step: 500 },
       { id: 'heightCm', label: 'Height', type: 'number', unit: 'cm', defaultValue: 175, min: 100, max: 240, step: 1 },
@@ -1122,35 +1052,6 @@ export const batch4HealthSpecs: CalculatorSpec[] = [
     },
   },
 
-  // 801. Anthropometric Frame Size & Ponderal Index
-  {
-    slug: 'navy-tape-waist-neck-trend-calculator',
-    title: 'Body Frame Size (Wrist Ratio) & Adult Ponderal Index Calculator',
-    category: 'health-fitness',
-    formulaDisplay: 'r = Height_cm / Wrist_cm   |   Adult Rohrer PI = Weight_kg / Height_m³',
-    inputs: [
-      { id: 'sex', label: 'Biological Sex', type: 'select', defaultValue: 'male', options: [{ label: 'Male', value: 'male' }, { label: 'Female', value: 'female' }] },
-      { id: 'heightCm', label: 'Height', type: 'number', unit: 'cm', defaultValue: 178, min: 100, max: 240, step: 1 },
-      { id: 'wristCm', label: 'Wrist Circumference', type: 'number', unit: 'cm', defaultValue: 17.5, min: 10, max: 30, step: 0.25 },
-      { id: 'weightKg', label: 'Body Weight', type: 'number', unit: 'kg', defaultValue: 76, min: 30, max: 300, step: 1 },
-    ],
-    calculate: (v) => {
-      const male = String(v.sex || 'male') === 'male';
-      const [h, wr, w] = [v.heightCm, v.wristCm, v.weightKg].map(parseNum);
-      if ([h, wr, w].some(Number.isNaN) || h <= 0 || wr <= 0 || w <= 0) return calcError('Enter positive height, wrist, and weight.');
-      const r = h / wr;
-      const frame = male ? (r > 10.4 ? 'Small Frame' : r >= 9.6 ? 'Medium Frame' : 'Large Frame') : (r > 11.0 ? 'Small Frame' : r >= 10.1 ? 'Medium Frame' : 'Large Frame');
-      const pi = w / Math.pow(h / 100, 3);
-      return {
-        primaryValue: frame,
-        primaryUnit: `r = ${fmt(r, 2)}`,
-        primaryLabel: 'Skeletal Body Frame Classification',
-        secondaryOutputs: [{ label: 'Rohrer Adult Ponderal Index (11–14 norm)', value: `${fmt(pi, 2)} kg/m³` }],
-        steps: [`Height/Wrist r = ${h}/${wr} = ${fmt(r, 2)} → ${frame}; Ponderal Index = ${fmt(pi, 2)}.`],
-      };
-    },
-  },
-
   // 802. Endurance Sweat Rate & Electrolyte Replacement
   {
     slug: 'sodium-potassium-electrolyte-sweat-calculator',
@@ -1243,34 +1144,5 @@ export const batch4HealthSpecs: CalculatorSpec[] = [
         steps: [`Corrected = ${ret}% × (${hct}/45) = ${fmt(corrRetic, 2)}% ÷ ${matFactor} = ${fmt(rpi, 2)} RPI.`],
       };
     },
-  },
-
-  // 805. CURB-65 Pneumonia Severity Score
-  {
-    slug: 'curb-65-pneumonia-severity-calculator',
-    title: 'CURB-65 Community-Acquired Pneumonia Severity Calculator',
-    category: 'health-fitness',
-    formulaDisplay: 'Confusion(+1) + BUN >19 mg/dL(+1) + RR ≥30(+1) + BP <90/≤60(+1) + Age ≥65(+1)',
-    inputs: [
-      { id: 'confusion', label: 'New-Onset Confusion', type: 'select', defaultValue: '0', options: [{ label: 'No (0)', value: '0' }, { label: 'Yes (+1)', value: '1' }] },
-      { id: 'bunOver19', label: 'BUN > 19 mg/dL (Urea > 7 mmol/L)', type: 'select', defaultValue: '1', options: [{ label: 'No (0)', value: '0' }, { label: 'Yes (+1)', value: '1' }] },
-      { id: 'rrOver30', label: 'Respiratory Rate ≥ 30 breaths/min', type: 'select', defaultValue: '0', options: [{ label: 'No (0)', value: '0' }, { label: 'Yes (+1)', value: '1' }] },
-      { id: 'lowBp', label: 'Systolic < 90 or Diastolic ≤ 60 mmHg', type: 'select', defaultValue: '0', options: [{ label: 'No (0)', value: '0' }, { label: 'Yes (+1)', value: '1' }] },
-      { id: 'age65', label: 'Age ≥ 65 Years', type: 'select', defaultValue: '1', options: [{ label: 'No (0)', value: '0' }, { label: 'Yes (+1)', value: '1' }] },
-    ],
-    calculate: (v) => {
-      const score = [v.confusion, v.bunOver19, v.rrOver30, v.lowBp, v.age65]
-        .map((x) => parseNum(x || 0))
-        .reduce((a, b) => a + (Number.isNaN(b) ? 0 : b), 0);
-      const mort = ['0.6%', '2.7%', '6.8%', '14.0%', '27.8%', '27.8%'];
-      const triage = score <= 1 ? 'Low Risk — Outpatient Care Generally Considered' : score === 2 ? 'Moderate Risk — Short Inpatient / Close Observation' : 'Severe Pneumonia (≥3) — Urgent Inpatient / Consider ICU';
-      return {
-        primaryValue: score,
-        primaryUnit: '/ 5 CURB-65',
-        primaryLabel: triage,
-        secondaryOutputs: [{ label: 'Historical 30-Day Mortality', value: mort[Math.min(5, Math.max(0, score))] }],
-        steps: [`CURB-65 total = ${score}/5 (${triage}).`],
-      };
-    },
-  },
+  }
 ];

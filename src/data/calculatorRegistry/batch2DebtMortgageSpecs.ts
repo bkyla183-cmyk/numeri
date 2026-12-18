@@ -1,18 +1,16 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 2): number => {
   if (!Number.isFinite(n)) return 0;
-  const rounded = Number(n.toFixed(d));
-  return Object.is(rounded, -0) ? 0 : rounded;
+  return roundHalfUp(n, d);
 };
 
 const fmtCurrency = (n: number, sym = '$'): string => {
-  const abs = Math.abs(n).toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-  return n < 0 ? `-${sym}${abs}` : `${sym}${abs}`;
+  const r = roundHalfUp(n, 2);
+  const abs = formatNumberHalfUp(Math.abs(r), 2, { minDecimals: 2 });
+  return r < 0 ? `-${sym}${abs}` : `${sym}${abs}`;
 };
 
 const calcPmt = (principal: number, annualRatePct: number, months: number): number => {
@@ -497,11 +495,16 @@ export const batch2DebtMortgageSpecs: CalculatorSpec[] = [
       const frontLimit = moGross * (frontCap / 100);
       const backLimit = Math.max(0, moGross * (backCap / 100) - debts);
       const maxHousingBudget = Math.max(0, Math.min(frontLimit, backLimit));
-      const bindingRule = backLimit < frontLimit ? `Back-End DTI (${backCap}%)` : `Front-End DTI (${frontCap}%)`;
+      const dtiRule = backLimit < frontLimit ? `Back-End DTI (${backCap}%)` : `Front-End DTI (${frontCap}%)`;
+      let bindingRule = dtiRule;
 
       const months = Math.round(yrs * 12);
       const rm = apr / 100 / 12;
-      const piPerDollar = rm === 0 ? 1 / months : (rm * Math.pow(1 + rm, months)) / (Math.pow(1 + rm, months) - 1);
+      const powTerm = Math.pow(1 + rm, months);
+      const piPerDollar = rm === 0 ? 1 / months : !Number.isFinite(powTerm) ? rm : (rm * powTerm) / (powTerm - 1);
+      if (!Number.isFinite(piPerDollar) || piPerDollar <= 0) {
+        return calcError('Mortgage rate or loan term exceeds finite double-precision limits. Enter realistic mortgage terms.');
+      }
       const monthlyTaxFactor = taxPct / 100 / 12;
       const fixedInsHoa = insYr / 12 + hoa;
 
@@ -527,6 +530,7 @@ export const batch2DebtMortgageSpecs: CalculatorSpec[] = [
           // Exact 80% LTV boundary avoids PMI cliff while maximizing home price
           maxPrice = dp * 5;
           pmiMonthly = 0;
+          bindingRule = '20% down / PMI threshold';
         }
       } else if (dp === 0 && noPmiPrice > 0) {
         const pmiRateMo = 0.0055 / 12;
@@ -554,7 +558,7 @@ export const batch2DebtMortgageSpecs: CalculatorSpec[] = [
         ],
         steps: [
           `Monthly Gross Income = ${fmtCurrency(moGross)}. Front-End (${frontCap}%) cap = ${fmtCurrency(frontLimit)}/mo; Back-End (${backCap}% − ${fmtCurrency(debts)} debts) = ${fmtCurrency(backLimit)}/mo.`,
-          `Binding Budget Ceiling = ${fmtCurrency(maxHousingBudget)}/mo (${bindingRule}).`,
+          `Binding Budget Ceiling = ${fmtCurrency(maxHousingBudget)}/mo (${dtiRule}); Binding Price Constraint = ${bindingRule}.`,
           `Subtracting property tax (${fmtCurrency(taxMonthly)}), insurance (${fmtCurrency(insYr / 12)}), HOA (${fmtCurrency(hoa)})${pmiMonthly > 0 ? `, and PMI (${fmtCurrency(pmiMonthly)})` : ''} leaves ${fmtCurrency(piMonthly)}/mo for P&I → Max Loan ${fmtCurrency(maxLoan)} + ${fmtCurrency(dp)} down = ${fmtCurrency(maxPrice)}.`,
         ],
       };
@@ -760,7 +764,7 @@ export const batch2DebtMortgageSpecs: CalculatorSpec[] = [
           `Purchase Price: ${fmtCurrency(price, '£')} | Regime: ${ruleApplied}${nonRes ? ' + 2% Non-UK Resident' : ''}.`,
           buyer === 'ftb' && price <= 500000
             ? `FTB Bands: 0% on first £300,000 + 5% on ${fmtCurrency(Math.max(0, price - 300000), '£')} = ${fmtCurrency(tax, '£')} (saves ${fmtCurrency(ftbSavings, '£')} vs. standard).`
-            : `Standard Bands (post-April 2025 active in 2026–27): 0% up to £125k, 2% (£125k–£250k), 5% (£250k–£925k), 10% (£925k–£1.5M), 12% (>£1.5M)${extraRate > 0 ? ` + ${(extraRate * 100).toFixed(0)}% surcharge` : ''} → ${fmtCurrency(tax, '£')}.`,
+            : `Standard Bands (post-April 2025 active in 2026–27): 0% up to £125k, 2% (£125k–£250k), 5% (£250k–£925k), 10% (£925k–£1.5M), 12% (>£1.5M)${extraRate > 0 ? ` + ${formatFixedHalfUp(extraRate * 100, 0)}% surcharge` : ''} → ${fmtCurrency(tax, '£')}.`,
           `Effective SDLT burden = ${fmt(effRate, 2)}% of property value.`,
         ],
       };

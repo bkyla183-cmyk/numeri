@@ -19,7 +19,14 @@ import {
   ResponsiveContainer,
   Cell,
 } from 'recharts';
-import { calcCategories, calculators } from '../../data';
+import {
+  TOTAL_CALCULATORS,
+  calcCategories,
+  featuredCalculators,
+  findCachedCalculator,
+  loadAllCalculatorsAsync,
+  loadCalculatorBySlugAsync,
+} from '../../data/lightCatalog';
 import { CalculatorItem } from '../../types';
 import {
   COMPARISON_PRESETS,
@@ -31,6 +38,7 @@ import {
 import { CalculatorEngineRenderer } from './CalculatorEngineRenderer';
 import { RoundingPrecisionBar } from './RoundingPrecisionBar';
 import { useRoundingPrecision } from '../../context/RoundingPrecisionContext';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 import { formatNumberWithPrecision } from '../../utils/roundingPrecision';
 import { copyTextToClipboard } from '../../utils/clipboard';
 import { NotificationToast } from '../ui/NotificationToast';
@@ -41,7 +49,6 @@ interface Props {
   onBack: () => void;
   onOpenCalculator: (slug: string) => void;
   onSyncUrl?: (leftSlug: string, rightSlug: string) => void;
-  lang?: 'en' | 'ar';
 }
 
 interface PaneSelectorProps {
@@ -49,6 +56,7 @@ interface PaneSelectorProps {
   title: string;
   accentClass: string;
   selectedSlug: string;
+  allCalcs: CalculatorItem[];
   onChangeSlug: (slug: string) => void;
   onOpenFullTool: (slug: string) => void;
 }
@@ -58,12 +66,13 @@ const PaneCalculatorHeader: React.FC<PaneSelectorProps> = ({
   title,
   accentClass,
   selectedSlug,
+  allCalcs,
   onChangeSlug,
   onOpenFullTool,
 }) => {
   const activeCalc = useMemo(
-    () => calculators.find((c) => c.slug === selectedSlug) || calculators[0],
-    [selectedSlug]
+    () => allCalcs.find((c) => c.slug === selectedSlug) || findCachedCalculator(selectedSlug) || featuredCalculators[0],
+    [allCalcs, selectedSlug]
   );
 
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
@@ -71,10 +80,10 @@ const PaneCalculatorHeader: React.FC<PaneSelectorProps> = ({
   const availableCalculators = useMemo(() => {
     const list =
       categoryFilter === 'all'
-        ? calculators
-        : calculators.filter((c) => c.category_slug === categoryFilter || c.slug === selectedSlug);
+        ? allCalcs
+        : allCalcs.filter((c) => c.category_slug === categoryFilter || c.slug === selectedSlug);
     return [...list].sort((a, b) => a.name.localeCompare(b.name));
-  }, [categoryFilter, selectedSlug]);
+  }, [allCalcs, categoryFilter, selectedSlug]);
 
   const activeCategory = calcCategories.find((cat) => cat.slug === activeCalc.category_slug);
 
@@ -118,7 +127,7 @@ const PaneCalculatorHeader: React.FC<PaneSelectorProps> = ({
             onChange={(e) => setCategoryFilter(e.target.value)}
             className="w-full px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 cursor-pointer"
           >
-            <option value="all">All Categories ({calculators.length})</option>
+            <option value="all">All Categories ({TOTAL_CALCULATORS})</option>
             {calcCategories.map((cat) => (
               <option key={cat.slug} value={cat.slug}>
                 {cat.name}
@@ -184,12 +193,12 @@ const ComparisonSummaryBoard: React.FC<{
     return [
       {
         name: leftCalc.name.replace(/ Calculator$/i, ''),
-        value: Number(leftVal.toFixed(6)),
+        value: roundHalfUp(leftVal, 6),
         color: '#4f46e5',
       },
       {
         name: rightCalc.name.replace(/ Calculator$/i, ''),
-        value: Number(rightVal.toFixed(6)),
+        value: roundHalfUp(rightVal, 6),
         color: '#0d9488',
       },
     ];
@@ -377,17 +386,20 @@ const SideBySideCompareInner: React.FC<Props> = ({
   onBack,
   onOpenCalculator,
   onSyncUrl,
-  lang = 'en',
 }) => {
-  const [leftSlug, setLeftSlug] = useState<string>(() =>
-    calculators.some((c) => c.slug === initialLeftSlug) ? initialLeftSlug : 'loan-calculator'
-  );
-  const [rightSlug, setRightSlug] = useState<string>(() =>
-    calculators.some((c) => c.slug === initialRightSlug) ? initialRightSlug : 'savings-goal-calculator'
-  );
+  const [allCalcs, setAllCalcs] = useState<CalculatorItem[]>(featuredCalculators);
+  const [leftSlug, setLeftSlug] = useState<string>(initialLeftSlug || 'loan-calculator');
+  const [rightSlug, setRightSlug] = useState<string>(initialRightSlug || 'savings-goal-calculator');
 
-  const [copied, setCopied] = useState(false);
-  const [toast, setToast] = useState<{ visible: boolean; variant: 'success' | 'error'; title: string; description?: string }>({
+  const hub = useComparisonHub();
+  const [shareStatus, setShareStatus] = useState<'idle' | 'shared' | 'copied'>('idle');
+  const [toast, setToast] = useState<{
+    visible: boolean;
+    variant: 'success' | 'error';
+    title: string;
+    description?: string;
+    copyValue?: string;
+  }>({
     visible: false,
     variant: 'success',
     title: '',
@@ -395,15 +407,39 @@ const SideBySideCompareInner: React.FC<Props> = ({
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (calculators.some((c) => c.slug === initialLeftSlug)) {
-      setLeftSlug(initialLeftSlug);
-    }
+    let cancelled = false;
+    loadAllCalculatorsAsync().then((loaded) => {
+      if (!cancelled) setAllCalcs(loaded);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!initialLeftSlug) return;
+    loadCalculatorBySlugAsync(initialLeftSlug).then((matched) => {
+      if (!cancelled) {
+        setLeftSlug(matched ? matched.slug : 'loan-calculator');
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [initialLeftSlug]);
 
   useEffect(() => {
-    if (calculators.some((c) => c.slug === initialRightSlug)) {
-      setRightSlug(initialRightSlug);
-    }
+    let cancelled = false;
+    if (!initialRightSlug) return;
+    loadCalculatorBySlugAsync(initialRightSlug).then((matched) => {
+      if (!cancelled) {
+        setRightSlug(matched ? matched.slug : 'savings-goal-calculator');
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [initialRightSlug]);
 
   useEffect(() => {
@@ -417,12 +453,16 @@ const SideBySideCompareInner: React.FC<Props> = ({
   }, []);
 
   const leftCalc = useMemo(
-    () => calculators.find((c) => c.slug === leftSlug) || calculators[0],
-    [leftSlug]
+    () => allCalcs.find((c) => c.slug === leftSlug) || findCachedCalculator(leftSlug) || featuredCalculators[0],
+    [allCalcs, leftSlug]
   );
   const rightCalc = useMemo(
-    () => calculators.find((c) => c.slug === rightSlug) || calculators[1] || calculators[0],
-    [rightSlug]
+    () =>
+      allCalcs.find((c) => c.slug === rightSlug) ||
+      findCachedCalculator(rightSlug) ||
+      featuredCalculators[1] ||
+      featuredCalculators[0],
+    [allCalcs, rightSlug]
   );
 
   const handleSwap = () => {
@@ -435,29 +475,82 @@ const SideBySideCompareInner: React.FC<Props> = ({
     const compareUrl = `${origin}/compare?left=${encodeURIComponent(leftCalc.slug)}&right=${encodeURIComponent(
       rightCalc.slug
     )}`;
-    const ok = await copyTextToClipboard(compareUrl);
+
+    const leftSnap = hub?.snapshots.left;
+    const rightSnap = hub?.snapshots.right;
+    const hasResults = Boolean(leftSnap?.primaryDisplay && rightSnap?.primaryDisplay);
+    const resultSummary = hasResults
+      ? `${leftCalc.name}: ${leftSnap?.primaryDisplay} vs ${rightCalc.name}: ${rightSnap?.primaryDisplay}`
+      : `${leftCalc.name} vs ${rightCalc.name}`;
+
+    const shareTitle = `${leftCalc.name} vs ${rightCalc.name} | Numeriq`;
+    const shareText = hasResults
+      ? `Calculator comparison on Numeriq — ${resultSummary}`
+      : `Compare ${leftCalc.name} and ${rightCalc.name} side-by-side on Numeriq`;
+
+    const shareData: ShareData = {
+      title: shareTitle,
+      text: shareText,
+      url: compareUrl,
+    };
+
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
 
+    const canUseWebShare =
+      typeof navigator !== 'undefined' &&
+      typeof navigator.share === 'function' &&
+      (typeof navigator.canShare !== 'function' || navigator.canShare(shareData));
+
+    if (canUseWebShare) {
+      try {
+        await navigator.share(shareData);
+        setShareStatus('shared');
+        setToast({
+          visible: true,
+          variant: 'success',
+          title: `Shared ${leftCalc.name} vs ${rightCalc.name}`,
+          description: `${resultSummary} · ${compareUrl}`,
+          copyValue: hasResults ? resultSummary : compareUrl,
+        });
+        timerRef.current = window.setTimeout(() => {
+          setShareStatus('idle');
+          setToast((prev) => ({ ...prev, visible: false }));
+          timerRef.current = null;
+        }, 3500);
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+
+    const clipboardPayload = hasResults ? `${shareText}\n${compareUrl}` : compareUrl;
+    const ok = await copyTextToClipboard(clipboardPayload);
+
     if (ok) {
-      setCopied(true);
+      setShareStatus('copied');
       setToast({
         visible: true,
         variant: 'success',
-        title: `Comparison link copied (${leftCalc.name} vs ${rightCalc.name})`,
+        title: hasResults
+          ? `Comparison results & link copied (${leftCalc.name} vs ${rightCalc.name})`
+          : `Comparison link copied (${leftCalc.name} vs ${rightCalc.name})`,
         description: compareUrl,
+        copyValue: hasResults ? resultSummary : compareUrl,
       });
     } else {
-      setCopied(false);
+      setShareStatus('idle');
       setToast({
         visible: true,
         variant: 'error',
-        title: 'Clipboard access blocked',
+        title: 'Unable to share or access clipboard',
         description: compareUrl,
       });
     }
 
     timerRef.current = window.setTimeout(() => {
-      setCopied(false);
+      setShareStatus('idle');
       setToast((prev) => ({ ...prev, visible: false }));
       timerRef.current = null;
     }, 3500);
@@ -474,7 +567,7 @@ const SideBySideCompareInner: React.FC<Props> = ({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{lang === 'ar' ? 'العودة إلى الحاسبات' : 'Back to Calculators'}</span>
+            <span>Back to Calculators</span>
           </button>
 
           <div className="flex items-center gap-2.5">
@@ -483,12 +576,10 @@ const SideBySideCompareInner: React.FC<Props> = ({
             </div>
             <div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
-                {lang === 'ar' ? 'مقارنة الحاسبات جنباً إلى جنب' : 'Side-by-Side Calculator'}
+                Side-by-Side Calculator
               </h1>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                {lang === 'ar'
-                  ? 'اختر أي حاسبتين لمقارنة النتائج المالية والعلمية مباشرة في نافذة مقسّمة.'
-                  : 'Run two calculators in parallel to compare outputs in real time — ideal for Loan vs. Savings or Mortgage vs. Investing.'}
+                Run two calculators in parallel to compare outputs in real time — ideal for Loan vs. Savings or Mortgage vs. Investing.
               </p>
             </div>
           </div>
@@ -509,13 +600,23 @@ const SideBySideCompareInner: React.FC<Props> = ({
             type="button"
             onClick={handleShareComparison}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              copied
+              shareStatus !== 'idle'
                 ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
             }`}
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Share2 className="w-3.5 h-3.5" />}
-            <span>{copied ? 'Link Copied!' : 'Share Comparison'}</span>
+            {shareStatus !== 'idle' ? (
+              <Check className="w-3.5 h-3.5 text-emerald-500" />
+            ) : (
+              <Share2 className="w-3.5 h-3.5" />
+            )}
+            <span>
+              {shareStatus === 'shared'
+                ? 'Shared!'
+                : shareStatus === 'copied'
+                  ? 'Link Copied!'
+                  : 'Share Comparison'}
+            </span>
           </button>
         </div>
       </div>
@@ -570,6 +671,7 @@ const SideBySideCompareInner: React.FC<Props> = ({
             title="Scenario A"
             accentClass="bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800"
             selectedSlug={leftCalc.slug}
+            allCalcs={allCalcs}
             onChangeSlug={setLeftSlug}
             onOpenFullTool={onOpenCalculator}
           />
@@ -591,6 +693,7 @@ const SideBySideCompareInner: React.FC<Props> = ({
             title="Scenario B"
             accentClass="bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800"
             selectedSlug={rightCalc.slug}
+            allCalcs={allCalcs}
             onChangeSlug={setRightSlug}
             onOpenFullTool={onOpenCalculator}
           />
@@ -607,6 +710,7 @@ const SideBySideCompareInner: React.FC<Props> = ({
         variant={toast.variant}
         title={toast.title}
         description={toast.description}
+        copyValue={toast.copyValue}
         onDismiss={() => setToast((prev) => ({ ...prev, visible: false }))}
       />
     </div>

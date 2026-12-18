@@ -1,6 +1,18 @@
 # Numeriq – Practical Online Calculators & Knowledge Hub
 
+User-agent: Googlebot
+Allow: /
+Allow: /assets/
+
+User-agent: Mediapartners-Google
+Allow: /
+Allow: /assets/
+
+User-agent: AdsBot-Google
+Allow: /
+Allow: /assets/
+
 User-agent: *
 Allow: /
+Allow: /assets/
 
-Sitemap: https://numeriq.github.io/sitemap.xml

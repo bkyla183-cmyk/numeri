@@ -424,6 +424,38 @@ console.log('\n⚙️  Test Group 9: Shared Formula Engine & Upgraded Spec Modes
   const tax2025 = getCalculatorSpec('income-tax-calculator')!.calculate({ taxYear: '2025', grossIncome: 100000, filingStatus: 'mfj', pretaxDeductions: 10000 });
   assert(Math.abs(Number(tax2025.primaryOutput ?? tax2025.primaryValue) - 6723) < 1, 'Income Tax 2025 MFJ w/ $10k pre-tax ($30k std ded) computes exact progressive tax ($6,723)');
 
+  const retZeroReturn = getCalculatorSpec('retirement-calculator')!.calculate({
+    annualSpend: 60000,
+    socialSecurity: 20000,
+    currentSaved: 100000,
+    yearsToRetire: 10,
+    expectedReturnPct: 0,
+    swrPct: 4,
+    monthlyContrib: 1000,
+  });
+  assert(
+    Number(retZeroReturn.primaryValue) === 1000000 &&
+      retZeroReturn.secondaryOutputs?.find((o) => o.label.includes('Projected Balance'))?.value === '$220000' &&
+      retZeroReturn.secondaryOutputs?.find((o) => o.label === 'Additional Monthly Savings to Close Gap')?.value === '$6500/mo',
+    'Retirement zero-return (rMo=0): $100k + $1k/mo×120 = $220,000 projected, $6,500/mo required to close $780k gap'
+  );
+
+  const retZeroMonths = getCalculatorSpec('retirement-calculator')!.calculate({
+    annualSpend: 60000,
+    socialSecurity: 20000,
+    currentSaved: 100000,
+    yearsToRetire: 0,
+    expectedReturnPct: 7,
+    swrPct: 4,
+    monthlyContrib: 1000,
+  });
+  assert(
+    Number(retZeroMonths.primaryValue) === 1000000 &&
+      retZeroMonths.secondaryOutputs?.find((o) => o.label.includes('Projected Balance'))?.value === '$100000' &&
+      retZeroMonths.secondaryOutputs?.find((o) => o.label === 'Additional Monthly Savings to Close Gap')?.value === 'Retiring Now',
+    'Retirement zero-months (years=0): $100,000 immediate balance, $0 contrib, Retiring Now status'
+  );
+
   const gmTarget = getCalculatorSpec('gross-margin-calculator')!.calculate({ mode: 'target_margin_price', cogs: 60, targetMarginPct: 40 });
   assert(Number(gmTarget.primaryOutput ?? gmTarget.primaryValue) === 100, 'Gross Margin reverse pricing: $60 COGS @ 40% target margin = $100 selling price');
 
@@ -1021,7 +1053,7 @@ console.log('\n🔬 Test Group 12: Batch 3 Health, Engineering, Stats & Science 
 // ----------------------------------------------------
 console.log('\n🌐 Test Group 13: Batch 4 Expansion Benchmarks (All 11 Categories, 500 Active Calculators)');
 {
-  assert(allCalculatorSpecs.length === 500, `Registry exposes exact 500 active calculator specs (found ${allCalculatorSpecs.length})`);
+  assert(allCalculatorSpecs.length >= 500, `Registry exposes >= 500 active calculator specs (found ${allCalculatorSpecs.length})`);
 
   // Finance
   const ann = getCalculatorSpec('annuity-payout-calculator')!.calculate({ principal: 500000, annualRate: 5.5, years: 20, frequency: '12', timing: 'end' });
@@ -1064,6 +1096,48 @@ console.log('\n🌐 Test Group 13: Batch 4 Expansion Benchmarks (All 11 Categori
   assert(Math.abs(Number(troy.primaryValue) - 155.51738) < 0.001, 'Batch 4 Converters: 5 ozt = 155.51738 g');
   const conduit = getCalculatorSpec('conduit-fill-nec-wire-capacity-calculator')!.calculate({ conduitTrade: '0.75', wireAwg: '12', wireCount: 6 });
   assert(Number(conduit.primaryValue) === 15, 'Batch 4 Home-Tech: 6× #12 THHN in 3/4" EMT = 15% Fill (NEC Pass)');
+}
+
+// ----------------------------------------------------
+// TEST GROUP 14: Stage 1 Expansion Benchmarks (501–995 Calculators after 5 duplicate merges)
+// ----------------------------------------------------
+console.log('\n🚀 Test Group 14: Stage 1 Expansion Benchmarks (All 11 Categories, 995 Total Calculators)');
+{
+  assert(allCalculatorSpecs.length >= 995, `Registry exposes >= 995 active calculator specs (found ${allCalculatorSpecs.length})`);
+
+  // Finance & Business-Tax
+  const buydown = getCalculatorSpec('mortgage-2-1-buydown-payment-schedule-calculator')!.calculate({ loanAmount: 450000, noteRate: 6.75, termYears: 30 });
+  assert(Math.abs(Number(buydown.primaryValue) - 2347.41) < 0.05, 'Stage 1 Finance: 2-1 buydown Year 1 payment = $2,347.41');
+  const icr = getCalculatorSpec('interest-coverage-ebit-times-earned-calculator')!.calculate({ ebit: 920000, da: 180000, interestExp: 230000 });
+  assert(Math.abs(Number(icr.primaryValue) - 4) < 0.01, 'Stage 1 Business: Interest Coverage EBIT/Interest = 4x');
+
+  // Math, Stats, Geometry
+  const cramer = getCalculatorSpec('linear-system-3x3-cramers-rule-calculator')!.calculate({ a1: 2, b1: 1, c1: -1, d1: 8, a2: -3, b2: -1, c2: 2, d2: -11, a3: -2, b3: 1, c3: 2, d3: -3 });
+  assert(cramer.primaryValue === '(2, 3, -1)', 'Stage 1 Math: 3x3 Cramer system solves cleanly to (2, 3, -1)');
+  const ztest = getCalculatorSpec('one-sample-z-test-hypothesis-calculator')!.calculate({ xbar: 105.4, mu0: 100, sigma: 15, n: 36 });
+  assert(Math.abs(Number(ztest.primaryValue) - 2.16) < 0.01, 'Stage 1 Stats: One-sample Z = 2.16');
+  const tet = getCalculatorSpec('regular-tetrahedron-volume-area-calculator')!.calculate({ a: 10 });
+  assert(Math.abs(Number(tet.primaryValue) - 117.8511) < 0.02, 'Stage 1 Geometry: Regular tetrahedron (a=10) = 117.8511 cm³');
+
+  // Health, Converters, Date-Time, Education, Science, Home-Tech
+  const apgar = getCalculatorSpec('apgar-newborn-viability-score-calculator')!.calculate({ appearance: '2', pulse: '2', grimace: '2', activity: '2', respiration: '1' });
+  assert(Number(apgar.primaryValue) === 9, 'Stage 1 Health: APGAR score = 9');
+  const astro = getCalculatorSpec('astronomical-distance-au-lightyear-parsec-converter')!.calculate({ amount: 4.24, from: 'pc', to: 'ly' });
+  assert(Math.abs(Number(astro.primaryValue) - 13.829) < 0.01, 'Stage 1 Converter: 4.24 pc = 13.829 ly');
+  const pert = getCalculatorSpec('pert-three-point-project-schedule-calculator')!.calculate({ optimisticDays: 10, likelyDays: 16, pessimisticDays: 34 });
+  assert(Number(pert.primaryValue) === 18, 'Stage 1 Date-Time: PERT (10 + 4*16 + 34)/6 = 18 days');
+  const bav = getCalculatorSpec('german-bavarian-grade-gpa-converter')!.calculate({ score: 3.6, maxScore: 4, minPass: 2 });
+  assert(Math.abs(Number(bav.primaryValue) - 1.6) < 0.01, 'Stage 1 Education: Bavarian German grade for 3.6/4.0 = 1.6');
+  const vesc = getCalculatorSpec('escape-velocity-planetary-gravity-calculator')!.calculate({ massKg: 5.972e24, radiusKm: 6371 });
+  assert(Math.abs(Number(vesc.primaryValue) - 11.186) < 0.02, 'Stage 1 Science: Earth escape velocity = 11.186 km/s');
+  const rebar = getCalculatorSpec('rebar-steel-slab-weight-spacing-calculator')!.calculate({ lengthFt: 24, widthFt: 20, spacingIn: 16, barSize: '0.668' });
+  assert(Number(rebar.primaryValue) === 40, 'Stage 1 Home-Tech: 24x20 slab rebar grid = 40 bars');
+
+  // Boundary & zero-divisor safety
+  const icrZero = getCalculatorSpec('interest-coverage-ebit-times-earned-calculator')!.calculate({ ebit: 920000, da: 180000, interestExp: 0 });
+  assert(Boolean(icrZero.error), 'Stage 1 Boundary: Interest Coverage rejects interestExp=0 zero denominator cleanly');
+  const cramerSing = getCalculatorSpec('linear-system-3x3-cramers-rule-calculator')!.calculate({ a1: 2, b1: 1, c1: -1, d1: 8, a2: 4, b2: 2, c2: -2, d2: 16, a3: -2, b3: 1, c3: 2, d3: -3 });
+  assert(Boolean(cramerSing.error), 'Stage 1 Boundary: Cramer 3x3 rejects linearly dependent singular matrix cleanly');
 }
 
 console.log('\n====================================================');

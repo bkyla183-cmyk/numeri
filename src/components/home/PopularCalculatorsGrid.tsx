@@ -1,6 +1,7 @@
 import React from 'react';
 import { CalculatorItem } from '../../types';
 import { Calculator, ArrowRight, Sparkles } from 'lucide-react';
+import { TOTAL_CALCULATORS } from '../../data/lightCatalog';
 
 interface Props {
   calculators: CalculatorItem[];
@@ -27,18 +28,22 @@ export const PopularCalculatorsGrid: React.FC<Props> = ({
             Most Popular Calculators
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Daily computational essentials verified by students, homeowners, and financial analysts
+            Daily computational essentials used by students, homeowners, and financial analysts
           </p>
         </div>
 
         {onViewAll && (
-          <button
-            onClick={onViewAll}
+          <a
+            href="/calculators"
+            onClick={(e) => {
+              e.preventDefault();
+              onViewAll();
+            }}
             className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 inline-flex items-center gap-1 cursor-pointer transition-colors"
           >
-            <span>View All {calculators.length} Calculators</span>
+            <span>View All {TOTAL_CALCULATORS} Calculators</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </a>
         )}
       </div>
 

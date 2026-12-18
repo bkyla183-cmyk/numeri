@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="NUMERIQ Icon Mark Light">
+  <rect width="64" height="64" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect x="16" y="17" width="7" height="30" rx="1" fill="#102A56" />
+  <path d="M16.5 17H23.6L47.5 47H40.4L16.5 17Z" fill="#2563EB" />
+  <rect x="41" y="26.5" width="7" height="20.5" rx="1" fill="#102A56" />
+  <rect x="41" y="17" width="7" height="7" rx="1" fill="#06B6D4" />
+</svg>

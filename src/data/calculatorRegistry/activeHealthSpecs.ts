@@ -5,6 +5,7 @@ import {
   calculateCalorieTdee,
   calculateUsNavyBodyFat,
 } from '../../utils/calculatorFormulas';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 function formatDuration(totalMinutes: number): string {
   const totalSec = Math.round(totalMinutes * 60);
@@ -36,16 +37,16 @@ export const activeHealthSpecs: CalculatorSpec[] = [
       const res = calculateBmiMetrics(w, hCm);
       if ('error' in res) return calcError(res.error);
       return {
-        primaryValue: parseFloat(res.bmi.toFixed(1)),
+        primaryValue: roundHalfUp(res.bmi, 1),
         primaryUnit: 'kg/m²',
         primaryLabel: `BMI Index (${res.category})`,
         secondaryOutputs: [
           { label: 'WHO Category', value: res.category },
-          { label: 'Healthy Weight Range (BMI 18.5 - 24.9)', value: `${res.healthyMinKg.toFixed(1)} - ${res.healthyMaxKg.toFixed(1)} kg` },
-          { label: 'BMI Prime (BMI / 25)', value: res.bmiPrime.toFixed(2) },
-          { label: 'Ponderal Index (kg/m³)', value: res.ponderalIndex.toFixed(1) },
+          { label: 'Healthy Weight Range (BMI 18.5 - 24.9)', value: `${formatFixedHalfUp(res.healthyMinKg, 1)} - ${formatFixedHalfUp(res.healthyMaxKg, 1)} kg` },
+          { label: 'BMI Prime (BMI / 25)', value:formatFixedHalfUp(res.bmiPrime, 2) },
+          { label: 'Ponderal Index (kg/m³)', value:formatFixedHalfUp(res.ponderalIndex, 1) },
         ],
-        steps: [`BMI = ${w} kg / (${(hCm / 100).toFixed(2)} m)² = ${res.bmi.toFixed(2)}`],
+        steps: [`BMI = ${w} kg / (${formatFixedHalfUp(hCm / 100, 2)} m)² = ${formatFixedHalfUp(res.bmi, 2)}`],
         formulaUsed: 'Quetelet Body Mass Index (WHO Standard)',
       };
     },
@@ -133,7 +134,7 @@ export const activeHealthSpecs: CalculatorSpec[] = [
         { label: 'Clean Muscle Gain (+250 kcal)', value: `${Math.round(res.mildGain)} kcal/day` },
       ];
       if (res.leanMassKg !== null) {
-        secondaryOutputs.push({ label: 'Lean Body Mass', value: `${res.leanMassKg.toFixed(1)} kg` });
+        secondaryOutputs.push({ label: 'Lean Body Mass', value: `${formatFixedHalfUp(res.leanMassKg, 1)} kg` });
       }
 
       return {
@@ -143,7 +144,7 @@ export const activeHealthSpecs: CalculatorSpec[] = [
         secondaryOutputs,
         steps: [
           formula === 'katch'
-            ? `Katch-McArdle BMR = 370 + 21.6 × ${res.leanMassKg?.toFixed(1)} kg = ${Math.round(res.bmr)} kcal`
+            ? `Katch-McArdle BMR = 370 + 21.6 × ${res.leanMassKg != null ? formatFixedHalfUp(res.leanMassKg, 1) : ''} kg = ${Math.round(res.bmr)} kcal`
             : `Mifflin-St Jeor BMR = 10(${w}) + 6.25(${h}) - 5(${age}) ${gender === 'male' ? '+ 5' : '- 161'} = ${Math.round(res.bmr)} kcal`,
           `TDEE = ${Math.round(res.bmr)} × ${mult} = ${Math.round(res.tdee)} kcal`,
         ],
@@ -192,19 +193,19 @@ export const activeHealthSpecs: CalculatorSpec[] = [
       if ('error' in res) return calcError(res.error);
 
       return {
-        primaryValue: parseFloat(res.bodyFatPct.toFixed(1)),
+        primaryValue: roundHalfUp(res.bodyFatPct, 1),
         primaryUnit: '%',
         primaryLabel: 'Estimated Body Fat Percentage',
         secondaryOutputs: [
           { label: 'ACE Body Fat Category', value: res.category },
-          { label: 'Fat Mass', value: `${res.fatMassKg.toFixed(1)} kg` },
-          { label: 'Lean Body Mass', value: `${res.leanMassKg.toFixed(1)} kg` },
-          { label: 'Waist-to-Height Ratio (WHtR)', value: res.whtr.toFixed(2) },
-          { label: 'Normalized FFMI', value: res.normalizedFfmi.toFixed(1) },
+          { label: 'Fat Mass', value: `${formatFixedHalfUp(res.fatMassKg, 1)} kg` },
+          { label: 'Lean Body Mass', value: `${formatFixedHalfUp(res.leanMassKg, 1)} kg` },
+          { label: 'Waist-to-Height Ratio (WHtR)', value:formatFixedHalfUp(res.whtr, 2) },
+          { label: 'Normalized FFMI', value:formatFixedHalfUp(res.normalizedFfmi, 1) },
         ],
         steps: [
-          `Converted cm to inches (height=${(h / 2.54).toFixed(2)}", waist=${(waist / 2.54).toFixed(2)}", neck=${(neck / 2.54).toFixed(2)}").`,
-          `US Navy BF% = ${res.bodyFatPct.toFixed(1)}% (${res.category}), Lean Mass = ${res.leanMassKg.toFixed(1)} kg.`,
+          `Converted cm to inches (height=${formatFixedHalfUp(h / 2.54, 2)}", waist=${formatFixedHalfUp(waist / 2.54, 2)}", neck=${formatFixedHalfUp(neck / 2.54, 2)}").`,
+          `US Navy BF% = ${formatFixedHalfUp(res.bodyFatPct, 1)}% (${res.category}), Lean Mass = ${formatFixedHalfUp(res.leanMassKg, 1)} kg.`,
         ],
         formulaUsed: 'Hodgdon & Beckett US Navy Body Fat Equations',
       };
@@ -323,7 +324,7 @@ export const activeHealthSpecs: CalculatorSpec[] = [
         if (pRaw < 0 || cRaw < 0 || fRaw < 0) return calcError('Macronutrient percentages cannot be negative.');
         const sum = pRaw + cRaw + fRaw;
         if (Math.abs(sum - 100) > 0.5) {
-          return calcError(`Macronutrient split percentages currently total ${sum.toFixed(1)}% — adjust them to sum to 100%.`);
+          return calcError(`Macronutrient split percentages currently total ${formatFixedHalfUp(sum, 1)}% — adjust them to sum to 100%.`);
         }
       }
 
@@ -339,7 +340,7 @@ export const activeHealthSpecs: CalculatorSpec[] = [
         { label: 'Recommended Dietary Fiber', value: `~${fiberTarget}g / day (14g per 1,000 kcal)` },
       ];
       if (bw > 0) {
-        secondaryOutputs.push({ label: 'Protein Intake Ratio', value: `${(proteinG / bw).toFixed(2)} g/kg body weight` });
+        secondaryOutputs.push({ label: 'Protein Intake Ratio', value: `${formatFixedHalfUp(proteinG / bw, 2)} g/kg body weight` });
       }
 
       return {
@@ -401,12 +402,12 @@ export const activeHealthSpecs: CalculatorSpec[] = [
         primaryLabel: 'Pace per Kilometer',
         secondaryOutputs: [
           { label: 'Pace per Mile', value: `${formatDuration(minPerMileExact)} / mi` },
-          { label: 'Running Speed', value: `${speedKmh.toFixed(2)} km/h (${(speedKmh * 0.621371).toFixed(2)} mph)` },
+          { label: 'Running Speed', value: `${formatFixedHalfUp(speedKmh, 2)} km/h (${formatFixedHalfUp(speedKmh * 0.621371, 2)} mph)` },
           { label: 'Projected 5K / 10K Finish', value: `${formatDuration(minPerKmExact * 5)} / ${formatDuration(minPerKmExact * 10)}` },
           { label: 'Half Marathon (21.1 km)', value: formatDuration(minPerKmExact * 21.0975) },
           { label: 'Full Marathon (42.2 km)', value: formatDuration(minPerKmExact * 42.195) },
         ],
-        steps: [`Total time: ${totalSec} seconds for ${distRaw} ${distUnit} (${d.toFixed(2)} km).`],
+        steps: [`Total time: ${totalSec} seconds for ${distRaw} ${distUnit} (${formatFixedHalfUp(d, 2)} km).`],
         formulaUsed: 'Pace = Time / Distance',
       };
     },
@@ -459,7 +460,7 @@ export const activeHealthSpecs: CalculatorSpec[] = [
         secondaryOutputs: [
           { label: 'Current Gestational Age', value: `${weeksElapsed} weeks, ${daysExtra} days` },
           { label: 'Trimester (ACOG)', value: trimester },
-          { label: 'Pregnancy Progress', value: parseFloat(Math.min(100, (gestationalDays / totalPregnancyDays) * 100).toFixed(1)), unit: '%' },
+          { label: 'Pregnancy Progress', value: roundHalfUp(Math.min(100, (gestationalDays / totalPregnancyDays) * 100), 1), unit: '%' },
         ],
         steps: [
           method === 'conception'
@@ -549,16 +550,16 @@ export const activeHealthSpecs: CalculatorSpec[] = [
       const bmiMax = 24.9 * hM * hM;
 
       return {
-        primaryValue: parseFloat(devine.toFixed(1)),
+        primaryValue: roundHalfUp(devine, 1),
         primaryUnit: 'kg',
         primaryLabel: 'Ideal Body Weight (Devine Formula)',
         secondaryOutputs: [
-          { label: 'In Pounds (lbs)', value: `${(devine * 2.20462).toFixed(1)} lbs` },
-          { label: 'Robinson / Miller Formula', value: `${robinson.toFixed(1)} kg / ${miller.toFixed(1)} kg` },
-          { label: 'Hamwi Formula IBW', value: `${hamwi.toFixed(1)} kg` },
-          { label: 'Healthy WHO BMI Span (18.5–24.9)', value: `${bmiMin.toFixed(1)} – ${bmiMax.toFixed(1)} kg` },
+          { label: 'In Pounds (lbs)', value: `${formatFixedHalfUp(devine * 2.20462, 1)} lbs` },
+          { label: 'Robinson / Miller Formula', value: `${formatFixedHalfUp(robinson, 1)} kg / ${formatFixedHalfUp(miller, 1)} kg` },
+          { label: 'Hamwi Formula IBW', value: `${formatFixedHalfUp(hamwi, 1)} kg` },
+          { label: 'Healthy WHO BMI Span (18.5–24.9)', value: `${formatFixedHalfUp(bmiMin, 1)} – ${formatFixedHalfUp(bmiMax, 1)} kg` },
         ],
-        steps: [`Height: ${hInches.toFixed(1)} inches (${inchesOver5Ft.toFixed(1)} inches over 5 feet).`],
+        steps: [`Height: ${formatFixedHalfUp(hInches, 1)} inches (${formatFixedHalfUp(inchesOver5Ft, 1)} inches over 5 feet).`],
         formulaUsed: 'Devine, Robinson, Miller & Hamwi Clinical IBW Standard',
       };
     },
@@ -599,14 +600,14 @@ export const activeHealthSpecs: CalculatorSpec[] = [
       const cups = flOz / 8;
 
       return {
-        primaryValue: parseFloat(totalLiters.toFixed(2)),
+        primaryValue: roundHalfUp(totalLiters, 2),
         primaryUnit: 'liters / day',
         primaryLabel: 'Recommended Water Intake',
         secondaryOutputs: [
           { label: 'Fluid Ounces (US fl oz)', value: `${Math.round(flOz)} fl oz (${Math.round(totalMl)} mL)` },
           { label: 'Standard 8 oz Glasses', value: `${Math.round(cups)} cups` },
-          { label: 'Base Hydration Need', value: `${(baseMl / 1000).toFixed(2)} L` },
-          { label: 'Exercise Sweat Replacement', value: `${(exerciseMl / 1000).toFixed(2)} L` },
+          { label: 'Base Hydration Need', value: `${formatFixedHalfUp(baseMl / 1000, 2)} L` },
+          { label: 'Exercise Sweat Replacement', value: `${formatFixedHalfUp(exerciseMl / 1000, 2)} L` },
         ],
         steps: [
           `Base: ${w} kg × 35 mL = ${baseMl} mL; Exercise: +${Math.round(exerciseMl)} mL${isHot ? '; Hot/humid +15%' : ''}.`,

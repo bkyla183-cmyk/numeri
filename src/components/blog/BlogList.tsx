@@ -12,12 +12,20 @@ export const BlogList: React.FC<Props> = ({ posts, categories, onSelectPost }) =
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const p of posts) {
+      const cat = p.categories?.trim();
+      if (cat) counts[cat] = (counts[cat] || 0) + 1;
+    }
+    return counts;
+  }, [posts]);
+
   const filteredPosts = useMemo(() => {
     return posts.filter((p) => {
       const matchesCat =
         selectedCategory === 'all' ||
-        p.categories?.toLowerCase().includes(selectedCategory.toLowerCase()) ||
-        p.tags?.toLowerCase().includes(selectedCategory.toLowerCase());
+        p.categories?.trim().toLowerCase() === selectedCategory.toLowerCase();
 
       const matchesSearch =
         !searchQuery.trim() ||
@@ -105,7 +113,7 @@ export const BlogList: React.FC<Props> = ({ posts, categories, onSelectPost }) =
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
               }`}
             >
-              {c.name}
+              {c.name} ({categoryCounts[c.name] || 0})
             </button>
           ))}
         </div>
@@ -153,7 +161,7 @@ export const BlogList: React.FC<Props> = ({ posts, categories, onSelectPost }) =
               </div>
 
               <div className="pt-5 mt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                <span>By {post.author}</span>
+                {post.author?.trim() ? <span>By {post.author.trim()}</span> : <span />}
                 <span className="font-semibold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
                   Read article →
                 </span>

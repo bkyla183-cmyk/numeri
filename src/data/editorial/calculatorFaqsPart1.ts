@@ -34,30 +34,30 @@ export const calculatorFaqsPart1: Record<string, FAQItem[]> = {
   ],
   'compound-interest-calculator': [
     {
-      question: 'What is the difference between simple interest and compound interest?',
-      answer: 'Simple interest applies only to your original deposit balance. Compound interest calculates returns on both your initial principal and all previously earned interest, creating exponential growth over long horizons.',
+      question: 'Why does 8% show an effective annual yield of 8.30%?',
+      answer: "The 8% is a nominal rate. With monthly compounding, each month's interest starts earning interest, so the yearly growth is (1 + 0.08/12)^12 − 1 = 8.30%. With the defaults ($10,000 start, $500 a month, 20 years) the balance is $343,778.24: $130,000 contributed and $213,778.24 earned. On a $10,000 lump sum for 20 years at 8%, annual compounding gives $46,609.57, monthly $49,268.03 and daily $49,521.64, so the frequency matters far less than the rate or the time.",
     },
     {
-      question: 'How does the Rule of 72 estimate doubling time?',
-      answer: 'Divide 72 by your expected annual percentage return to estimate how many years it takes an investment to double. For example, an 8% annual return doubles capital roughly every 72 ÷ 8 = 9 years.',
+      question: 'Does it matter whether I deposit at the start or the end of each month?',
+      answer: 'Slightly. A deposit made at the start of the month earns one extra month of interest. Switching the $500 deposits from month-end to month-start lifts the 20-year balance from $343,778.24 to about $345,741.64, roughly $1,963 more. Pick the setting that matches when the money really reaches the account.',
     },
     {
-      question: 'What is the difference between APR and APY?',
-      answer: 'APR reflects the stated nominal annual interest rate without intra-year compounding, whereas APY (Annual Percentage Yield) captures the true effective annual return after compounding frequency (monthly, quarterly, or daily) is factored in.',
+      question: 'Why does doubling the years more than double the balance?',
+      answer: 'Interest earns interest, so growth speeds up. With the defaults the balance is $113,669.42 after 10 years, $343,778.24 after 20 and $854,537.02 after 30. Interest is 38% of the 10-year balance and 62% of the 20-year balance, which is why starting early beats saving more later.',
     },
   ],
   'investment-calculator': [
     {
-      question: 'When should I use annual additions vs. monthly compounding?',
-      answer: 'Annual additions fit scenarios like yearly bonus contributions, annual IRA funding, or yearly pension top-ups, while monthly compounding models regular paycheck-based investing.',
+      question: 'What does the contribution timing setting change?',
+      answer: 'With $25,000 invested, $6,000 added each year, a 9% return and 15 years, adding the money at the start of each year gives $283,082.45 and adding it at year-end gives $267,227.56. The $15,854.89 gap exists because each deposit earns one more year of return.',
     },
     {
-      question: 'What long-term return rate should I enter for diversified equities?',
-      answer: 'While historical US stock market nominal returns have averaged near 9%–10% over multi-decade spans, many planners model 6%–7% real returns to account for long-term inflation and market volatility.',
+      question: 'How sensitive is the result to the return assumption?',
+      answer: 'Very. Keeping everything else at the defaults, a 4.5% return gives $178,698.08, 9% gives $283,082.45 and 13.5% gives $453,711.84. Halving the return cuts the final value by about 37%, not 50%. Use several rates as scenarios, because returns are not guaranteed.',
     },
     {
-      question: 'Why does sequence of returns matter when retiring?',
-      answer: 'Smooth fixed-rate projections do not reflect market downturns. Experiencing sharp losses early in retirement while drawing withdrawals depletes capital faster than identical average returns earned smoothly.',
+      question: 'Should I enter the return before or after inflation and fees?',
+      answer: "Enter what you expect to earn after fees. To model returns directly in today's purchasing power, use a return net of inflation (a 9% nominal return with 3% inflation is about 5.8% real, (1.09 / 1.03) − 1) and keep Assumed Inflation Rate (%) at 0%. If you enter a non-zero Assumed Inflation Rate (%) alongside a nominal return, Projected Portfolio Value stays nominal while the engine adds a separate Real Purchasing Power output discounted by (1 + inflation)^years.",
     },
   ],
   'retirement-calculator': [
@@ -67,7 +67,7 @@ export const calculatorFaqsPart1: Record<string, FAQItem[]> = {
     },
     {
       question: 'How do pensions and Social Security affect my target nest egg?',
-      answer: 'Guaranteed lifetime income directly reduces how much your portfolio must supply. Subtracting $20,000/year of Social Security from $60,000/year in expenses cuts the required nest egg under the 4% rule from $1.5M down to $1.0M.',
+      answer: 'Fixed lifetime income directly reduces how much your portfolio must supply. Subtracting $20,000/year of Social Security from $60,000/year in expenses cuts the required nest egg under the 4% rule from $1.5M down to $1.0M.',
     },
     {
       question: 'Should early retirees still use a 4% withdrawal rate?',
@@ -104,16 +104,16 @@ export const calculatorFaqsPart1: Record<string, FAQItem[]> = {
   ],
   'credit-card-payoff-calculator': [
     {
-      question: 'Why can paying only the minimum keep credit card debt alive for decades?',
-      answer: 'Credit card interest compounds monthly at high APRs (often 18%–29%). If your payment barely exceeds monthly accrued interest, almost nothing touches principal—and paying less than monthly interest causes negative amortization where the balance actually grows.',
+      question: 'How much do I save by paying $50 or $100 more each month?',
+      answer: 'On a $6,500 balance at 22.4% APR, paying $250 a month clears the card in 36 months with $2,478.97 of interest. Paying $300 takes 29 months and $1,906.75 of interest, and paying $350 takes 24 months and $1,555.58, which saves about $923 and a year compared with $250.',
     },
     {
-      question: 'What happens when I enter a 0% promotional APR?',
-      answer: 'At 0% APR, 100% of every payment goes directly to principal, so payoff time equals your balance divided by your monthly payment rounded up to whole months.',
+      question: 'What happens if I pay only a little more than the interest?',
+      answer: 'In the first month the interest on $6,500 at 22.4% is about $121.33. A $130 payment takes 147 months, more than 12 years, and costs $12,535.41 in interest. If the payment is at or below the monthly interest the balance never falls and the calculator cannot show a payoff date.',
     },
     {
-      question: 'What is the difference between the Debt Avalanche and Debt Snowball methods?',
-      answer: 'The Debt Avalanche prioritizes paying off the card with the highest APR first (minimizing total interest paid), while the Debt Snowball targets the smallest balance first to generate quick psychological wins.',
+      question: 'Why might my statement differ from the calculator?',
+      answer: 'The calculator assumes a fixed APR, a fixed payment and no new purchases. Issuers usually charge interest on the average daily balance, so the real total can differ by a few dollars, and a promotional or variable rate changes the result. Enter the rate on your statement for the closest estimate.',
     },
   ],
   'car-loan-calculator': [
@@ -137,7 +137,7 @@ export const calculatorFaqsPart1: Record<string, FAQItem[]> = {
     },
     {
       question: 'Should I always contribute enough to get the full employer match?',
-      answer: 'Yes. Employer matching acts as an immediate 50% to 100% guaranteed return on those matched dollars before any market growth occurs.',
+      answer: 'Yes. Employer matching acts as an immediate 50% to 100% matching return on those matched dollars before any market growth occurs.',
     },
     {
       question: 'What is vesting in a workplace 401(k)?',
@@ -201,7 +201,7 @@ export const calculatorFaqsPart1: Record<string, FAQItem[]> = {
     },
     {
       question: 'How does the standard deduction affect taxable income?',
-      answer: 'The IRS subtracts the standard deduction from gross income before applying brackets: $14,600 Single, $21,900 HOH, and $29,200 MFJ in 2024—increasing to $15,000 Single, $22,500 HOH, and $30,000 MFJ for 2025.',
+      answer: 'The IRS subtracts the standard deduction from gross income before applying brackets: in 2026 (default, Rev. Proc. 2025-32), it is $16,100 Single, $24,150 HOH, and $32,200 MFJ—compared with $15,000/$22,500/$30,000 in 2025 (Rev. Proc. 2024-40, before the 2025 changes under the One Big Beautiful Bill Act) and $14,600/$21,900/$29,200 in 2024 (Rev. Proc. 2023-34).',
     },
   ],
   'sales-tax-calculator': [
@@ -410,7 +410,7 @@ export const calculatorFaqsPart1: Record<string, FAQItem[]> = {
       answer: 'Subtract constant b from both sides to isolate ax = c − b, then divide by non-zero coefficient a to obtain x = (c − b) / a.',
     },
     {
-      question: 'What happens if coefficient a equals 0?',
+      question: 'What happens if coefficient a equals 0 in ax + b = c?',
       answer: 'If a = 0 and b = c, every real number x is a solution (identity). If a = 0 and b ≠ c, there is no solution (contradiction).',
     },
     {
@@ -488,8 +488,8 @@ export const calculatorFaqsPart1: Record<string, FAQItem[]> = {
       answer: 'There is exactly 1 way to arrange zero items, and defining 0! = 1 preserves the identity nPn = n! / (n − n)! = n! / 0! = n!.',
     },
     {
-      question: 'Why do calculator factorials stop or lose exact integer precision above n = 170?',
-      answer: '170! is approximately 7.26 × 10^306, whereas standard IEEE 754 64-bit floating-point numbers overflow above 1.797 × 10^308 at 171!.',
+      question: 'When do factorials lose exact integer precision vs. overflow in 64-bit floats?',
+      answer: 'In IEEE 754 64-bit floating-point numbers (53-bit significand), 22! (1,124,000,727,777,607,680,000) is the largest factorial stored with exact integer digits—starting at 23!, the least-significant digits are rounded. Overflow happens much later: 170! ≈ 7.26 × 10^306 is the largest finite double, and 171! exceeds 1.797 × 10^308 and overflows to Infinity.',
     },
   ],
   'combinations-calculator': [
@@ -535,7 +535,7 @@ export const calculatorFaqsPart1: Record<string, FAQItem[]> = {
     },
     {
       question: 'Is π exact in digital circle calculators?',
-      answer: 'Digital calculators use IEEE 754 double precision for π (≈ 3.141592653589793), providing 15–17 significant digits of accuracy for practical engineering and geometry.',
+      answer: 'Digital calculators use IEEE 754 double precision for π (≈ 3.141592653589793), providing 15–17 significant decimal digits for engineering and geometry calculations.',
     },
   ],
   'pythagorean-theorem-calculator': [

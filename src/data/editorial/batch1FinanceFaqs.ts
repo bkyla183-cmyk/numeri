@@ -31,16 +31,16 @@ export const batch1FinanceFaqs: Record<string, FAQItem[]> = {
   ],
   'net-worth-calculator': [
     {
-      question: 'What is the difference between Total Net Worth and Liquid Net Worth?',
-      answer: 'Total Net Worth counts all assets (including home equity and illiquid possessions) minus all debts, whereas Liquid Net Worth isolates Cash + Investments minus non-mortgage debt to reveal true cash flexibility.',
+      question: 'What is the difference between net worth and liquid net worth?',
+      answer: 'Net worth is everything you own minus everything you owe. The defaults give assets of $600,000 and liabilities of $320,000, so net worth is $280,000. Liquid net worth counts only cash and investments ($163,000) minus non-mortgage debts ($35,000), which is $128,000, and it shows how much you could access without selling your home.',
     },
     {
-      question: 'Should retirement accounts like 401(k)s, RRSPs, or Super be listed pre-tax?',
-      answer: 'Yes, consumer balance-sheet standards (including Federal Reserve SCF) record retirement and brokerage balances at current statement market value while keeping in mind that pre-tax wrappers incur ordinary tax at withdrawal.',
+      question: 'Why does home equity show $0 when my home is worth less than my mortgage?',
+      answer: 'Equity is shown as no less than zero, but net worth still subtracts the whole mortgage. With the home at $210,000 and the mortgage at $285,000, equity shows $0.00 while net worth is $70,000, because the $75,000 shortfall stays inside the total.',
     },
     {
-      question: 'Why does SEC Accredited Investor status exclude primary home equity?',
-      answer: 'Under US SEC rules, the $1M net worth test excludes primary residence equity (and treats excess mortgage debt above fair market value as a liability) so retirees are not qualified solely on illiquid housing appreciation.',
+      question: 'How much does the home value move my net worth?',
+      answer: 'A lot, because the home is 70% of the default assets. Raising the value from $420,000 to $630,000 lifts net worth from $280,000 to $490,000, and cutting it to $210,000 lowers it to $70,000, while liquid net worth stays at $128,000 in all three cases.',
     },
   ],
   'savings-goal-calculator': [
@@ -59,16 +59,16 @@ export const batch1FinanceFaqs: Record<string, FAQItem[]> = {
   ],
   'cd-term-deposit-calculator': [
     {
-      question: 'What is the difference between Compound Interest CDs and Simple Interest Term Deposits?',
-      answer: 'Compound CDs keep earned interest inside the certificate where it earns interest-on-interest up to APY/AER; simple-interest deposits pay coupon interest out to checking periodically so principal stays flat.',
+      question: 'Why does a 4.8% CD earn an APY of 4.907%?',
+      answer: 'The 4.8% is the stated rate. With monthly compounding, the interest earned each month also earns interest, so the real yearly return is (1 + 0.048/12)^12 − 1 = 4.907%. On $25,000 for 24 months the balance is $27,513.71, which is $113.71 more than simple interest would give ($27,400).',
     },
     {
-      question: 'When is CD or Term Deposit interest actually taxed?',
-      answer: 'Outside tax shelters (IRA, Cash ISA, TFSA), multi-year bank CDs in the US and GICs in Canada typically trigger annual income tax on interest accrued or credited each calendar year via 1099-INT or T5—not all in the maturity year.',
+      question: 'Does the compounding frequency matter?',
+      answer: 'Only a little. For $25,000 at 4.8% for 24 months, annual compounding ends at $27,457.60, monthly at $27,513.71 and daily at $27,518.80, a $61.20 spread. When comparing banks, compare APY, which already includes compounding.',
     },
     {
-      question: 'What does APY or AER mean versus stated nominal rate?',
-      answer: 'Stated nominal APR is the annualized coupon rate before intra-year compounding; APY (US) and AER (UK) reflect your true 12-month compound yield (e.g., 4.80% APR compounded monthly = 4.907% APY/AER).',
+      question: 'What does the tax rate field change?',
+      answer: 'Only the after-tax figures. At 22% the after-tax interest is $1,960.69, at 33% it is $1,684.18 and at 11% it is $2,237.20, while the pre-tax balance stays $27,513.71. In the US, CD interest is generally taxable in the year it is credited, and FDIC insurance covers up to $250,000 per depositor, per bank, per ownership category.',
     },
   ],
   'house-deposit-savings-calculator': [
@@ -82,7 +82,7 @@ export const batch1FinanceFaqs: Record<string, FAQItem[]> = {
     },
     {
       question: 'Should I invest a 2-year house deposit in index stocks to save faster?',
-      answer: 'No. Because a 20%–35% equity drawdown shortly before closing can derail a home purchase, 1–3 year house funds belong in FDIC/FSCS/CDIC-insured high-yield savings, GICs/CDs, T-bills, or Cash LISAs.',
+      answer: 'No. Because a 20%–35% equity drawdown shortly before closing can derail a home purchase, 1–3 year house funds belong in deposit-insured high-yield savings, GICs/CDs, T-bills, or Cash LISAs.',
     },
   ],
   'rent-vs-buy-calculator': [
@@ -166,7 +166,7 @@ export const batch1FinanceFaqs: Record<string, FAQItem[]> = {
     },
     {
       question: 'How does guest count drive wedding affordability?',
-      answer: 'Catering, open bar, rentals, stationery, and favors scale per head—so trimming 20 attendees at $266.67/guest reduces total spend by over $5,300 at the default $32,000 / 120-guest benchmark.',
+      answer: 'Not all wedding costs scale with headcount: fixed costs such as venue rental, photography, music, and attire stay largely constant. Per-guest costs such as catering, bar service, rentals, stationery, and favors rise directly with attendance, while the default $266.67/guest figure simply divides the full $32,000 budget by 120 guests as an overall average.',
     },
   ],
   'roth-ira-vs-traditional-ira-calculator': [

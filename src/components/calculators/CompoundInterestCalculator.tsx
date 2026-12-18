@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Copy, Check, RotateCcw } from 'lucide-react';
 import { calculateCompoundInterest } from '../../utils/calculatorFormulas';
 import { FormulaHoverHighlight } from './FormulaHoverHighlight';
@@ -8,18 +8,65 @@ import { formatCurrencyWithPrecision, formatNumberWithPrecision } from '../../ut
 import { ResultViewToggle, ResultViewMode } from './ResultViewToggle';
 import { CompoundInterestChartView } from './StandaloneInteractiveCharts';
 import { useComparisonPaneReporter } from '../../context/ComparisonContext';
+import {
+  getParamEnum,
+  getParamNumber,
+  getParamNumberString,
+  useCalculatorShare,
+  useReportShareParams,
+} from '../../context/CalculatorShareContext';
+import { InfoTooltip } from '../ui/InfoTooltip';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 export const CompoundInterestCalculator: React.FC = () => {
   const { precision } = useRoundingPrecision();
-  const [initialPrincipal, setInitialPrincipal] = useState<string>('10000');
-  const [monthlyContribution, setMonthlyContribution] = useState<string>('300');
-  const [annualRate, setAnnualRate] = useState<string>('7');
-  const [years, setYears] = useState<string>('20');
-  const [compoundingFreq, setCompoundingFreq] = useState<number>(12);
-  const [timing, setTiming] = useState<'end' | 'beginning'>('end');
-  const [inflationRate, setInflationRate] = useState<string>('0');
+  const { readSearchParams, urlSearchVersion } = useCalculatorShare();
+  const initialSp = readSearchParams();
+
+  const [initialPrincipal, setInitialPrincipal] = useState<string>(() =>
+    getParamNumberString(initialSp, 'principal', '10000', 0)
+  );
+  const [monthlyContribution, setMonthlyContribution] = useState<string>(() =>
+    getParamNumberString(initialSp, 'monthly', '300', 0)
+  );
+  const [annualRate, setAnnualRate] = useState<string>(() =>
+    getParamNumberString(initialSp, 'rate', '7', -50, 200)
+  );
+  const [years, setYears] = useState<string>(() => getParamNumberString(initialSp, 'years', '20', 1, 100));
+  const [compoundingFreq, setCompoundingFreq] = useState<number>(() =>
+    getParamNumber(initialSp, 'freq', 12, 1, 365)
+  );
+  const [timing, setTiming] = useState<'end' | 'beginning'>(() =>
+    getParamEnum(initialSp, 'timing', ['end', 'beginning'] as const, 'end')
+  );
+  const [inflationRate, setInflationRate] = useState<string>(() =>
+    getParamNumberString(initialSp, 'inf', '0', 0, 50)
+  );
   const [copied, setCopied] = useState<boolean>(false);
   const [resultViewMode, setResultViewMode] = useState<ResultViewMode>('text');
+
+  useEffect(() => {
+    if (urlSearchVersion === 0) return;
+    const sp = readSearchParams();
+    if (!sp) return;
+    setInitialPrincipal(getParamNumberString(sp, 'principal', '10000', 0));
+    setMonthlyContribution(getParamNumberString(sp, 'monthly', '300', 0));
+    setAnnualRate(getParamNumberString(sp, 'rate', '7', -50, 200));
+    setYears(getParamNumberString(sp, 'years', '20', 1, 100));
+    setCompoundingFreq(getParamNumber(sp, 'freq', 12, 1, 365));
+    setTiming(getParamEnum(sp, 'timing', ['end', 'beginning'] as const, 'end'));
+    setInflationRate(getParamNumberString(sp, 'inf', '0', 0, 50));
+  }, [urlSearchVersion, readSearchParams]);
+
+  useReportShareParams({
+    principal: initialPrincipal,
+    monthly: monthlyContribution,
+    rate: annualRate,
+    years,
+    freq: compoundingFreq,
+    timing,
+    inf: inflationRate,
+  });
 
   const result = (() => {
     const P = initialPrincipal.trim() === '' ? 0 : parseFloat(initialPrincipal);
@@ -54,7 +101,7 @@ export const CompoundInterestCalculator: React.FC = () => {
       (_, idx) => idx === 0 || idx === res.schedule.length - 1 || (idx + 1) % stepYears === 0
     );
 
-    const ruleOf72 = ratePct > 0 ? (72 / ratePct).toFixed(1) : 'N/A';
+    const ruleOf72 = ratePct > 0 ?formatFixedHalfUp(72 / ratePct, 1) : 'N/A';
     const interestRatio =
       res.futureValue > 0 ? Math.min(100, Math.max(0, (res.totalInterest / res.futureValue) * 100)) : 0;
 
@@ -182,12 +229,20 @@ export const CompoundInterestCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label
-              htmlFor="ci-rate"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2"
-            >
-              Estimated Return Rate (%)
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label
+                htmlFor="ci-rate"
+                className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+              >
+                Estimated Return Rate (%)
+              </label>
+              <InfoTooltip
+                title="Nominal Annual Return"
+                content="Expected annual interest or investment return before inflation. Effective APY rises slightly above this nominal rate when compounded more than once per year."
+                example="Example: 7 = 7.00% annual rate"
+                bounds="Range: 0% – 100% · Step: 0.25%"
+              />
+            </div>
             <div className="relative">
               <input
                 id="ci-rate"
@@ -226,12 +281,18 @@ export const CompoundInterestCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label
-              htmlFor="ci-freq"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2"
-            >
-              Compounding Frequency
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label
+                htmlFor="ci-freq"
+                className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+              >
+                Compounding Frequency
+              </label>
+              <InfoTooltip
+                title="Compounding Frequency (n)"
+                content="How often accrued interest is added back to the balance to earn future interest (e.g., 365/yr for high-yield savings vs 12/yr monthly)."
+              />
+            </div>
             <select
               id="ci-freq"
               value={compoundingFreq}
@@ -246,12 +307,18 @@ export const CompoundInterestCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label
-              htmlFor="ci-timing"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2"
-            >
-              Contribution Timing
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label
+                htmlFor="ci-timing"
+                className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+              >
+                Contribution Timing
+              </label>
+              <InfoTooltip
+                title="Ordinary vs. Annuity Due"
+                content="Beginning of Month deposits earn interest immediately during each period (Annuity Due), producing a slightly higher balance than End of Month deposits."
+              />
+            </div>
             <select
               id="ci-timing"
               value={timing}
@@ -264,12 +331,19 @@ export const CompoundInterestCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label
-              htmlFor="ci-inflation"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2"
-            >
-              Expected Inflation (Optional)
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label
+                htmlFor="ci-inflation"
+                className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+              >
+                Expected Inflation (Optional)
+              </label>
+              <InfoTooltip
+                title="Inflation Adjustment"
+                content="Enter an annual CPI estimate (e.g., 2.5%) to compute inflation-adjusted Real Future Value in today's purchasing power. Leave 0 to view nominal dollars only."
+                bounds="Range: 0% – 30% · Step: 0.25%"
+              />
+            </div>
             <div className="relative">
               <input
                 id="ci-inflation"

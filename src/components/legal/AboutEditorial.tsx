@@ -1,9 +1,10 @@
 import React from 'react';
 import { Award, ArrowLeft } from 'lucide-react';
+import { SHOW_REVIEWER_BOARD } from '../../config/features';
 
 interface Props {
   onBack: () => void;
-  onNavigate: (view: 'home' | 'calculators' | 'categories' | 'blog' | 'contact') => void;
+  onNavigate: (view: 'home' | 'calculators' | 'categories' | 'blog' | 'contact' | 'editorial-policy') => void;
 }
 
 export const AboutEditorial: React.FC<Props> = ({ onBack, onNavigate }) => {
@@ -38,9 +39,9 @@ export const AboutEditorial: React.FC<Props> = ({ onBack, onNavigate }) => {
           <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-sm">
             01
           </div>
-          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
             Published Equations
-          </h3>
+          </h2>
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             Calculators implement published mathematical standards and current 2026 / 2026–27 statutory schedules (IRS Pub 590-B &amp; Notice 2025-67, HMRC LSA &amp; State Pension, CRA RRSP/TFSA &amp; OAS recovery, ATO FY 2026–27 Super, and clinical/engineering references).
           </p>
@@ -50,9 +51,9 @@ export const AboutEditorial: React.FC<Props> = ({ onBack, onNavigate }) => {
           <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-sm">
             02
           </div>
-          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
             Independent Cross-Checks
-          </h3>
+          </h2>
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             We avoid black-box outputs. Every tool states its compounding and timing conventions, intermediate arithmetic steps, primary authoritative sources, and explicit model limitations.
           </p>
@@ -62,9 +63,9 @@ export const AboutEditorial: React.FC<Props> = ({ onBack, onNavigate }) => {
           <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-sm">
             03
           </div>
-          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
             Client-Side Privacy
-          </h3>
+          </h2>
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             All user inputs and calculation results execute locally inside your browser using IEEE 754 double-precision JavaScript arithmetic without transmitting personal financial or health inputs to a server.
           </p>
@@ -74,7 +75,7 @@ export const AboutEditorial: React.FC<Props> = ({ onBack, onNavigate }) => {
       {/* Editorial Methodology */}
       <section className="space-y-4">
         <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-          Verification &amp; Multi-Jurisdiction Quality Assurance
+          Reference Checks &amp; Multi-Jurisdiction Quality Standards
         </h2>
         <div className="text-sm text-slate-700 dark:text-slate-300 space-y-3 leading-relaxed">
           <p>
@@ -85,7 +86,7 @@ export const AboutEditorial: React.FC<Props> = ({ onBack, onNavigate }) => {
               <strong>Primary Source Grounding &amp; Effective Dates:</strong> Tax brackets, contribution ceilings, and benefit rules are checked directly against official revenue publications (IRS, HMRC, CRA, ATO, FDIC, SEC Investor.gov) and stamped with their applicable tax year and verification date.
             </li>
             <li>
-              <strong>Independent Mathematical Verification:</strong> Worked examples are recalculated independently to the cent using arbitrary-precision arithmetic to catch fee-compounding, contribution-timing, and rounding discrepancies before publishing.
+              <strong>Step-by-Step Worked Examples:</strong> Worked examples show intermediate arithmetic steps alongside compounding frequency, contribution timing, and rounding conventions.
             </li>
             <li>
               <strong>Automated Boundary &amp; Sanity Testing:</strong> Calculators are stress-tested across normal inputs, zero divisors, negative bounds, empty strings, and extreme magnitudes to eliminate uncaught runtime errors or <code className="font-mono text-xs">NaN</code>/<code className="font-mono text-xs">Infinity</code> leaks.
@@ -97,23 +98,58 @@ export const AboutEditorial: React.FC<Props> = ({ onBack, onNavigate }) => {
         </div>
       </section>
 
+      {/* Editorial Ownership & Reviewer Placeholders */}
+      <section className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2.5 text-xs text-slate-700 dark:text-slate-300">
+        <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+          Publisher, Review Board &amp; Contact (Pre-Launch Placeholders)
+        </h2>
+        <p className="text-slate-500 dark:text-slate-400">
+          Replace these placeholders with verified operator details prior to public launch. See our{' '}
+          <a
+            href="/editorial-policy"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('editorial-policy');
+            }}
+            className="text-indigo-600 dark:text-indigo-400 underline font-medium"
+          >
+            Editorial Policy
+          </a>{' '}
+          for how content is written, updated, and corrected.
+        </p>
+        <ul className="space-y-1 font-mono bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-700">
+          <li>Publisher / Operator: DryRun Numeriq Media LLC</li>
+          <li>Managing Editor: DryRun Managing Editor, Managing Editor</li>
+          {SHOW_REVIEWER_BOARD && (
+            <>
+              <li>Finance &amp; Tax Reviewer: </li>
+              <li>Health &amp; Fitness Reviewer: </li>
+            </>
+          )}
+          <li>Contact Email: contact@dryrun.example.com</li>
+        </ul>
+      </section>
+
       {/* Contact CTA */}
       <div className="p-6 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+          <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
             Spotted a Mathematical Edge Case or Typo?
-          </h4>
+          </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Help us improve accuracy by reporting any unexpected outputs or edge-case behavior.
+            Help us improve formulas by reporting unexpected outputs or edge-case behavior to <code className="font-mono">contact@dryrun.example.com</code>.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => onNavigate('contact')}
+        <a
+          href="/contact"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('contact');
+          }}
           className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
         >
           Report an Issue
-        </button>
+        </a>
       </div>
     </div>
   );

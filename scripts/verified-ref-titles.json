@@ -1,0 +1,1418 @@
+{
+  "https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner": {
+    "code": 200,
+    "title": "About the Body Weight Planner - NIDDK"
+  },
+  "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis": {
+    "code": 200,
+    "title": "Chronic Kidney Disease Tests & Diagnosis - NIDDK"
+  },
+  "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/laboratory-evaluation/glomerular-filtration-rate-calculators": {
+    "code": 200,
+    "title": "Estimated Glomerular Filtration Rate Calculators - NIDDK"
+  },
+  "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis/a1c-test": {
+    "code": 200,
+    "title": "The A1C Test & Diabetes - NIDDK"
+  },
+  "https://www.nhlbi.nih.gov/health/educational/lose_wt/BMI/bmicalc.htm": {
+    "code": 200,
+    "title": "Calculate Your BMI | NHLBI, NIH"
+  },
+  "https://www.nhlbi.nih.gov/health/high-blood-pressure": {
+    "code": 200,
+    "title": "High Blood Pressure - What Is High Blood Pressure? | NHLBI, NIH"
+  },
+  "https://www.nhlbi.nih.gov/health/heart-healthy-living/physical-activity": {
+    "code": 200,
+    "title": "Heart-Healthy Living - Get Regular Physical Activity | NHLBI, NIH"
+  },
+  "https://medlineplus.gov/ency/article/003402.htm": {
+    "code": 200,
+    "title": "Apgar score: MedlinePlus Medical Encyclopedia"
+  },
+  "https://medlineplus.gov/ency/article/007196.htm": {
+    "code": 200,
+    "title": "Body mass index: MedlinePlus Medical Encyclopedia"
+  },
+  "https://medlineplus.gov/lab-tests/": {
+    "code": 200,
+    "title": "MedlinePlus: Medical Tests"
+  },
+  "https://medlineplus.gov/lab-tests/anion-gap-blood-test/": {
+    "code": 200,
+    "title": "Anion Gap Blood Test: MedlinePlus Medical Test"
+  },
+  "https://medlineplus.gov/lab-tests/calcium-blood-test/": {
+    "code": 200,
+    "title": "Calcium Blood Test: MedlinePlus Medical Test"
+  },
+  "https://medlineplus.gov/lab-tests/glomerular-filtration-rate-gfr-test/": {
+    "code": 200,
+    "title": "Estimated Glomerular Filtration Rate (eGFR) and GFR Tests: MedlinePlus Medical Test"
+  },
+  "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/": {
+    "code": 200,
+    "title": "Hemoglobin A1C (HbA1c) Test: MedlinePlus Medical Test"
+  },
+  "https://medlineplus.gov/lab-tests/cholesterol-levels/": {
+    "code": 200,
+    "title": "Cholesterol Levels: MedlinePlus Medical Test"
+  },
+  "https://medlineplus.gov/lab-tests/osmolality-tests/": {
+    "code": 200,
+    "title": "Osmolality Tests: MedlinePlus Medical Test"
+  },
+  "https://medlineplus.gov/lab-tests/blood-glucose-test/": {
+    "code": 200,
+    "title": "Blood Glucose Test: MedlinePlus Medical Test"
+  },
+  "https://medlineplus.gov/lab-tests/creatinine-test/": {
+    "code": 200,
+    "title": "Creatinine Test: MedlinePlus Medical Test"
+  },
+  "https://medlineplus.gov/lab-tests/sodium-blood-test/": {
+    "code": 200,
+    "title": "Sodium Blood Test: MedlinePlus Medical Test"
+  },
+  "https://medlineplus.gov/nutrition.html": {
+    "code": 200,
+    "title": "Nutrition: MedlinePlus"
+  },
+  "https://medlineplus.gov/dietaryproteins.html": {
+    "code": 200,
+    "title": "Dietary Proteins: MedlinePlus"
+  },
+  "https://medlineplus.gov/fluidandelectrolytebalance.html": {
+    "code": 200,
+    "title": "Fluid and Electrolyte Balance: MedlinePlus"
+  },
+  "https://medlineplus.gov/pregnancy.html": {
+    "code": 200,
+    "title": "Pregnancy | Pregnant | Prenatal Care | MedlinePlus"
+  },
+  "https://medlineplus.gov/childrenshealth.html": {
+    "code": 200,
+    "title": "Children&#x27;s Health: MedlinePlus"
+  },
+  "https://medlineplus.gov/exerciseandphysicalfitness.html": {
+    "code": 200,
+    "title": "Exercise and Physical Fitness: MedlinePlus"
+  },
+  "https://www.nal.usda.gov/human-nutrition-and-food-safety/dri-calculator": {
+    "code": 200,
+    "title": "DRI Calculator for Healthcare Professionals | National Agricultural Library"
+  },
+  "https://www.nhs.uk/conditions/pregnancy-and-baby/": {
+    "code": 200,
+    "title": "Pregnancy - NHS"
+  },
+  "https://www.nhs.uk/live-well/exercise/": {
+    "code": 200,
+    "title": "Exercise - NHS"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds": {
+    "code": 200,
+    "title": "Bonds - FAQs | Investor.gov"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-1": {
+    "code": 200,
+    "title": "Mutual Funds | Investor.gov"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/investment-products/annuities": {
+    "code": 200,
+    "title": "Annuities | Investor.gov"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/net-present-value": {
+    "code": 200,
+    "title": "Glossary | Investor.gov"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/asset-allocation": {
+    "code": 200,
+    "title": "Asset Allocation | Investor.gov"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging": {
+    "code": 200,
+    "title": "Dollar Cost Averaging | Investor.gov"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/inflation": {
+    "code": 200,
+    "title": "Glossary | Investor.gov"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/yield": {
+    "code": 200,
+    "title": "Yield | Investor.gov"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/margin": {
+    "code": 200,
+    "title": "Glossary | Investor.gov"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/options": {
+    "code": 200,
+    "title": "Options | Investor.gov"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/real-estate-investment-trusts-reits": {
+    "code": 200,
+    "title": "Glossary | Investor.gov"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/annual-percentage-yield-apy": {
+    "code": 200,
+    "title": "Glossary | Investor.gov"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/diversification": {
+    "code": 200,
+    "title": "Diversification | Investor.gov"
+  },
+  "https://www.treasurydirect.gov/marketable-securities/treasury-bills/": {
+    "code": 200,
+    "title": "Treasury Bills — TreasuryDirect"
+  },
+  "https://www.treasurydirect.gov/marketable-securities/tips/": {
+    "code": 200,
+    "title": "TIPS — TreasuryDirect"
+  },
+  "https://www.fdic.gov/resources/deposit-insurance/": {
+    "code": 200,
+    "title": "Deposit Insurance | FDIC.gov"
+  },
+  "https://www.sba.gov/funding-programs/loans/7a-loans": {
+    "code": 200,
+    "title": "7(a) loans for small business capital - Small Business Administration"
+  },
+  "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs": {
+    "code": 200,
+    "title": "How to start a small business - Small Business Administration"
+  },
+  "https://www.sba.gov/business-guide/manage-your-business/manage-your-finances": {
+    "code": 200,
+    "title": "Manage your business - Small Business Administration"
+  },
+  "https://www.sba.gov/business-guide/manage-your-business/pay-taxes": {
+    "code": 200,
+    "title": "Manage your business - Small Business Administration"
+  },
+  "https://www.sba.gov/business-guide/launch-your-business/choose-business-structure": {
+    "code": 200,
+    "title": "Launch your small business - Small Business Administration"
+  },
+  "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan": {
+    "code": 200,
+    "title": "How to start a small business - Small Business Administration"
+  },
+  "https://www.sba.gov/business-guide/manage-your-business/marketing-sales": {
+    "code": 200,
+    "title": "Manage your business - Small Business Administration"
+  },
+  "https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips": {
+    "code": 200,
+    "title": "Like-kind exchanges - Real estate tax tips | Internal Revenue Service"
+  },
+  "https://www.irs.gov/taxtopics/tc313": {
+    "code": 200,
+    "title": "Topic no. 313, Qualified tuition programs (QTPs) | Internal Revenue Service"
+  },
+  "https://afdc.energy.gov/fuels/electricity-charging-home": {
+    "code": 200,
+    "title": "Alternative Fuels Data Center: Charging Electric Vehicles at Home"
+  },
+  "https://www.epa.gov/watersense": {
+    "code": 200,
+    "title": "WaterSense | US EPA"
+  },
+  "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator": {
+    "code": 200,
+    "title": "Greenhouse Gas Equivalencies Calculator | US EPA"
+  },
+  "https://www.itl.nist.gov/div898/handbook/": {
+    "code": 200,
+    "title": "NIST/SEMATECH e-Handbook of Statistical Methods"
+  },
+  "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm": {
+    "code": 200,
+    "title": "1.3.5. Quantitative Techniques"
+  },
+  "https://www.itl.nist.gov/div898/handbook/prc/section2/prc2.htm": {
+    "code": 200,
+    "title": "7.2. Comparisons based on data from one process"
+  },
+  "https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd14.htm": {
+    "code": 200,
+    "title": "4.1.4. What are some of the different statistical methods for model building?"
+  },
+  "https://dlmf.nist.gov/": {
+    "code": 200,
+    "title": "DLMF: NIST Digital Library of Mathematical Functions"
+  },
+  "https://www.nist.gov/pml/owm/approximate-conversions-us-customary-measures-metric": {
+    "code": 200,
+    "title": "Approximate Conversions from U.S. Customary Measures to Metric | NIST"
+  },
+  "https://mathworld.wolfram.com/Matrix.html": {
+    "code": 200,
+    "title": "Matrix -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/QuadraticEquation.html": {
+    "code": 200,
+    "title": "Quadratic Equation -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/Triangle.html": {
+    "code": 200,
+    "title": "Triangle -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/Circle.html": {
+    "code": 200,
+    "title": "Circle -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/PrimeNumber.html": {
+    "code": 200,
+    "title": "Prime Number -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/ComplexNumber.html": {
+    "code": 200,
+    "title": "Complex Number -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/Vector.html": {
+    "code": 200,
+    "title": "Vector -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/Derivative.html": {
+    "code": 200,
+    "title": "Derivative -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/Integral.html": {
+    "code": 200,
+    "title": "Integral -- from Wolfram MathWorld"
+  },
+  "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets": {
+    "code": 200,
+    "title": "Federal income tax rates and brackets | Internal Revenue Service"
+  },
+  "https://www.irs.gov/taxtopics/tc553": {
+    "code": 200,
+    "title": "Topic no. 553, Tax on a child's investment and other unearned income (kiddie tax) | Internal Re"
+  },
+  "https://www.irs.gov/forms-pubs/about-form-8615": {
+    "code": 200,
+    "title": "About Form 8615, Tax for Certain Children Who Have Unearned Income | Internal Revenue Service"
+  },
+  "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes": {
+    "code": 200,
+    "title": "Self-employment tax (Social Security and Medicare taxes) | Internal Revenue Service"
+  },
+  "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporations": {
+    "code": 200,
+    "title": "S corporations | Internal Revenue Service"
+  },
+  "https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax": {
+    "code": 200,
+    "title": "Estate tax | Internal Revenue Service"
+  },
+  "https://www.irs.gov/taxtopics/tc412": {
+    "code": 200,
+    "title": "Topic no. 412, Lump-sum distributions | Internal Revenue Service"
+  },
+  "https://www.irs.gov/taxtopics/tc409": {
+    "code": 200,
+    "title": "Topic no. 409, Capital gains and losses | Internal Revenue Service"
+  },
+  "https://www.irs.gov/taxtopics/tc759": {
+    "code": 200,
+    "title": "Topic no. 759, Form 940, Employers Annual Federal Unemployment (FUTA) Tax Return – filing and deposi"
+  },
+  "https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes": {
+    "code": 200,
+    "title": "Understanding employment taxes | Internal Revenue Service"
+  },
+  "https://www.irs.gov/publications/p15": {
+    "code": 200,
+    "title": "Publication 15 (2026), (Circular E), Employer’s Tax Guide | Internal Revenue Service"
+  },
+  "https://www.irs.gov/businesses/research-credit": {
+    "code": 200,
+    "title": "Research credit | Internal Revenue Service"
+  },
+  "https://www.irs.gov/publications/p538": {
+    "code": 200,
+    "title": "Publication 538 (01/2022), Accounting Periods and Methods | Internal Revenue Service"
+  },
+  "https://www.irs.gov/retirement-plans/traditional-and-roth-iras": {
+    "code": 200,
+    "title": "Traditional and Roth IRAs | Internal Revenue Service"
+  },
+  "https://www.irs.gov/taxtopics/tc559": {
+    "code": 200,
+    "title": "Topic no. 559, Net investment income tax | Internal Revenue Service"
+  },
+  "https://www.irs.gov/taxtopics/tc403": {
+    "code": 200,
+    "title": "Topic no. 403, Interest received | Internal Revenue Service"
+  },
+  "https://www.irs.gov/taxtopics/tc751": {
+    "code": 200,
+    "title": "Topic no. 751, Social Security and Medicare withholding rates | Internal Revenue Service"
+  },
+  "https://www.irs.gov/taxtopics/tc427": {
+    "code": 200,
+    "title": "Topic no. 427, Stock options | Internal Revenue Service"
+  },
+  "https://www.irs.gov/individuals/employees/tax-withholding": {
+    "code": 200,
+    "title": "Tax withholding | Internal Revenue Service"
+  },
+  "https://www.ontario.ca/document/land-transfer-tax": {
+    "code": 200,
+    "title": "Land Transfer Tax | ontario.ca"
+  },
+  "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax": {
+    "code": 200,
+    "title": "Property transfer tax - Province of British Columbia"
+  },
+  "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty": {
+    "code": 200,
+    "title": "Transfer duty | Revenue NSW"
+  },
+  "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax": {
+    "code": 200,
+    "title": "Payroll tax | Revenue NSW"
+  },
+  "https://www.gov.uk/income-tax-rates": {
+    "code": 200,
+    "title": "Income Tax rates and Personal Allowances : Current rates and allowances - GOV.UK"
+  },
+  "https://www.gov.uk/national-insurance-rates-letters": {
+    "code": 200,
+    "title": "National Insurance rates and categories: Contribution rates - GOV.UK"
+  },
+  "https://www.gov.uk/vat-flat-rate-scheme": {
+    "code": 200,
+    "title": "VAT Flat Rate Scheme : Overview - GOV.UK"
+  },
+  "https://www.gov.uk/vat-margin-schemes": {
+    "code": 200,
+    "title": "VAT margin schemes: Overview - GOV.UK"
+  },
+  "https://www.gov.uk/vat-rates": {
+    "code": 200,
+    "title": "VAT rates - GOV.UK"
+  },
+  "https://www.gov.uk/corporation-tax-rates": {
+    "code": 200,
+    "title": "Corporation Tax rates, expenses and reliefs: Rates - GOV.UK"
+  },
+  "https://www.gov.uk/tax-on-dividends": {
+    "code": 200,
+    "title": "Tax on dividends: Check if you have to pay tax on dividends - GOV.UK"
+  },
+  "https://www.gov.uk/stamp-duty-land-tax": {
+    "code": 200,
+    "title": "Stamp Duty Land Tax: Overview - GOV.UK"
+  },
+  "https://www.gov.uk/capital-gains-tax/rates": {
+    "code": 200,
+    "title": "Capital Gains Tax: what you pay it on, rates and allowances: Capital Gains Tax rates - GOV.UK"
+  },
+  "https://www.gov.uk/lifetime-isa": {
+    "code": 200,
+    "title": "Lifetime ISA: Overview - GOV.UK"
+  },
+  "https://www.gov.uk/guidance/corporation-tax-research-and-development-rd-relief": {
+    "code": 200,
+    "title": "Check if you can claim Research & Development (R&D) tax relief - GOV.UK"
+  },
+  "https://www.gov.uk/national-minimum-wage-rates": {
+    "code": 200,
+    "title": "National Minimum Wage and National Living Wage rates - GOV.UK"
+  },
+  "https://www.gesetze-im-internet.de/estg/__32a.html": {
+    "code": 200,
+    "title": "&#167; 32a EStG - Einzelnorm"
+  },
+  "https://www.bundesfinanzministerium.de/Web/EN/Home/home.html": {
+    "code": 200,
+    "title": "Federal Ministry of Finance - Homepage"
+  },
+  "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates": {
+    "code": 200,
+    "title": "IRAS | Individual Income Tax rates"
+  },
+  "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/tax-relief-charts/index.aspx": {
+    "code": 200,
+    "title": "Tax rates, bands and reliefs"
+  },
+  "https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/corporation-tax/basis-of-charge.aspx": {
+    "code": 200,
+    "title": "Basis of charge"
+  },
+  "https://www.belastingdienst.nl/wps/wcm/connect/en/individuals/individuals": {
+    "code": 200,
+    "title": "Individuals | Tax Administration"
+  },
+  "https://www.nta.go.jp/english/taxes/individual/12016.htm": {
+    "code": 200,
+    "title": "No.12016 Exemption for dependents, etc., for relatives living outside Japan｜National Tax Agency JAPA"
+  },
+  "https://www.nts.go.kr/english/main.do": {
+    "code": 200,
+    "title": "국세청영문"
+  },
+  "https://www.ird.govt.nz/kiwisaver": {
+    "code": 200,
+    "title": "KiwiSaver"
+  },
+  "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/tax-rates-for-individuals": {
+    "code": 200,
+    "title": "Tax rates for individuals"
+  },
+  "https://www.ird.gov.hk/eng/tax/ind.htm": {
+    "code": 200,
+    "title": "IRD : Individuals"
+  },
+  "https://www.gov.br/receitafederal/pt-br": {
+    "code": 200,
+    "title": "Receita Federal — Receita Federal"
+  },
+  "https://www.irs.gov/publications/p946": {
+    "code": 200,
+    "title": "Publication 946 (2025), How To Depreciate Property | Internal Revenue Service"
+  },
+  "https://www.irs.gov/newsroom/qualified-business-income-deduction": {
+    "code": 200,
+    "title": "Qualified business income deduction | Internal Revenue Service"
+  },
+  "https://www.irs.gov/individuals/international-taxpayers/tax-treaties": {
+    "code": 200,
+    "title": "Tax treaties | Internal Revenue Service"
+  },
+  "https://www.irs.gov/businesses/international-businesses/united-states-income-tax-treaties-a-to-z": {
+    "code": 200,
+    "title": "United States income tax treaties - A to Z | Internal Revenue Service"
+  },
+  "https://www.irs.gov/forms-pubs/about-form-w-4": {
+    "code": 200,
+    "title": "About Form W-4, Employee's Withholding Certificate | Internal Revenue Service"
+  },
+  "https://www.irs.gov/forms-pubs/about-form-940": {
+    "code": 200,
+    "title": "About Form 940, Employer's Annual Federal Unemployment (FUTA) Tax Return | Internal Revenue Ser"
+  },
+  "https://www.irs.gov/forms-pubs/about-form-8959": {
+    "code": 200,
+    "title": "About Form 8959, Additional Medicare Tax | Internal Revenue Service"
+  },
+  "https://www.irs.gov/forms-pubs/about-form-8960": {
+    "code": 200,
+    "title": "About Form 8960, Net Investment Income Tax Individuals, Estates, and Trusts | Internal Revenue Servi"
+  },
+  "https://www.irs.gov/forms-pubs/about-form-6251": {
+    "code": 200,
+    "title": "About Form 6251, Alternative Minimum Tax - Individuals | Internal Revenue Service"
+  },
+  "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/corporate-income-tax-rate-rebates-and-tax-exemption-schemes": {
+    "code": 200,
+    "title": "IRAS | Corporate Income Tax Rate, Rebates & Tax Exemption Schemes"
+  },
+  "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates": {
+    "code": 200,
+    "title": "IRAS | Current GST rates"
+  },
+  "https://www.gesetze-im-internet.de/solzg_1995/__3.html": {
+    "code": 200,
+    "title": "&#167; 3 SolzG 1995 - Einzelnorm"
+  },
+  "https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/vat-rates_en": {
+    "code": 200,
+    "title": "VAT Rates - Taxation and Customs Union - European Commission"
+  },
+  "https://www.gov.uk/estimate-income-tax": {
+    "code": 200,
+    "title": "Estimate your Income Tax for the current year - GOV.UK"
+  },
+  "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027": {
+    "code": 200,
+    "title": "Rates and thresholds for employers 2026 to 2027 - GOV.UK"
+  },
+  "https://www.gov.uk/inheritance-tax": {
+    "code": 200,
+    "title": "How Inheritance Tax works: thresholds, rules and allowances: Overview - GOV.UK"
+  },
+  "https://www.revenue.ie/en/jobs-and-pensions/calculating-your-income-tax/index.aspx": {
+    "code": 200,
+    "title": "Calculating your Income Tax"
+  },
+  "https://www.revenue.ie/en/vat/vat-rates/what-are-vat-rates/index.aspx": {
+    "code": 200,
+    "title": "What are VAT rates?"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/municipal-bonds": {
+    "code": 200,
+    "title": "Glossary | Investor.gov"
+  },
+  "https://www.sro.vic.gov.au/payroll-tax": {
+    "code": 200,
+    "title": "Payroll tax | State Revenue Office"
+  },
+  "https://qro.qld.gov.au/payroll-tax/": {
+    "code": 200,
+    "title": "Payroll tax - Queensland Revenue Office"
+  },
+  "https://www.wa.gov.au/organisation/department-of-finance/payroll-tax": {
+    "code": 200,
+    "title": "About payroll tax"
+  },
+  "https://www.iras.gov.sg/taxes/stamp-duty/for-property/buying-or-acquiring-property/additional-buyer%27s-stamp-duty-(absd)": {
+    "code": 200,
+    "title": "IRAS | Additional Buyer's Stamp Duty (ABSD)"
+  },
+  "https://www.iras.gov.sg/taxes/stamp-duty/for-property/buying-or-acquiring-property/buyer%27s-stamp-duty-(bsd)": {
+    "code": 200,
+    "title": "IRAS | Buyer's Stamp Duty (BSD)"
+  },
+  "https://www.nta.go.jp/english/taxes/consumption_tax/index.htm": {
+    "code": 200,
+    "title": "Information about Consumption Tax (Guides, Notifications etc.)｜National Tax Agency Japan"
+  },
+  "https://www.nta.go.jp/english/taxes/corporation/index.htm": {
+    "code": 200,
+    "title": "Corporation Income Tax"
+  },
+  "https://www.ird.gov.hk/eng/tax/bus_pft.htm": {
+    "code": 200,
+    "title": "IRD : Profits Tax"
+  },
+  "https://www.gesetze-im-internet.de/gewstg/__11.html": {
+    "code": 200,
+    "title": "&#167; 11 GewStG - Einzelnorm"
+  },
+  "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes": {
+    "code": 200,
+    "title": "Estimated taxes | Internal Revenue Service"
+  },
+  "https://www.irs.gov/publications/p969": {
+    "code": 200,
+    "title": "Publication 969 (2025), Health Savings Accounts and Other Tax-Favored Health Plans | Internal Revenu"
+  },
+  "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-compensation-and-medical-insurance-issues": {
+    "code": 200,
+    "title": "S corporation compensation and medical insurance issues | Internal Revenue Service"
+  },
+  "https://www.gov.uk/guidance/corporation-tax-marginal-relief": {
+    "code": 200,
+    "title": "Marginal Relief for Corporation Tax - GOV.UK"
+  },
+  "https://www.gov.uk/national-insurance": {
+    "code": 200,
+    "title": "National Insurance: introduction: Overview - GOV.UK"
+  },
+  "https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/corporation-tax/index.aspx": {
+    "code": 200,
+    "title": "Corporation Tax (CT)"
+  },
+  "https://www.nts.go.kr/english/cm/cntnts/cntntsView.do?mi=13405&cntntsId=238938": {
+    "code": 200,
+    "title": "메뉴명없음"
+  },
+  "https://www.mof.go.jp/english/policy/tax_policy/index.html": {
+    "code": 200,
+    "title": "Tax Policy : Ministry of Finance"
+  },
+  "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor": {
+    "code": 200,
+    "title": "Empreendedor"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/capital-gains": {
+    "code": 200,
+    "title": "Glossary | Investor.gov"
+  },
+  "https://en.wikipedia.org/wiki/Compa-ratio": {
+    "code": 200,
+    "title": "Compa-ratio - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Gratuity": {
+    "code": 200,
+    "title": "Gratuity - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Amortization_calculator": {
+    "code": 200,
+    "title": "Amortization calculator - Wikipedia"
+  },
+  "https://www.consumerfinance.gov/owning-a-home/": {
+    "code": 200,
+    "title": "Buying a house | Consumer Financial Protection Bureau"
+  },
+  "https://www.consumerfinance.gov/consumer-tools/mortgages/": {
+    "code": 200,
+    "title": "Mortgages | Consumer Financial Protection Bureau"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest": {
+    "code": 200,
+    "title": "Compound Interest | Investor.gov"
+  },
+  "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-contributions": {
+    "code": 200,
+    "title": "Retirement topics - Contributions | Internal Revenue Service"
+  },
+  "https://www.consumerfinance.gov/consumer-tools/credit-cards/": {
+    "code": 200,
+    "title": "Credit cards | Consumer Financial Protection Bureau"
+  },
+  "https://www.consumerfinance.gov/consumer-tools/auto-loans/": {
+    "code": 200,
+    "title": "Auto loans | Consumer Financial Protection Bureau"
+  },
+  "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits": {
+    "code": 200,
+    "title": "Retirement topics - 401(k) and profit-sharing plan contribution limits | Internal Revenue Service"
+  },
+  "https://www.consumerfinance.gov/consumer-tools/student-loans/": {
+    "code": 200,
+    "title": "Student loans | Consumer Financial Protection Bureau"
+  },
+  "https://en.wikipedia.org/wiki/Sales_tax": {
+    "code": 200,
+    "title": "Sales tax - Wikipedia"
+  },
+  "https://www.opm.gov/policy-data-oversight/pay-leave/pay-administration/fact-sheets/computing-hourly-rates-of-pay-using-the-2087-hour-divisor/": {
+    "code": 200,
+    "title": "Computing Hourly Rates of Pay Using the 2,087-Hour Divisor"
+  },
+  "https://www.law.cornell.edu/uscode/text/29/207": {
+    "code": 200,
+    "title": "29 U.S. Code &sect; 207 - Maximum hours | U.S. Code | US Law | LII / Legal Information Institute"
+  },
+  "https://en.wikipedia.org/wiki/Break-even_(economics)": {
+    "code": 200,
+    "title": "Break-even point - Wikipedia"
+  },
+  "https://standards.ieee.org/": {
+    "code": 200,
+    "title": "IEEE SA - The IEEE Standards Association - Home"
+  },
+  "https://mathworld.wolfram.com/Fraction.html": {
+    "code": 200,
+    "title": "Fraction -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/Exponentiation.html": {
+    "code": 200,
+    "title": "Exponentiation -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/Logarithm.html": {
+    "code": 200,
+    "title": "Logarithm -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/LinearEquation.html": {
+    "code": 200,
+    "title": "Linear Equation -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/StandardDeviation.html": {
+    "code": 200,
+    "title": "Standard Deviation -- from Wolfram MathWorld"
+  },
+  "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm": {
+    "code": 200,
+    "title": "1.3.5.6. Measures of Scale"
+  },
+  "https://mathworld.wolfram.com/z-Score.html": {
+    "code": 200,
+    "title": "z-Score -- from Wolfram MathWorld"
+  },
+  "https://en.wikipedia.org/wiki/Standard_score": {
+    "code": 200,
+    "title": "Standard score - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/ConfidenceInterval.html": {
+    "code": 200,
+    "title": "Confidence Interval -- from Wolfram MathWorld"
+  },
+  "https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm": {
+    "code": 200,
+    "title": "7.1.4. What are confidence intervals?"
+  },
+  "https://mathworld.wolfram.com/Permutation.html": {
+    "code": 200,
+    "title": "Permutation -- from Wolfram MathWorld"
+  },
+  "https://en.wikipedia.org/wiki/Permutation": {
+    "code": 200,
+    "title": "Permutation - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/Combination.html": {
+    "code": 200,
+    "title": "Combination -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/BinomialCoefficient.html": {
+    "code": 200,
+    "title": "Binomial Coefficient -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/Sphere.html": {
+    "code": 200,
+    "title": "Sphere -- from Wolfram MathWorld"
+  },
+  "https://www.nist.gov/pml/owm/metric-si/unit-conversion": {
+    "code": 200,
+    "title": "Unit Conversion | NIST"
+  },
+  "https://www.nist.gov/pml/special-publication-811": {
+    "code": 200,
+    "title": "Special Publication 811 | NIST"
+  },
+  "https://physics.nist.gov/cuu/Constants/": {
+    "code": 200,
+    "title": "Fundamental Physical Constants from NIST"
+  },
+  "https://en.wikipedia.org/wiki/PH": {
+    "code": 200,
+    "title": "pH - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Kinetic_energy": {
+    "code": 200,
+    "title": "Kinetic energy - Wikipedia"
+  },
+  "https://www.energy.gov/eere/solar/homeowners-guide-going-solar": {
+    "code": 200,
+    "title": "Homeowner’s Guide to Solar | Department of Energy"
+  },
+  "https://www.energy.gov/energysaver/energy-saver": {
+    "code": 404,
+    "title": "Department of Energy"
+  },
+  "https://www.rfc-editor.org/rfc/rfc4632": {
+    "code": 200,
+    "title": "RFC 4632: Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan | RFC Editor"
+  },
+  "https://datatracker.ietf.org/doc/html/rfc4632": {
+    "code": 200,
+    "title": "RFC 4632 - Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan"
+  },
+  "https://www.canada.ca/en/financial-consumer-agency/services/make-budget.html": {
+    "code": 200,
+    "title": "Making a budget - Canada.ca"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest": {
+    "code": 200,
+    "title": "Save and Invest | Investor.gov"
+  },
+  "https://www.fdic.gov/resources/deposit-insurance/brochures/deposits-at-a-glance": {
+    "code": 200,
+    "title": "Deposit Insurance At A Glance | FDIC.gov"
+  },
+  "https://www.canada.ca/en/financial-consumer-agency/services/savings-investments.html": {
+    "code": 404,
+    "title": "Not Found - Canada.ca"
+  },
+  "https://www.federalreserve.gov/consumerscommunities.htm": {
+    "code": 200,
+    "title": "Federal Reserve Board - Consumers & Communities"
+  },
+  "https://www.investor.gov/financial-tools-calculators/calculators/savings-goal-calculator": {
+    "code": 200,
+    "title": "Savings Goal Calculator | Investor.gov"
+  },
+  "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator": {
+    "code": 200,
+    "title": "Compound Interest Calculator | Investor.gov"
+  },
+  "https://en.wikipedia.org/wiki/Yield_to_maturity": {
+    "code": 200,
+    "title": "Yield to maturity - Wikipedia"
+  },
+  "https://www.hud.gov/topics/buying_a_home": {
+    "code": 200,
+    "title": "25red-Buying a Home | HUD.gov / U.S. Department of Housing and Urban Development (HUD)"
+  },
+  "https://www.freddiemac.com/pmms": {
+    "code": 200,
+    "title": "Mortgage Rates - Freddie Mac"
+  },
+  "https://www.gov.uk/childcare-calculator": {
+    "code": 200,
+    "title": "Check if you are eligible for childcare funding - GOV.UK"
+  },
+  "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500": {
+    "code": 200,
+    "title": "401(k) limit increases to $24,500 for 2026, IRA limit increases to $7,500 | Internal Revenue Service"
+  },
+  "https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions": {
+    "code": 200,
+    "title": "COLA increases for dollar limitations on benefits and contributions | Internal Revenue Service"
+  },
+  "https://www.irs.gov/publications/p590a": {
+    "code": 200,
+    "title": "Publication 590-A (2025), Contributions to Individual Retirement Arrangements (IRAs) | Internal Revenue Service"
+  },
+  "https://www.investor.gov/introduction-investing/getting-started/asset-allocation": {
+    "code": 200,
+    "title": "Asset Allocation and Diversification | Investor.gov"
+  },
+  "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps": {
+    "code": 200,
+    "title": "Contributions caps | Australian Taxation Office"
+  },
+  "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee": {
+    "code": 200,
+    "title": "Super guarantee | Australian Taxation Office"
+  },
+  "https://moneysmart.gov.au/grow-your-super/superannuation-calculator": {
+    "code": 403,
+    "title": "Attention Required! | Cloudflare"
+  },
+  "https://www.gov.uk/tax-on-your-private-pension/lump-sums": {
+    "code": 200,
+    "title": "Tax on your private pension contributions: Overview - GOV.UK"
+  },
+  "https://www.gov.uk/tax-on-your-private-pension/annual-allowance": {
+    "code": 200,
+    "title": "Tax on your private pension contributions: Annual allowance - GOV.UK"
+  },
+  "https://www.gov.uk/new-state-pension/what-youll-get": {
+    "code": 200,
+    "title": "The new State Pension: What you'll get - GOV.UK"
+  },
+  "https://www.irs.gov/publications/p550": {
+    "code": 200,
+    "title": "Publication 550 (2025), Investment Income and Expenses | Internal Revenue Service"
+  },
+  "https://en.wikipedia.org/wiki/Compound_annual_growth_rate": {
+    "code": 200,
+    "title": "Compound annual growth rate - Wikipedia"
+  },
+  "https://www.canada.ca/en/financial-consumer-agency/services/savings-investments/investing-basics.html": {
+    "code": 200,
+    "title": "Basics of investing - Canada.ca"
+  },
+  "https://www.irs.gov/publications/p590b": {
+    "code": 200,
+    "title": "Publication 590-B (2025), Distributions from Individual Retirement Arrangements (IRAs) | Internal Revenue Service"
+  },
+  "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds": {
+    "code": 200,
+    "title": "Retirement topics - Required minimum distributions (RMDs) | Internal Revenue Service"
+  },
+  "https://www.irs.gov/publications/p527": {
+    "code": 200,
+    "title": "Publication 527 (2025), Residential Rental Property | Internal Revenue Service"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/how-do-i-negotiate-a-settlement-with-a-debt-collector-en-1447/": {
+    "code": 200,
+    "title": "How do I negotiate a settlement with a debt collector? | Consumer Financial Protection Bureau"
+  },
+  "https://www.consumerfinance.gov/rules-policy/regulations/1026/53/": {
+    "code": 200,
+    "title": "§ 1026.53 Allocation of payments. | Consumer Financial Protection Bureau"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/when-does-it-make-sense-to-refinance-my-mortgage-en-1953/": {
+    "code": 200,
+    "title": "What is mortgage insurance and how does it work? | Consumer Financial Protection Bureau"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-108/": {
+    "code": 200,
+    "title": "What is a construction loan? | Consumer Financial Protection Bureau"
+  },
+  "https://www.irs.gov/publications/p936": {
+    "code": 200,
+    "title": "Publication 936 (2025), Home Mortgage Interest Deduction | Internal Revenue Service"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/what-is-a-prepayment-penalty-en-1957/": {
+    "code": 200,
+    "title": "What is a prepayment penalty? | Consumer Financial Protection Bureau"
+  },
+  "https://www.consumerfinance.gov/owning-a-home/explore/home-loan-toolkit/": {
+    "code": 200,
+    "title": "Your home loan toolkit: a step by step guide | Consumer Financial Protection Bureau"
+  },
+  "https://selling-guide.fanniemae.com/sel/b3-6-02/debt-to-income-ratios": {
+    "code": 404,
+    "title": "Page Not Found - 404 (Selling Guide)"
+  },
+  "https://www.consumerfinance.gov/owning-a-home/loan-options/adjustable-rate-mortgage/": {
+    "code": 404,
+    "title": "404 error: not found | Consumer Financial Protection Bureau"
+  },
+  "https://www.newyorkfed.org/markets/reference-rates/sofr-averages-and-index": {
+    "code": 200,
+    "title": "SOFR Averages and Index Data - FEDERAL RESERVE BANK of NEW YORK"
+  },
+  "https://www.gov.uk/stamp-duty-land-tax/residential-property-rates": {
+    "code": 200,
+    "title": "Stamp Duty Land Tax: Residential property rates - GOV.UK"
+  },
+  "https://www.gov.uk/government/publications/stamp-duty-land-tax-relief-for-first-time-buyers-guidance-note": {
+    "code": 200,
+    "title": "[Withdrawn] Stamp Duty Land Tax: relief for first time buyers – guidance note - GOV.UK"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/what-do-i-need-to-know-if-im-thinking-about-consolidating-my-credit-card-debt-en-1861/": {
+    "code": 200,
+    "title": "What do I need to know about consolidating my credit card debt? | Consumer Financial Protection Bureau"
+  },
+  "https://www.consumerfinance.gov/rules-policy/regulations/1026/22/": {
+    "code": 200,
+    "title": "§ 1026.22 Determination of annual percentage rate. | Consumer Financial Protection Bureau"
+  },
+  "https://www.federalreserve.gov/pubs/leasing/": {
+    "code": 403,
+    "title": "Federal Reserve Board - Page not Found"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/what-are-discount-points-and-lender-credits-and-how-do-they-work-en-136/": {
+    "code": 200,
+    "title": "How should I use lender credits and points (also called discount points)? | Consumer Financial Protection Bureau"
+  },
+  "https://www.irs.gov/taxtopics/tc504": {
+    "code": 200,
+    "title": "Topic no. 504, Home mortgage points | Internal Revenue Service"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/what-is-a-balloon-payment-when-is-one-allowed-en-104/": {
+    "code": 200,
+    "title": "What is a balloon payment? When is one allowed? | Consumer Financial Protection Bureau"
+  },
+  "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf": {
+    "code": 200,
+    "title": "[PDF]"
+  },
+  "https://www.gov.uk/repaying-your-student-loan/what-you-pay": {
+    "code": 200,
+    "title": "Repaying your student loan: How much you repay - GOV.UK"
+  },
+  "https://corporatefinanceinstitute.com/resources/valuation/saas-metrics/": {
+    "code": 404,
+    "title": "Page not found | Corporate Finance Institute"
+  },
+  "https://en.wikipedia.org/wiki/Return_on_investment": {
+    "code": 200,
+    "title": "Return on investment - Wikipedia"
+  },
+  "https://corporatefinanceinstitute.com/resources/valuation/net-present-value-npv/": {
+    "code": 200,
+    "title": "Net Present Value (NPV): Definition, Formula, and Examples"
+  },
+  "https://www.energystar.gov/products/heating_cooling/air_conditioning_central": {
+    "code": 404,
+    "title": "Page not found | ENERGY STAR"
+  },
+  "https://www.energy.gov/energysaver/central-air-conditioning": {
+    "code": 404,
+    "title": "Department of Energy"
+  },
+  "https://en.wikipedia.org/wiki/British_thermal_unit": {
+    "code": 200,
+    "title": "British thermal unit - Wikipedia"
+  },
+  "https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70": {
+    "code": 200,
+    "title": "NFPA 70 (NEC) Code Development and Revision Cycle Page"
+  },
+  "https://www.nist.gov/": {
+    "code": 200,
+    "title": "National Institute of Standards and Technology"
+  },
+  "https://en.wikipedia.org/wiki/Voltage_drop": {
+    "code": 200,
+    "title": "Voltage drop - Wikipedia"
+  },
+  "https://codes.iccsafe.org/": {
+    "code": 200,
+    "title": "ICC Digital Codes - Home"
+  },
+  "https://www.nist.gov/pml/owm": {
+    "code": 200,
+    "title": "Office of Weights and Measures | NIST"
+  },
+  "https://en.wikipedia.org/wiki/Roof_pitch": {
+    "code": 200,
+    "title": "Roof pitch - Wikipedia"
+  },
+  "https://www.gov.uk/government/publications/protection-from-falling-collision-and-impact-approved-document-k": {
+    "code": 200,
+    "title": "Protection from falling, collision and impact: Approved Document K - GOV.UK"
+  },
+  "https://tcnatile.com/": {
+    "code": 0,
+    "title": "ERR: fetch failed"
+  },
+  "https://www.tile-assn.com/": {
+    "code": 403,
+    "title": "Just a moment..."
+  },
+  "https://mulchandsoilcouncil.org/": {
+    "code": 200,
+    "title": "Mulch & Soil Council"
+  },
+  "https://mathworld.wolfram.com/BayesTheorem.html": {
+    "code": 200,
+    "title": "Bayes' Theorem -- from Wolfram MathWorld"
+  },
+  "https://plato.stanford.edu/entries/bayes-theorem/": {
+    "code": 200,
+    "title": "Bayes’ Theorem (Stanford Encyclopedia of Philosophy)"
+  },
+  "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/": {
+    "code": 200,
+    "title": "Linear Algebra | Mathematics | MIT OpenCourseWare"
+  },
+  "https://math.nist.gov/": {
+    "code": 200,
+    "title": "Mathematics, Statistics and Computational Science at NIST"
+  },
+  "https://xlinux.nist.gov/dads/HTML/euclidAlgo.html": {
+    "code": 404,
+    "title": "404 Not Found"
+  },
+  "https://openstax.org/": {
+    "code": 200,
+    "title": "OpenStax"
+  },
+  "https://mathworld.wolfram.com/GreatestCommonDivisor.html": {
+    "code": 200,
+    "title": "Greatest Common Divisor -- from Wolfram MathWorld"
+  },
+  "https://physics.nist.gov/cgi-bin/cuu/Value?r": {
+    "code": 200,
+    "title": "CODATA Value: molar gas constant"
+  },
+  "https://goldbook.iupac.org/": {
+    "code": 403,
+    "title": "Just a moment..."
+  },
+  "https://en.wikipedia.org/wiki/Ideal_gas_law": {
+    "code": 200,
+    "title": "Ideal gas law - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Rule_of_72": {
+    "code": 200,
+    "title": "Rule of 72 - Wikipedia"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/glossary/dividends": {
+    "code": 200,
+    "title": "Glossary | Investor.gov"
+  },
+  "https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model": {
+    "code": 200,
+    "title": "Black–Scholes model - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/Rectangle.html": {
+    "code": 200,
+    "title": "Rectangle -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/ArithmeticMean.html": {
+    "code": 200,
+    "title": "Arithmetic Mean -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/StatisticalMedian.html": {
+    "code": 200,
+    "title": "Statistical Median -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/MeanDeviation.html": {
+    "code": 200,
+    "title": "Mean Deviation -- from Wolfram MathWorld"
+  },
+  "https://en.wikipedia.org/wiki/Weighted_arithmetic_mean": {
+    "code": 200,
+    "title": "Weighted arithmetic mean - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Pooled_variance": {
+    "code": 200,
+    "title": "Pooled variance - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/GeometricMean.html": {
+    "code": 200,
+    "title": "Geometric Mean -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/HarmonicMean.html": {
+    "code": 200,
+    "title": "Harmonic Mean -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/Root-Mean-Square.html": {
+    "code": 200,
+    "title": "Root-Mean-Square -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/Quartile.html": {
+    "code": 200,
+    "title": "Quartile -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/InterquartileRange.html": {
+    "code": 200,
+    "title": "Interquartile Range -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/Studentst-Distribution.html": {
+    "code": 200,
+    "title": "Student's t-Distribution -- from Wolfram MathWorld"
+  },
+  "https://en.wikipedia.org/wiki/Welch%27s_t-test": {
+    "code": 200,
+    "title": "Welch's t-test - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Paired_difference_test": {
+    "code": 200,
+    "title": "Paired difference test - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Cohen%27s_d": {
+    "code": 200,
+    "title": "Effect size - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/Chi-SquaredTest.html": {
+    "code": 200,
+    "title": "Chi-Squared Test -- from Wolfram MathWorld"
+  },
+  "https://www.itl.nist.gov/div898/handbook/prc/section4/prc45.htm": {
+    "code": 200,
+    "title": "7.4.5. How can we compare the results of classifying according to several categories?"
+  },
+  "https://mathworld.wolfram.com/GeometricDistribution.html": {
+    "code": 200,
+    "title": "Geometric Distribution -- from Wolfram MathWorld"
+  },
+  "https://en.wikipedia.org/wiki/Geometric_distribution": {
+    "code": 200,
+    "title": "Geometric distribution - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Margin_of_error": {
+    "code": 200,
+    "title": "Margin of error - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Sample_size_determination": {
+    "code": 200,
+    "title": "Sample size determination - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Odds_ratio": {
+    "code": 200,
+    "title": "Odds ratio - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Relative_risk": {
+    "code": 200,
+    "title": "Relative risk - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Sensitivity_and_specificity": {
+    "code": 200,
+    "title": "Sensitivity and specificity - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/F-score": {
+    "code": 200,
+    "title": "F-score - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Pareto_principle": {
+    "code": 200,
+    "title": "Pareto principle - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/GiniCoefficient.html": {
+    "code": 200,
+    "title": "Gini Coefficient -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/Dice.html": {
+    "code": 200,
+    "title": "Dice -- from Wolfram MathWorld"
+  },
+  "https://en.wikipedia.org/wiki/Dice#Probability": {
+    "code": 200,
+    "title": "Dice - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval": {
+    "code": 200,
+    "title": "Binomial proportion confidence interval - Wikipedia"
+  },
+  "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm": {
+    "code": 200,
+    "title": "7.2.4.1. Confidence intervals"
+  },
+  "https://en.wikipedia.org/wiki/EBITDA": {
+    "code": 200,
+    "title": "Earnings before interest, taxes, depreciation and amortization - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/CramersRule.html": {
+    "code": 200,
+    "title": "Cramer's Rule -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/StatisticalPower.html": {
+    "code": 200,
+    "title": "Statistical Power -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/F-Distribution.html": {
+    "code": 200,
+    "title": "F-Distribution -- from Wolfram MathWorld"
+  },
+  "https://www.itl.nist.gov/div898/handbook/eda/section3/eda359.htm": {
+    "code": 200,
+    "title": "1.3.5.9. F-Test for Equality of Two Variances"
+  },
+  "https://en.wikipedia.org/wiki/Gini_coefficient": {
+    "code": 200,
+    "title": "Gini coefficient - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Lorenz_curve": {
+    "code": 200,
+    "title": "Lorenz curve - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Herfindahl%E2%80%93Hirschman_index": {
+    "code": 200,
+    "title": "Herfindahl–Hirschman index - Wikipedia"
+  },
+  "https://corporatefinanceinstitute.com/resources/economics/herfindahl-hirschman-index-hhi/": {
+    "code": 200,
+    "title": "Herfindahl-Hirschman Index (HHI) - Definition, How To Calculate"
+  },
+  "https://en.wikipedia.org/wiki/Market_concentration": {
+    "code": 200,
+    "title": "Market concentration - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence": {
+    "code": 200,
+    "title": "Kullback–Leibler divergence - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Cross-entropy": {
+    "code": 200,
+    "title": "Cross-entropy - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Root-mean-square_deviation": {
+    "code": 200,
+    "title": "Root mean square deviation - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Mean_absolute_percentage_error": {
+    "code": 200,
+    "title": "Mean absolute percentage error - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/LogNormalDistribution.html": {
+    "code": 200,
+    "title": "Log Normal Distribution -- from Wolfram MathWorld"
+  },
+  "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3669.htm": {
+    "code": 200,
+    "title": "1.3.6.6.9. Lognormal Distribution"
+  },
+  "https://en.wikipedia.org/wiki/PERT_distribution": {
+    "code": 200,
+    "title": "PERT distribution - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Three-point_estimation": {
+    "code": 200,
+    "title": "Three-point estimation - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/BonferroniCorrection.html": {
+    "code": 200,
+    "title": "Bonferroni Correction -- from Wolfram MathWorld"
+  },
+  "https://en.wikipedia.org/wiki/%C5%A0id%C3%A1k_correction": {
+    "code": 200,
+    "title": "Šidák correction - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Coefficient_of_variation": {
+    "code": 200,
+    "title": "Coefficient of variation - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Signal-to-noise_ratio": {
+    "code": 200,
+    "title": "Signal-to-noise ratio - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/BirthdayProblem.html": {
+    "code": 200,
+    "title": "Birthday Problem -- from Wolfram MathWorld"
+  },
+  "https://en.wikipedia.org/wiki/Birthday_problem": {
+    "code": 200,
+    "title": "Birthday problem - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/CouponCollectorsProblem.html": {
+    "code": 200,
+    "title": "Coupon Collector's Problem -- from Wolfram MathWorld"
+  },
+  "https://en.wikipedia.org/wiki/Coupon_collector%27s_problem": {
+    "code": 200,
+    "title": "Coupon collector's problem - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/Tetrahedron.html": {
+    "code": 200,
+    "title": "Tetrahedron -- from Wolfram MathWorld"
+  },
+  "https://mathworld.wolfram.com/Polyhedron.html": {
+    "code": 200,
+    "title": "Polyhedron -- from Wolfram MathWorld"
+  },
+  "https://en.wikipedia.org/wiki/Ohm%27s_law": {
+    "code": 200,
+    "title": "Ohm's law - Wikipedia"
+  },
+  "https://www.itl.nist.gov/div898/handbook/eda/section3/eda358.htm": {
+    "code": 200,
+    "title": "1.3.5.8. Chi-Square Test for the Variance"
+  },
+  "https://en.wikipedia.org/wiki/Chi-squared_test": {
+    "code": 200,
+    "title": "Chi-squared test - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/McNemar%27s_test": {
+    "code": 200,
+    "title": "McNemar's test - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/ContingencyTable.html": {
+    "code": 200,
+    "title": "Contingency Table -- from Wolfram MathWorld"
+  },
+  "https://en.wikipedia.org/wiki/Variance_inflation_factor": {
+    "code": 200,
+    "title": "Variance inflation factor - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Multicollinearity": {
+    "code": 200,
+    "title": "Multicollinearity - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Beta_distribution": {
+    "code": 200,
+    "title": "Beta distribution - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/BetaDistribution.html": {
+    "code": 200,
+    "title": "Beta Distribution -- from Wolfram MathWorld"
+  },
+  "https://en.wikipedia.org/wiki/Chi-squared_distribution": {
+    "code": 200,
+    "title": "Chi-squared distribution - Wikipedia"
+  },
+  "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3674.htm": {
+    "code": 200,
+    "title": "1.3.6.7.4. Critical Values of the Chi-Square Distribution"
+  },
+  "https://en.wikipedia.org/wiki/Multivariate_normal_distribution": {
+    "code": 200,
+    "title": "Multivariate normal distribution - Wikipedia"
+  },
+  "https://mathworld.wolfram.com/BivariateNormalDistribution.html": {
+    "code": 200,
+    "title": "Bivariate Normal Distribution -- from Wolfram MathWorld"
+  },
+  "https://en.wikipedia.org/wiki/M/M/1_queue": {
+    "code": 200,
+    "title": "M/M/1 queue - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Little%27s_law": {
+    "code": 200,
+    "title": "Little's law - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Generating_function": {
+    "code": 200,
+    "title": "Generating function - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Cochran%E2%80%93Armitage_test_for_trend": {
+    "code": 200,
+    "title": "Cochran–Armitage test for trend - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test": {
+    "code": 200,
+    "title": "Pearson's chi-squared test - Wikipedia"
+  },
+  "https://www.law.cornell.edu/cfr/text/12/part-1030": {
+    "code": 200,
+    "title": "12 CFR Part 1030 - TRUTH IN SAVINGS (REGULATION DD) | Electronic Code of Federal Regulations (e-CFR) | US Law | LII / Legal Information Institute"
+  },
+  "https://www.ncua.gov/regulation-supervision/manuals-guides/federal-consumer-financial-protection-guide/compliance-management/deposit-regulations/truth-savings-act-ncua-rules-regulations-part-707": {
+    "code": 200,
+    "title": "Truth in Savings Act (NCUA Rules & Regulations Part 707) | NCUA"
+  },
+  "https://www.optionseducation.org/strategies/all-strategies/covered-call-buy-write": {
+    "code": 200,
+    "title": "Covered Call (Buy/Write)"
+  },
+  "https://www.optionseducation.org/videolibrary/covered-call-basics-selling-a-call-against-stock": {
+    "code": 200,
+    "title": "Covered Call Basics: Selling a Call Against Stock"
+  },
+  "https://www.optionseducation.org/videolibrary/calculating-intrinsic-and-extrinsic-value": {
+    "code": 200,
+    "title": "Calculating Intrinsic and Extrinsic Value"
+  }
+}

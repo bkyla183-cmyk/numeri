@@ -31,9 +31,17 @@ export const AdSlot: React.FC<Props> = ({
   const adsenseClient = import.meta.env.VITE_ADSENSE_CLIENT?.trim();
   const resolvedSlotId = (slotId ?? ENV_SLOT_MAP[placement])?.trim();
 
-  // Only render active ad units when both publisher client ID and explicit zone slot ID are configured
+  // Fully hidden (display: none, zero visible blank space) until AdSense publisher client ID and slot ID are approved & configured
   if (!adsenseClient || !resolvedSlotId) {
-    return null;
+    return (
+      <div
+        data-ad-slot-reserved={placement}
+        data-ad-format={format}
+        aria-hidden="true"
+        hidden
+        className="hidden"
+      />
+    );
   }
 
   return (

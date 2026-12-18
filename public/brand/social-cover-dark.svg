@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" fill="none" role="img" aria-label="NUMERIQ Dark Social Cover">
+  <defs>
+    <pattern id="darkGrid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#2563EB" stroke-opacity="0.15" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1500" height="500" fill="#102A56" />
+  <rect width="1500" height="500" fill="url(#darkGrid)" />
+  <!-- Geometric Precision Graph Curves -->
+  <path d="M 880 440 C 1020 430 1120 260 1240 210 C 1340 168 1420 110 1480 65" stroke="#2563EB" stroke-width="3" stroke-opacity="0.7" />
+  <path d="M 880 460 C 1040 445 1150 320 1280 250 C 1370 202 1430 150 1500 115" stroke="#06B6D4" stroke-width="2.5" stroke-opacity="0.85" />
+  <circle cx="1240" cy="210" r="6" fill="#06B6D4" />
+  <circle cx="1280" cy="250" r="5" fill="#FFFFFF" />
+  <!-- Horizontal Lockup -->
+  <rect x="110" y="166" width="108" height="108" rx="22" fill="#0B1324" stroke="#2563EB" stroke-opacity="0.5" stroke-width="2" />
+  <rect x="137" y="195" width="12" height="50" rx="2" fill="#FFFFFF" />
+  <path d="M138 195H150L191 245H179L138 195Z" fill="#FFFFFF" />
+  <rect x="179" y="211" width="12" height="34" rx="2" fill="#FFFFFF" />
+  <rect x="179" y="195" width="12" height="12" rx="2" fill="#06B6D4" />
+  <text x="244" y="228" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="58" font-weight="800" letter-spacing="-1.6">NUMERIQ</text>
+  <text x="246" y="266" fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="500" letter-spacing="0.4">PRECISION ONLINE CALCULATORS · CLEAR ANSWERS</text>
+  <rect x="110" y="316" width="72" height="4" rx="2" fill="#06B6D4" />
+  <rect x="190" y="316" width="32" height="4" rx="2" fill="#2563EB" />
+</svg>

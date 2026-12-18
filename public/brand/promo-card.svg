@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" role="img" aria-label="NUMERIQ Promotional Brand Card">
+  <defs>
+    <pattern id="promoGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#2563EB" stroke-opacity="0.16" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#102A56" />
+  <rect width="1200" height="630" fill="url(#promoGrid)" />
+  <rect x="64" y="64" width="1072" height="502" rx="24" stroke="#2563EB" stroke-opacity="0.32" stroke-width="1.5" />
+  <!-- Mathematical Coordinate Plot Accent -->
+  <path d="M 700 480 C 810 470 885 330 980 280 C 1045 246 1090 198 1136 162" stroke="#2563EB" stroke-width="3" />
+  <path d="M 700 500 C 825 485 910 380 1005 320 C 1060 284 1095 250 1136 225" stroke="#06B6D4" stroke-width="2.5" />
+  <circle cx="980" cy="280" r="7" fill="#06B6D4" />
+  <!-- Lockup -->
+  <rect x="116" y="136" width="84" height="84" rx="18" fill="#0B1324" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.5" />
+  <rect x="137" y="158" width="9.2" height="39.4" rx="1.4" fill="#FFFFFF" />
+  <path d="M137.7 158H147L178.4 197.4H169.1L137.7 158Z" fill="#FFFFFF" />
+  <rect x="169.8" y="170.5" width="9.2" height="26.9" rx="1.4" fill="#FFFFFF" />
+  <rect x="169.8" y="158" width="9.2" height="9.2" rx="1.4" fill="#06B6D4" />
+  <text x="116" y="294" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="68" font-weight="800" letter-spacing="-2">NUMERIQ</text>
+  <text x="116" y="346" fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="26" font-weight="500">Practical Online Calculators · Clear Answers</text>
+  <!-- Numerical Spec Pill -->
+  <rect x="116" y="420" width="248" height="56" rx="12" fill="#152544" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="140" y="455" fill="#06B6D4" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="600">500+ TOOLS · 64-BIT</text>
+</svg>

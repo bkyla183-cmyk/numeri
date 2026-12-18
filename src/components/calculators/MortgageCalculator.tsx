@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Copy, Check, RotateCcw, ChevronDown, ChevronUp } from 'lucide-react';
 import { calculateMortgageSchedule } from '../../utils/calculatorFormulas';
 import { FormulaHoverHighlight } from './FormulaHoverHighlight';
@@ -8,22 +8,64 @@ import { formatCurrencyWithPrecision } from '../../utils/roundingPrecision';
 import { ResultViewToggle, ResultViewMode } from './ResultViewToggle';
 import { MortgageChartView } from './StandaloneInteractiveCharts';
 import { useComparisonPaneReporter } from '../../context/ComparisonContext';
+import {
+  getParamEnum,
+  getParamNumberString,
+  useCalculatorShare,
+  useReportShareParams,
+} from '../../context/CalculatorShareContext';
+import { InfoTooltip } from '../ui/InfoTooltip';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 export const MortgageCalculator: React.FC = () => {
   const { precision } = useRoundingPrecision();
-  const [homePrice, setHomePrice] = useState<string>('350000');
-  const [downPaymentPct, setDownPaymentPct] = useState<string>('20');
-  const [interestRate, setInterestRate] = useState<string>('6.5');
-  const [loanTermYears, setLoanTermYears] = useState<string>('30');
-  const [annualPropertyTax, setAnnualPropertyTax] = useState<string>('4200');
-  const [annualInsurance, setAnnualInsurance] = useState<string>('1500');
-  const [monthlyHoa, setMonthlyHoa] = useState<string>('0');
-  const [pmiMode, setPmiMode] = useState<'auto' | 'none' | 'custom'>('auto');
-  const [customPmiRate, setCustomPmiRate] = useState<string>('0.5');
-  const [extraMonthly, setExtraMonthly] = useState<string>('0');
+  const { readSearchParams, urlSearchVersion } = useCalculatorShare();
+  const initialSp = readSearchParams();
+
+  const [homePrice, setHomePrice] = useState<string>(() => getParamNumberString(initialSp, 'price', '350000', 1));
+  const [downPaymentPct, setDownPaymentPct] = useState<string>(() => getParamNumberString(initialSp, 'down', '20', 0, 99.9));
+  const [interestRate, setInterestRate] = useState<string>(() => getParamNumberString(initialSp, 'rate', '6.5', 0, 100));
+  const [loanTermYears, setLoanTermYears] = useState<string>(() => getParamNumberString(initialSp, 'term', '30', 1, 60));
+  const [annualPropertyTax, setAnnualPropertyTax] = useState<string>(() => getParamNumberString(initialSp, 'tax', '4200', 0));
+  const [annualInsurance, setAnnualInsurance] = useState<string>(() => getParamNumberString(initialSp, 'ins', '1500', 0));
+  const [monthlyHoa, setMonthlyHoa] = useState<string>(() => getParamNumberString(initialSp, 'hoa', '0', 0));
+  const [pmiMode, setPmiMode] = useState<'auto' | 'none' | 'custom'>(() =>
+    getParamEnum(initialSp, 'pmi', ['auto', 'none', 'custom'] as const, 'auto')
+  );
+  const [customPmiRate, setCustomPmiRate] = useState<string>(() => getParamNumberString(initialSp, 'pmiRate', '0.5', 0, 20));
+  const [extraMonthly, setExtraMonthly] = useState<string>(() => getParamNumberString(initialSp, 'extra', '0', 0));
   const [showAmortization, setShowAmortization] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
   const [resultViewMode, setResultViewMode] = useState<ResultViewMode>('text');
+
+  useEffect(() => {
+    if (urlSearchVersion === 0) return;
+    const sp = readSearchParams();
+    if (!sp) return;
+    setHomePrice(getParamNumberString(sp, 'price', '350000', 1));
+    setDownPaymentPct(getParamNumberString(sp, 'down', '20', 0, 99.9));
+    setInterestRate(getParamNumberString(sp, 'rate', '6.5', 0, 100));
+    setLoanTermYears(getParamNumberString(sp, 'term', '30', 1, 60));
+    setAnnualPropertyTax(getParamNumberString(sp, 'tax', '4200', 0));
+    setAnnualInsurance(getParamNumberString(sp, 'ins', '1500', 0));
+    setMonthlyHoa(getParamNumberString(sp, 'hoa', '0', 0));
+    setPmiMode(getParamEnum(sp, 'pmi', ['auto', 'none', 'custom'] as const, 'auto'));
+    setCustomPmiRate(getParamNumberString(sp, 'pmiRate', '0.5', 0, 20));
+    setExtraMonthly(getParamNumberString(sp, 'extra', '0', 0));
+  }, [urlSearchVersion, readSearchParams]);
+
+  useReportShareParams({
+    price: homePrice,
+    down: downPaymentPct,
+    rate: interestRate,
+    term: loanTermYears,
+    tax: annualPropertyTax,
+    ins: annualInsurance,
+    hoa: monthlyHoa,
+    pmi: pmiMode,
+    ...(pmiMode === 'custom' ? { pmiRate: customPmiRate } : {}),
+    extra: extraMonthly,
+  });
 
   const result = (() => {
     const price = parseFloat(homePrice);
@@ -167,9 +209,16 @@ export const MortgageCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="mtg-down" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-              Down Payment (%)
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label htmlFor="mtg-down" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                Down Payment (%)
+              </label>
+              <InfoTooltip
+                title="Down Payment %"
+                content="Percentage of the home price paid upfront in cash. Putting down 20% or more eliminates Private Mortgage Insurance (PMI) in Auto mode."
+                bounds="Range: 0% – 99% of home price"
+              />
+            </div>
             <div className="relative">
               <input
                 id="mtg-down"
@@ -186,9 +235,17 @@ export const MortgageCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="mtg-rate" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-              Interest Rate (Annual)
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label htmlFor="mtg-rate" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                Interest Rate (Annual)
+              </label>
+              <InfoTooltip
+                title="Annual Interest Rate"
+                content="Nominal annual mortgage interest rate (not APR including fees). Monthly compounding uses this rate divided by 12."
+                example="Example: 6.5 = 6.50% nominal rate"
+                bounds="Range: 0% – 50% · Step: 0.05%"
+              />
+            </div>
             <div className="relative">
               <input
                 id="mtg-rate"
@@ -222,9 +279,16 @@ export const MortgageCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="mtg-tax" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-              Property Tax (Annual)
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label htmlFor="mtg-tax" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                Property Tax (Annual)
+              </label>
+              <InfoTooltip
+                title="Annual Property Tax"
+                content="Total yearly local real estate tax assessment. Divided by 12 to include monthly escrow in total PITI housing cost."
+                example="Typical US average: ~1.1% of home value/yr"
+              />
+            </div>
             <div className="relative">
               <span className="absolute left-3.5 top-3.5 text-slate-400 font-mono text-sm">$</span>
               <input
@@ -240,9 +304,15 @@ export const MortgageCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="mtg-ins" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-              Home Insurance (Annual)
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label htmlFor="mtg-ins" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                Home Insurance (Annual)
+              </label>
+              <InfoTooltip
+                title="Homeowners Insurance"
+                content="Estimated annual hazard/homeowners policy premium escrowed into your monthly mortgage payment (entered per year, not per month)."
+              />
+            </div>
             <div className="relative">
               <span className="absolute left-3.5 top-3.5 text-slate-400 font-mono text-sm">$</span>
               <input
@@ -258,9 +328,15 @@ export const MortgageCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="mtg-hoa" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-              Monthly HOA Dues
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label htmlFor="mtg-hoa" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                Monthly HOA Dues
+              </label>
+              <InfoTooltip
+                title="Monthly HOA Dues"
+                content="Monthly Homeowners Association or condo fee. Unlike taxes and insurance, enter this amount per month (leave 0 if non-HOA)."
+              />
+            </div>
             <div className="relative">
               <span className="absolute left-3.5 top-3.5 text-slate-400 font-mono text-sm">$</span>
               <input
@@ -276,9 +352,15 @@ export const MortgageCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="mtg-pmi-mode" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-              PMI Setting
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label htmlFor="mtg-pmi-mode" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                PMI Setting
+              </label>
+              <InfoTooltip
+                title="Private Mortgage Insurance"
+                content="Auto applies a 0.50%/yr PMI surcharge whenever down payment is below 20% and automatically drops it once equity reaches 22% LTV."
+              />
+            </div>
             <select
               id="mtg-pmi-mode"
               value={pmiMode}
@@ -293,9 +375,16 @@ export const MortgageCalculator: React.FC = () => {
 
           {pmiMode === 'custom' ? (
             <div>
-              <label htmlFor="mtg-pmi-rate" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-                Custom PMI Rate (%/yr)
-              </label>
+              <div className="flex items-center gap-1.5 mb-2">
+                <label htmlFor="mtg-pmi-rate" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                  Custom PMI Rate (%/yr)
+                </label>
+                <InfoTooltip
+                  title="Custom Annual PMI Rate"
+                  content="Annual insurance percentage applied to the original loan balance (typically 0.30%–1.50% depending on credit score and LTV)."
+                  bounds="Range: 0% – 5% · Step: 0.05%"
+                />
+              </div>
               <input
                 id="mtg-pmi-rate"
                 type="number"
@@ -309,9 +398,15 @@ export const MortgageCalculator: React.FC = () => {
             </div>
           ) : (
             <div>
-              <label htmlFor="mtg-extra" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-                Extra Monthly Principal
-              </label>
+              <div className="flex items-center gap-1.5 mb-2">
+                <label htmlFor="mtg-extra" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                  Extra Monthly Principal
+                </label>
+                <InfoTooltip
+                  title="Extra Principal Paydown"
+                  content="Optional recurring overpayment applied 100% directly to loan principal each month, reducing total interest and accelerating payoff."
+                />
+              </div>
               <div className="relative">
                 <span className="absolute left-3.5 top-3.5 text-slate-400 font-mono text-sm">$</span>
                 <input
@@ -329,9 +424,15 @@ export const MortgageCalculator: React.FC = () => {
 
           {pmiMode === 'custom' && (
             <div>
-              <label htmlFor="mtg-extra-2" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-                Extra Monthly Principal
-              </label>
+              <div className="flex items-center gap-1.5 mb-2">
+                <label htmlFor="mtg-extra-2" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                  Extra Monthly Principal
+                </label>
+                <InfoTooltip
+                  title="Extra Principal Paydown"
+                  content="Optional recurring overpayment applied 100% directly to loan principal each month, reducing total interest and accelerating payoff."
+                />
+              </div>
               <div className="relative">
                 <span className="absolute left-3.5 top-3.5 text-slate-400 font-mono text-sm">$</span>
                 <input
@@ -397,7 +498,7 @@ export const MortgageCalculator: React.FC = () => {
               formulaLabel="Monthly Mortgage & PITI Amortization Formula"
               variables={[
                 { symbol: 'P', name: 'Financed Loan Principal', value: formatCurrency(calc.principal) },
-                { symbol: 'i', name: 'Monthly Interest Rate', value: `${(Number(interestRate || 0) / 12).toFixed(4)}%` },
+                { symbol: 'i', name: 'Monthly Interest Rate', value: `${formatFixedHalfUp(Number(interestRate || 0) / 12, 4)}%` },
                 { symbol: 'n', name: 'Total Monthly Payments', value: Number(loanTermYears || 30) * 12, unit: 'mos' },
                 { symbol: 'Tax', name: 'Monthly Property Tax', value: formatCurrency(calc.monthlyTax) },
                 { symbol: 'Ins', name: 'Monthly Insurance', value: formatCurrency(calc.monthlyIns) },

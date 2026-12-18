@@ -1,75 +1,25 @@
 import React, { useMemo } from 'react';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  Cell,
-  LabelList,
-} from 'recharts';
 import { BarChart3, ArrowRight, Calculator } from 'lucide-react';
 import { CalculatorItem } from '../../types';
 import { CalcUsageMap, getFeaturedAndTrendingEntries } from '../../utils/usageTracker';
+import type { ChartDatum } from './TopUsedCalculatorsBarChart';
+
+const LazyTopUsedBarChart = React.lazy(() =>
+  import('./TopUsedCalculatorsBarChart').then((m) => ({
+    default: m.TopUsedCalculatorsBarChart,
+  }))
+);
 
 interface Props {
   calculators: CalculatorItem[];
   usageStats: CalcUsageMap;
   onSelectCalculator: (slug: string) => void;
-  lang?: 'en' | 'ar';
 }
-
-interface ChartDatum {
-  rank: number;
-  slug: string;
-  name: string;
-  shortName: string;
-  category: string;
-  count: number;
-  sharePct: number;
-}
-
-const BAR_COLORS = ['#0d9488', '#14b8a6', '#4f46e5', '#6366f1', '#64748b'];
-
-interface CustomTooltipProps {
-  active?: boolean;
-  payload?: Array<{ payload: ChartDatum }>;
-  lang: 'en' | 'ar';
-}
-
-const ChartTooltip: React.FC<CustomTooltipProps> = ({ active, payload, lang }) => {
-  if (!active || !payload || payload.length === 0) return null;
-  const item = payload[0].payload;
-
-  return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 shadow-lg text-xs space-y-1 max-w-[230px]">
-      <div className="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-        #{item.rank} {item.name}
-      </div>
-      <div className="text-[11px] text-slate-500 dark:text-slate-400 capitalize">
-        {item.category}
-      </div>
-      <div className="pt-1 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4 font-mono tabular-nums">
-        <span className="font-bold text-teal-600 dark:text-teal-400">
-          {lang === 'ar'
-            ? `${item.count} استخدام`
-            : `${item.count} ${item.count === 1 ? 'use' : 'uses'}`}
-        </span>
-        <span className="text-slate-500 dark:text-slate-400">
-          {item.sharePct}% {lang === 'ar' ? 'حصة' : 'share'}
-        </span>
-      </div>
-    </div>
-  );
-};
 
 export const TopUsedCalculatorsChart: React.FC<Props> = ({
   calculators,
   usageStats,
   onSelectCalculator,
-  lang = 'en',
 }) => {
   const { trendingEntries, totalUses } = useMemo(
     () => getFeaturedAndTrendingEntries(calculators, usageStats, 5),
@@ -112,39 +62,31 @@ export const TopUsedCalculatorsChart: React.FC<Props> = ({
         <div>
           <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
             <BarChart3 className="w-3.5 h-3.5" />
-            <span>
-              {lang === 'ar' ? 'إحصائيات الاستخدام التفاعلية' : 'Live Local Activity Analytics'}
-            </span>
+            <span>Live Local Activity Analytics</span>
           </div>
           <h2
             id="top-used-chart-heading"
             className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100"
           >
-            {lang === 'ar' ? 'أكثر 5 حاسبات استخداماً' : 'Top 5 Most Used Calculators'}
+            Top 5 Most Used Calculators
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            {lang === 'ar'
-              ? 'رسم بياني ديناميكي يعرض أكثر الأدوات استخداماً استناداً إلى سجل التصفح المحلي'
-              : 'Dynamic frequency distribution computed from localStorage usage history across Numeriq tools'}
+            Dynamic frequency distribution computed from localStorage usage history across Numeriq tools
           </p>
         </div>
 
         {hasData && (
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
             <span>
-              {lang === 'ar'
-                ? `${totalUses} إجمالي الفتح`
-                : `${totalUses.toLocaleString()} total ${totalUses === 1 ? 'run' : 'runs'}`}
+              {`${totalUses.toLocaleString()} total ${totalUses === 1 ? 'run' : 'runs'}`}
             </span>
             <span aria-hidden="true">·</span>
             <span>
-              {lang === 'ar'
-                ? `${trendingEntries.length} أدوات متتبعة`
-                : `${trendingEntries.length} tracked ${trendingEntries.length === 1 ? 'tool' : 'tools'}`}
+              {`${trendingEntries.length} tracked ${trendingEntries.length === 1 ? 'tool' : 'tools'}`}
             </span>
             <span aria-hidden="true">·</span>
             <span className="text-teal-700 dark:text-teal-400 font-semibold">
-              {lang === 'ar' ? `الحصة الأعلى ${topShare}%` : `Top share ${topShare}%`}
+              {`Top share ${topShare}%`}
             </span>
           </div>
         )}
@@ -153,65 +95,15 @@ export const TopUsedCalculatorsChart: React.FC<Props> = ({
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-xs">
         {hasData ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            {/* Recharts Horizontal Bar Visualization */}
+            {/* Recharts Horizontal Bar Visualization (lazy-loaded only when usage history exists) */}
             <div className="lg:col-span-7">
               <div className="w-full h-[260px] sm:h-[280px]" role="img" aria-label="Bar chart of top 5 most used calculators">
-                <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-                  <BarChart
+                <React.Suspense fallback={<div className="w-full h-full rounded-xl bg-slate-50 dark:bg-slate-800/40 animate-pulse" />}>
+                  <LazyTopUsedBarChart
                     data={topFiveData}
-                    layout="vertical"
-                    margin={{ top: 8, right: 42, left: 4, bottom: 8 }}
-                  >
-                    <CartesianGrid
-                      strokeDasharray="3 3"
-                      horizontal={false}
-                      stroke="rgba(148, 163, 184, 0.25)"
-                    />
-                    <XAxis
-                      type="number"
-                      allowDecimals={false}
-                      tick={{ fill: '#64748b', fontSize: 11 }}
-                      axisLine={false}
-                      tickLine={false}
-                    />
-                    <YAxis
-                      type="category"
-                      dataKey="shortName"
-                      width={136}
-                      tick={{ fill: '#64748b', fontSize: 12, fontWeight: 500 }}
-                      axisLine={false}
-                      tickLine={false}
-                    />
-                    <Tooltip
-                      cursor={{ fill: 'rgba(13, 148, 136, 0.08)' }}
-                      content={<ChartTooltip lang={lang} />}
-                    />
-                    <Bar
-                      dataKey="count"
-                      radius={[0, 6, 6, 0]}
-                      maxBarSize={30}
-                      className="cursor-pointer"
-                      onClick={(data) => {
-                        const slug = (data as unknown as { slug?: string })?.slug;
-                        if (slug) onSelectCalculator(slug);
-                      }}
-                    >
-                      {topFiveData.map((entry, idx) => (
-                        <Cell
-                          key={entry.slug}
-                          fill={BAR_COLORS[idx % BAR_COLORS.length]}
-                        />
-                      ))}
-                      <LabelList
-                        dataKey="count"
-                        position="right"
-                        fill="#64748b"
-                        fontSize={11}
-                        fontWeight={600}
-                      />
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
+                    onSelectCalculator={onSelectCalculator}
+                  />
+                </React.Suspense>
               </div>
             </div>
 
@@ -263,14 +155,10 @@ export const TopUsedCalculatorsChart: React.FC<Props> = ({
             </div>
             <div className="max-w-md mx-auto space-y-1.5">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                {lang === 'ar'
-                  ? 'لا توجد بيانات استخدام مسجلة بعد'
-                  : 'No local usage activity recorded yet'}
+                No local usage activity recorded yet
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                {lang === 'ar'
-                  ? 'افتح أي حاسبة لبدء تتبع أكثر 5 أدوات استخداماً وعرضها في هذا الرسم البياني فوراً.'
-                  : 'Open any calculator to start populating this live Recharts breakdown of your top 5 most used tools.'}
+                Open any calculator to start populating this live Recharts breakdown of your top 5 most used tools.
               </p>
             </div>
             {starterTools.length > 0 && (

@@ -1,10 +1,10 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 4): number => {
   if (!Number.isFinite(n)) return 0;
-  const r = Number(n.toFixed(d));
-  return Object.is(r, -0) ? 0 : r;
+  return roundHalfUp(n, d);
 };
 
 export const batch4MathSpecs: CalculatorSpec[] = [

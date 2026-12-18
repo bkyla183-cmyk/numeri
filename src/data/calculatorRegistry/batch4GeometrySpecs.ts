@@ -1,10 +1,10 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 4): number => {
   if (!Number.isFinite(n)) return 0;
-  const r = Number(n.toFixed(d));
-  return Object.is(r, -0) ? 0 : r;
+  return roundHalfUp(n, d);
 };
 
 export const batch4GeometrySpecs: CalculatorSpec[] = [
@@ -435,22 +435,58 @@ export const batch4GeometrySpecs: CalculatorSpec[] = [
     },
   },
 
-  // 689. Law of Cosines Oblique Triangle Solver (SSS)
+  // 689. Law of Cosines Oblique Triangle Solver (SSS & SAS)
   {
     slug: 'law-of-cosines-triangle-solver',
     title: 'Oblique Triangle Solver (Law of Cosines & Sines)',
     category: 'geometry',
-    formulaDisplay: 'cos(C) = (a² + b² − c²) / (2ab)',
+    formulaDisplay: 'cos(C) = (a² + b² − c²) / (2ab)  |  c = √(a² + b² − 2ab cos C)',
     inputs: [
+      {
+        id: 'mode',
+        label: 'Known Inputs Mode',
+        type: 'select',
+        defaultValue: 'sss',
+        options: [
+          { value: 'sss', label: 'SSS (Three Sides: a, b, c)' },
+          { value: 'sas', label: 'SAS (Two Sides & Included Angle C)' },
+        ],
+      },
       { id: 'a', label: 'Side a', type: 'number', defaultValue: 7, min: 0.001, max: 1e9, step: 0.5 },
       { id: 'b', label: 'Side b', type: 'number', defaultValue: 9, min: 0.001, max: 1e9, step: 0.5 },
-      { id: 'c', label: 'Side c', type: 'number', defaultValue: 12, min: 0.001, max: 1e9, step: 0.5 },
+      { id: 'c', label: 'Side c (used in SSS mode)', type: 'number', defaultValue: 12, min: 0.001, max: 1e9, step: 0.5 },
+      { id: 'angleC', label: 'Included Angle C (used in SAS mode)', type: 'number', unit: '°', defaultValue: 60, min: 0.1, max: 179.9, step: 1 },
     ],
     calculate: (v) => {
-      const [a, b, c] = [v.a, v.b, v.c].map(parseNum);
+      const mode = String(v.mode || 'sss');
+      const a = parseNum(v.a);
+      const b = parseNum(v.b);
+      const deg = (rad: number) => (rad * 180) / Math.PI;
+      if (mode === 'sas') {
+        const angleC = parseNum(v.angleC);
+        if ([a, b, angleC].some(Number.isNaN) || a <= 0 || b <= 0 || angleC <= 0 || angleC >= 180) {
+          return calcError('Require positive sides a, b and 0° < angle C < 180°.');
+        }
+        const cRad = (angleC * Math.PI) / 180;
+        const c = Math.sqrt(Math.max(0, a * a + b * b - 2 * a * b * Math.cos(cRad)));
+        const A = deg(Math.acos(Math.max(-1, Math.min(1, (b * b + c * c - a * a) / (2 * b * c)))));
+        const B = 180 - A - angleC;
+        const area = 0.5 * a * b * Math.sin(cRad);
+        return {
+          primaryValue: fmt(c, 4),
+          primaryUnit: 'side c',
+          primaryLabel: 'Opposite Side c (SAS)',
+          secondaryOutputs: [
+            { label: 'Solved Angles (A, B, C)', value: `${fmt(A, 2)}°, ${fmt(B, 2)}°, ${fmt(angleC, 2)}°` },
+            { label: 'Triangle Area (½ab sin C)', value: fmt(area, 4) },
+            { label: 'Perimeter', value: fmt(a + b + c, 4) },
+          ],
+          steps: [`c = √(${a}² + ${b}² − 2(${a})(${b})cos(${angleC}°)) = ${fmt(c, 4)}; A=${fmt(A, 2)}°, B=${fmt(B, 2)}°; Area=${fmt(area, 4)}.`],
+        };
+      }
+      const c = parseNum(v.c);
       if ([a, b, c].some(Number.isNaN) || a <= 0 || b <= 0 || c <= 0) return calcError('Enter positive triangle side lengths.');
       if (a + b <= c || a + c <= b || b + c <= a) return calcError('Triangle inequality violated: sum of any two sides must exceed third.');
-      const deg = (rad: number) => (rad * 180) / Math.PI;
       const A = deg(Math.acos(Math.max(-1, Math.min(1, (b * b + c * c - a * a) / (2 * b * c)))));
       const B = deg(Math.acos(Math.max(-1, Math.min(1, (a * a + c * c - b * b) / (2 * a * c)))));
       const C = 180 - A - B;

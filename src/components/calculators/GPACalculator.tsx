@@ -1,8 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Plus, Trash2, RotateCcw, Copy, Check } from 'lucide-react';
 import { FormulaHoverHighlight } from './FormulaHoverHighlight';
 import { useRoundingPrecision } from '../../context/RoundingPrecisionContext';
 import { formatNumberWithPrecision } from '../../utils/roundingPrecision';
+import {
+  getParamNumberString,
+  useCalculatorShare,
+  useReportShareParams,
+} from '../../context/CalculatorShareContext';
+import { InfoTooltip } from '../ui/InfoTooltip';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 interface CourseRow {
   id: string;
@@ -35,12 +42,71 @@ const INITIAL_COURSES: CourseRow[] = [
   { id: '4', name: 'Economics', credits: 3, grade: 'B', courseType: 'honors' },
 ];
 
+function serializeCoursesParam(rows: CourseRow[]): string {
+  return JSON.stringify(
+    rows.map((r) => [r.name.slice(0, 60), r.credits, r.grade, r.courseType])
+  );
+}
+
+function parseCoursesParam(sp: URLSearchParams | null): CourseRow[] {
+  if (!sp) return INITIAL_COURSES;
+  const raw = sp.get('courses');
+  if (!raw) return INITIAL_COURSES;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) return INITIAL_COURSES;
+    const validRows: CourseRow[] = [];
+    parsed.slice(0, 30).forEach((item, idx) => {
+      if (!Array.isArray(item) || item.length < 4) return;
+      const [name, credits, grade, cType] = item;
+      const cleanCredits = Number(credits);
+      const cleanGrade = typeof grade === 'string' && grade in GRADE_POINTS ? grade : 'A';
+      const cleanType =
+        cType === 'honors' || cType === 'ap' || cType === 'regular' ? cType : 'regular';
+      if (Number.isFinite(cleanCredits) && cleanCredits >= 0 && cleanCredits <= 20) {
+        validRows.push({
+          id: `shared-${idx + 1}`,
+          name: typeof name === 'string' ? name.slice(0, 60) : `Course ${idx + 1}`,
+          credits: cleanCredits,
+          grade: cleanGrade,
+          courseType: cleanType,
+        });
+      }
+    });
+    return validRows.length > 0 ? validRows : INITIAL_COURSES;
+  } catch {
+    return INITIAL_COURSES;
+  }
+}
+
 export const GPACalculator: React.FC = () => {
-  const [courses, setCourses] = useState<CourseRow[]>(INITIAL_COURSES);
-  const [priorCredits, setPriorCredits] = useState<string>('30');
-  const [priorGPA, setPriorGPA] = useState<string>('3.40');
+  const { readSearchParams, urlSearchVersion } = useCalculatorShare();
+  const initialSp = readSearchParams();
+
+  const [courses, setCourses] = useState<CourseRow[]>(() => parseCoursesParam(initialSp));
+  const [priorCredits, setPriorCredits] = useState<string>(() =>
+    getParamNumberString(initialSp, 'priorCredits', '30', 0, 500)
+  );
+  const [priorGPA, setPriorGPA] = useState<string>(() =>
+    getParamNumberString(initialSp, 'priorGPA', '3.40', 0, 5)
+  );
   const [copied, setCopied] = useState<boolean>(false);
   const { precision } = useRoundingPrecision();
+
+  useEffect(() => {
+    if (urlSearchVersion === 0) return;
+    const sp = readSearchParams();
+    if (!sp) return;
+    setCourses(parseCoursesParam(sp));
+    setPriorCredits(getParamNumberString(sp, 'priorCredits', '30', 0, 500));
+    setPriorGPA(getParamNumberString(sp, 'priorGPA', '3.40', 0, 5));
+  }, [urlSearchVersion, readSearchParams]);
+
+  useReportShareParams({
+    priorCredits,
+    priorGPA,
+    courses: serializeCoursesParam(courses),
+  });
 
   const addCourse = () => {
     const newId = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -132,9 +198,15 @@ export const GPACalculator: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-semibold text-slate-800 dark:text-slate-200">
-          Course Grades &amp; Credit Hours (4.0 Scale)
-        </h2>
+        <div className="flex items-center gap-1.5">
+          <h2 className="text-base font-semibold text-slate-800 dark:text-slate-200">
+            Course Grades &amp; Credit Hours (4.0 Scale)
+          </h2>
+          <InfoTooltip
+            title="Course Rigor & Quality Points"
+            content="Standard courses use the base 4.0 letter scale. Honors adds +0.5 and AP/IB adds +1.0 to the Weighted GPA calculation while keeping Unweighted GPA strictly on the 4.0 scale."
+          />
+        </div>
         <button
           type="button"
           onClick={handleReset}
@@ -189,7 +261,7 @@ export const GPACalculator: React.FC = () => {
                 >
                   {Object.keys(GRADE_POINTS).map((g) => (
                     <option key={g} value={g}>
-                      {g} ({GRADE_POINTS[g].toFixed(1)})
+                      {g} ({formatFixedHalfUp(GRADE_POINTS[g], 1)})
                     </option>
                   ))}
                 </select>
@@ -287,9 +359,16 @@ export const GPACalculator: React.FC = () => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="gpa-prior-credits" className="block text-xs text-slate-500 mb-1">
-                Prior Completed Credits
-              </label>
+              <div className="flex items-center gap-1.5 mb-1">
+                <label htmlFor="gpa-prior-credits" className="text-xs text-slate-500">
+                  Prior Completed Credits
+                </label>
+                <InfoTooltip
+                  title="Prior Earned Credits"
+                  content="Total graded credit hours completed before this term. Leave 0 if calculating your first semester."
+                  bounds="Min: 0 credits"
+                />
+              </div>
               <input
                 id="gpa-prior-credits"
                 type="number"
@@ -302,9 +381,16 @@ export const GPACalculator: React.FC = () => {
               />
             </div>
             <div>
-              <label htmlFor="gpa-prior-gpa" className="block text-xs text-slate-500 mb-1">
-                Prior Cumulative GPA (4.0 Scale)
-              </label>
+              <div className="flex items-center gap-1.5 mb-1">
+                <label htmlFor="gpa-prior-gpa" className="text-xs text-slate-500">
+                  Prior Cumulative GPA (4.0 Scale)
+                </label>
+                <InfoTooltip
+                  title="Existing Cumulative GPA"
+                  content="Your cumulative GPA prior to this semester. Combined with your new unweighted semester quality points proportionally by total credit hours."
+                  bounds="Range: 0.00 – 5.00"
+                />
+              </div>
               <input
                 id="gpa-prior-gpa"
                 type="number"

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none" role="img" aria-label="NUMERIQ Horizontal Logo Light">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#102A56" />
+  <rect x="18" y="19" width="6.125" height="26.25" rx="0.9" fill="#FFFFFF" />
+  <path d="M18.45 19H24.65L45.55 45.25H39.35L18.45 19Z" fill="#FFFFFF" />
+  <rect x="39.875" y="27.3" width="6.125" height="17.95" rx="0.9" fill="#FFFFFF" />
+  <rect x="39.875" y="19" width="6.125" height="6.125" rx="0.9" fill="#06B6D4" />
+  <text x="76" y="42" fill="#172033" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="800" letter-spacing="-0.8">NUMERIQ</text>
+</svg>

@@ -1,10 +1,10 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 4): number => {
   if (!Number.isFinite(n)) return 0;
-  const r = Number(n.toFixed(d));
-  return Object.is(r, -0) ? 0 : r;
+  return roundHalfUp(n, d);
 };
 
 const parseNumList = (raw: unknown): number[] => {
@@ -363,9 +363,10 @@ export const batch4StatsSpecs: CalculatorSpec[] = [
       return {
         primaryValue: fmt(t, 4),
         primaryUnit: `t (df = ${n - 1})`,
-        primaryLabel: pVal < 0.05 ? 'Paired Difference Significant (p < 0.05)' : 'Paired Difference Not Significant (α=0.05)',
+        primaryLabel: 't statistic',
         secondaryOutputs: [
           { label: 'Two-Tailed p-Value', value: pVal < 0.0001 ? pVal.toExponential(3) : fmt(pVal, 5) },
+          { label: 'Significance (α = 0.05)', value: pVal < 0.05 ? 'Significant (p < 0.05)' : 'Not significant (p ≥ 0.05)' },
           { label: 'Cohen’s d_z Effect Size', value: `${fmt(cohenDz, 3)} (${cohenDz >= 0.8 ? 'Large' : cohenDz >= 0.5 ? 'Medium' : 'Small'})` },
         ],
         steps: [`SE = ${sd}/√${n} = ${fmt(se, 4)}; t = ${fmt(t, 4)}; p = ${pVal < 0.0001 ? pVal.toExponential(3) : fmt(pVal, 5)}.`],
@@ -812,42 +813,6 @@ export const batch4StatsSpecs: CalculatorSpec[] = [
     },
   },
 
-  // 719. Six Sigma Cpk, Cp & DPMO Calculator
-  {
-    slug: 'six-sigma-dpmo-cpk-calculator',
-    title: 'Six Sigma Process Capability (Cp, Cpk) & DPMO Calculator',
-    category: 'statistics-probability',
-    formulaDisplay: 'Cpk = min((USL − μ)/(3σ), (μ − LSL)/(3σ))',
-    inputs: [
-      { id: 'usl', label: 'Upper Specification Limit (USL)', type: 'number', defaultValue: 10.5, min: -1e7, max: 1e7, step: 0.1 },
-      { id: 'lsl', label: 'Lower Specification Limit (LSL)', type: 'number', defaultValue: 9.5, min: -1e7, max: 1e7, step: 0.1 },
-      { id: 'mean', label: 'Process Mean (μ)', type: 'number', defaultValue: 10.05, min: -1e7, max: 1e7, step: 0.05 },
-      { id: 'sd', label: 'Within-Process Std Dev (σ > 0)', type: 'number', defaultValue: 0.1, min: 0.0001, max: 1e6, step: 0.01 },
-    ],
-    calculate: (v) => {
-      const [usl, lsl, mu, sd] = [v.usl, v.lsl, v.mean, v.sd].map(parseNum);
-      if ([usl, lsl, mu, sd].some(Number.isNaN) || usl <= lsl || sd <= 0) return calcError('Require USL > LSL and positive SD.');
-      const cp = (usl - lsl) / (6 * sd);
-      const cpu = (usl - mu) / (3 * sd);
-      const cpl = (mu - lsl) / (3 * sd);
-      const cpk = Math.min(cpu, cpl);
-      const pDefect = (1 - normalCdf((usl - mu) / sd)) + normalCdf((lsl - mu) / sd);
-      const dpmo = pDefect * 1_000_000;
-      const sigmaLevel = 3 * cpk;
-      return {
-        primaryValue: fmt(cpk, 3),
-        primaryUnit: 'Cpk',
-        primaryLabel: cpk >= 1.33 ? 'Capable Process (Cpk ≥ 1.33)' : 'Below 1.33 Target Capability',
-        secondaryOutputs: [
-          { label: 'Potential Capability (Cp)', value: fmt(cp, 3) },
-          { label: 'Expected Defects Per Million (DPMO)', value: Math.round(dpmo).toLocaleString() },
-          { label: 'Short-Term Sigma Level (Z)', value: `${fmt(sigmaLevel, 2)}σ` },
-        ],
-        steps: [`Cpu=${fmt(cpu, 3)}, Cpl=${fmt(cpl, 3)} → Cpk=${fmt(cpk, 3)}, DPMO=${Math.round(dpmo).toLocaleString()}.`],
-      };
-    },
-  },
-
   // 720. Pareto 80/20 Concentration Calculator
   {
     slug: 'pareto-80-20-concentration-calculator',
@@ -961,10 +926,16 @@ export const batch4StatsSpecs: CalculatorSpec[] = [
       { id: 'targetSum', label: 'Target Sum Value', type: 'number', defaultValue: 7, min: 1, max: 160, step: 1 },
     ],
     calculate: (v) => {
-      const n = Math.min(8, Math.max(1, Math.round(parseNum(v.numDice))));
-      const s = Math.min(20, Math.max(2, Math.round(parseNum(v.sides))));
-      const target = Math.round(parseNum(v.targetSum));
-      if ([n, s, target].some(Number.isNaN) || target < n || target > n * s) return calcError(`Target sum must be between ${n} and ${n * s}.`);
+      const rawN = parseNum(v.numDice);
+      const rawS = parseNum(v.sides);
+      const rawTarget = parseNum(v.targetSum);
+      if (!Number.isFinite(rawN) || !Number.isFinite(rawS) || !Number.isFinite(rawTarget)) {
+        return calcError('Please enter valid finite numbers for dice count, sides, and target sum.');
+      }
+      const n = Math.min(8, Math.max(1, Math.round(rawN)));
+      const s = Math.min(20, Math.max(2, Math.round(rawS)));
+      const target = Math.round(rawTarget);
+      if (target < n || target > n * s) return calcError(`Target sum must be between ${n} and ${n * s}.`);
       let dp = new Map<number, number>([[0, 1]]);
       for (let d = 0; d < n; d++) {
         const nxt = new Map<number, number>();
@@ -1070,5 +1041,5 @@ export const batch4StatsSpecs: CalculatorSpec[] = [
         steps: [`Observed ${x}/${n} (${fmt(p * 100, 2)}%) → Wilson CI = [${fmt(lo * 100, 2)}%, ${fmt(hi * 100, 2)}%].`],
       };
     },
-  },
+  }
 ];

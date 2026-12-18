@@ -1,25 +1,74 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Copy, Check, RotateCcw } from 'lucide-react';
 import { calculateCalorieTdee } from '../../utils/calculatorFormulas';
 import { FormulaHoverHighlight } from './FormulaHoverHighlight';
 import { AutoUnitConversionSuggestions } from './AutoUnitConversionSuggestions';
 import { useRoundingPrecision } from '../../context/RoundingPrecisionContext';
 import { formatNumberWithPrecision } from '../../utils/roundingPrecision';
+import {
+  getParamEnum,
+  getParamNumber,
+  getParamNumberString,
+  useCalculatorShare,
+  useReportShareParams,
+} from '../../context/CalculatorShareContext';
+import { InfoTooltip } from '../ui/InfoTooltip';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 export const CalorieTDEECalculator: React.FC = () => {
   const { precision } = useRoundingPrecision();
-  const [unitSystem, setUnitSystem] = useState<'metric' | 'imperial'>('metric');
-  const [formula, setFormula] = useState<'mifflin' | 'katch'>('mifflin');
-  const [gender, setGender] = useState<'male' | 'female'>('male');
-  const [age, setAge] = useState<string>('30');
-  const [weightKg, setWeightKg] = useState<string>('75');
-  const [heightCm, setHeightCm] = useState<string>('178');
-  const [weightLbs, setWeightLbs] = useState<string>('165');
-  const [heightFt, setHeightFt] = useState<string>('5');
-  const [heightIn, setHeightIn] = useState<string>('10');
-  const [bodyFatPct, setBodyFatPct] = useState<string>('18');
-  const [activityMultiplier, setActivityMultiplier] = useState<number>(1.55);
+  const { readSearchParams, urlSearchVersion } = useCalculatorShare();
+  const initialSp = readSearchParams();
+
+  const [unitSystem, setUnitSystem] = useState<'metric' | 'imperial'>(() =>
+    getParamEnum(initialSp, 'unit', ['metric', 'imperial'] as const, 'metric')
+  );
+  const [formula, setFormula] = useState<'mifflin' | 'katch'>(() =>
+    getParamEnum(initialSp, 'formula', ['mifflin', 'katch'] as const, 'mifflin')
+  );
+  const [gender, setGender] = useState<'male' | 'female'>(() =>
+    getParamEnum(initialSp, 'gender', ['male', 'female'] as const, 'male')
+  );
+  const [age, setAge] = useState<string>(() => getParamNumberString(initialSp, 'age', '30', 10, 120));
+  const [weightKg, setWeightKg] = useState<string>(() => getParamNumberString(initialSp, 'wKg', '75', 1, 500));
+  const [heightCm, setHeightCm] = useState<string>(() => getParamNumberString(initialSp, 'hCm', '178', 50, 280));
+  const [weightLbs, setWeightLbs] = useState<string>(() => getParamNumberString(initialSp, 'wLbs', '165', 1, 1100));
+  const [heightFt, setHeightFt] = useState<string>(() => getParamNumberString(initialSp, 'hFt', '5', 0));
+  const [heightIn, setHeightIn] = useState<string>(() => getParamNumberString(initialSp, 'hIn', '10', 0));
+  const [bodyFatPct, setBodyFatPct] = useState<string>(() => getParamNumberString(initialSp, 'bf', '18', 1, 80));
+  const [activityMultiplier, setActivityMultiplier] = useState<number>(() =>
+    getParamNumber(initialSp, 'act', 1.55, 1.0, 2.5)
+  );
   const [copied, setCopied] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (urlSearchVersion === 0) return;
+    const sp = readSearchParams();
+    if (!sp) return;
+    setUnitSystem(getParamEnum(sp, 'unit', ['metric', 'imperial'] as const, 'metric'));
+    setFormula(getParamEnum(sp, 'formula', ['mifflin', 'katch'] as const, 'mifflin'));
+    setGender(getParamEnum(sp, 'gender', ['male', 'female'] as const, 'male'));
+    setAge(getParamNumberString(sp, 'age', '30', 10, 120));
+    setWeightKg(getParamNumberString(sp, 'wKg', '75', 1, 500));
+    setHeightCm(getParamNumberString(sp, 'hCm', '178', 50, 280));
+    setWeightLbs(getParamNumberString(sp, 'wLbs', '165', 1, 1100));
+    setHeightFt(getParamNumberString(sp, 'hFt', '5', 0));
+    setHeightIn(getParamNumberString(sp, 'hIn', '10', 0));
+    setBodyFatPct(getParamNumberString(sp, 'bf', '18', 1, 80));
+    setActivityMultiplier(getParamNumber(sp, 'act', 1.55, 1.0, 2.5));
+  }, [urlSearchVersion, readSearchParams]);
+
+  useReportShareParams({
+    unit: unitSystem,
+    formula,
+    gender,
+    age,
+    ...(unitSystem === 'metric'
+      ? { wKg: weightKg, hCm: heightCm }
+      : { wLbs: weightLbs, hFt: heightFt, hIn: heightIn }),
+    ...(formula === 'katch' ? { bf: bodyFatPct } : {}),
+    act: activityMultiplier,
+  });
 
   const result = (() => {
     const a = parseFloat(age);
@@ -102,8 +151,8 @@ export const CalorieTDEECalculator: React.FC = () => {
       aggressiveDeficitDisplay: fmtKcal(res.extremeLoss),
       muscleGainDisplay: fmtKcal(muscleGainRaw),
       leanMassKg: res.leanMassKg ? fmtDecimal(res.leanMassKg, 1) : null,
-      wKgVal: parseFloat(wKg.toFixed(1)),
-      hCmVal: parseFloat(hCm.toFixed(1)),
+      wKgVal: roundHalfUp(wKg, 1),
+      hCmVal: roundHalfUp(hCm, 1),
       ageVal: Number.isFinite(a) ? a : 30,
       bfVal: Number.isFinite(bf) ? bf : 18,
       floorApplied,
@@ -185,9 +234,15 @@ export const CalorieTDEECalculator: React.FC = () => {
       <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label htmlFor="tdee-formula" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-              BMR Equation
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label htmlFor="tdee-formula" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                BMR Equation
+              </label>
+              <InfoTooltip
+                title="BMR Prediction Model"
+                content="Use Mifflin-St Jeor for general adults when body fat is unknown. Choose Katch-McArdle if you know your body fat %—it prices basal burn off lean mass directly."
+              />
+            </div>
             <select
               id="tdee-formula"
               value={formula}
@@ -248,9 +303,16 @@ export const CalorieTDEECalculator: React.FC = () => {
             </div>
           ) : (
             <div>
-              <label htmlFor="tdee-bf" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-                Body Fat (%)
-              </label>
+              <div className="flex items-center gap-1.5 mb-2">
+                <label htmlFor="tdee-bf" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                  Body Fat (%)
+                </label>
+                <InfoTooltip
+                  title="Estimated Body Fat %"
+                  content="Used by Katch-McArdle to isolate Lean Body Mass: LBM = Weight × (1 − BF%). Use DEXA, calipers, or our US Navy Body Fat calculator if unsure."
+                  bounds="Range: 2% – 65% · Step: 0.5%"
+                />
+              </div>
               <div className="relative">
                 <input
                   id="tdee-bf"
@@ -357,9 +419,15 @@ export const CalorieTDEECalculator: React.FC = () => {
         </div>
 
         <div>
-          <label htmlFor="tdee-activity" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-            Daily Physical Activity Level
-          </label>
+          <div className="flex items-center gap-1.5 mb-2">
+            <label htmlFor="tdee-activity" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+              Daily Physical Activity Level
+            </label>
+            <InfoTooltip
+              title="Activity Multiplier (PAL)"
+              content="Scales resting BMR to total daily expenditure including NEAT (daily walking/standing) and structured exercise. Most office workers with 3 gym sessions/wk fit 1.375–1.55."
+            />
+          </div>
           <select
             id="tdee-activity"
             value={activityMultiplier}
@@ -405,7 +473,7 @@ export const CalorieTDEECalculator: React.FC = () => {
                       { symbol: 'AF', name: 'Activity Multiplier', value: activityMultiplier },
                     ]
                   : [
-                      { symbol: 'LBM', name: 'Lean Body Mass', value: calc.leanMassKg ?? (calc.wKgVal * (1 - calc.bfVal / 100)).toFixed(1), unit: 'kg' },
+                      { symbol: 'LBM', name: 'Lean Body Mass', value: calc.leanMassKg ??formatFixedHalfUp(calc.wKgVal * (1 - calc.bfVal / 100), 1), unit: 'kg' },
                       { symbol: 'AF', name: 'Activity Multiplier', value: activityMultiplier },
                     ]
               }

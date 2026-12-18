@@ -1,20 +1,71 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Copy, Check, RotateCcw } from 'lucide-react';
 import { calculateFractionOp } from '../../utils/calculatorFormulas';
 import { FormulaHoverHighlight } from './FormulaHoverHighlight';
 import { useRoundingPrecision } from '../../context/RoundingPrecisionContext';
 import { formatNumberWithPrecision } from '../../utils/roundingPrecision';
+import {
+  getParamNumberString,
+  useCalculatorShare,
+  useReportShareParams,
+} from '../../context/CalculatorShareContext';
+import { InfoTooltip } from '../ui/InfoTooltip';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
+
+type FractionUiOp = '+' | '−' | '×' | '÷';
+
+function parseFractionOpParam(sp: URLSearchParams | null): FractionUiOp {
+  if (!sp) return '+';
+  const raw = sp.get('op');
+  if (raw === '−' || raw === '-' || raw === 'sub') return '−';
+  if (raw === '×' || raw === '*' || raw === 'mul') return '×';
+  if (raw === '÷' || raw === '/' || raw === 'div') return '÷';
+  return '+';
+}
+
+function encodeFractionOpParam(op: FractionUiOp): string {
+  if (op === '−') return 'sub';
+  if (op === '×') return 'mul';
+  if (op === '÷') return 'div';
+  return 'add';
+}
 
 export const FractionCalculator: React.FC = () => {
-  const [whole1, setWhole1] = useState<string>('0');
-  const [num1, setNum1] = useState<string>('3');
-  const [den1, setDen1] = useState<string>('4');
-  const [operator, setOperator] = useState<'+' | '−' | '×' | '÷'>('+');
-  const [whole2, setWhole2] = useState<string>('0');
-  const [num2, setNum2] = useState<string>('2');
-  const [den2, setDen2] = useState<string>('5');
+  const { readSearchParams, urlSearchVersion } = useCalculatorShare();
+  const initialSp = readSearchParams();
+
+  const [whole1, setWhole1] = useState<string>(() => getParamNumberString(initialSp, 'w1', '0'));
+  const [num1, setNum1] = useState<string>(() => getParamNumberString(initialSp, 'n1', '3'));
+  const [den1, setDen1] = useState<string>(() => getParamNumberString(initialSp, 'd1', '4'));
+  const [operator, setOperator] = useState<FractionUiOp>(() => parseFractionOpParam(initialSp));
+  const [whole2, setWhole2] = useState<string>(() => getParamNumberString(initialSp, 'w2', '0'));
+  const [num2, setNum2] = useState<string>(() => getParamNumberString(initialSp, 'n2', '2'));
+  const [den2, setDen2] = useState<string>(() => getParamNumberString(initialSp, 'd2', '5'));
   const [copied, setCopied] = useState<boolean>(false);
   const { precision } = useRoundingPrecision();
+
+  useEffect(() => {
+    if (urlSearchVersion === 0) return;
+    const sp = readSearchParams();
+    if (!sp) return;
+    setWhole1(getParamNumberString(sp, 'w1', '0'));
+    setNum1(getParamNumberString(sp, 'n1', '3'));
+    setDen1(getParamNumberString(sp, 'd1', '4'));
+    setOperator(parseFractionOpParam(sp));
+    setWhole2(getParamNumberString(sp, 'w2', '0'));
+    setNum2(getParamNumberString(sp, 'n2', '2'));
+    setDen2(getParamNumberString(sp, 'd2', '5'));
+  }, [urlSearchVersion, readSearchParams]);
+
+  useReportShareParams({
+    w1: whole1,
+    n1: num1,
+    d1: den1,
+    op: encodeFractionOpParam(operator),
+    w2: whole2,
+    n2: num2,
+    d2: den2,
+  });
 
   const calc = (() => {
     const w1 = whole1.trim() === '' ? 0 : Number(whole1);
@@ -51,7 +102,7 @@ export const FractionCalculator: React.FC = () => {
 
     const decimalVal =
       precision === 'auto'
-        ? (Math.abs(res.decimal) < 1e-12 ? 0 : res.decimal).toFixed(6).replace(/\.?0+$/, '')
+        ?formatFixedHalfUp(Math.abs(res.decimal) < 1e-12 ? 0 : res.decimal, 6).replace(/\.?0+$/, '')
         : formatNumberWithPrecision(res.decimal, precision, { useGrouping: true });
     const f1Label = w1 !== 0 ? `${w1} ${p1}/${q1}` : `${p1}/${q1}`;
     const f2Label = w2 !== 0 ? `${w2} ${p2}/${q2}` : `${p2}/${q2}`;
@@ -105,9 +156,16 @@ export const FractionCalculator: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-semibold text-slate-800 dark:text-slate-200">
-          Fraction &amp; Mixed Number Operations
-        </h2>
+        <div className="flex items-center gap-1.5">
+          <h2 className="text-base font-semibold text-slate-800 dark:text-slate-200">
+            Fraction &amp; Mixed Number Operations
+          </h2>
+          <InfoTooltip
+            title="Mixed Fraction Input Rules"
+            content="Leave Whole at 0 for proper or improper fractions. Enter integer numerators and non-zero integer denominators; negative signs on mixed whole numbers apply to the full value."
+            example="Example: Whole 2, Num 3, Den 4 = 2 3/4 (11/4)"
+          />
+        </div>
         <button
           type="button"
           onClick={handleReset}

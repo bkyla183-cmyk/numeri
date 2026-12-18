@@ -1,8 +1,16 @@
 import React, { useState, useEffect, useMemo, useId } from 'react';
 import { Copy, Check, RotateCcw, Calculator, CheckCircle2, AlertTriangle, ChevronDown, SlidersHorizontal } from 'lucide-react';
 import { CalculatorItem } from '../../types';
-import { getCalculatorSpec, CalculatorSpec, CalculationResult, InputDef } from '../../data/calculatorRegistry';
-import { getCalculatorEditorial } from '../../data/calculatorEditorial';
+import type { CalculatorSpec, CalculationResult, InputDef } from '../../engine/types';
+import {
+  executeCalculatorSpec,
+  getCachedCalculatorEditorial,
+  getCachedCalculatorSpec,
+  loadCalculatorEditorialAsync,
+  loadCalculatorSpecAsync,
+} from '../../engine';
+import type { EditorialSection } from '../../data/calculatorEditorial';
+import { buildFallbackEditorial } from '../../data/editorialFallback';
 import { FormulaHoverHighlight, FormulaVariableChip } from './FormulaHoverHighlight';
 import { AutoUnitConversionSuggestions } from './AutoUnitConversionSuggestions';
 import { AutoDetectCandidate } from '../../utils/unitAutoDetector';
@@ -12,6 +20,14 @@ import { ResultViewToggle, ResultViewMode } from './ResultViewToggle';
 import { GenericInteractiveChart } from './GenericInteractiveChart';
 import { isChartEligibleCalculator, parseChartNumericValue } from '../../utils/chartBuilder';
 import { useComparisonPaneReporter } from '../../context/ComparisonContext';
+import {
+  ShareableParamMap,
+  useCalculatorShare,
+  useReportShareParams,
+} from '../../context/CalculatorShareContext';
+import { InfoTooltip } from '../ui/InfoTooltip';
+import { resolveInputTooltip } from '../../utils/inputTooltipGuidance';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 interface Props {
   calculator: CalculatorItem;
@@ -25,11 +41,63 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
   const [hoveredMetricIdx, setHoveredMetricIdx] = useState<number | null>(null);
   const [resultViewMode, setResultViewMode] = useState<ResultViewMode>('text');
   const isChartEligible = isChartEligibleCalculator(calculator.slug, calculator.category_slug);
-  const spec: CalculatorSpec | undefined = useMemo(() => getCalculatorSpec(calculator.slug), [calculator.slug]);
-  const editorial = useMemo(
-    () => getCalculatorEditorial(calculator.slug, calculator.name, calculator.category_slug, calculator.formula),
-    [calculator.slug, calculator.name, calculator.category_slug, calculator.formula]
+
+  const [spec, setSpec] = useState<CalculatorSpec | undefined>(() =>
+    getCachedCalculatorSpec(calculator.slug)
   );
+  const [isSpecLoading, setIsSpecLoading] = useState<boolean>(
+    () => !getCachedCalculatorSpec(calculator.slug)
+  );
+  const [editorial, setEditorial] = useState<EditorialSection>(() => {
+    const cached = getCachedCalculatorEditorial(calculator.slug);
+    return (
+      cached ||
+      buildFallbackEditorial(
+        calculator.name,
+        calculator.category_slug,
+        calculator.formula,
+        getCachedCalculatorSpec(calculator.slug)
+      )
+    );
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+    const cachedSpec = getCachedCalculatorSpec(calculator.slug);
+    if (cachedSpec) {
+      setSpec(cachedSpec);
+      setIsSpecLoading(false);
+    } else {
+      setSpec(undefined);
+      setIsSpecLoading(true);
+      loadCalculatorSpecAsync(calculator.slug, calculator.category_slug).then((loaded) => {
+        if (!cancelled) {
+          setSpec(loaded);
+          setIsSpecLoading(false);
+        }
+      });
+    }
+
+    const cachedEd = getCachedCalculatorEditorial(calculator.slug);
+    if (cachedEd) {
+      setEditorial(cachedEd);
+    } else {
+      loadCalculatorEditorialAsync(
+        calculator.slug,
+        calculator.name,
+        calculator.category_slug,
+        calculator.formula
+      ).then((loadedEd) => {
+        if (!cancelled) setEditorial(loadedEd);
+      });
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [calculator.slug, calculator.name, calculator.category_slug, calculator.formula]);
+
+  const { isShareEnabled, readSearchParams, urlSearchVersion } = useCalculatorShare();
 
   const defaultValues = useMemo(() => {
     if (!spec) return { val1: 10, val2: 5 };
@@ -40,13 +108,65 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
     return initial;
   }, [spec]);
 
-  const [inputs, setInputs] = useState<Record<string, any>>(defaultValues);
+  const hydrateFromUrl = useMemo(() => {
+    return () => {
+      const next: Record<string, any> = { ...defaultValues };
+      let hasCustomAdvanced = false;
+      if (!isShareEnabled) return { next, hasCustomAdvanced };
+
+      const sp = readSearchParams();
+      if (!sp) return { next, hasCustomAdvanced };
+
+      const defs = spec?.inputs || [
+        { id: 'val1', type: 'number', defaultValue: 10 } as InputDef,
+        { id: 'val2', type: 'number', defaultValue: 5 } as InputDef,
+      ];
+
+      for (const def of defs) {
+        const raw = sp.get(def.id);
+        if (raw === null) continue;
+
+        if (def.type === 'number') {
+          if (raw.trim() === '') {
+            next[def.id] = '';
+          } else {
+            const parsed = Number(raw);
+            if (Number.isFinite(parsed)) {
+              next[def.id] = parsed;
+              if (def.advanced && parsed !== def.defaultValue) {
+                hasCustomAdvanced = true;
+              }
+            }
+          }
+        } else if (def.type === 'select') {
+          const matchedOption = def.options?.find((opt) => String(opt.value) === raw);
+          if (matchedOption) {
+            next[def.id] = matchedOption.value;
+            if (def.advanced && matchedOption.value !== def.defaultValue) {
+              hasCustomAdvanced = true;
+            }
+          }
+        } else {
+          const sliced = raw.slice(0, 2000);
+          next[def.id] = sliced;
+          if (def.advanced && sliced !== String(def.defaultValue ?? '')) {
+            hasCustomAdvanced = true;
+          }
+        }
+      }
+
+      return { next, hasCustomAdvanced };
+    };
+  }, [defaultValues, isShareEnabled, readSearchParams, spec]);
+
+  const [inputs, setInputs] = useState<Record<string, any>>(() => hydrateFromUrl().next);
 
   useEffect(() => {
-    setInputs(defaultValues);
-    setShowAdvanced(false);
+    const { next, hasCustomAdvanced } = hydrateFromUrl();
+    setInputs(next);
+    setShowAdvanced(hasCustomAdvanced);
     setResultViewMode('text');
-  }, [defaultValues]);
+  }, [hydrateFromUrl, urlSearchVersion]);
 
   const handleInputChange = (id: string, value: any, type: string) => {
     setInputs((prev) => ({
@@ -72,22 +192,13 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
       const v1 = Number(inputs.val1) || 0;
       const v2 = Number(inputs.val2) || 0;
       return {
-        primaryOutput: parseFloat((v1 + v2).toFixed(2)),
+        primaryOutput: roundHalfUp(v1 + v2, 2),
         primaryUnit: 'Result',
         steps: [`Calculation: ${v1} + ${v2} = ${v1 + v2}`],
       };
     }
 
-    try {
-      return spec.calculate(inputs);
-    } catch {
-      return {
-        primaryOutput: 'Error',
-        primaryUnit: 'Invalid Input',
-        error: 'Please enter valid input values within domain limits.',
-        steps: ['Please enter valid input values within domain limits.'],
-      };
-    }
+    return executeCalculatorSpec(spec, inputs);
   }, [spec, inputs]);
 
   const { primaryInputs, advancedInputs } = useMemo(() => {
@@ -99,6 +210,22 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
       advancedInputs: visible.filter((inp) => Boolean(inp.advanced)),
     };
   }, [spec, defaultValues, inputs]);
+
+  const shareParams = useMemo<ShareableParamMap>(() => {
+    const map: ShareableParamMap = {};
+    if (!spec) {
+      map.val1 = inputs.val1 ?? defaultValues.val1;
+      map.val2 = inputs.val2 ?? defaultValues.val2;
+      return map;
+    }
+    for (const inp of [...primaryInputs, ...advancedInputs]) {
+      const val = inputs[inp.id] !== undefined ? inputs[inp.id] : inp.defaultValue;
+      map[inp.id] = val;
+    }
+    return map;
+  }, [spec, primaryInputs, advancedInputs, inputs, defaultValues]);
+
+  useReportShareParams(shareParams);
 
   useComparisonPaneReporter(
     calculation.error
@@ -136,12 +263,24 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
     const prefixPadClass = input.prefix ? 'pl-8' : 'pl-4';
     const isFullWidth = input.type === 'textarea';
 
+    const tooltipInfo = resolveInputTooltip(input, calculator.category_slug);
+
     return (
       <div key={input.id} className={`space-y-1.5 ${isFullWidth ? 'md:col-span-2' : ''}`}>
         <div className="flex items-center justify-between text-xs gap-2">
-          <label htmlFor={fieldId} className="font-semibold text-slate-700 dark:text-slate-300">
-            {input.label}
-          </label>
+          <div className="flex items-center gap-1.5 min-w-0">
+            <label htmlFor={fieldId} className="font-semibold text-slate-700 dark:text-slate-300">
+              {input.label}
+            </label>
+            {tooltipInfo && (
+              <InfoTooltip
+                title={tooltipInfo.title}
+                content={tooltipInfo.content}
+                example={tooltipInfo.example}
+                bounds={tooltipInfo.bounds}
+              />
+            )}
+          </div>
           {input.unit && (
             <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 uppercase shrink-0">
               {input.unit}
@@ -231,19 +370,35 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
     );
   };
 
+  if (isSpecLoading) {
+    return (
+      <div className="p-6 md:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 animate-pulse">
+        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div className="h-4 w-48 bg-slate-200 dark:bg-slate-800 rounded" />
+          <div className="h-4 w-20 bg-slate-200 dark:bg-slate-800 rounded" />
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="h-14 bg-slate-100 dark:bg-slate-800/70 rounded-xl" />
+          <div className="h-14 bg-slate-100 dark:bg-slate-800/70 rounded-xl" />
+        </div>
+        <div className="h-24 bg-blue-50/60 dark:bg-slate-800/80 rounded-2xl" />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div className="p-6 md:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
         {/* Header toolbar */}
         <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
           <div className="flex items-center gap-2 text-slate-800 dark:text-slate-100 font-semibold text-sm">
-            <Calculator className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <Calculator className="w-4 h-4 text-blue-600 dark:text-cyan-400" />
             <span>Interactive Calculation Engine</span>
           </div>
           <button
             onClick={handleReset}
             type="button"
-            className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer font-medium"
+            className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors cursor-pointer font-medium"
             title="Reset to default benchmark values"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -266,7 +421,7 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
               className="w-full px-4 py-3 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition-colors cursor-pointer"
             >
               <span className="flex items-center gap-2">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400" />
                 <span>Advanced Options ({advancedInputs.length})</span>
               </span>
               <ChevronDown
@@ -393,12 +548,12 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
               activeStep={matchedMetricStep || calculation.steps?.[0]}
               accent="teal"
             >
-              <div className="p-6 rounded-2xl bg-gradient-to-br from-indigo-50 via-white to-sky-50 dark:from-slate-800/90 dark:via-slate-800/70 dark:to-indigo-950/40 border border-indigo-100 dark:border-indigo-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 block mb-1">
+              <div className="p-6 rounded-2xl bg-gradient-to-br from-[#EFF4FB] via-white to-cyan-50/60 dark:from-[#101B33] dark:via-slate-800/80 dark:to-[#102A56]/50 border border-blue-200/70 dark:border-blue-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="min-w-0 flex-1">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB] dark:text-cyan-400 block mb-1">
                     {displayUnit}
                   </span>
-                  <div className="text-3xl sm:text-4xl font-extrabold font-mono text-slate-900 dark:text-white tabular-nums tracking-tight">
+                  <div className="text-3xl sm:text-4xl font-extrabold font-mono text-slate-900 dark:text-white tabular-nums tracking-tight break-words">
                     {formattedValue}
                   </div>
                 </div>
@@ -435,9 +590,9 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
           calculation.secondaryOutputs &&
           calculation.secondaryOutputs.length > 0 && (
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Detailed Metrics Breakdown
-            </h4>
+            </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
               {calculation.secondaryOutputs.map((item, idx) => {
                 const isMetricHovered = hoveredMetricIdx === idx;
@@ -514,7 +669,7 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
           calculation.steps.length > 0 && (
           <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              <CheckCircle2 className="w-3.5 h-3.5 text-indigo-500" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400" />
               <span>Step-by-Step Solution Breakdown</span>
             </div>
             <ol className="space-y-2 text-xs font-mono text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200/60 dark:border-slate-800">
@@ -536,13 +691,13 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
                     key={idx}
                     className={`flex items-start gap-2 rounded-md px-2 py-1 transition-colors duration-150 ${
                       isStepHighlighted
-                        ? 'bg-teal-100/80 dark:bg-teal-900/40 text-slate-900 dark:text-white'
+                        ? 'bg-cyan-100/80 dark:bg-cyan-900/40 text-slate-900 dark:text-white'
                         : hoveredMetric
                           ? 'opacity-60'
                           : ''
                     }`}
                   >
-                    <span className="font-bold text-indigo-600 dark:text-indigo-400 shrink-0">{idx + 1}.</span>
+                    <span className="font-bold text-blue-600 dark:text-cyan-400 shrink-0">{idx + 1}.</span>
                     <span className="leading-relaxed">{step}</span>
                   </li>
                 );

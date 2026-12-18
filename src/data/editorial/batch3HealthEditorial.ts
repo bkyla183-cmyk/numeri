@@ -38,7 +38,7 @@ export const batch3HealthEditorial: Record<string, EditorialSection> = {
       ],
     },
     countryContext: {
-      summary: 'Supports instant switching between US Conventional lab reporting and International SI chemistry units:',
+      summary: 'Supports direct switching between US Conventional lab reporting and International SI chemistry units:',
       markets: [
         { region: 'United States', standard: 'Total calcium in mg/dL (normal ~8.5–10.5 mg/dL); serum albumin in g/dL (normal ~3.5–5.0 g/dL).', unitsOrCurrency: 'mg/dL & g/dL', effectiveDate: '2026 Clinical Lab' },
         { region: 'UK / Canada / Australia / NZ', standard: 'SI reporting in mmol/L calcium (normal ~2.12–2.62 mmol/L) and g/L albumin (normal ~35–50 g/L).', unitsOrCurrency: 'mmol/L & g/L', effectiveDate: '2026 NHS / RCPA' },
@@ -461,7 +461,7 @@ export const batch3HealthEditorial: Record<string, EditorialSection> = {
       formula: 'Brzycki = W × 36 ÷ (37 − R)  |  Epley = W × (1 + R ÷ 30)  |  Lombardi = W × R^0.10',
       variableDefinitions: [
         { symbol: 'W', name: 'Weight Lifted', description: 'Total barbell/dumbbell resistance lifted cleanly', unit: 'lb or kg' },
-        { symbol: 'R', name: 'Clean Repetitions (1–15)', description: 'Reps completed with controlled form (best accuracy ≤ 10)', unit: 'reps' },
+        { symbol: 'R', name: 'Clean Repetitions (1–15)', description: 'Reps completed with controlled form (highest accuracy at ≤ 10 reps)', unit: 'reps' },
         { symbol: '1RM', name: 'Composite One-Rep Max', description: 'Equal-weighted mean of Brzycki, Epley, and Lombardi', unit: 'lb or kg' },
       ],
     },
@@ -639,7 +639,7 @@ export const batch3HealthEditorial: Record<string, EditorialSection> = {
       ],
     },
     countryContext: {
-      summary: 'Supports instant kg/lb weight entry for US, UK NHS, Canadian, Australian, and NZ pediatric wards:',
+      summary: 'Supports direct kg/lb weight entry for US, UK NHS, Canadian, Australian, and NZ pediatric wards:',
       markets: [
         { region: 'US & Canada (AAP / CPS)', standard: 'Holliday-Segar 4-2-1 isotonic maintenance guideline for non-neonatal hospitalized children.', unitsOrCurrency: 'kg or lb / mL/hr', effectiveDate: '2026 AAP' },
         { region: 'UK (NICE NG29) & AU (RCH)', standard: 'NICE NG29 and Royal Children’s Hospital Melbourne weight-tiered mL/hr tables with isotonic sodium.', unitsOrCurrency: 'kg / mL/hr', effectiveDate: '2026 NICE / RCH' },

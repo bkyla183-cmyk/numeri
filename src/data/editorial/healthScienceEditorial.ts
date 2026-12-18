@@ -3,7 +3,7 @@ import type { EditorialSection } from '../calculatorEditorial.ts';
 export const healthScienceEditorial: Record<string, EditorialSection> = {
   'bmi-calculator': {
     overview:
-      'Body Mass Index (BMI) is a standardized population screening metric endorsed by the World Health Organization (WHO), US CDC, and UK NHS to evaluate body weight relative to height. It classifies adults into weight categories associated with population-level metabolic and cardiovascular risk.',
+      'Body Mass Index (BMI) is a standardized population screening metric endorsed by the World Health Organization (WHO) and US CDC to evaluate body weight relative to height. It classifies adults into weight categories associated with population-level metabolic and cardiovascular risk.',
     detailedExplanation:
       'Because BMI uses height squared in the denominator, it approximates body frame scaling without requiring specialized imaging equipment. However, BMI does not distinguish lean skeletal muscle mass from adipose tissue, so muscular athletes or older adults with low muscle mass should interpret BMI alongside waist circumference and body-fat percentage.',
     formulaDisplay: {
@@ -237,7 +237,7 @@ export const healthScienceEditorial: Record<string, EditorialSection> = {
       title: 'Dietary Reference Intakes (AMDR) & Nutrition Labeling',
       description: 'Clinical nutritional frameworks governing macronutrient ranges:',
       points: [
-        'Atwater Energy System: FDA and global nutrition labels compute calories using 4 kcal/g protein, 4 kcal/g carbs, and 9 kcal/g fats.',
+        'Atwater Energy System: Standard nutrition labels compute calories using 4 kcal/g protein, 4 kcal/g carbs, and 9 kcal/g fats.',
         'NASEM Acceptable Macronutrient Ranges (AMDR): 10%–35% protein, 45%–65% carbohydrates, 20%–35% fats for general adult health.',
         'Minimum Dietary Fat: Keep fat intake roughly ≥ 0.3 g/lb body weight to support fat-soluble vitamins and steroid hormones.',
       ],
@@ -290,7 +290,7 @@ export const healthScienceEditorial: Record<string, EditorialSection> = {
       points: [
         'Official Road Distances: 5K (5.0 km / 3.107 mi), 10K (10.0 km / 6.214 mi), Half Marathon (21.0975 km / 13.109 mi), Marathon (42.195 km / 26.219 mi).',
         'Riegel Fatigue Reality: Real marathon times scale non-linearly relative to shorter 5K/10K efforts without endurance mileage.',
-        'Negative Splits: Running the second half slightly faster than the first half is strongly associated with personal-best marathon pacing.',
+        'Negative Splits: Running the second half slightly faster than the first half is strongly associated with personal-record marathon pacing.',
       ],
     },
     commonMistakes: {

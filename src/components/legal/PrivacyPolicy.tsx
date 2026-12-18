@@ -53,9 +53,12 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack, onNavigateContact }) =>
             <li><code className="font-mono text-xs">calc_theme</code> — remembers your light or dark display preference.</li>
             <li><code className="font-mono text-xs">calc_saved_calcs</code> &amp; <code className="font-mono text-xs">calc_saved_posts</code> — stores bookmarked calculators and reading list guides locally.</li>
             <li><code className="font-mono text-xs">numeriq_calc_usage</code> — counts calculator opens locally in your browser to sort the &quot;Featured &amp; Trending&quot; panel (you may reset this anytime on the homepage).</li>
+            <li><code className="font-mono text-xs">numeriq_calculation_history</code> — stores up to 10 recent calculation snapshots locally so you can review or restore previous runs (clearable anytime inside Calculation History).</li>
+            <li><code className="font-mono text-xs">numeriq_calculator_notes</code> &amp; <code className="font-mono text-xs">numeriq_rounding_precision</code> — remembers per-calculator scratchpad notes and your optional decimal rounding preference.</li>
+            <li><code className="font-mono text-xs">numeriq_editorial_feedback</code> — stores formatted feedback drafts locally in your browser when you compose a note via the Feedback widget.</li>
           </ul>
           <p>
-            You can inspect or clear this data at any time through your browser settings or via the clear controls inside the Saved and Featured panels.
+            You can inspect or clear this data at any time through your browser settings or via the clear controls inside the Saved, Calculation History, and Featured panels.
           </p>
         </section>
 
@@ -67,21 +70,48 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack, onNavigateContact }) =>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">4. Advertising &amp; Third-Party Cookies</h2>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">4. Google AdSense, Advertising &amp; Third-Party Cookies</h2>
           <p>
-            Numeriq is architected to support ethical, policy-compliant display advertising (such as Google AdSense) only after formal publisher approval, domain verification, and regional consent configuration are completed. No third-party advertising scripts or tracking pixels are activated without authorization. When active on a verified deployment, advertising partners may use cookies or local identifiers to serve contextual or personalized ads and measure performance.
+            Numeriq is designed to support policy-compliant display advertising (including Google AdSense) only after formal publisher approval, domain verification, and regional consent configuration. When advertising is enabled, third-party vendors, including Google, use cookies to serve ads based on a visitor&apos;s prior visits to this site or other websites.
           </p>
           <p>
-            Visitors can learn about how Google uses information from partner sites and manage personalized advertising preferences at:{' '}
-            <a
-              href="https://policies.google.com/technologies/ads"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-indigo-600 dark:text-indigo-400 underline font-mono break-all"
-            >
-              https://policies.google.com/technologies/ads
-            </a>
+            Google&apos;s use of advertising cookies enables it and its partners to serve ads to visitors based on their visit to this site and/or other sites on the Internet. Where required by law (including the EEA, UK, and Switzerland), non-essential advertising cookies remain blocked until you provide consent via a Google-certified Consent Management Platform (CMP). You may also change or withdraw consent at any time.
           </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>
+              Manage or opt out of personalized Google advertising:{' '}
+              <a
+                href="https://www.google.com/settings/ads"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-600 dark:text-indigo-400 underline font-mono break-all"
+              >
+                https://www.google.com/settings/ads
+              </a>
+            </li>
+            <li>
+              Opt out of participating third-party vendors&apos; personalized advertising cookies:{' '}
+              <a
+                href="https://www.aboutads.info/choices/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-600 dark:text-indigo-400 underline font-mono break-all"
+              >
+                https://www.aboutads.info/choices/
+              </a>
+            </li>
+            <li>
+              Read how Google uses information from partner sites:{' '}
+              <a
+                href="https://policies.google.com/technologies/ads"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-600 dark:text-indigo-400 underline font-mono break-all"
+              >
+                https://policies.google.com/technologies/ads
+              </a>
+            </li>
+          </ul>
         </section>
 
         <section className="space-y-2">
@@ -104,9 +134,13 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack, onNavigateContact }) =>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">7. Contact &amp; Inquiries</h2>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">7. Contact &amp; Privacy Inquiries</h2>
           <p>
-            Questions regarding this Privacy Policy or requests about formula or site compliance may be submitted via our{' '}
+            Questions regarding this Privacy Policy, cookie consent, or data rights may be directed to{' '}
+            <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
+              privacy@dryrun.example.com
+            </code>{' '}
+            or prepared via our{' '}
             <a
               href="/contact"
               onClick={(e) => {

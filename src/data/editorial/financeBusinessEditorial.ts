@@ -36,7 +36,7 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
       title: 'Consumer Lending & Truth in Lending Disclosures',
       description: 'Installment loan quotes are governed by transparent rate disclosure frameworks:',
       points: [
-        'Truth in Lending Act (TILA / CFPB Regulation Z): US lenders must disclose the Annual Percentage Rate (APR), finance charge, amount financed, and total of payments prior to signing.',
+        'Truth in Lending Act (TILA / Regulation Z): US lenders must disclose the Annual Percentage Rate (APR), finance charge, amount financed, and total of payments prior to signing.',
         'Reducing-Balance vs. Flat-Rate Loans: Standard bank amortization charges interest strictly on remaining principal; avoid flat-rate offers that compute interest on original principal across the whole term.',
         'Prepayment Rules: Confirm whether the loan contract imposes origination fees or early payoff penalties before accelerating principal payments.',
       ],
@@ -174,7 +174,7 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
     detailedExplanation:
       'While monthly compounding models paycheck savings, annual investment models fit yearly bonus allocations, annual IRA maximums, and yearly rebalancing assumptions. Compound returns depend heavily on contribution consistency and staying invested across full market cycles.',
     formulaDisplay: {
-      formula: 'A = P(1 + r)^t + PMT_annual · [((1 + r)^t - 1) / r] · (1 + r)',
+      formula: 'A = P(1 + r)^t + PMT_annual · [((1 + r)^t - 1) / r] · (1 + r if beginning-of-period)',
       latex: 'A = P(1+r)^t + \\text{PMT}_{\\text{annual}} \\frac{(1+r)^t - 1}{r}(1+r)',
       variableDefinitions: [
         { symbol: 'P', name: 'Starting Capital', description: 'Initial lump-sum portfolio value', unit: 'Currency' },
@@ -226,55 +226,58 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
 
   'retirement-calculator': {
     overview:
-      'A retirement nest-egg calculator estimates the investment portfolio needed to fund annual living expenses sustainably using the 4% Safe Withdrawal Rule, after subtracting expected Social Security or pension income.',
+      'A retirement nest-egg calculator estimates the investment portfolio needed to fund annual living expenses using your chosen Withdrawal Rate (4% Rule by default), after subtracting expected Social Security or pension income.',
     detailedExplanation:
-      'By determining how much annual spending your investments must cover beyond guaranteed pension or Social Security checks, the 25× rule translates lifestyle needs into a concrete target portfolio. Subtracting your existing savings reveals whether your current trajectory covers the gap over your remaining working years.',
+      'By determining how much annual spending your investments must cover beyond fixed pension or Social Security checks, the 25× rule translates lifestyle needs into a concrete target portfolio. Both your existing savings and planned monthly contributions are projected forward using consistent monthly compounding (r_annual ÷ 12 over 12 × years months) so growth assumptions match monthly saving behavior. Limitation: This calculation does not account for inflation; projected balances and target spending remain in unadjusted terms unless you enter an inflation-adjusted (real) return rate.',
     formulaDisplay: {
-      formula: 'Target Portfolio = (Annual Living Expenses - Guaranteed Income) × 25',
-      latex: '\\text{Target} = \\frac{\\text{Annual Expenses} - \\text{Social Security}}{0.04}',
+      formula: 'Target Portfolio = (Annual Living Expenses - Fixed Pension Income) ÷ Withdrawal Rate   |   FV = P(1 + r/12)^(12t) + PMT[((1 + r/12)^(12t) - 1)/(r/12)]',
+      latex: '\\text{Target} = \\frac{\\text{Annual Expenses} - \\text{Social Security}}{\\text{Withdrawal Rate}}, \\quad \\text{FV} = P\\left(1+\\frac{r}{12}\\right)^{12t} + \\text{PMT}\\frac{(1+r/12)^{12t}-1}{r/12}',
       variableDefinitions: [
         { symbol: 'Annual Expenses', name: 'Retirement Spending', description: 'Estimated annual cash needed in retirement', unit: 'Currency/yr' },
-        { symbol: 'Social Security', name: 'Guaranteed Income', description: 'Expected pension or Social Security benefit', unit: 'Currency/yr' },
-        { symbol: '25× Multiplier', name: '4% Rule Factor', description: 'Reciprocal of a 4% initial annual withdrawal rate', unit: 'Multiplier' },
+        { symbol: 'Social Security', name: 'Fixed Pension Income', description: 'Expected pension or Social Security benefit', unit: 'Currency/yr' },
+        { symbol: 'P & PMT', name: 'Savings & Monthly Contribution', description: 'Current balance and monthly savings, both compounded monthly at r/12', unit: 'Currency' },
+        { symbol: 'Withdrawal Rate', name: 'Withdrawal Rate (%)', description: 'Initial annual withdrawal percentage (4% = 25× multiplier)', unit: '%' },
       ],
     },
     workedExample: {
-      scenario: 'Planning for $60,000/year in retirement expenses with $20,000/year in expected Social Security, $150,000 currently saved, and 20 years to retirement.',
+      scenario: 'Planning for $60,000/year in retirement expenses with $20,000/year in expected Social Security, $100,000 currently saved, $1,000/month contributions, 7% annual return (compounded monthly), 4% withdrawal rate, and 10 years to retirement.',
       inputs: [
         { name: 'Annual Retirement Spending', value: '$60,000' },
         { name: 'Expected Social Security', value: '$20,000/yr' },
-        { name: 'Current Retirement Savings', value: '$150,000' },
-        { name: 'Years Until Retirement', value: '20 years' },
+        { name: 'Current Retirement Savings', value: '$100,000' },
+        { name: 'Planned Monthly Savings', value: '$1,000/mo' },
+        { name: 'Years Until Retirement & Return', value: '10 years @ 7%/yr (monthly compounding)' },
       ],
       steps: [
         'Compute net annual portfolio gap: $60,000 - $20,000 = $40,000/yr.',
-        'Apply the 4% Rule (× 25): $40,000 × 25 = $1,000,000 target portfolio.',
-        'Project current $150,000 forward 20 years at benchmark real growth to gauge remaining savings needed.',
+        'Apply the 4% Withdrawal Rate (× 25): $40,000 ÷ 0.04 = $1,000,000 target portfolio.',
+        'Project savings over 120 months at r_mo = 7%/12: $100,000 × (1 + 0.07/12)^120 = $200,966.14 + monthly contributions $173,084.81 = $374,051 projected balance ($625,949 remaining gap).',
       ],
-      result: '$1,000,000 Required Retirement Portfolio',
-      interpretation: 'Every $20,000 in guaranteed annual income lowers your required investment portfolio by $500,000 under the 4% rule.',
+      result: '$1,000,000 Target Portfolio ($374,051 Projected Balance)',
+      interpretation: 'Using consistent monthly compounding across both starting savings and monthly contributions avoids under-projecting lump-sum growth by $4,251 over 10 years compared with mixing annual and monthly compounding. Note that this calculation does not account for inflation.',
     },
     regulatoryAndStandards: {
-      title: 'Trinity Study & Safe Withdrawal Rate Research',
+      title: 'Trinity Study & Withdrawal Rate Research',
       description: 'Empirical retirement planning assumptions derived from historical portfolio studies:',
       points: [
-        'The 4% Rule (Trinity Study): Designed for a 30-year retirement horizon with a balanced stock/bond allocation and annual inflation adjustments.',
+        'The 4% Withdrawal Rate (Trinity Study): Designed for a 30-year retirement horizon with a balanced stock/bond allocation.',
+        'Monthly Compounding Assumption: Expected annual returns are divided by 12 and applied monthly across both existing savings and ongoing contributions.',
+        'Inflation Limitation: This calculation does not account for inflation; use an inflation-adjusted (real) expected return if you want results in today\'s purchasing power.',
         'Early Retirement Buffer: Retirees planning 40- to 50-year horizons often tighten initial withdrawal rates toward 3.25%–3.5% (28×–31× expenses).',
-        'Required Minimum Distributions & Taxes: Remember that Traditional 401(k)/IRA withdrawals are taxed as ordinary income.',
       ],
     },
     commonMistakes: {
-      title: 'Forgetting Healthcare & Pre-Medicare Expenses',
-      explanation: 'Assuming household expenses automatically drop at retirement can backfire if healthcare, travel, or home maintenance outlays rise.',
+      title: 'Forgetting Healthcare & Inflation Effects',
+      explanation: 'Assuming household expenses stay flat can backfire if healthcare outlays rise or inflation erodes purchasing power—this calculation does not account for inflation directly.',
     },
     proTips: [
       'Recalculate target expenses using after-tax cash requirements rather than gross pre-retirement salary.',
-      'Delaying Social Security benefits increases inflation-adjusted guaranteed income, shrinking your portfolio burden.',
+      'Delaying Social Security benefits increases inflation-adjusted fixed income, shrinking your portfolio burden.',
     ],
     editorialReview: {
       reviewedBy: 'Numeriq Retirement Planning Desk',
       reviewDate: 'October 2026',
-      accuracyStandard: 'Grounded in standard 4% safe-withdrawal methodology and inflation-adjusted cash-flow gap analysis.',
+      accuracyStandard: 'Grounded in standard 4% withdrawal-rate methodology and monthly-compounded cash-flow gap analysis.',
     },
   },
 
@@ -337,7 +340,7 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
     detailedExplanation:
       'Foreign exchange quotes always express how many units of a quote currency equal one unit of the base currency. Because retail banks, airport kiosks, and card processors bake a 1% to 8% spread inside their quoted rate, multiplying by the actual offered rate shows exactly what lands in the destination account.',
     formulaDisplay: {
-      formula: 'Converted Amount = Base Amount × Exchange Rate   |   Inverse Rate = 1 / Exchange Rate',
+      formula: 'Converted Amount = Base Amount × Exchange Rate × (1 - Fee%)   |   Inverse Rate = 1 / Exchange Rate',
       latex: 'A_{\\text{target}} = A_{\\text{base}} \\times R, \\quad R_{\\text{inv}} = \\frac{1}{R}',
       variableDefinitions: [
         { symbol: 'Amount', name: 'Base Sum', description: 'Money amount in source currency', unit: 'Currency' },
@@ -425,7 +428,7 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
       explanation: 'Adding new card charges resets the payoff clock and accrues daily interest immediately once the grace period is lost.',
     },
     proTips: [
-      'Always keep your monthly payment comfortably above first-month interest to guarantee steady principal reduction.',
+      'Always keep your monthly payment comfortably above first-month interest to maintain steady principal reduction.',
       'Compare debt avalanche (highest APR first) vs. a 0% balance transfer offer to reduce carrying costs.',
     ],
     editorialReview: {
@@ -441,7 +444,7 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
     detailedExplanation:
       'Auto dealerships frequently negotiate around monthly payment targets by quietly extending loan terms to 72 or 84 months. Calculating the financed principal alongside total lifetime interest reveals whether a lower monthly quote actually inflates total vehicle cost.',
     formulaDisplay: {
-      formula: 'M = (Price - Down) · [r(1 + r)^n] / [(1 + r)^n - 1]',
+      formula: 'M = (Price + Sales Tax + Fees - Down - TradeIn) · [r(1 + r)^n] / [(1 + r)^n - 1]',
       latex: 'M = (V - D) \\frac{r(1+r)^n}{(1+r)^n - 1}',
       variableDefinitions: [
         { symbol: 'V - D', name: 'Financed Amount', description: 'Vehicle purchase price minus down payment/trade-in', unit: 'Currency' },
@@ -490,7 +493,7 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
 
   '401k-calculator': {
     overview:
-      'A 401(k) retirement calculator projects long-term workplace retirement wealth by combining employee salary deferrals, employer matching caps, existing account balances, investment compounding, and working years remaining.',
+      'A 401(k) retirement calculator projects long-term workplace retirement wealth by combining employee salary deferrals, employer matching caps, existing account balances, investment compounding, and working years remaining. Scope: United States employer-sponsored 401(k) plans under IRS IRC §401(k) rules (2025/2026 tax year; confirm current annual deferral limits).',
     detailedExplanation:
       'Employer matching acts as an immediate risk-free return on employee deferrals up to the plan threshold. Modeling both employee and employer streams separately demonstrates why capturing the full employer match is one of the highest-return moves in personal finance.',
     formulaDisplay: {
@@ -517,7 +520,7 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
         'Total Year 1 deposit = $9,350/yr ($779.17/mo), compounded monthly over 300 months alongside $45,000 at 7.5% APR ($233,750 deposits + $696,512.05 growth).',
       ],
       result: '$975,262.05 Projected 401(k) Balance',
-      interpretation: 'Employer matching contributes an instant $2,550/yr risk-free boost that compounds into well over $200,000 of the ending balance; optional salary growth and the 2025 IRS $23,500 deferral cap can also be enabled.',
+      interpretation: 'Employer matching contributes an immediate $2,550/yr employer contribution that compounds into well over $200,000 of the ending balance; optional salary growth and the 2025 IRS $23,500 deferral cap can also be enabled.',
     },
     regulatoryAndStandards: {
       title: 'US Workplace Retirement Plan Rules (IRC Section 401(k))',
@@ -576,7 +579,7 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
       title: 'Consumer Price Index (CPI) Measurement Conventions',
       description: 'Macroeconomic standards behind inflation metrics:',
       points: [
-        'US BLS CPI-U & UK ONS CPI: National statistics agencies track weighted baskets of housing, food, energy, healthcare, and transport.',
+        'Consumer Price Index (US CPI-U & UK ONS CPI): National statistics agencies track weighted baskets of housing, food, energy, healthcare, and transport.',
         'Rule of 70 for Inflation: Divide 70 by the inflation rate to estimate how many years it takes prices to double.',
         'Real Interest Rate (Fisher Equation): Approximate real return by subtracting inflation from nominal investment yield.',
       ],
@@ -703,37 +706,40 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
 
   'income-tax-calculator': {
     overview:
-      'A 2024 & 2025 US Federal Income Tax calculator estimates federal tax liability, marginal bracket, effective tax rate, and after-tax income across Single, Married Filing Jointly, and Head of Household filing statuses with optional pre-tax deductions.',
+      'The US Federal Income Tax Calculator (2024–2027) estimates federal tax liability, marginal bracket, effective tax rate, and taxable income across Single, Married Filing Jointly, and Head of Household filing statuses using 2026 IRS brackets by default, with selectable 2027 (Rev. Proc. 2026-35), 2025, and 2024 tax years.',
     detailedExplanation:
-      'Because US federal income tax is progressive, moving into a higher bracket never taxes your entire paycheck at the higher rate—only dollars above each bracket threshold incur the next marginal rate after subtracting pre-tax retirement/HSA contributions and either the IRS standard deduction (2024 or 2025) or itemized deductions.',
+      'Because US federal income tax is progressive, moving into a higher bracket never taxes your entire paycheck at the higher rate—only dollars above each threshold incur the next marginal rate after subtracting pre-tax 401(k)/HSA contributions and the greater of your itemized deductions or the IRS standard deduction for the selected tax year (2026 default, 2025, or 2024).',
     formulaDisplay: {
       formula: 'Taxable Income = max(0, Gross Income - Pretax Deductions - max(Standard Deduction, Itemized)); Tax = Σ (Slice_i × Rate_i)',
       latex: '\\text{Tax} = \\sum_{i} \\max\\big(0, \\min(Y_{\\text{tax}}, b_i) - b_{i-1}\\big) \\cdot r_i',
       variableDefinitions: [
         { symbol: 'Gross Income', name: 'Gross Annual Income', description: 'Annual wages/income prior to pre-tax & standard deductions', unit: 'USD/yr' },
-        { symbol: 'Std Ded', name: 'IRS Standard Deduction', description: '2024: $14,600 / $29,200 / $21,900 | 2025: $15,000 / $30,000 / $22,500', unit: 'USD' },
+        { symbol: 'Std Ded', name: 'IRS Standard Deduction', description: '2026 (default): $16,100 Single / $32,200 MFJ / $24,150 HOH (2025 & 2024 also selectable)', unit: 'USD' },
         { symbol: 'Effective %', name: 'Effective Tax Rate', description: 'Total federal tax divided by gross income', unit: '%' },
       ],
     },
     workedExample: {
-      scenario: 'Estimating 2024 federal income tax for a Single filer earning $85,000 taking the standard deduction.',
+      scenario: 'Estimating 2026 federal income tax for a Single filer earning $75,000 taking the 2026 standard deduction.',
       inputs: [
-        { name: 'Gross Annual Income', value: '$85,000' },
-        { name: 'Tax Year & Status', value: '2024 Single ($14,600 standard deduction)' },
+        { name: 'Gross Annual Income', value: '$75,000' },
+        { name: 'Tax Year & Status', value: '2026 Single ($16,100 standard deduction)' },
       ],
       steps: [
-        'Subtract 2024 Single standard deduction: $85,000 - $14,600 = $70,400 taxable income.',
-        'Apply 2024 progressive brackets: 10% on first $11,600 ($1,160) + 12% on next $35,550 ($4,266) + 22% on remaining $23,250 ($5,115).',
-        'Sum bracket slices: $1,160 + $4,266 + $5,115 = $10,541 total federal tax (12.40% effective rate).',
+        'Subtract 2026 Single standard deduction: $75,000 - $16,100 = $58,900 taxable income.',
+        'Apply 2026 progressive brackets (Rev. Proc. 2025-32): 10% on first $12,400 ($1,240) + 12% on next $38,000 ($4,560) + 22% on remaining $8,500 ($1,870).',
+        'Sum bracket slices: $1,240 + $4,560 + $1,870 = $7,670 total federal tax (10.23% effective rate).',
       ],
-      result: '$10,541 Estimated Federal Income Tax (22% marginal / 12.40% effective)',
-      interpretation: 'Even though the filer sits in the 22% marginal bracket, only 12.40% of gross income goes to federal income tax due to the deduction and lower brackets. Switching to 2025 raises the Single standard deduction to $15,000.',
+      result: '$7,670 Estimated 2026 Federal Income Tax (22% marginal / 10.23% effective)',
+      interpretation: 'Even though the filer sits in the 22% marginal bracket, only 10.23% of gross income goes to federal income tax due to the $16,100 standard deduction and lower progressive brackets. You can also switch the Tax Year selector to 2025 or 2024.',
     },
     regulatoryAndStandards: {
-      title: 'IRS Rev. Proc. 2023-34 (2024) & Rev. Proc. 2024-40 (2025)',
-      description: 'Official IRS inflation-adjusted figures used in ordinary-income estimation:',
+      title: 'IRS Rev. Proc. 2026-35 (2027), Rev. Proc. 2025-32 (2026), Rev. Proc. 2024-40 (2025) & Rev. Proc. 2023-34 (2024)',
+      description: 'Official IRS inflation-adjusted figures used across the selectable tax years:',
       points: [
-        'Standard Deductions: 2024 uses $14,600 (Single), $29,200 (MFJ), $21,900 (HOH); 2025 increases to $15,000 (Single), $30,000 (MFJ), and $22,500 (HOH).',
+        '2027 Standard Deductions (Selectable — Rev. Proc. 2026-35): $16,600 (Single / MFS), $33,200 (MFJ), and $24,925 (HOH); Single brackets: $12,800 / $52,025 / $109,125 / $208,325 / $264,550 / $661,375.',
+        '2026 Standard Deductions (Default — Rev. Proc. 2025-32, Section 4.14(1), PDF p. 18): $16,100 (Single / MFS), $32,200 (MFJ), and $24,150 (HOH); 2025 uses $15,000 / $30,000 / $22,500; 2024 uses $14,600 / $29,200 / $21,900.',
+        '2026 Progressive Brackets (Rev. Proc. 2025-32, Section 4.01, PDF pp. 10–11): Table 1 MFJ (p. 10), Table 2 Head of Household ($17,700 / $67,450 / $105,700 / $201,750 / $256,200 / $640,600 — pp. 10–11), and Table 3 Single (p. 11). All 2026 thresholds are verified line-by-line.',
+        '2025 Tax Year Note: The 2025 figures in this calculator are those published in Rev. Proc. 2024-40, before the 2025 changes enacted under the One Big Beautiful Bill Act.',
         '7 Progressive Ordinary Rates: 10%, 12%, 22%, 24%, 32%, 35%, and 37%.',
         'Pre-Tax & Itemized Support: Supports Traditional 401(k)/HSA deductions and automatically compares itemized vs. standard deductions.',
       ],
@@ -749,13 +755,13 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
     editorialReview: {
       reviewedBy: 'Numeriq Tax & Payroll Research Desk',
       reviewDate: 'October 2026',
-      accuracyStandard: 'Calibrated directly to IRS Revenue Procedure 2023-34 Tax Year 2024 brackets and deductions.',
+      accuracyStandard: 'Calibrated directly to IRS Revenue Procedure 2025-32 (2026), 2024-40 (2025), and 2023-34 (2024) brackets and deductions.',
     },
   },
 
   'sales-tax-calculator': {
     overview:
-      'A sales tax calculator computes the consumption tax amount and tax-inclusive checkout total for any net item price and state/local tax rate—and works in reverse to extract pre-tax price from a receipt total.',
+      'A sales tax calculator computes the consumption tax amount and tax-inclusive checkout total for any net item price and state/local tax rate—and works in reverse to extract pre-tax price from a receipt total. Scope: Any jurisdiction with additive point-of-sale tax (commonly United States state/local sales tax; enter your local combined rate).',
     detailedExplanation:
       'In North America, retail shelf tags exclude sales tax until checkout, combining state base rates with county and municipal add-ons. Multiplying net price by (1 + rate) gives the total, while dividing a total receipt by (1 + rate) backs out the exact pre-tax merchandise subtotal.',
     formulaDisplay: {
@@ -806,7 +812,7 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
 
   'hourly-to-salary-calculator': {
     overview:
-      'An hourly-to-salary calculator converts an hourly wage rate into equivalent annual, monthly, biweekly, and weekly gross pay based on actual weekly hours and paid weeks per year.',
+      'An hourly-to-salary calculator converts an hourly wage rate into equivalent annual, monthly, biweekly, and weekly gross pay based on actual weekly hours and paid weeks per year. Scope: International gross-pay conversion tool (country-agnostic; general pay-period conversion before local payroll taxes).',
     detailedExplanation:
       'Comparing a $35/hr contract or hourly offer against a salaried position requires normalizing work schedules. While 40 hours × 52 weeks (2,080 hours) serves as the standard full-time benchmark, adjusting weeks worked for unpaid time off gives a realistic annual gross comparison.',
     formulaDisplay: {
@@ -859,11 +865,11 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
 
   'salary-to-hourly-calculator': {
     overview:
-      'A salary-to-hourly calculator breaks an annual gross compensation package down into effective hourly, daily, weekly, and monthly earnings based on your true weekly working hours.',
+      'A salary-to-hourly calculator breaks an annual gross compensation package down into effective hourly, daily, weekly, and monthly earnings based on your true weekly working hours. Scope: International gross-salary breakdown tool (country-agnostic; general gross-pay schedule conversion before local income taxes).',
     detailedExplanation:
       'Exempt salaried roles often quote compensation annually while expecting 45 to 55 hours per week. Dividing your annual salary by your actual weekly hours × 52 reveals your true effective hourly rate so you can weigh workload against compensation fairly.',
     formulaDisplay: {
-      formula: 'Hourly Rate = Annual Salary / (Hours/Week × 52)',
+      formula: 'Hourly Rate = Annual Salary / (Hours/Week × Weeks/Year)',
       latex: 'H_{\\text{rate}} = \\frac{S_{\\text{annual}}}{h_{\\text{week}} \\times 52}',
       variableDefinitions: [
         { symbol: 'S_annual', name: 'Annual Salary', description: 'Total gross yearly salary before taxes', unit: 'Currency/yr' },
@@ -890,7 +896,7 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
       points: [
         'Standard 2,080-Hour Denominator: Mirrors a 40-hour workweek across 52 weeks including paid holidays.',
         'Overtime Opportunity Cost: Compare exempt salary effective hourly rates against non-exempt hourly plus overtime offers.',
-        'Total Rewards Accounting: Include guaranteed bonuses and employer retirement contributions for apples-to-apples comparisons.',
+        'Total Rewards Accounting: Include fixed bonuses and employer retirement contributions for apples-to-apples comparisons.',
       ],
     },
     commonMistakes: {
@@ -910,7 +916,7 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
 
   'take-home-pay-calculator': {
     overview:
-      'A take-home pay estimator converts gross annual salary into net monthly and biweekly paycheck cash flow after deducting federal tax withholding, state income tax, FICA payroll taxes, and pre-tax benefit deductions.',
+      'A take-home pay estimator converts gross annual salary into net monthly and biweekly paycheck cash flow after deducting federal tax withholding, state income tax, FICA payroll taxes, and pre-tax benefit deductions. Scope: United States federal/state effective-rate paycheck estimation (enter your applicable withholding and pre-tax deduction rates).',
     detailedExplanation:
       'Job offers advertise gross annual salary, but household budgets run on net deposits hitting your checking account. Modeling withholding percentages alongside pre-tax 401(k)/HSA/health deductions reveals real spendable cash before signing a lease or mortgage.',
     formulaDisplay: {
@@ -968,7 +974,7 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
     detailedExplanation:
       'Every unit sold above variable cost contributes a fixed dollar slice—called the Contribution Margin—toward paying down rent, salaries, software, and equipment leases. Once total contribution matches fixed costs, every subsequent unit generates direct operating profit.',
     formulaDisplay: {
-      formula: 'Break-Even Units = Fixed Costs / (Selling Price - Variable Cost per Unit)',
+      formula: 'Break-Even Units = ceil(Fixed Costs / (Price - Variable Cost))  |  Target Profit Units = ceil((Fixed Costs + Target Profit) / (Price - Variable Cost))',
       latex: 'Q_{\\text{BE}} = \\frac{F}{P - V}',
       variableDefinitions: [
         { symbol: 'F', name: 'Fixed Costs', description: 'Overhead unaffected by output volume (rent, base payroll)', unit: 'Currency' },
@@ -1017,7 +1023,7 @@ export const financeBusinessEditorial: Record<string, EditorialSection> = {
 
   'vat-calculator': {
     overview:
-      'A Value Added Tax (VAT) calculator both adds VAT onto net B2B/service prices and reverse-extracts embedded VAT from gross tax-inclusive retail receipts across UK, European, and international VAT rates.',
+      'A Value Added Tax (VAT) calculator both adds VAT onto net B2B/service prices and reverse-extracts embedded VAT from gross tax-inclusive retail receipts across UK, European, and international VAT rates. Scope: International Value-Added Tax / GST modeling (UK, EU, Australia, NZ, Canada, or any jurisdiction; enter your applicable statutory rate).',
     detailedExplanation:
       'Unlike US sales tax added at checkout, consumer prices across the UK, EU, Australia (GST), and Gulf states are typically displayed VAT-inclusive. Calculating net revenue on a €240 gross invoice at 20% VAT requires dividing by 1.20 rather than subtracting 20%.',
     formulaDisplay: {

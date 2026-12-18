@@ -354,7 +354,7 @@ export const batch1FinanceEditorialPart1: Record<string, EditorialSection> = {
       title: 'Fixed-Term Deposit Tax & Penalty Conventions',
       description: 'Contract terms affect net maturity beyond headline interest rates:',
       points: [
-        'IRS Annual Accrual Reporting (1099-INT): For US multi-year CDs exceeding 1 year, interest credited or constructively available each calendar year is typically taxable annually rather than deferred entirely to maturity.',
+        'Annual Interest Accrual Reporting (1099-INT): For US multi-year CDs exceeding 1 year, interest credited or constructively available each calendar year is typically taxable annually rather than deferred entirely to maturity.',
         'Early Withdrawal Penalties: Breaking a term deposit prior to maturity commonly forfeits 90 to 365 days of simple interest and may dip into principal on recently opened CDs.',
         'US/CA/UK/AU Product Equivalents: Covers US Certificates of Deposit, UK Fixed-Rate Bonds, Canadian GICs, and Australian Term Deposits.',
       ],
@@ -750,7 +750,7 @@ export const batch1FinanceEditorialPart1: Record<string, EditorialSection> = {
       interpretation: 'Putting $818.95/month aside smooths $7,500 of lumpy annual bills into predictable Needs/Wants cash flow—never requiring a credit card float or emergency fund dip.',
     },
     regulatoryAndStandards: {
-      title: 'Accrual Cash-Flow Budgeting Best Practices',
+      title: 'Accrual Cash-Flow Budgeting Standard Practices',
       description: 'Consumer finance counselors recommend sinking funds as the structural bridge between monthly budgets and true annual expenses:',
       points: [
         'Separation from Emergency Reserves: Emergency funds exist for unknown shocks (job loss, medical crises); sinking funds exist for known future bills (car tires, taxes, annual insurance).',

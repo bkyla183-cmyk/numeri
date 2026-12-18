@@ -18,6 +18,7 @@ export interface InputDef {
   options?: SelectOption[];
   placeholder?: string;
   helpText?: string;
+  tooltip?: string;
   rows?: number;
   advanced?: boolean;
   visibleWhen?: (values: Record<string, any>) => boolean;

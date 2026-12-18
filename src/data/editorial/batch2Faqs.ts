@@ -45,30 +45,30 @@ export const batch2Faqs: Record<string, FAQItem[]> = {
   ],
   'mortgage-payoff-extra-payment-calculator': [
     {
-      question: 'Why does a true bi-weekly mortgage schedule shave years off a 30-year loan?',
-      answer: 'There are 52 weeks in a year, creating 26 bi-weekly half-payments—equivalent to 13 full monthly P&I payments per year instead of 12. That automatic 13th principal payment directly reduces compounding principal each year.',
+      question: 'How much does an extra $350 a month save on a $350,000 loan?',
+      answer: 'At 6.5% over 25 years the scheduled principal and interest is $2,363.23 a month and total interest is $358,967.52. Adding $350 a month pays the loan off in 223 months instead of 300 and cuts interest to $252,597.71, saving $106,369.81 and 6 years 5 months.',
     },
     {
-      question: 'What is the difference between a true bi-weekly schedule and semi-monthly payments?',
-      answer: 'Semi-monthly payments (24 half-payments on the 1st and 15th) total exactly 12 full payments per year and save almost no interest, whereas true bi-weekly payments (every 14 days = 26 half-payments) add one full extra payment annually.',
+      question: 'Is paying $700 extra twice as effective?',
+      answer: 'Not twice, but still big. Extra $700 pays the loan off in 179 months with $197,031.82 of interest, saving $161,935.70 and 121 months. Doubling the extra payment raises the interest saving by about 52%, because the early extra dollars do most of the work.',
     },
     {
-      question: 'Should extra mortgage payments be designated as principal-only with my servicer?',
-      answer: 'Yes. Confirm with your mortgage servicer that recurring extra amounts, lump sums, or bi-weekly payments apply immediately to unpaid principal with zero prepayment penalty rather than sitting in suspense or advancing next month’s due date.',
+      question: 'Will my lender apply the extra money to principal?',
+      answer: 'Not automatically. Tell the servicer to apply extra payments to principal, and check your note for a prepayment penalty (see the CFPB link on this page). The bi-weekly option assumes 26 half-payments, which equals 13 full monthly payments a year; some lenders only credit payments on the monthly date, so ask before relying on it.',
     },
   ],
   'home-affordability-dti-calculator': [
     {
-      question: 'What is the difference between Front-End DTI and Back-End DTI in mortgage underwriting?',
-      answer: 'Front-End DTI measures proposed housing costs (PITI + HOA + PMI) as a share of gross monthly income (conventionally 28%), while Back-End DTI adds existing monthly auto, student loan, and minimum credit card obligations (conventionally capped at 36% for conservative planning, though QM loans may allow up to 43%–50%).',
+      question: 'What is the 28/36 rule and which limit applies to me?',
+      answer: 'Lenders often cap housing costs at 28% of gross income and total debts at 36%. With $135,000 of income that is $3,150 a month for housing, or $4,050 − $650 of other debts = $3,400 under the 36% limit. The lower figure, $3,150, is the one that applies.',
     },
     {
-      question: 'Why does the calculator check the 80% Loan-to-Value (LTV) PMI threshold?',
-      answer: 'When down payment cash is under 20% of the purchase price (LTV > 80%), conventional loans require Private Mortgage Insurance (modeled at 0.55%/yr) or Australian LMI, which reduces purchasing power. Our piecewise solver avoids artificial 80% LTV cliff gaps.',
+      question: 'Why does the default result stop at exactly $450,000?',
+      answer: 'With $90,000 down, $450,000 is exactly a 20% down payment. DTI alone would allow roughly $467,000, but above $450,000 mortgage insurance (PMI) is added and pushes the payment above $3,150. So $450,000 is the highest price within your DTI limit with no PMI; the loan is $360,000 and the payment is $3,025.44.',
     },
     {
-      question: 'Should I stretch to the absolute maximum lender pre-approval DTI limit?',
-      answer: 'Gross-income DTI ratios ignore income taxes, retirement contributions, childcare, utilities, and home maintenance. Comparing your monthly PITI+HOA against after-tax net take-home pay keeps housing safely inside a sustainable household budget.',
+      question: 'How much do the down payment and rate change the price?',
+      answer: 'With $135,000 down the price rises to $505,867 (loan $370,867, payment $3,150), and with $45,000 down it falls to $405,586 with PMI included. Keeping the down payment at $90,000, a 9.75% rate cuts the price to $377,753 and a 3.25% rate raises it to $565,011.',
     },
   ],
   'arm-mortgage-calculator': [
@@ -115,16 +115,16 @@ export const batch2Faqs: Record<string, FAQItem[]> = {
   ],
   'lease-vs-buy-car-calculator': [
     {
-      question: 'How do you convert a car lease Money Factor into an approximate APR?',
-      answer: 'Multiply the dealer’s Money Factor by 2,400. For example, a 0.0025 Money Factor equals 0.0025 × 2,400 = 6.00% equivalent annual financing rate applied to both the capitalized cost and residual value.',
+      question: 'At a $40,000 price, is leasing or buying cheaper over 36 months?',
+      answer: 'With the defaults buying costs $24,812.28 net over 36 months and leasing costs $24,916.41, so buying is cheaper by $104.13, effectively a tie. At $50,000 the result flips and leasing wins by $255.77, and at $60,000 leasing wins by $615.66 ($36,947.49 vs $37,563.15). At $20,000 buying wins by $823.92.',
     },
     {
-      question: 'How does this calculator keep the 36-month Lease vs. Buy comparison apples-to-apples?',
-      answer: 'Instead of penalizing the buyer for building ownership equity, the engine amortizes the auto loan over its full term, takes the exact remaining payoff balance at month 36, and credits Net Resale Equity (Market Value minus Loan Payoff) against total cash spent.',
+      question: 'How much does the residual value matter?',
+      answer: 'It is the biggest driver of a lease. With the defaults (58% residual) the lease payment is $587.40 a month including tax. At an 87% residual it falls to $273.65, and at a 29% residual it rises to $901.15, because you only pay for the value the car loses.',
     },
     {
-      question: 'What hidden car lease costs can widen the gap beyond this model?',
-      answer: 'Over-mileage penalties ($0.15–$0.30/mile above 10k–12k miles/yr), excess wear-and-tear charges at turn-in, and disposition fees increase net leasing costs if you drive heavily or keep vehicles beyond 3 years.',
+      question: 'What does the money factor 0.0025 mean?',
+      answer: 'A money factor is a lease interest rate. Multiply it by 2,400 to get the equivalent annual rate, so 0.0025 is about 6%. Ask the dealer for the money factor, the residual value and all fees, and compare them with this calculator.',
     },
   ],
   'business-loan-calculator': [
@@ -157,16 +157,16 @@ export const batch2Faqs: Record<string, FAQItem[]> = {
   ],
   'balloon-loan-calculator': [
     {
-      question: 'Why do commercial real estate and bridge loans use a 30-year amortization with a 5-year balloon?',
-      answer: 'Calculating monthly payments on a 30-year amortization schedule keeps early-year debt service low and maximizes DSCR coverage, while the 5-year or 7-year balloon maturity limits the lender’s long-term interest-rate risk.',
+      question: 'What do I owe at the balloon date?',
+      answer: 'A $300,000 loan at 6.75% amortized over 30 years has a payment of $1,945.79 a month. If it comes due in 5 years you will have paid only $18,372.87 of principal and $98,374.79 of interest, and a balloon payment of $281,627.13 is due in year 5.',
     },
     {
-      question: 'How much principal is actually paid down during the first 5 years of a 30-year amortization?',
-      answer: 'Because early mortgage payments are heavily front-loaded with interest, on a 6.75% 30-year schedule only about 6.1% of original principal is retired after 5 years—leaving roughly 93.9% due as a lump-sum balloon.',
+      question: 'Why does the balloon amount not change when I change the refinance rate?',
+      answer: 'The refinance rate only affects the estimated payment on the new loan. The balloon balance depends on the loan rate, the amortization period and the due date. The estimated refinance payment is $2,081.20 at 7.5%, $1,447.93 at 3.75% and $2,811.31 at 11.25%.',
     },
     {
-      question: 'What risks arise when refinancing a balloon balance at maturity?',
-      answer: 'Borrowers face both interest-rate risk (refinancing at higher prevailing rates) and valuation/DSCR risk (if property income drops or appraisal values fall below lender LTV caps at maturity).',
+      question: 'What if the amortization period is 15 years instead of 30?',
+      answer: 'The monthly payment rises to $2,654.73, but the balloon at year 5 drops to $231,199.55 because you repay $68,800.45 of principal. In every case you must refinance, sell or pay cash at maturity, and a lender can refuse if rates, your credit or the property value have changed.',
     },
   ],
   'capital-gains-tax-calculator': [
@@ -222,7 +222,7 @@ export const batch2Faqs: Record<string, FAQItem[]> = {
     },
     {
       question: 'Does Super salary sacrifice eliminate HECS-HELP or Medicare Levy Surcharge?',
-      answer: 'No. While salary sacrifice lowers taxable income for ATO income tax and the 2% Medicare Levy, reportable employer super contributions are added back into Repayment Income when assessing HECS-HELP and the Medicare Levy Surcharge.',
+      answer: 'No. While salary sacrifice lowers taxable income for Australian income tax and the 2% Medicare Levy, reportable employer super contributions are added back into Repayment Income when assessing HECS-HELP and the Medicare Levy Surcharge.',
     },
   ],
   'nz-paye-calculator': [

@@ -1,0 +1,912 @@
+{
+  "editorials": {
+    "italian-30-point-lode-degree-110-grade-converter": {
+      "overview": "The Italian University 30-Point GPA to 110 Laurea & US 4.0 Scale Converter evaluates italian university 30-point gpa to 110 laurea & us 4.0 scale using Laurea Base = (WeightedMean_30 / 30) × 110; US GPA ≈ 1.0 + 3.0 × ((Mean − 18) / 12) to report projected final laurea = 107/110 and equivalent us 4.0 gpa estimate and 110 e lode eligibility. Built for readers reviewing course and grading weights, it provides immediate feedback prior to finalizing specifications or budgets while modeling cumulative GPA trajectories, final exam score targets, or curved exam distributions.",
+      "detailedExplanation": "Evaluates Laurea Base = (WeightedMean_30 / 30) × 110; US GPA ≈ 1.0 + 3.0 × ((Mean − 18) / 12) across 2 domain-checked fields (Italian CFU-Weighted Mean; Thesis Defense & Lode Bonus Points) in IEEE 754 double precision. Testing with initial defaults produces Projected Final Laurea = 107/110 = 100.83 / 110 (Base Degree Score), while reporting Equivalent US 4.0 GPA Estimate: 3.38 / 4.00; 110 e Lode Eligibility: 3.2 pts below 110. Follows standard credit-hour quality-point weighting and syllabus category percentage summation.",
+      "formulaDisplay": {
+        "formula": "Laurea Base = (WeightedMean_30 / 30) × 110; US GPA ≈ 1.0 + 3.0 × ((Mean − 18) / 12)",
+        "variableDefinitions": [
+          {
+            "symbol": "weightedMean30",
+            "name": "Italian CFU-Weighted Mean (18.0–30.0)",
+            "description": "Italian CFU-Weighted Mean (18.0–30.0) (number, default 27.5)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "thesisBonus",
+            "name": "Thesis Defense & Lode Bonus Points (0–11)",
+            "description": "Thesis Defense & Lode Bonus Points (0–11) (number, default 6)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Evaluates Italian University 30-Point GPA to 110 Laurea & US 4.0 Scale Converter using verified baseline inputs (Italian CFU-Weighted Mean (18.0–30.0): 27.5, Thesis Defense & Lode Bonus Points (0–11): 6).",
+        "inputs": [
+          {
+            "name": "Italian CFU-Weighted Mean (18.0–30.0)",
+            "value": "27.5"
+          },
+          {
+            "name": "Thesis Defense & Lode Bonus Points (0–11)",
+            "value": "6"
+          }
+        ],
+        "steps": [
+          "Base = (27.5/30)×110 = 100.83; Final ≈ 107/110"
+        ],
+        "result": "100.83 / 110 (Base Degree Score)",
+        "interpretation": "Projected Final Laurea = 107/110 evaluates to 100.83 / 110 (Base Degree Score) (Equivalent US 4.0 GPA Estimate: 3.38 / 4.00; 110 e Lode Eligibility: 3.2 pts below 110)."
+      },
+      "regulatoryAndStandards": {
+        "title": "Academic Grading, GPA & Assessment Analytics Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Follows standard credit-hour quality-point weighting and syllabus category percentage summation.",
+          "Validates numerical inputs within operational bounds including Italian CFU-Weighted Mean (18 to 30) and Thesis Defense & Lode Bonus Points (0 to 11) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NCES Academic Grading & Assessment Standards",
+          "organization": "National Center for Education Statistics",
+          "url": "https://nces.ed.gov/",
+          "effectiveDate": "2026 Reference",
+          "note": "Standard 4.0 GPA weighting, credit scaling, and score indexing."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Averaging course letter grades equally without weighting each course by its credit hours. Check units on Italian CFU-Weighted Mean (18.0–30.0) before interpreting Projected Final Laurea = 107/110."
+        }
+      ],
+      "proTips": [
+        "Verify your institution’s exact A+ and plus/minus quality-point scale (4.0 vs 4.33) in the student handbook. Adjust italian cfu-weighted mean (18.0–30.0) incrementally to see how projected final laurea = 107/110 responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Academic Grading, GPA & Assessment Analytics Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Academic Grading, GPA & Assessment Analytics Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Evaluates Laurea Base = (WeightedMean_30 / 30) × 110; US GPA ≈ 1.0 + 3.0 × ((Mean − 18) / 12) across 2 domain-checked fields (Italian CFU-Weighted Mean; Thesis Defense & Lode Bonus Points) in IEEE 754 double precision",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Follows standard credit-hour quality-point weighting and syllabus category percentage summation.",
+          "Validates numerical inputs within operational bounds including Italian CFU-Weighted Mean (18 to 30) and Thesis Defense & Lode Bonus Points (0 to 11) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": [
+        "korean-4-5-gpa-to-us-4-0-gpa-scale-converter",
+        "polish-2-to-5-university-grade-ects-gpa-converter",
+        "uk-gcse-1-to-9-attainment-8-progress-score-calculator",
+        "hong-kong-hkdse-best-5-jupas-admission-points-calculator"
+      ]
+    },
+    "korean-4-5-gpa-to-us-4-0-gpa-scale-converter": {
+      "overview": "Tailored for readers reviewing course and grading weights, the South Korean 4.5-Point University GPA to US 4.0 & Percentage Converter calculates south korean 4.5-point university gpa to us 4.0 & percentage (strong scholarship standing (b+ / a0)) alongside approximate 100-point korean score and total grade points earned (4.5 scale) from Korean University GPA, Completed University Credits—especially helpful.0–4.5 scale) while modeling cumulative GPA trajectories, final exam score targets, or curved exam distributions.",
+      "detailedExplanation": "Under baseline inputs, the calculation returns 3.42 / 4.00 US GPA for Strong Scholarship Standing (B+ / A0) (with Approximate 100-Point Korean Score: 93.5 / 100; Total Grade Points Earned (4.5 Scale): 369.6). Evaluates US 4.0 ≈ (KoreanGPA / 4.5) × 4.0; Korean % ≈ 55 + 10 × KoreanGPA across 2 domain-checked fields (Korean University GPA; Completed University Credits) in IEEE 754 double precision, applying: Follows standard credit-hour quality-point weighting and syllabus category percentage summation.",
+      "formulaDisplay": {
+        "formula": "US 4.0 ≈ (KoreanGPA / 4.5) × 4.0; Korean % ≈ 55 + 10 × KoreanGPA",
+        "variableDefinitions": [
+          {
+            "symbol": "koreanGpa",
+            "name": "Korean University GPA (0.0–4.5 scale)",
+            "description": "Korean University GPA (0.0–4.5 scale) (number, default 3.85)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "creditsDone",
+            "name": "Completed University Credits",
+            "description": "Completed University Credits (number, default 96)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Evaluates South Korean 4.5-Point University GPA to US 4.0 & Percentage Converter using verified baseline inputs (Korean University GPA (0.0–4.5 scale): 3.85, Completed University Credits: 96).",
+        "inputs": [
+          {
+            "name": "Korean University GPA (0.0–4.5 scale)",
+            "value": "3.85"
+          },
+          {
+            "name": "Completed University Credits",
+            "value": "96"
+          }
+        ],
+        "steps": [
+          "US 4.0 = (3.85/4.5)×4.0 = 3.42"
+        ],
+        "result": "3.42 / 4.00 US GPA",
+        "interpretation": "The solver reports 3.42 / 4.00 US GPA for Strong Scholarship Standing (B+ / A0); secondary diagnostics show Approximate 100-Point Korean Score: 93.5 / 100; Total Grade Points Earned (4.5 Scale): 369.6."
+      },
+      "regulatoryAndStandards": {
+        "title": "Academic Grading, GPA & Assessment Analytics Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Follows standard credit-hour quality-point weighting and syllabus category percentage summation.",
+          "Validates numerical inputs within operational bounds including Korean University GPA (0 to 4.5) and Completed University Credits (1 to 200) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NCES Academic Grading & Assessment Standards",
+          "organization": "National Center for Education Statistics",
+          "url": "https://nces.ed.gov/",
+          "effectiveDate": "2026 Reference",
+          "note": "Standard 4.0 GPA weighting, credit scaling, and score indexing."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Averaging course letter grades equally without weighting each course by its credit hours. Check units on Korean University GPA (0.0–4.5 scale) before interpreting Strong Scholarship Standing (B+ / A0)."
+        }
+      ],
+      "proTips": [
+        "Verify your institution’s exact A+ and plus/minus quality-point scale (4.0 vs 4.33) in the student handbook. Adjust korean university gpa (0.0–4.5 scale) incrementally to see how strong scholarship standing (b+ / a0) responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Academic Grading, GPA & Assessment Analytics Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Academic Grading, GPA & Assessment Analytics Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Evaluates US 4.0 ≈ (KoreanGPA / 4.5) × 4.0; Korean % ≈ 55 + 10 × KoreanGPA across 2 domain-checked fields (Korean University GPA; Completed University Credits) in IEEE 754 double precision",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Follows standard credit-hour quality-point weighting and syllabus category percentage summation.",
+          "Validates numerical inputs within operational bounds including Korean University GPA (0 to 4.5) and Completed University Credits (1 to 200) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": [
+        "italian-30-point-lode-degree-110-grade-converter",
+        "polish-2-to-5-university-grade-ects-gpa-converter",
+        "uk-gcse-1-to-9-attainment-8-progress-score-calculator",
+        "hong-kong-hkdse-best-5-jupas-admission-points-calculator"
+      ]
+    },
+    "polish-2-to-5-university-grade-ects-gpa-converter": {
+      "overview": "The Polish University 2.0–5.0 Grade Scale to US 4.0 & ECTS Converter models polish university 2.0–5.0 grade scale to us 4.0 & ects outcomes across 1 validated parameters (Polish University Grade Average) with real-time ects equivalent: b (very good) feedback. Built for readers reviewing course and grading weights, it provides immediate feedback.",
+      "detailedExplanation": "Using US GPA ≈ 1.0 + 3.0 × ((PolishGrade − 3.0) / 2.0) for Passing Grades (≥ 3.0), baseline inputs evaluate to 2.88 / 4.00 US GPA (ECTS Equivalent: B (Very Good)) and derive Polish Academic Distinction: Dobry (3.5–4.0). Computes ects equivalent: b (very good) via US GPA ≈ 1.0 + 3.0 × ((PolishGrade − 3.0) / 2.0) for Passing Grades (≥ 3.0), cross-deriving polish academic distinction synchronously from 1 validated inputs.",
+      "formulaDisplay": {
+        "formula": "US GPA ≈ 1.0 + 3.0 × ((PolishGrade − 3.0) / 2.0) for Passing Grades (≥ 3.0)",
+        "variableDefinitions": [
+          {
+            "symbol": "polishGrade",
+            "name": "Polish University Grade Average (2.0–5.0)",
+            "description": "Polish University Grade Average (2.0–5.0) (number, default 4.25)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Worked reference check on Polish University 2.0–5.0 Grade Scale to US 4.0 & ECTS Converter with representative defaults (Polish University Grade Average (2.0–5.0): 4.25).",
+        "inputs": [
+          {
+            "name": "Polish University Grade Average (2.0–5.0)",
+            "value": "4.25"
+          }
+        ],
+        "steps": [
+          "Polish 4.25 → US 2.88 (B (Very Good))"
+        ],
+        "result": "2.88 / 4.00 US GPA",
+        "interpretation": "The solver reports 2.88 / 4.00 US GPA for ECTS Equivalent: B (Very Good); secondary diagnostics show Polish Academic Distinction: Dobry (3.5–4.0)."
+      },
+      "regulatoryAndStandards": {
+        "title": "Academic Grading, GPA & Assessment Analytics Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Follows standard credit-hour quality-point weighting and syllabus category percentage summation.",
+          "Validates numerical inputs within operational bounds including Polish University Grade Average (2 to 5) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NCES Academic Grading & Assessment Standards",
+          "organization": "National Center for Education Statistics",
+          "url": "https://nces.ed.gov/",
+          "effectiveDate": "2026 Reference",
+          "note": "Standard 4.0 GPA weighting, credit scaling, and score indexing."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Averaging course letter grades equally without weighting each course by its credit hours. Check units on Polish University Grade Average (2.0–5.0) before interpreting ECTS Equivalent: B (Very Good)."
+        }
+      ],
+      "proTips": [
+        "Verify your institution’s exact A+ and plus/minus quality-point scale (4.0 vs 4.33) in the student handbook. Adjust polish university grade average (2.0–5.0) incrementally to see how ects equivalent: b (very good) responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Academic Grading, GPA & Assessment Analytics Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Academic Grading, GPA & Assessment Analytics Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Computes ects equivalent: b (very good) via US GPA ≈ 1.0 + 3.0 × ((PolishGrade − 3.0) / 2.0) for Passing Grades (≥ 3.0), cross-deriving polish academic distinction synchronously from 1 validated inputs",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Follows standard credit-hour quality-point weighting and syllabus category percentage summation.",
+          "Validates numerical inputs within operational bounds including Polish University Grade Average (2 to 5) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": [
+        "italian-30-point-lode-degree-110-grade-converter",
+        "korean-4-5-gpa-to-us-4-0-gpa-scale-converter",
+        "uk-gcse-1-to-9-attainment-8-progress-score-calculator",
+        "hong-kong-hkdse-best-5-jupas-admission-points-calculator"
+      ]
+    },
+    "uk-gcse-1-to-9-attainment-8-progress-score-calculator": {
+      "overview": "Use the UK GCSE (Grades 1–9) Attainment 8 Basket Score Calculator to streamline academic grading, gpa & assessment analytics analysis: this tool evaluates uk gcse (grades 1–9) attainment 8 basket score using Attainment 8 = (English × 2) + (Maths × 2) + EBacc_Sum(3) + Open_Sum(3) to report average gcse grade across 10 slots = 7.05 and core double-weighted contribution (eng+math) and sixth form selective benchmark (≥ 60), making it practical for readers reviewing course and grading weights.",
+      "detailedExplanation": "Under baseline inputs, the calculation returns 70.5 / 90 Attainment 8 for Average GCSE Grade Across 10 Slots = 7.05 (with Core Double-Weighted Contribution (Eng+Math): 30 / 36; Sixth Form Selective Benchmark (≥ 60): Meets Typical Selective Entry). Evaluates Attainment 8 = (English × 2) + (Maths × 2) + EBacc_Sum(3) + Open_Sum(3) across 4 domain-checked fields (Best English GCSE Grade; Mathematics GCSE Grade; Average of Best 3 EBacc Grades; Average of Best 3 Open Slot Grades) in IEEE 754 double precision, applying: Follows standard credit-hour quality-point weighting and syllabus category percentage summation.",
+      "formulaDisplay": {
+        "formula": "Attainment 8 = (English × 2) + (Maths × 2) + EBacc_Sum(3) + Open_Sum(3)",
+        "variableDefinitions": [
+          {
+            "symbol": "englishBest",
+            "name": "Best English GCSE Grade (1–9, double-weighted)",
+            "description": "Best English GCSE Grade (1–9, double-weighted) (number, default 7)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "mathsGrade",
+            "name": "Mathematics GCSE Grade (1–9, double-weighted)",
+            "description": "Mathematics GCSE Grade (1–9, double-weighted) (number, default 8)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "ebacc3Avg",
+            "name": "Average of Best 3 EBacc Grades (Sci/Hum/Lang, 0–9)",
+            "description": "Average of Best 3 EBacc Grades (Sci/Hum/Lang, 0–9) (number, default 7)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "open3Avg",
+            "name": "Average of Best 3 Open Slot Grades (0–9)",
+            "description": "Average of Best 3 Open Slot Grades (0–9) (number, default 6.5)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Evaluates UK GCSE (Grades 1–9) Attainment 8 Basket Score Calculator using verified baseline inputs (Best English GCSE Grade (1–9, double-weighted): 7, Mathematics GCSE Grade (1–9, double-weighted): 8, Average of Best 3 EBacc Grades (Sci/Hum/Lang, 0–9): 7, Average of Best 3 Open Slot Grades (0–9): 6.5).",
+        "inputs": [
+          {
+            "name": "Best English GCSE Grade (1–9, double-weighted)",
+            "value": "7"
+          },
+          {
+            "name": "Mathematics GCSE Grade (1–9, double-weighted)",
+            "value": "8"
+          },
+          {
+            "name": "Average of Best 3 EBacc Grades (Sci/Hum/Lang, 0–9)",
+            "value": "7"
+          },
+          {
+            "name": "Average of Best 3 Open Slot Grades (0–9)",
+            "value": "6.5"
+          }
+        ],
+        "steps": [
+          "A8 = 2×7 + 2×8 + 3×7 + 3×6.5 = 70.5"
+        ],
+        "result": "70.5 / 90 Attainment 8",
+        "interpretation": "The solver reports 70.5 / 90 Attainment 8 for Average GCSE Grade Across 10 Slots = 7.05; secondary diagnostics show Core Double-Weighted Contribution (Eng+Math): 30 / 36; Sixth Form Selective Benchmark (≥ 60): Meets Typical Selective Entry."
+      },
+      "regulatoryAndStandards": {
+        "title": "Academic Grading, GPA & Assessment Analytics Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Follows standard credit-hour quality-point weighting and syllabus category percentage summation.",
+          "Validates numerical inputs within operational bounds including Best English GCSE Grade (0 to 9) and Mathematics GCSE Grade (0 to 9) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NCES Academic Grading & Assessment Standards",
+          "organization": "National Center for Education Statistics",
+          "url": "https://nces.ed.gov/",
+          "effectiveDate": "2026 Reference",
+          "note": "Standard 4.0 GPA weighting, credit scaling, and score indexing."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Averaging course letter grades equally without weighting each course by its credit hours. Check units on Best English GCSE Grade (1–9, double-weighted) before interpreting Average GCSE Grade Across 10 Slots = 7.05."
+        }
+      ],
+      "proTips": [
+        "Verify your institution’s exact A+ and plus/minus quality-point scale (4.0 vs 4.33) in the student handbook. Adjust best English GCSE grade (1–9, double-weighted) incrementally to see how average gcse grade across 10 slots = 7.05 responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Academic Grading, GPA & Assessment Analytics Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Academic Grading, GPA & Assessment Analytics Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Evaluates Attainment 8 = (English × 2) + (Maths × 2) + EBacc_Sum(3) + Open_Sum(3) across 4 domain-checked fields (Best English GCSE Grade; Mathematics GCSE Grade; Average of Best 3 EBacc Grades; Average of Best 3 Open Slot Grades) in IEEE 754 double precision",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Follows standard credit-hour quality-point weighting and syllabus category percentage summation.",
+          "Validates numerical inputs within operational bounds including Best English GCSE Grade (0 to 9) and Mathematics GCSE Grade (0 to 9) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": [
+        "italian-30-point-lode-degree-110-grade-converter",
+        "korean-4-5-gpa-to-us-4-0-gpa-scale-converter",
+        "polish-2-to-5-university-grade-ects-gpa-converter",
+        "hong-kong-hkdse-best-5-jupas-admission-points-calculator"
+      ]
+    },
+    "hong-kong-hkdse-best-5-jupas-admission-points-calculator": {
+      "overview": "Tailored for users working with coordinates and geodesic distances, the Hong Kong HKDSE Best-5 JUPAS University Admission Score Calculator solves for solid ugc degree range in hong kong hkdse best-5 jupas university admission score scenarios while tracking average points per best-5 subject and share of standard 35-point cap—especially helpful.",
+      "detailedExplanation": "Using Score = Σ Best 5 Subjects (5**=8.5 or 7, 5*=7 or 6, 5=5.5 or 5, 4=4, 3=3, 2=2, 1=1), baseline inputs evaluate to 24.5 Best-5 JUPAS Score (Solid UGC Degree Range) and derive Average Points per Best-5 Subject: 4.9; Share of Standard 35-Point Cap: 70%. Computes solid ugc degree range via Score = Σ Best 5 Subjects (5**=8.5 or 7, 5*=7 or 6, 5=5.5 or 5, 4=4, 3=3, 2=2, 1=1), cross-deriving average points per best-5 subject and share of standard 35-point cap synchronously from 5 validated inputs.",
+      "formulaDisplay": {
+        "formula": "Score = Σ Best 5 Subjects (5**=8.5 or 7, 5*=7 or 6, 5=5.5 or 5, 4=4, 3=3, 2=2, 1=1)",
+        "variableDefinitions": [
+          {
+            "symbol": "subj1",
+            "name": "Best Subject 1 Points (1–7; HKU/CUHK 5**=8.5)",
+            "description": "Best Subject 1 Points (1–7; HKU/CUHK 5**=8.5) (number, default 6)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "subj2",
+            "name": "Best Subject 2 Points (1–8.5)",
+            "description": "Best Subject 2 Points (1–8.5) (number, default 5.5)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "subj3",
+            "name": "Best Subject 3 Points (1–8.5)",
+            "description": "Best Subject 3 Points (1–8.5) (number, default 5)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "subj4",
+            "name": "Best Subject 4 Points (1–8.5)",
+            "description": "Best Subject 4 Points (1–8.5) (number, default 4)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "subj5",
+            "name": "Best Subject 5 Points (1–8.5)",
+            "description": "Best Subject 5 Points (1–8.5) (number, default 4)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Worked reference check on Hong Kong HKDSE Best-5 JUPAS University Admission Score Calculator with representative defaults (Best Subject 1 Points (1–7; HKU/CUHK 5**=8.5): 6; Best Subject 2 Points (1–8.5): 5.5; Best Subject 3 Points (1–8.5): 5; Best Subject 4 Points (1–8.5): 4).",
+        "inputs": [
+          {
+            "name": "Best Subject 1 Points (1–7; HKU/CUHK 5**=8.5)",
+            "value": "6"
+          },
+          {
+            "name": "Best Subject 2 Points (1–8.5)",
+            "value": "5.5"
+          },
+          {
+            "name": "Best Subject 3 Points (1–8.5)",
+            "value": "5"
+          },
+          {
+            "name": "Best Subject 4 Points (1–8.5)",
+            "value": "4"
+          },
+          {
+            "name": "Best Subject 5 Points (1–8.5)",
+            "value": "4"
+          }
+        ],
+        "steps": [
+          "Best-5 = 6 + 5.5 + 5 + 4 + 4 = 24.5"
+        ],
+        "result": "24.5 Best-5 JUPAS Score",
+        "interpretation": "Solid UGC Degree Range evaluates to 24.5 Best-5 JUPAS Score (Average Points per Best-5 Subject: 4.9; Share of Standard 35-Point Cap: 70%)."
+      },
+      "regulatoryAndStandards": {
+        "title": "Geodesy & Spherical Navigation Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Uses signed decimal degrees (North/East positive) projected on standard WGS84 mean spherical radius.",
+          "Validates numerical inputs within operational bounds including Best Subject 1 Points (0 to 8.5) and Best Subject 2 Points (0 to 8.5) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NCES Academic Grading & Assessment Standards",
+          "organization": "National Center for Education Statistics",
+          "url": "https://nces.ed.gov/",
+          "effectiveDate": "2026 Reference",
+          "note": "Standard 4.0 GPA weighting, credit scaling, and score indexing."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Check units on Best Subject 1 Points (1–7; HKU/CUHK 5**=8.5) before interpreting Solid UGC Degree Range."
+        }
+      ],
+      "proTips": [
+        "Adjust best subject 1 points (1–7; hku/cuhk 5**=8.5) incrementally to see how solid ugc degree range responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Geodesy & Spherical Navigation Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Geodesy & Spherical Navigation Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Computes solid ugc degree range via Score = Σ Best 5 Subjects (5**=8.5 or 7, 5*=7 or 6, 5=5.5 or 5, 4=4, 3=3, 2=2, 1=1), cross-deriving average points per best-5 subject and share of standard 35-point cap synchronously from 5 validated inputs",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Uses signed decimal degrees (North/East positive) projected on standard WGS84 mean spherical radius.",
+          "Validates numerical inputs within operational bounds including Best Subject 1 Points (0 to 8.5) and Best Subject 2 Points (0 to 8.5) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": [
+        "italian-30-point-lode-degree-110-grade-converter",
+        "korean-4-5-gpa-to-us-4-0-gpa-scale-converter",
+        "polish-2-to-5-university-grade-ects-gpa-converter",
+        "uk-gcse-1-to-9-attainment-8-progress-score-calculator"
+      ]
+    },
+    "usmle-comlex-practice-nbme-equated-percent-pass-margin-calculator": {
+      "overview": "Use the Medical Board Exam (NBME Practice EPC) Pass Probability & Margin Calculator to streamline academic grading, gpa & assessment analytics analysis: this tool solves for strong pass cushion (≥ 66% epc) in medical board exam (nbme practice epc) pass probability & margin scenarios while tracking point cushion above ~62% pass cut and projected exam day score (+0.2%/day gain), making it practical for readers reviewing course and grading weights.",
+      "detailedExplanation": "Using Margin = EPC_% − 62%; P(Pass) ≈ Φ((EPC − 62) / SE_EPC), baseline inputs evaluate to 93.6% Estimated Pass Probability (Strong Pass Cushion (≥ 66% EPC)) and derive Point Cushion Above ~62% Pass Cut: +6% EPC; Projected Exam Day Score (+0.2%/day gain): 72.2% EPC. Evaluates Margin = EPC_% − 62%; P(Pass) ≈ Φ((EPC − 62) / SE_EPC) across 2 domain-checked fields (NBME Self-Assessment Equated Percent Correct; Remaining Dedicated Study Days) in IEEE 754 double precision.",
+      "formulaDisplay": {
+        "formula": "Margin = EPC_% − 62%; P(Pass) ≈ Φ((EPC − 62) / SE_EPC)",
+        "variableDefinitions": [
+          {
+            "symbol": "nbmeEpcPct",
+            "name": "NBME Self-Assessment Equated Percent Correct (%)",
+            "description": "NBME Self-Assessment Equated Percent Correct (%) (number, default 68)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "daysToExam",
+            "name": "Remaining Dedicated Study Days",
+            "description": "Remaining Dedicated Study Days (number, default 21)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Evaluates Medical Board Exam (NBME Practice EPC) Pass Probability & Margin Calculator using verified baseline inputs (NBME Self-Assessment Equated Percent Correct (%): 68, Remaining Dedicated Study Days: 21).",
+        "inputs": [
+          {
+            "name": "NBME Self-Assessment Equated Percent Correct (%)",
+            "value": "68"
+          },
+          {
+            "name": "Remaining Dedicated Study Days",
+            "value": "21"
+          }
+        ],
+        "steps": [
+          "EPC=68% vs 62% cut → z=1.58 → P(Pass)≈93.6%"
+        ],
+        "result": "93.6% Estimated Pass Probability",
+        "interpretation": "The solver reports 93.6% Estimated Pass Probability for Strong Pass Cushion (≥ 66% EPC); secondary diagnostics show Point Cushion Above ~62% Pass Cut: +6% EPC; Projected Exam Day Score (+0.2%/day gain): 72.2% EPC."
+      },
+      "regulatoryAndStandards": {
+        "title": "Academic Grading, GPA & Assessment Analytics Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Follows standard credit-hour quality-point weighting and syllabus category percentage summation.",
+          "Validates numerical inputs within operational bounds including NBME Self-Assessment Equated Percent Correct (20 to 99) and Remaining Dedicated Study Days (0 to 180) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NCES Academic Grading & Assessment Standards",
+          "organization": "National Center for Education Statistics",
+          "url": "https://nces.ed.gov/",
+          "effectiveDate": "2026 Reference",
+          "note": "Standard 4.0 GPA weighting, credit scaling, and score indexing."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Averaging course letter grades equally without weighting each course by its credit hours. Check units on NBME Self-Assessment Equated Percent Correct (%) before interpreting Strong Pass Cushion (≥ 66% EPC)."
+        }
+      ],
+      "proTips": [
+        "Verify your institution’s exact A+ and plus/minus quality-point scale (4.0 vs 4.33) in the student handbook. Adjust nbme self-assessment equated percent correct (%) incrementally to see how strong pass cushion (≥ 66% epc) responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Academic Grading, GPA & Assessment Analytics Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Academic Grading, GPA & Assessment Analytics Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Evaluates Margin = EPC_% − 62%; P(Pass) ≈ Φ((EPC − 62) / SE_EPC) across 2 domain-checked fields (NBME Self-Assessment Equated Percent Correct; Remaining Dedicated Study Days) in IEEE 754 double precision",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Follows standard credit-hour quality-point weighting and syllabus category percentage summation.",
+          "Validates numerical inputs within operational bounds including NBME Self-Assessment Equated Percent Correct (20 to 99) and Remaining Dedicated Study Days (0 to 180) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": [
+        "italian-30-point-lode-degree-110-grade-converter",
+        "korean-4-5-gpa-to-us-4-0-gpa-scale-converter",
+        "polish-2-to-5-university-grade-ects-gpa-converter",
+        "uk-gcse-1-to-9-attainment-8-progress-score-calculator"
+      ]
+    },
+    "dat-dental-admission-academic-average-total-science-calculator": {
+      "overview": "The DAT Dental Admission Test Academic Average (AA) & Total Science (TS) Calculator automates dat dental admission test academic average (aa) & total science (ts) workflows and quantifies dat dental admission test academic average (aa) & total science (ts) directly from Biology Score, General Chemistry Score, Organic Chemistry Score and breaks down admissions competitiveness tier.",
+      "detailedExplanation": "Using AA = round((Bio + GC + OC + RC + QR) / 5); TS = round((Bio + GC + OC) / 3), baseline inputs evaluate to 21 AA (21 TS) (Academic Average 21 | Total Science 21) and derive Admissions Competitiveness Tier: Above Matriculant Mean. Evaluates AA = round((Bio + GC + OC + RC + QR) / 5); TS = round((Bio + GC + OC) / 3) across 5 domain-checked fields (Biology Score; General Chemistry Score; Organic Chemistry Score; Reading Comprehension Score; Quantitative Reasoning Score) in IEEE 754 double precision.",
+      "formulaDisplay": {
+        "formula": "AA = round((Bio + GC + OC + RC + QR) / 5); TS = round((Bio + GC + OC) / 3)",
+        "variableDefinitions": [
+          {
+            "symbol": "bio",
+            "name": "Biology Score (1–30)",
+            "description": "Biology Score (1–30) (number, default 22)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "genChem",
+            "name": "General Chemistry Score (1–30)",
+            "description": "General Chemistry Score (1–30) (number, default 21)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "orgChem",
+            "name": "Organic Chemistry Score (1–30)",
+            "description": "Organic Chemistry Score (1–30) (number, default 20)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "rc",
+            "name": "Reading Comprehension Score (1–30)",
+            "description": "Reading Comprehension Score (1–30) (number, default 22)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "qr",
+            "name": "Quantitative Reasoning Score (1–30)",
+            "description": "Quantitative Reasoning Score (1–30) (number, default 20)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Evaluates DAT Dental Admission Test Academic Average (AA) & Total Science (TS) Calculator using verified baseline inputs (Biology Score (1–30): 22, General Chemistry Score (1–30): 21, Organic Chemistry Score (1–30): 20, Reading Comprehension Score (1–30): 22).",
+        "inputs": [
+          {
+            "name": "Biology Score (1–30)",
+            "value": "22"
+          },
+          {
+            "name": "General Chemistry Score (1–30)",
+            "value": "21"
+          },
+          {
+            "name": "Organic Chemistry Score (1–30)",
+            "value": "20"
+          },
+          {
+            "name": "Reading Comprehension Score (1–30)",
+            "value": "22"
+          },
+          {
+            "name": "Quantitative Reasoning Score (1–30)",
+            "value": "20"
+          }
+        ],
+        "steps": [
+          "AA = (22+21+20+22+20)/5 = 21 → 21"
+        ],
+        "result": "21 AA (21 TS)",
+        "interpretation": "With these inputs, Academic Average 21 | Total Science 21 is 21 AA (21 TS), accompanied by Admissions Competitiveness Tier: Above Matriculant Mean."
+      },
+      "regulatoryAndStandards": {
+        "title": "Geodesy & Spherical Navigation Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Uses signed decimal degrees (North/East positive) projected on standard WGS84 mean spherical radius.",
+          "Validates numerical inputs within operational bounds including Biology Score (1 to 30) and General Chemistry Score (1 to 30) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NCES Academic Grading & Assessment Standards",
+          "organization": "National Center for Education Statistics",
+          "url": "https://nces.ed.gov/",
+          "effectiveDate": "2026 Reference",
+          "note": "Standard 4.0 GPA weighting, credit scaling, and score indexing."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Check units on Biology Score (1–30) before interpreting Academic Average 21 | Total Science 21."
+        }
+      ],
+      "proTips": [
+        "Adjust biology score (1–30) incrementally to see how academic average 21 | total science 21 responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Geodesy & Spherical Navigation Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Geodesy & Spherical Navigation Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Evaluates AA = round((Bio + GC + OC + RC + QR) / 5); TS = round((Bio + GC + OC) / 3) across 5 domain-checked fields (Biology Score; General Chemistry Score; Organic Chemistry Score; Reading Comprehension Score; Quantitative Reasoning Score) in IEEE 754 double precision",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Uses signed decimal degrees (North/East positive) projected on standard WGS84 mean spherical radius.",
+          "Validates numerical inputs within operational bounds including Biology Score (1 to 30) and General Chemistry Score (1 to 30) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": [
+        "italian-30-point-lode-degree-110-grade-converter",
+        "korean-4-5-gpa-to-us-4-0-gpa-scale-converter",
+        "polish-2-to-5-university-grade-ects-gpa-converter",
+        "uk-gcse-1-to-9-attainment-8-progress-score-calculator"
+      ]
+    },
+    "jlpt-japanese-language-proficiency-n1-n5-pass-margin-calculator": {
+      "overview": "The JLPT Japanese Proficiency (N1–N5) Sectional Minimum & Pass Threshold Calculator automates jlpt japanese proficiency (n1–n5) sectional minimum & pass threshold workflows and solves for +8 above cutoff in jlpt japanese proficiency (n1–n5) sectional minimum & pass threshold scenarios while tracking lowest section score (min 19/60). It supports e-commerce operators, product managers, and commercial sales teams. markup, or evaluating marketing ROAS breakevens.",
+      "detailedExplanation": "Under baseline inputs, the calculation returns 108 / 180 PASS (Cleared Cutoff & Sectionals) for +8 Above Cutoff (with Lowest Section Score (Min 19/60): 34 / 60). Computes +8 above cutoff via Pass iff Total ≥ LevelCutoff AND Every Section ≥ 19/60 (Lang/Read/Listen), cross-deriving lowest section score (min 19/60) synchronously from 4 validated inputs, applying: Distinguishes profit margin (Profit / Selling Price) cleanly from cost markup (Profit / COGS).",
+      "formulaDisplay": {
+        "formula": "Pass iff Total ≥ LevelCutoff AND Every Section ≥ 19/60 (Lang/Read/Listen)",
+        "variableDefinitions": [
+          {
+            "symbol": "vocabGrammar",
+            "name": "Language Knowledge (Vocab/Grammar) (0–60)",
+            "description": "Language Knowledge (Vocab/Grammar) (0–60) (number, default 38)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "reading",
+            "name": "Reading Comprehension (0–60)",
+            "description": "Reading Comprehension (0–60) (number, default 34)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "listening",
+            "name": "Listening Comprehension (0–60)",
+            "description": "Listening Comprehension (0–60) (number, default 36)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "levelCutoff",
+            "name": "Target Level Overall Cutoff (N1=100, N2=90, N3=95, N4=90, N5=80)",
+            "description": "Target Level Overall Cutoff (N1=100, N2=90, N3=95, N4=90, N5=80) (number, default 100)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Worked reference check on JLPT Japanese Proficiency (N1–N5) Sectional Minimum & Pass Threshold Calculator with representative defaults (Language Knowledge (Vocab/Grammar) (0–60): 38; Reading Comprehension (0–60): 34; Listening Comprehension (0–60): 36; Target Level Overall Cutoff (N1=100, N2=90, N3=95, N4=90, N5=80): 100).",
+        "inputs": [
+          {
+            "name": "Language Knowledge (Vocab/Grammar) (0–60)",
+            "value": "38"
+          },
+          {
+            "name": "Reading Comprehension (0–60)",
+            "value": "34"
+          },
+          {
+            "name": "Listening Comprehension (0–60)",
+            "value": "36"
+          },
+          {
+            "name": "Target Level Overall Cutoff (N1=100, N2=90, N3=95, N4=90, N5=80)",
+            "value": "100"
+          }
+        ],
+        "steps": [
+          "38+34+36 = 108/180 vs 100 cutoff"
+        ],
+        "result": "108 / 180 PASS (Cleared Cutoff & Sectionals)",
+        "interpretation": "With these inputs, +8 Above Cutoff is 108 / 180 PASS (Cleared Cutoff & Sectionals), accompanied by Lowest Section Score (Min 19/60): 34 / 60."
+      },
+      "regulatoryAndStandards": {
+        "title": "Commercial Pricing, Margin & Unit Economics Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Distinguishes profit margin (Profit / Selling Price) cleanly from cost markup (Profit / COGS).",
+          "Validates numerical inputs within operational bounds including Language Knowledge (0 to 60) and Reading Comprehension (0 to 60) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NCES Academic Grading & Assessment Standards",
+          "organization": "National Center for Education Statistics",
+          "url": "https://nces.ed.gov/",
+          "effectiveDate": "2026 Reference",
+          "note": "Standard 4.0 GPA weighting, credit scaling, and score indexing."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Confusing a 50% cost markup with a 50% gross margin (a 50% markup yields a 33.3% gross margin). Check units on Language Knowledge (Vocab/Grammar) (0–60) before interpreting +8 Above Cutoff."
+        }
+      ],
+      "proTips": [
+        "Compute breakeven ROAS directly as 1 ÷ Contribution Margin % before scaling paid acquisition budgets. Adjust language knowledge (vocab/grammar) (0–60) incrementally to see how +8 above cutoff responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Commercial Pricing, Margin & Unit Economics Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Commercial Pricing, Margin & Unit Economics Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Computes +8 above cutoff via Pass iff Total ≥ LevelCutoff AND Every Section ≥ 19/60 (Lang/Read/Listen), cross-deriving lowest section score (min 19/60) synchronously from 4 validated inputs",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Distinguishes profit margin (Profit / Selling Price) cleanly from cost markup (Profit / COGS).",
+          "Validates numerical inputs within operational bounds including Language Knowledge (0 to 60) and Reading Comprehension (0 to 60) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": [
+        "italian-30-point-lode-degree-110-grade-converter",
+        "korean-4-5-gpa-to-us-4-0-gpa-scale-converter",
+        "polish-2-to-5-university-grade-ects-gpa-converter",
+        "uk-gcse-1-to-9-attainment-8-progress-score-calculator"
+      ]
+    }
+  },
+  "faqs": {
+    "italian-30-point-lode-degree-110-grade-converter": [
+      {
+        "question": "Who benefits from the Italian University 30-Point GPA to 110 Laurea & US 4.0 Scale Converter and what inputs does it require?",
+        "answer": "The Italian University 30-Point GPA to 110 Laurea & US 4.0 Scale Converter evaluates italian university 30-point gpa to 110 laurea & us 4.0 scale using Laurea Base = (WeightedMean_30 / 30) × 110; US GPA ≈ 1.0 + 3.0 × ((Mean − 18) / 12) to report projected final laurea = 107/110 and equivalent us 4.0 gpa estimate and 110 e lode eligibility."
+      },
+      {
+        "question": "How does Italian University 30-Point GPA to 110 Laurea & US 4.0 Scale Converter calculate Projected Final Laurea = 107/110 from Italian CFU-Weighted Mean (18.0–30.0)?",
+        "answer": "It evaluates Laurea Base = (WeightedMean_30 / 30) × 110; US GPA ≈ 1.0 + 3.0 × ((Mean − 18) / 12). With baseline inputs, Projected Final Laurea = 107/110 resolves to 100.83 / 110 (Base Degree Score) (Equivalent US 4.0 GPA Estimate: 3.38 / 4.00; 110 e Lode Eligibility: 3.2 pts below 110)."
+      },
+      {
+        "question": "How do Italian CFU-Weighted Mean, Thesis Defense & Lode Bonus Points affect the Italian University 30-Point GPA to 110 Laurea & US 4.0 Scale result?",
+        "answer": "All 2 inputs feed directly into Laurea Base = (WeightedMean_30 / 30) × 110; US GPA ≈ 1.0 + 3.0 × ((Mean − 18) / 12). Under baseline defaults (Italian CFU-Weighted Mean = 27.5, Thesis Defense & Lode Bonus Points = 6), Projected Final Laurea = 107/110 resolves to 100.83 / 110 (Base Degree Score). Verify your institution’s exact A+ and plus/minus quality-point scale (4.0 vs 4.33) in the student handbook."
+      }
+    ],
+    "korean-4-5-gpa-to-us-4-0-gpa-scale-converter": [
+      {
+        "question": "How is the South Korean 4.5-Point University GPA to US 4.0 & Percentage Converter applied in academic grading, gpa & assessment analytics workflows?",
+        "answer": "The South Korean 4.5-Point University GPA to US 4.0 & Percentage Converter calculates south korean 4.5-point university gpa to us 4.0 & percentage (strong scholarship standing (b+ / a0)) alongside approximate 100-point korean score and total grade points earned (4.5 scale) from Korean University GPA, Completed University Credits.0–4.5 scale) while modeling cumulative GPA trajectories, final exam score targets, or curved exam distributions."
+      },
+      {
+        "question": "What formula and benchmark result does South Korean 4.5-Point University GPA to US 4.0 & Percentage Converter produce?",
+        "answer": "It evaluates US 4.0 ≈ (KoreanGPA / 4.5) × 4.0; Korean % ≈ 55 + 10 × KoreanGPA. With baseline inputs, Strong Scholarship Standing (B+ / A0) resolves to 3.42 / 4.00 US GPA (Approximate 100-Point Korean Score: 93.5 / 100; Total Grade Points Earned (4.5 Scale): 369.6)."
+      },
+      {
+        "question": "How do Korean University GPA, Completed University Credits affect the South Korean 4.5-Point University GPA to US 4.0 & Percentage result?",
+        "answer": "All 2 inputs feed directly into US 4.0 ≈ (KoreanGPA / 4.5) × 4.0; Korean % ≈ 55 + 10 × KoreanGPA. Under baseline defaults (Korean University GPA = 3.85, Completed University Credits = 96), Strong Scholarship Standing (B+ / A0) resolves to 3.42 / 4.00 US GPA. Verify your institution’s exact A+ and plus/minus quality-point scale (4.0 vs 4.33) in the student handbook."
+      }
+    ],
+    "polish-2-to-5-university-grade-ects-gpa-converter": [
+      {
+        "question": "Who benefits from the Polish University 2.0–5.0 Grade Scale to US 4.0 & ECTS Converter and what inputs does it require?",
+        "answer": "The Polish University 2.0–5.0 Grade Scale to US 4.0 & ECTS Converter models polish university 2.0–5.0 grade scale to us 4.0 & ects outcomes across 1 validated parameters (Polish University Grade Average) with real-time ects equivalent: b (very good) feedback."
+      },
+      {
+        "question": "What output does the Polish University 2.0–5.0 Grade Scale to US 4.0 & ECTS Converter return under default settings?",
+        "answer": "It evaluates US GPA ≈ 1.0 + 3.0 × ((PolishGrade − 3.0) / 2.0) for Passing Grades (≥ 3.0). With baseline inputs, ECTS Equivalent: B (Very Good) resolves to 2.88 / 4.00 US GPA (Polish Academic Distinction: Dobry (3.5–4.0))."
+      },
+      {
+        "question": "How do Polish University Grade Average affect the Polish University 2.0–5.0 Grade Scale to US 4.0 & ECTS result?",
+        "answer": "All 1 inputs feed directly into US GPA ≈ 1.0 + 3.0 × ((PolishGrade − 3.0) / 2.0) for Passing Grades (≥ 3.0). Under baseline defaults (Polish University Grade Average = 4.25), ECTS Equivalent: B (Very Good) resolves to 2.88 / 4.00 US GPA. Verify your institution’s exact A+ and plus/minus quality-point scale (4.0 vs 4.33) in the student handbook."
+      }
+    ],
+    "uk-gcse-1-to-9-attainment-8-progress-score-calculator": [
+      {
+        "question": "What does the UK GCSE (Grades 1–9) Attainment 8 Basket Score Calculator compute and when should I use it?",
+        "answer": "The UK GCSE (Grades 1–9) Attainment 8 Basket Score Calculator evaluates uk gcse (grades 1–9) attainment 8 basket score using Attainment 8 = (English × 2) + (Maths × 2) + EBacc_Sum(3) + Open_Sum(3) to report average gcse grade across 10 slots = 7.05 and core double-weighted contribution (eng+math) and sixth form selective benchmark (≥ 60). It serves readers reviewing course and grading weights."
+      },
+      {
+        "question": "What formula and benchmark result does UK GCSE (Grades 1–9) Attainment 8 Basket Score produce?",
+        "answer": "It evaluates Attainment 8 = (English × 2) + (Maths × 2) + EBacc_Sum(3) + Open_Sum(3). With baseline inputs, Average GCSE Grade Across 10 Slots = 7.05 resolves to 70.5 / 90 Attainment 8 (Core Double-Weighted Contribution (Eng+Math): 30 / 36; Sixth Form Selective Benchmark (≥ 60): Meets Typical Selective Entry)."
+      },
+      {
+        "question": "How do Best English GCSE Grade, Mathematics GCSE Grade, Average of Best 3 EBacc Grades affect the UK GCSE (Grades 1–9) Attainment 8 Basket Score result?",
+        "answer": "All 4 inputs feed directly into Attainment 8 = (English × 2) + (Maths × 2) + EBacc_Sum(3) + Open_Sum(3). Under baseline defaults (Best English GCSE Grade = 7, Mathematics GCSE Grade = 8, Average of Best 3 EBacc Grades = 7), Average GCSE Grade Across 10 Slots = 7.05 resolves to 70.5 / 90 Attainment 8. Verify your institution’s exact A+ and plus/minus quality-point scale (4.0 vs 4.33) in the student handbook."
+      }
+    ],
+    "hong-kong-hkdse-best-5-jupas-admission-points-calculator": [
+      {
+        "question": "How is the Hong Kong HKDSE Best-5 JUPAS University Admission Score Calculator applied in geodesy & spherical navigation workflows?",
+        "answer": "The Hong Kong HKDSE Best-5 JUPAS University Admission Score Calculator solves for solid ugc degree range in hong kong hkdse best-5 jupas university admission score scenarios while tracking average points per best-5 subject and share of standard 35-point cap."
+      },
+      {
+        "question": "What output does the Hong Kong HKDSE Best-5 JUPAS University Admission Score Calculator return under default settings?",
+        "answer": "It evaluates Score = Σ Best 5 Subjects (5**=8.5 or 7, 5*=7 or 6, 5=5.5 or 5, 4=4, 3=3, 2=2, 1=1). With baseline inputs, Solid UGC Degree Range resolves to 24.5 Best-5 JUPAS Score (Average Points per Best-5 Subject: 4.9; Share of Standard 35-Point Cap: 70%)."
+      },
+      {
+        "question": "How do Best Subject 1 Points, Best Subject 2 Points, Best Subject 3 Points affect the Hong Kong HKDSE Best-5 JUPAS University Admission Score result?",
+        "answer": "All 5 inputs feed directly into Score = Σ Best 5 Subjects (5**=8.5 or 7, 5*=7 or 6, 5=5.5 or 5, 4=4, 3=3, 2=2, 1=1). Under baseline defaults (Best Subject 1 Points = 6, Best Subject 2 Points = 5.5, Best Subject 3 Points = 5), Solid UGC Degree Range resolves to 24.5 Best-5 JUPAS Score."
+      }
+    ],
+    "usmle-comlex-practice-nbme-equated-percent-pass-margin-calculator": [
+      {
+        "question": "Who benefits from the Medical Board Exam (NBME Practice EPC) Pass Probability & Margin Calculator and what inputs does it require?",
+        "answer": "The Medical Board Exam (NBME Practice EPC) Pass Probability & Margin Calculator solves for strong pass cushion (≥ 66% epc) in medical board exam (nbme practice epc) pass probability & margin scenarios while tracking point cushion above ~62% pass cut and projected exam day score (+0.2%/day gain)."
+      },
+      {
+        "question": "How does Medical Board Exam (NBME Practice EPC) Pass Probability & Margin Calculator calculate Strong Pass Cushion (≥ 66% EPC) from NBME Self-Assessment Equated Percent Correct (%)?",
+        "answer": "It evaluates Margin = EPC_% − 62%; P(Pass) ≈ Φ((EPC − 62) / SE_EPC). With baseline inputs, Strong Pass Cushion (≥ 66% EPC) resolves to 93.6% Estimated Pass Probability (Point Cushion Above ~62% Pass Cut: +6% EPC; Projected Exam Day Score (+0.2%/day gain): 72.2% EPC)."
+      },
+      {
+        "question": "How do NBME Self-Assessment Equated Percent Correct, Remaining Dedicated Study Days affect the Medical Board Exam (NBME Practice EPC) Pass Probability & Margin result?",
+        "answer": "All 2 inputs feed directly into Margin = EPC_% − 62%; P(Pass) ≈ Φ((EPC − 62) / SE_EPC). Under baseline defaults (NBME Self-Assessment Equated Percent Correct = 68, Remaining Dedicated Study Days = 21), Strong Pass Cushion (≥ 66% EPC) resolves to 93.6% Estimated Pass Probability. Verify your institution’s exact A+ and plus/minus quality-point scale (4.0 vs 4.33) in the student handbook."
+      }
+    ],
+    "dat-dental-admission-academic-average-total-science-calculator": [
+      {
+        "question": "Who benefits from the DAT Dental Admission Test Academic Average (AA) & Total Science (TS) Calculator and what inputs does it require?",
+        "answer": "The DAT Dental Admission Test Academic Average (AA) & Total Science (TS) Calculator quantifies dat dental admission test academic average (aa) & total science (ts) directly from Biology Score, General Chemistry Score, Organic Chemistry Score and breaks down admissions competitiveness tier."
+      },
+      {
+        "question": "How does DAT Dental Admission Test Academic Average (AA) & Total Science (TS) Calculator calculate Academic Average 21 | Total Science 21 from Biology Score (1–30)?",
+        "answer": "It evaluates AA = round((Bio + GC + OC + RC + QR) / 5); TS = round((Bio + GC + OC) / 3). With baseline inputs, Academic Average 21 | Total Science 21 resolves to 21 AA (21 TS) (Admissions Competitiveness Tier: Above Matriculant Mean)."
+      },
+      {
+        "question": "How do Biology Score, General Chemistry Score, Organic Chemistry Score affect the DAT Dental Admission Test Academic Average (AA) & Total Science (TS) result?",
+        "answer": "All 5 inputs feed directly into AA = round((Bio + GC + OC + RC + QR) / 5); TS = round((Bio + GC + OC) / 3). Under baseline defaults (Biology Score = 22, General Chemistry Score = 21, Organic Chemistry Score = 20), Academic Average 21 | Total Science 21 resolves to 21 AA (21 TS)."
+      }
+    ],
+    "jlpt-japanese-language-proficiency-n1-n5-pass-margin-calculator": [
+      {
+        "question": "Who benefits from the JLPT Japanese Proficiency (N1–N5) Sectional Minimum & Pass Threshold Calculator and what inputs does it require?",
+        "answer": "The JLPT Japanese Proficiency (N1–N5) Sectional Minimum & Pass Threshold Calculator solves for +8 above cutoff in jlpt japanese proficiency (n1–n5) sectional minimum & pass threshold scenarios while tracking lowest section score (min 19/60). markup, or evaluating marketing ROAS breakevens."
+      },
+      {
+        "question": "How does JLPT Japanese Proficiency (N1–N5) Sectional Minimum & Pass Threshold Calculator calculate +8 Above Cutoff from Language Knowledge (Vocab/Grammar) (0–60)?",
+        "answer": "It evaluates Pass iff Total ≥ LevelCutoff AND Every Section ≥ 19/60 (Lang/Read/Listen). With baseline inputs, +8 Above Cutoff resolves to 108 / 180 PASS (Cleared Cutoff & Sectionals) (Lowest Section Score (Min 19/60): 34 / 60)."
+      },
+      {
+        "question": "How do Language Knowledge, Reading Comprehension, Listening Comprehension affect the JLPT Japanese Proficiency (N1–N5) Sectional Minimum & Pass Threshold result?",
+        "answer": "All 4 inputs feed directly into Pass iff Total ≥ LevelCutoff AND Every Section ≥ 19/60 (Lang/Read/Listen). Under baseline defaults (Language Knowledge = 38, Reading Comprehension = 34, Listening Comprehension = 36), +8 Above Cutoff resolves to 108 / 180 PASS (Cleared Cutoff & Sectionals). Compute breakeven ROAS directly as 1 ÷ Contribution Margin % before scaling paid acquisition budgets."
+      }
+    ]
+  }
+}

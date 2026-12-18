@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Numeriq">
-  <rect width="64" height="64" rx="14" fill="#0d9488" />
-  <path d="M18 46V18h7.2l13.6 17.8V18H46v28h-7L25.2 28.2V46H18z" fill="#ffffff" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="NUMERIQ">
+  <rect width="64" height="64" rx="14" fill="#102A56" />
+  <rect x="16" y="17" width="7" height="30" rx="1" fill="#FFFFFF" />
+  <path d="M16.5 17H23.6L47.5 47H40.4L16.5 17Z" fill="#FFFFFF" />
+  <rect x="41" y="26.5" width="7" height="20.5" rx="1" fill="#FFFFFF" />
+  <rect x="41" y="17" width="7" height="7" rx="1" fill="#06B6D4" />
 </svg>

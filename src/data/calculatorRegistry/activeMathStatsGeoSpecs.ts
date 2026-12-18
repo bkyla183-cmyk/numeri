@@ -8,6 +8,7 @@ import {
   calculateDescriptiveStats,
   calculateFractionOp,
 } from '../../utils/calculatorFormulas';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 function factorial(n: number): number {
   if (n <= 1) return 1;
@@ -51,28 +52,28 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
         return calcError('Power evaluation (x^y) exceeds finite IEEE 754 limits (~1.8e308).');
       }
       const cosVal = Math.cos(rad);
-      const tanStr = Math.abs(cosVal) < 1e-12 ? 'Undefined (asymptote)' : Math.tan(rad).toFixed(6);
+      const tanStr = Math.abs(cosVal) < 1e-12 ? 'Undefined (asymptote)' :formatFixedHalfUp(Math.tan(rad), 6);
       const sinhVal = Math.sinh(x);
       const coshVal = Math.cosh(x);
       const expVal = Math.exp(x);
 
       return {
-        primaryValue: parseFloat(pow.toFixed(6)),
+        primaryValue: roundHalfUp(pow, 6),
         primaryLabel: 'Power Evaluation (x^y)',
         secondaryOutputs: [
-          { label: `sin(x) [${mode.toUpperCase()}]`, value: Math.sin(rad).toFixed(6) },
-          { label: `cos(x) [${mode.toUpperCase()}]`, value: cosVal.toFixed(6) },
+          { label: `sin(x) [${mode.toUpperCase()}]`, value:formatFixedHalfUp(Math.sin(rad), 6) },
+          { label: `cos(x) [${mode.toUpperCase()}]`, value:formatFixedHalfUp(cosVal, 6) },
           { label: `tan(x) [${mode.toUpperCase()}]`, value: tanStr },
-          { label: 'sinh(x) / cosh(x)', value: Number.isFinite(sinhVal) && Number.isFinite(coshVal) ? `${sinhVal.toFixed(4)} / ${coshVal.toFixed(4)}` : 'Overflow (> 1e308)' },
-          { label: 'Exponential (e^x)', value: Number.isFinite(expVal) ? (expVal > 1e8 ? expVal.toExponential(4) : expVal.toFixed(6)) : 'Overflow (> 1e308)' },
-          { label: 'Square Root (√x)', value: x >= 0 ? Math.sqrt(x).toFixed(6) : 'Undefined (x < 0)' },
-          { label: 'Common Log (log₁₀ x)', value: x > 0 ? Math.log10(x).toFixed(6) : 'Undefined (x ≤ 0)' },
-          { label: 'Natural Log (ln x)', value: x > 0 ? Math.log(x).toFixed(6) : 'Undefined (x ≤ 0)' },
+          { label: 'sinh(x) / cosh(x)', value: Number.isFinite(sinhVal) && Number.isFinite(coshVal) ? `${formatFixedHalfUp(sinhVal, 4)} / ${formatFixedHalfUp(coshVal, 4)}` : 'Overflow (> 1e308)' },
+          { label: 'Exponential (e^x)', value: Number.isFinite(expVal) ? (expVal > 1e8 ? expVal.toExponential(4) :formatFixedHalfUp(expVal, 6)) : 'Overflow (> 1e308)' },
+          { label: 'Square Root (√x)', value: x >= 0 ?formatFixedHalfUp(Math.sqrt(x), 6) : 'Undefined (x < 0)' },
+          { label: 'Common Log (log₁₀ x)', value: x > 0 ?formatFixedHalfUp(Math.log10(x), 6) : 'Undefined (x ≤ 0)' },
+          { label: 'Natural Log (ln x)', value: x > 0 ?formatFixedHalfUp(Math.log(x), 6) : 'Undefined (x ≤ 0)' },
         ],
         steps: [
-          `Power: ${x}^${y} = ${pow.toFixed(6)}`,
+          `Power: ${x}^${y} = ${formatFixedHalfUp(pow, 6)}`,
           mode === 'deg'
-            ? `Degrees to Radians: ${x}° × π/180 = ${rad.toFixed(6)} rad`
+            ? `Degrees to Radians: ${x}° × π/180 = ${formatFixedHalfUp(rad, 6)} rad`
             : `Angle evaluated directly in Radians: ${x} rad`,
         ],
         formulaUsed: 'Scientific Algebraic, Hyperbolic & Trigonometric Functions',
@@ -155,14 +156,14 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
         if (isNaN(p) || isNaN(base)) return calcError('Please enter valid numbers for percentage and base value.');
         const res = (p / 100) * base;
         return {
-          primaryValue: Number.isInteger(res) ? res : parseFloat(res.toFixed(4)),
+          primaryValue: Number.isInteger(res) ? res : roundHalfUp(res, 4),
           primaryLabel: `${p}% of ${base}`,
           secondaryOutputs: [
-            { label: 'Base + Percentage', value: parseFloat((base + res).toFixed(4)) },
-            { label: 'Base - Percentage', value: parseFloat((base - res).toFixed(4)) },
-            { label: 'Decimal Multiplier', value: (p / 100).toFixed(4) },
+            { label: 'Base + Percentage', value: roundHalfUp(base + res, 4) },
+            { label: 'Base - Percentage', value: roundHalfUp(base - res, 4) },
+            { label: 'Decimal Multiplier', value:formatFixedHalfUp(p / 100, 4) },
           ],
-          steps: [`(${p} ÷ 100) × ${base} = ${res.toFixed(4)}`],
+          steps: [`(${p} ÷ 100) × ${base} = ${formatFixedHalfUp(res, 4)}`],
           formulaUsed: 'Result = (P / 100) × Base',
         };
       }
@@ -175,14 +176,14 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
         const diff = fin - init;
         const pctChange = (diff / Math.abs(init)) * 100;
         return {
-          primaryValue: parseFloat(pctChange.toFixed(4)),
+          primaryValue: roundHalfUp(pctChange, 4),
           primaryUnit: '%',
           primaryLabel: pctChange >= 0 ? 'Percentage Increase' : 'Percentage Decrease',
           secondaryOutputs: [
-            { label: 'Absolute Difference', value: parseFloat(diff.toFixed(4)) },
-            { label: 'Multiplier Factor', value: `${(fin / init).toFixed(4)}×` },
+            { label: 'Absolute Difference', value: roundHalfUp(diff, 4) },
+            { label: 'Multiplier Factor', value: `${formatFixedHalfUp(fin / init, 4)}×` },
           ],
-          steps: [`Change = (${fin} - ${init}) ÷ |${init}| × 100 = ${pctChange.toFixed(4)}%`],
+          steps: [`Change = (${fin} - ${init}) ÷ |${init}| × 100 = ${formatFixedHalfUp(pctChange, 4)}%`],
           formulaUsed: '% Change = [(Final - Initial) / |Initial|] × 100',
         };
       }
@@ -193,18 +194,18 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       if (whole === 0) return calcError('Whole (denominator) cannot be zero.', 'Undefined');
       const pct = (part / whole) * 100;
       return {
-        primaryValue: Number.isInteger(pct) ? pct : parseFloat(pct.toFixed(4)),
+        primaryValue: Number.isInteger(pct) ? pct : roundHalfUp(pct, 4),
         primaryUnit: '%',
         primaryLabel: 'Percentage',
         secondaryOutputs: [
-          { label: 'Decimal Equivalent', value: (part / whole).toFixed(4) },
+          { label: 'Decimal Equivalent', value:formatFixedHalfUp(part / whole, 4) },
           { label: 'Ratio', value: `${part} : ${whole}` },
-          { label: 'Remaining Percentage', value: `${(100 - pct).toFixed(2)}%` },
+          { label: 'Remaining Percentage', value: `${formatFixedHalfUp(100 - pct, 2)}%` },
         ],
         steps: [
           `Formula: (${part} ÷ ${whole}) × 100`,
           `Division: ${part / whole}`,
-          `Multiply by 100: ${pct.toFixed(4)}%`,
+          `Multiply by 100: ${formatFixedHalfUp(pct, 4)}%`,
         ],
         formulaUsed: 'P = (Part / Whole) × 100',
       };
@@ -262,7 +263,7 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
         primaryValue: simpStr,
         primaryLabel: 'Simplified Fraction',
         secondaryOutputs: [
-          { label: 'Decimal Value', value: out.decimal.toFixed(6) },
+          { label: 'Decimal Value', value:formatFixedHalfUp(out.decimal, 6) },
           { label: 'Mixed Number', value: out.mixedStr },
           { label: 'Reciprocal', value: out.reciprocalStr },
           { label: 'Unsimplified Fraction', value: `${out.rawNum}/${out.rawDen}` },
@@ -270,7 +271,7 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
         steps: [
           `Unsimplified common fraction: ${out.rawNum}/${out.rawDen}`,
           `Reduced simplified fraction: ${simpStr}`,
-          `Mixed number form: ${out.mixedStr} | Decimal: ${out.decimal.toFixed(6)}`,
+          `Mixed number form: ${out.mixedStr} | Decimal: ${formatFixedHalfUp(out.decimal, 6)}`,
         ],
         formulaUsed: 'Fraction & Mixed Number Arithmetic with Euclidean Simplification',
       };
@@ -302,10 +303,10 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       if (exp !== 0) {
         if (base >= 0) {
           const rootVal = Math.pow(base, 1 / exp);
-          rootLabel = Number.isFinite(rootVal) ? rootVal.toFixed(6) : 'Overflow (> 1e308)';
+          rootLabel = Number.isFinite(rootVal) ?formatFixedHalfUp(rootVal, 6) : 'Overflow (> 1e308)';
         } else if (Number.isInteger(exp) && Math.abs(exp) % 2 === 1) {
           const rootVal = -Math.pow(Math.abs(base), 1 / exp);
-          rootLabel = Number.isFinite(rootVal) ? rootVal.toFixed(6) : 'Overflow (> 1e308)';
+          rootLabel = Number.isFinite(rootVal) ?formatFixedHalfUp(rootVal, 6) : 'Overflow (> 1e308)';
         } else {
           rootLabel = 'Complex (Even root of negative)';
         }
@@ -317,7 +318,7 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
             ? res.toExponential(6)
             : Number.isInteger(res)
             ? res
-            : parseFloat(res.toFixed(6)),
+            : roundHalfUp(res, 6),
         primaryLabel: `${base}^${exp}`,
         secondaryOutputs: [
           { label: 'Scientific Notation', value: res.toExponential(4) },
@@ -348,15 +349,15 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       const res = Math.log(x) / Math.log(b);
       const antilog = Math.pow(b, res);
       return {
-        primaryValue: Number.isInteger(res) ? res : parseFloat(res.toFixed(6)),
+        primaryValue: Number.isInteger(res) ? res : roundHalfUp(res, 6),
         primaryLabel: `log_${b}(${x})`,
         secondaryOutputs: [
-          { label: 'Natural Log ln(x)', value: Math.log(x).toFixed(6) },
-          { label: 'Common Log log₁₀(x)', value: Math.log10(x).toFixed(6) },
-          { label: 'Binary Log log₂(x)', value: Math.log2(x).toFixed(6) },
-          { label: `Antilog Check (b^res)`, value: Number.isFinite(antilog) ? antilog.toFixed(4) : 'Overflow' },
+          { label: 'Natural Log ln(x)', value:formatFixedHalfUp(Math.log(x), 6) },
+          { label: 'Common Log log₁₀(x)', value:formatFixedHalfUp(Math.log10(x), 6) },
+          { label: 'Binary Log log₂(x)', value:formatFixedHalfUp(Math.log2(x), 6) },
+          { label: `Antilog Check (b^res)`, value: Number.isFinite(antilog) ?formatFixedHalfUp(antilog, 4) : 'Overflow' },
         ],
-        steps: [`ln(${x}) = ${Math.log(x).toFixed(6)}`, `ln(${b}) = ${Math.log(b).toFixed(6)}`, `log_${b}(${x}) = ${res.toFixed(6)}`],
+        steps: [`ln(${x}) = ${formatFixedHalfUp(Math.log(x), 6)}`, `ln(${b}) = ${formatFixedHalfUp(Math.log(b), 6)}`, `log_${b}(${x}) = ${formatFixedHalfUp(res, 6)}`],
         formulaUsed: 'log_b(x) = ln(x) / ln(b)',
       };
     },
@@ -381,9 +382,9 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       const axis = -b / (2 * a);
       const vertexY = c - (b * b) / (4 * a);
       const commonSec = [
-        { label: 'Discriminant (Δ)', value: parseFloat(disc.toFixed(4)) },
-        { label: 'Vertex (h, k)', value: `(${axis.toFixed(2)}, ${vertexY.toFixed(2)})` },
-        { label: 'Axis of Symmetry', value: `x = ${axis.toFixed(2)}` },
+        { label: 'Discriminant (Δ)', value: roundHalfUp(disc, 4) },
+        { label: 'Vertex (h, k)', value: `(${formatFixedHalfUp(axis, 2)}, ${formatFixedHalfUp(vertexY, 2)})` },
+        { label: 'Axis of Symmetry', value: `x = ${formatFixedHalfUp(axis, 2)}` },
         { label: 'Y-Intercept', value: `(0, ${c})` },
       ];
 
@@ -391,24 +392,24 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
         const x1 = (-b + Math.sqrt(disc)) / (2 * a);
         const x2 = (-b - Math.sqrt(disc)) / (2 * a);
         return {
-          primaryValue: `x₁ = ${parseFloat(x1.toFixed(6))}, x₂ = ${parseFloat(x2.toFixed(6))}`,
+          primaryValue: `x₁ = ${roundHalfUp(x1, 6)}, x₂ = ${roundHalfUp(x2, 6)}`,
           primaryLabel: 'Two Real Roots',
           secondaryOutputs: commonSec,
-          steps: [`Discriminant Δ = ${b}² - 4(${a})(${c}) = ${disc} > 0`, `x₁ = ${x1.toFixed(6)}`, `x₂ = ${x2.toFixed(6)}`],
+          steps: [`Discriminant Δ = ${b}² - 4(${a})(${c}) = ${disc} > 0`, `x₁ = ${formatFixedHalfUp(x1, 6)}`, `x₂ = ${formatFixedHalfUp(x2, 6)}`],
           formulaUsed: 'Quadratic Formula',
         };
       } else if (disc === 0) {
         const x = axis;
         return {
-          primaryValue: `x = ${parseFloat(x.toFixed(6))}`,
+          primaryValue: `x = ${roundHalfUp(x, 6)}`,
           primaryLabel: 'One Repeated Real Root',
           secondaryOutputs: commonSec,
           steps: [`Δ = 0 → x = -${b} / ${2 * a} = ${x}`],
           formulaUsed: 'x = -b / 2a',
         };
       } else {
-        const real = axis.toFixed(4);
-        const imag = (Math.sqrt(-disc) / Math.abs(2 * a)).toFixed(4);
+        const real =formatFixedHalfUp(axis, 4);
+        const imag =formatFixedHalfUp(Math.sqrt(-disc) / Math.abs(2 * a), 4);
         return {
           primaryValue: `${real} ± ${imag}i`,
           primaryLabel: 'Two Complex Roots',
@@ -452,20 +453,20 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       const effectivePct = orig > 0 ? (totalSaved / orig) * 100 : 0;
 
       return {
-        primaryOutput: parseFloat(finalOutOfPocket.toFixed(2)),
+        primaryOutput: roundHalfUp(finalOutOfPocket, 2),
         primaryUnit: taxPct > 0 ? '$ Final (After Tax)' : '$ Final Sale Price',
         secondaryOutputs: [
-          { label: 'Total Money Saved', value: parseFloat(totalSaved.toFixed(2)), unit: '$' },
-          { label: 'Sale Price (Pre-Tax)', value: parseFloat(discountedPreTax.toFixed(2)), unit: '$' },
-          { label: 'Sales Tax Added', value: parseFloat(taxAmt.toFixed(2)), unit: '$' },
-          { label: 'Combined Effective Discount', value: parseFloat(effectivePct.toFixed(2)), unit: '%' },
+          { label: 'Total Money Saved', value: roundHalfUp(totalSaved, 2), unit: '$' },
+          { label: 'Sale Price (Pre-Tax)', value: roundHalfUp(discountedPreTax, 2), unit: '$' },
+          { label: 'Sales Tax Added', value: roundHalfUp(taxAmt, 2), unit: '$' },
+          { label: 'Combined Effective Discount', value: roundHalfUp(effectivePct, 2), unit: '%' },
         ],
         steps: [
-          `After First Discount (${discPct}%): $${afterFirst.toFixed(2)}`,
+          `After First Discount (${discPct}%): $${formatFixedHalfUp(afterFirst, 2)}`,
           secDiscPct > 0
-            ? `After Extra ${secDiscPct}% Stacked Discount: $${discountedPreTax.toFixed(2)} (Saved $${totalSaved.toFixed(2)})`
-            : `Pre-Tax Savings = $${totalSaved.toFixed(2)}`,
-          taxPct > 0 ? `Plus ${taxPct}% Tax ($${taxAmt.toFixed(2)}) = $${finalOutOfPocket.toFixed(2)}` : `Final Sale Price = $${finalOutOfPocket.toFixed(2)}`,
+            ? `After Extra ${secDiscPct}% Stacked Discount: $${formatFixedHalfUp(discountedPreTax, 2)} (Saved $${formatFixedHalfUp(totalSaved, 2)})`
+            : `Pre-Tax Savings = $${formatFixedHalfUp(totalSaved, 2)}`,
+          taxPct > 0 ? `Plus ${taxPct}% Tax ($${formatFixedHalfUp(taxAmt, 2)}) = $${formatFixedHalfUp(finalOutOfPocket, 2)}` : `Final Sale Price = $${formatFixedHalfUp(finalOutOfPocket, 2)}`,
         ],
       };
     },
@@ -508,17 +509,17 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       const tipPerPerson = tipTotal / guests;
 
       return {
-        primaryOutput: parseFloat(perPerson.toFixed(2)),
+        primaryOutput: roundHalfUp(perPerson, 2),
         primaryUnit: '$/Person',
         secondaryOutputs: [
-          { label: 'Total Bill with Tax & Tip', value: parseFloat((perPerson * guests).toFixed(2)), unit: '$' },
-          { label: 'Total Tip Added (Pre-Tax)', value: parseFloat(tipTotal.toFixed(2)), unit: '$' },
-          { label: 'Tip Share per Person', value: parseFloat(tipPerPerson.toFixed(2)), unit: '$' },
+          { label: 'Total Bill with Tax & Tip', value: roundHalfUp(perPerson * guests, 2), unit: '$' },
+          { label: 'Total Tip Added (Pre-Tax)', value: roundHalfUp(tipTotal, 2), unit: '$' },
+          { label: 'Tip Share per Person', value: roundHalfUp(tipPerPerson, 2), unit: '$' },
         ],
         steps: [
-          `Tip Amount = $${bill} × ${tipPct}% = $${tipTotal.toFixed(2)}`,
-          `Grand Total = $${bill} + $${taxAmt.toFixed(2)} tax + $${tipTotal.toFixed(2)} tip = $${grandTotal.toFixed(2)}`,
-          `Per Person (${guests} ways) = $${exactPerPerson.toFixed(2)}${roundMode === 'round_up_dollar' ? ` → Rounded up to $${perPerson.toFixed(2)}` : ''}`,
+          `Tip Amount = $${bill} × ${tipPct}% = $${formatFixedHalfUp(tipTotal, 2)}`,
+          `Grand Total = $${bill} + $${formatFixedHalfUp(taxAmt, 2)} tax + $${formatFixedHalfUp(tipTotal, 2)} tip = $${formatFixedHalfUp(grandTotal, 2)}`,
+          `Per Person (${guests} ways) = $${formatFixedHalfUp(exactPerPerson, 2)}${roundMode === 'round_up_dollar' ? ` → Rounded up to $${formatFixedHalfUp(perPerson, 2)}` : ''}`,
         ],
       };
     },
@@ -555,13 +556,13 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       }
       const x = (c - b) / a;
       return {
-        primaryValue: parseFloat(x.toFixed(4)),
+        primaryValue: roundHalfUp(x, 4),
         primaryLabel: 'Solution (x)',
         secondaryOutputs: [
           { label: 'Equation', value: `${a}x + ${b} = ${c}` },
-          { label: 'Subtracted RHS (c - b)', value: parseFloat((c - b).toFixed(4)) },
+          { label: 'Subtracted RHS (c - b)', value: roundHalfUp(c - b, 4) },
         ],
-        steps: [`${a}x = ${c} - ${b} = ${c - b}`, `x = ${c - b} / ${a} = ${x.toFixed(4)}`],
+        steps: [`${a}x = ${c} - ${b} = ${c - b}`, `x = ${c - b} / ${a} = ${formatFixedHalfUp(x, 4)}`],
         formulaUsed: 'x = (c - b) / a',
       };
     },
@@ -604,14 +605,14 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       const x = dx / det;
       const y = dy / det;
       return {
-        primaryValue: `x = ${parseFloat(x.toFixed(4))}, y = ${parseFloat(y.toFixed(4))}`,
+        primaryValue: `x = ${roundHalfUp(x, 4)}, y = ${roundHalfUp(y, 4)}`,
         primaryLabel: 'Intersection Solution',
         secondaryOutputs: [
-          { label: 'x value', value: parseFloat(x.toFixed(4)) },
-          { label: 'y value', value: parseFloat(y.toFixed(4)) },
-          { label: 'System Determinant (D)', value: parseFloat(det.toFixed(4)) },
+          { label: 'x value', value: roundHalfUp(x, 4) },
+          { label: 'y value', value: roundHalfUp(y, 4) },
+          { label: 'System Determinant (D)', value: roundHalfUp(det, 4) },
         ],
-        steps: [`Determinant D = (${a1})(${b2}) - (${a2})(${b1}) = ${det}`, `D_x = ${dx}`, `x = ${x.toFixed(4)}, y = ${y.toFixed(4)}`],
+        steps: [`Determinant D = (${a1})(${b2}) - (${a2})(${b1}) = ${det}`, `D_x = ${dx}`, `x = ${formatFixedHalfUp(x, 4)}, y = ${formatFixedHalfUp(y, 4)}`],
         formulaUsed: "Cramer's Rule for 2x2 Linear System",
       };
     },
@@ -652,21 +653,21 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       const altSd = mode === 'sample' ? stats.popSd : stats.sampleSd;
 
       return {
-        primaryValue: parseFloat(activeSd.toFixed(4)),
+        primaryValue: roundHalfUp(activeSd, 4),
         primaryLabel: mode === 'sample' ? 'Sample Standard Deviation (s)' : 'Population Standard Deviation (σ)',
         secondaryOutputs: [
-          { label: mode === 'sample' ? 'Population SD (σ)' : 'Sample SD (s)', value: altSd.toFixed(4) },
-          { label: 'Sample / Pop Variance', value: `${stats.sampleVariance.toFixed(4)} / ${stats.popVariance.toFixed(4)}` },
-          { label: 'Mean (x̄) & Median', value: `${stats.mean.toFixed(4)} / ${stats.median.toFixed(4)}` },
+          { label: mode === 'sample' ? 'Population SD (σ)' : 'Sample SD (s)', value:formatFixedHalfUp(altSd, 4) },
+          { label: 'Sample / Pop Variance', value: `${formatFixedHalfUp(stats.sampleVariance, 4)} / ${formatFixedHalfUp(stats.popVariance, 4)}` },
+          { label: 'Mean (x̄) & Median', value: `${formatFixedHalfUp(stats.mean, 4)} / ${formatFixedHalfUp(stats.median, 4)}` },
           { label: 'Mode(s)', value: stats.modeLabel },
-          { label: 'Range & IQR (Q1–Q3)', value: `${stats.range.toFixed(2)} | IQR ${stats.iqr.toFixed(2)} (${stats.q1.toFixed(2)}–${stats.q3.toFixed(2)})` },
-          { label: 'SEM & Coeff. of Variation', value: `±${stats.sem.toFixed(4)} | ${stats.cvPct !== null ? `${stats.cvPct.toFixed(2)}%` : 'N/A'}` },
+          { label: 'Range & IQR (Q1–Q3)', value: `${formatFixedHalfUp(stats.range, 2)} | IQR ${formatFixedHalfUp(stats.iqr, 2)} (${formatFixedHalfUp(stats.q1, 2)}–${formatFixedHalfUp(stats.q3, 2)})` },
+          { label: 'SEM & Coeff. of Variation', value: `±${formatFixedHalfUp(stats.sem, 4)} | ${stats.cvPct !== null ? `${formatFixedHalfUp(stats.cvPct, 2)}%` : 'N/A'}` },
           { label: 'Count (N)', value: stats.count },
         ],
         steps: [
-          `Sorted dataset (n=${stats.count}): min = ${stats.min}, median = ${stats.median.toFixed(4)}, max = ${stats.max}`,
-          `Mean (x̄) = ${stats.sum.toFixed(4)} ÷ ${stats.count} = ${stats.mean.toFixed(4)}`,
-          `Sample SD (s) = ${stats.sampleSd.toFixed(4)} | Population SD (σ) = ${stats.popSd.toFixed(4)}`,
+          `Sorted dataset (n=${stats.count}): min = ${stats.min}, median = ${formatFixedHalfUp(stats.median, 4)}, max = ${stats.max}`,
+          `Mean (x̄) = ${formatFixedHalfUp(stats.sum, 4)} ÷ ${stats.count} = ${formatFixedHalfUp(stats.mean, 4)}`,
+          `Sample SD (s) = ${formatFixedHalfUp(stats.sampleSd, 4)} | Population SD (σ) = ${formatFixedHalfUp(stats.popSd, 4)}`,
         ],
         formulaUsed: mode === 'sample' ? 's = √[Σ(x-x̄)² / (n-1)]' : 'σ = √[Σ(x-μ)² / N]',
       };
@@ -699,17 +700,17 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       const pTwoTailed = normalTwoTailedPValue(z);
 
       return {
-        primaryValue: parseFloat(z.toFixed(4)),
+        primaryValue: roundHalfUp(z, 4),
         primaryLabel: n > 1 ? 'Sample-Mean Z-Score (Standard Errors)' : 'Z-Score (Standard Deviations)',
         secondaryOutputs: [
-          { label: 'Percentile Rank P(Z ≤ z)', value: `${(pLower * 100).toFixed(2)}th percentile` },
-          { label: 'P(Z > z) Upper Tail', value: pUpper.toFixed(4) },
-          { label: 'Two-Tailed p-Value', value: pTwoTailed < 0.0001 ? pTwoTailed.toExponential(3) : pTwoTailed.toFixed(4) },
-          { label: 'Standard Error (σ/√n)', value: se.toFixed(4) },
+          { label: 'Percentile Rank P(Z ≤ z)', value: `${formatFixedHalfUp(pLower * 100, 2)}th percentile` },
+          { label: 'P(Z > z) Upper Tail', value:formatFixedHalfUp(pUpper, 4) },
+          { label: 'Two-Tailed p-Value', value: pTwoTailed < 0.0001 ? pTwoTailed.toExponential(3) :formatFixedHalfUp(pTwoTailed, 4) },
+          { label: 'Standard Error (σ/√n)', value:formatFixedHalfUp(se, 4) },
         ],
         steps: [
-          `Standard Error = ${sd} / √${n} = ${se.toFixed(4)}`,
-          `Z = (${x} - ${mu}) / ${se.toFixed(4)} = ${z.toFixed(4)}`,
+          `Standard Error = ${sd} / √${n} = ${formatFixedHalfUp(se, 4)}`,
+          `Z = (${x} - ${mu}) / ${formatFixedHalfUp(se, 4)} = ${formatFixedHalfUp(z, 4)}`,
         ],
         formulaUsed: 'Z = (X - μ) / (σ / √n)',
       };
@@ -816,18 +817,18 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
         const halfW = (zCrit * Math.sqrt((phat * (1 - phat) + z2 / (4 * n)) / n)) / denom;
 
         return {
-          primaryValue: `[${(waldLower * 100).toFixed(2)}%, ${(waldUpper * 100).toFixed(2)}%]`,
+          primaryValue: `[${formatFixedHalfUp(waldLower * 100, 2)}%, ${formatFixedHalfUp(waldUpper * 100, 2)}%]`,
           primaryLabel: `${confPct}% Proportion CI (Wald)`,
           secondaryOutputs: [
-            { label: 'Sample Proportion (p̂)', value: `${(phat * 100).toFixed(2)}%` },
-            { label: 'Wilson Score CI (Recommended)', value: `[${((center - halfW) * 100).toFixed(2)}%, ${((center + halfW) * 100).toFixed(2)}%]` },
-            { label: 'Critical Value (Z*)', value: zCrit.toFixed(4) },
-            { label: 'Margin of Error (ME)', value: `±${(me * 100).toFixed(2)}%` },
+            { label: 'Sample Proportion (p̂)', value: `${formatFixedHalfUp(phat * 100, 2)}%` },
+            { label: 'Wilson Score CI (Recommended)', value: `[${formatFixedHalfUp((center - halfW) * 100, 2)}%, ${formatFixedHalfUp((center + halfW) * 100, 2)}%]` },
+            { label: 'Critical Value (Z*)', value:formatFixedHalfUp(zCrit, 4) },
+            { label: 'Margin of Error (ME)', value: `±${formatFixedHalfUp(me * 100, 2)}%` },
           ],
           steps: [
-            `p̂ = ${xRaw} / ${n} = ${phat.toFixed(4)}`,
-            `SE = √[${phat.toFixed(4)}×(1-${phat.toFixed(4)}) / ${n}] = ${se.toFixed(4)}`,
-            `ME = ${zCrit.toFixed(4)} × ${se.toFixed(4)} = ±${me.toFixed(4)}`,
+            `p̂ = ${xRaw} / ${n} = ${formatFixedHalfUp(phat, 4)}`,
+            `SE = √[${formatFixedHalfUp(phat, 4)}×(1-${formatFixedHalfUp(phat, 4)}) / ${n}] = ${formatFixedHalfUp(se, 4)}`,
+            `ME = ${formatFixedHalfUp(zCrit, 4)} × ${formatFixedHalfUp(se, 4)} = ±${formatFixedHalfUp(me, 4)}`,
           ],
           formulaUsed: 'p̂ ± Z* · √[p̂(1-p̂)/n] & Wilson Score Bounds',
         };
@@ -847,17 +848,17 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       const upper = mean + me;
 
       return {
-        primaryValue: `[${lower.toFixed(3)}, ${upper.toFixed(3)}]`,
+        primaryValue: `[${formatFixedHalfUp(lower, 3)}, ${formatFixedHalfUp(upper, 3)}]`,
         primaryLabel: `${confPct}% Confidence Interval (${usePopZ ? 'Z*' : `t*, df=${df}`})`,
         secondaryOutputs: [
-          { label: usePopZ ? 'Normal Critical Value (Z*)' : `Student t* (df=${df})`, value: crit.toFixed(4) },
-          { label: 'Margin of Error (ME)', value: `±${me.toFixed(3)}` },
-          { label: 'Standard Error (SE)', value: se.toFixed(3) },
+          { label: usePopZ ? 'Normal Critical Value (Z*)' : `Student t* (df=${df})`, value:formatFixedHalfUp(crit, 4) },
+          { label: 'Margin of Error (ME)', value: `±${formatFixedHalfUp(me, 3)}` },
+          { label: 'Standard Error (SE)', value:formatFixedHalfUp(se, 3) },
         ],
         steps: [
-          `SE = ${sd} / √${n} = ${se.toFixed(4)}`,
-          `${usePopZ ? 'Z*' : `t* (df=${df})`} at ${confPct}% confidence = ${crit.toFixed(4)}`,
-          `ME = ${crit.toFixed(4)} × ${se.toFixed(4)} = ${me.toFixed(3)}`,
+          `SE = ${sd} / √${n} = ${formatFixedHalfUp(se, 4)}`,
+          `${usePopZ ? 'Z*' : `t* (df=${df})`} at ${confPct}% confidence = ${formatFixedHalfUp(crit, 4)}`,
+          `ME = ${formatFixedHalfUp(crit, 4)} × ${formatFixedHalfUp(se, 4)} = ${formatFixedHalfUp(me, 3)}`,
         ],
         formulaUsed: usePopZ ? 'CI = x̄ ± Z* · (σ/√n)' : "CI = x̄ ± t*(df) · (s/√n)",
       };
@@ -1106,7 +1107,7 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
         if (b <= 0 || h <= 0) return calcError('Base and height must be positive.');
         const area = 0.5 * b * h;
         return {
-          primaryValue: parseFloat(area.toFixed(4)),
+          primaryValue: roundHalfUp(area, 4),
           primaryUnit: 'sq units',
           primaryLabel: 'Triangle Area (Base × Height)',
           secondaryOutputs: [
@@ -1130,15 +1131,15 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
         const sideC = Math.sqrt(Math.max(0, a * a + b * b - 2 * a * b * Math.cos(rad)));
         const perim = a + b + sideC;
         return {
-          primaryValue: parseFloat(area.toFixed(4)),
+          primaryValue: roundHalfUp(area, 4),
           primaryUnit: 'sq units',
           primaryLabel: 'Triangle Area (SAS)',
           secondaryOutputs: [
-            { label: 'Opposite Side c (Law of Cosines)', value: parseFloat(sideC.toFixed(4)), unit: 'units' },
-            { label: 'Perimeter', value: parseFloat(perim.toFixed(4)), unit: 'units' },
-            { label: 'Height onto Side b', value: parseFloat((a * Math.sin(rad)).toFixed(4)), unit: 'units' },
+            { label: 'Opposite Side c (Law of Cosines)', value: roundHalfUp(sideC, 4), unit: 'units' },
+            { label: 'Perimeter', value: roundHalfUp(perim, 4), unit: 'units' },
+            { label: 'Height onto Side b', value: roundHalfUp(a * Math.sin(rad), 4), unit: 'units' },
           ],
-          steps: [`Area = 0.5 × ${a} × ${b} × sin(${angle}°) = ${area.toFixed(4)}`, `c = √(${a}² + ${b}² - 2·${a}·${b}·cos(${angle}°)) = ${sideC.toFixed(4)}`],
+          steps: [`Area = 0.5 × ${a} × ${b} × sin(${angle}°) = ${formatFixedHalfUp(area, 4)}`, `c = √(${a}² + ${b}² - 2·${a}·${b}·cos(${angle}°)) = ${formatFixedHalfUp(sideC, 4)}`],
           formulaUsed: 'A = 0.5 · a · b · sin(γ)',
         };
       }
@@ -1159,17 +1160,17 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       else if (Math.abs(a - b) < 1e-9 || Math.abs(b - c) < 1e-9 || Math.abs(a - c) < 1e-9) kind = 'Isosceles';
 
       return {
-        primaryValue: parseFloat(area.toFixed(4)),
+        primaryValue: roundHalfUp(area, 4),
         primaryUnit: 'sq units',
         primaryLabel: "Triangle Area (Heron's Formula)",
         secondaryOutputs: [
-          { label: 'Perimeter', value: parseFloat(perim.toFixed(4)), unit: 'units' },
-          { label: 'Semi-perimeter (s)', value: parseFloat(s.toFixed(4)), unit: 'units' },
+          { label: 'Perimeter', value: roundHalfUp(perim, 4), unit: 'units' },
+          { label: 'Semi-perimeter (s)', value: roundHalfUp(s, 4), unit: 'units' },
           { label: 'Triangle Classification', value: kind },
         ],
         steps: [
           `Semi-perimeter s = (${a} + ${b} + ${c}) / 2 = ${s}`,
-          `Area = √[${s}(${s - a})(${s - b})(${s - c})] = ${area.toFixed(4)}`,
+          `Area = √[${s}(${s - a})(${s - b})(${s - c})] = ${formatFixedHalfUp(area, 4)}`,
         ],
         formulaUsed: "Heron's Formula: √[s(s-a)(s-b)(s-c)]",
       };
@@ -1262,18 +1263,18 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       const circ = 2 * Math.PI * r;
       const dia = 2 * r;
       return {
-        primaryValue: parseFloat(area.toFixed(4)),
+        primaryValue: roundHalfUp(area, 4),
         primaryUnit: 'sq units',
         primaryLabel: 'Circle Area',
         secondaryOutputs: [
-          { label: 'Circumference (Perimeter)', value: parseFloat(circ.toFixed(4)), unit: 'units' },
-          { label: 'Diameter (d)', value: parseFloat(dia.toFixed(4)), unit: 'units' },
-          { label: 'Radius (r)', value: parseFloat(r.toFixed(4)), unit: 'units' },
+          { label: 'Circumference (Perimeter)', value: roundHalfUp(circ, 4), unit: 'units' },
+          { label: 'Diameter (d)', value: roundHalfUp(dia, 4), unit: 'units' },
+          { label: 'Radius (r)', value: roundHalfUp(r, 4), unit: 'units' },
         ],
         steps: [
-          `Derived Radius r = ${r.toFixed(4)}`,
-          `Area = π × ${r.toFixed(4)}² = ${area.toFixed(4)}`,
-          `Circumference = 2 × π × ${r.toFixed(4)} = ${circ.toFixed(4)}`,
+          `Derived Radius r = ${formatFixedHalfUp(r, 4)}`,
+          `Area = π × ${formatFixedHalfUp(r, 4)}² = ${formatFixedHalfUp(area, 4)}`,
+          `Circumference = 2 × π × ${formatFixedHalfUp(r, 4)} = ${formatFixedHalfUp(circ, 4)}`,
         ],
         formulaUsed: 'A = π·r², C = 2·π·r',
       };
@@ -1344,19 +1345,19 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       const angleB = 90 - angleA;
 
       return {
-        primaryValue: parseFloat((solveLeg ? b : c).toFixed(4)),
+        primaryValue: roundHalfUp(solveLeg ? b : c, 4),
         primaryUnit: 'units',
         primaryLabel: solveLeg ? 'Missing Leg (b)' : 'Hypotenuse (c)',
         secondaryOutputs: [
           { label: solveLeg ? 'Hypotenuse (c)' : 'Legs (a, b)', value: solveLeg ? c : `${a}, ${b}`, unit: 'units' },
-          { label: 'Triangle Area', value: parseFloat(area.toFixed(4)), unit: 'sq units' },
-          { label: 'Perimeter', value: parseFloat((a + b + c).toFixed(4)), unit: 'units' },
-          { label: 'Angle α (opp a)', value: parseFloat(angleA.toFixed(2)), unit: '°' },
-          { label: 'Angle β (opp b)', value: parseFloat(angleB.toFixed(2)), unit: '°' },
+          { label: 'Triangle Area', value: roundHalfUp(area, 4), unit: 'sq units' },
+          { label: 'Perimeter', value: roundHalfUp(a + b + c, 4), unit: 'units' },
+          { label: 'Angle α (opp a)', value: roundHalfUp(angleA, 2), unit: '°' },
+          { label: 'Angle β (opp b)', value: roundHalfUp(angleB, 2), unit: '°' },
         ],
         steps: solveLeg
-          ? [`b² = ${c}² - ${a}² = ${(c * c - a * a).toFixed(4)}`, `b = √${(c * c - a * a).toFixed(4)} = ${b.toFixed(4)}`]
-          : [`c² = ${a}² + ${b}² = ${a * a + b * b}`, `c = √${a * a + b * b} = ${c.toFixed(4)}`],
+          ? [`b² = ${c}² - ${a}² = ${formatFixedHalfUp(c * c - a * a, 4)}`, `b = √${formatFixedHalfUp(c * c - a * a, 4)} = ${formatFixedHalfUp(b, 4)}`]
+          : [`c² = ${a}² + ${b}² = ${a * a + b * b}`, `c = √${a * a + b * b} = ${formatFixedHalfUp(c, 4)}`],
         formulaUsed: solveLeg ? 'b = √(c² - a²)' : 'c = √(a² + b²)',
       };
     },
@@ -1390,16 +1391,16 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       const sa = 2 * Math.PI * r * (r + h);
       const lateral = 2 * Math.PI * r * h;
       return {
-        primaryValue: parseFloat(vol.toFixed(4)),
+        primaryValue: roundHalfUp(vol, 4),
         primaryUnit: 'cubic units (cm³)',
         primaryLabel: 'Cylinder Volume',
         secondaryOutputs: [
-          { label: 'Total Surface Area', value: parseFloat(sa.toFixed(4)), unit: 'sq units' },
-          { label: 'Lateral Surface Area', value: parseFloat(lateral.toFixed(4)), unit: 'sq units' },
-          { label: 'Base Area', value: parseFloat((Math.PI * r * r).toFixed(4)), unit: 'sq units' },
-          { label: 'Capacity (if input in cm)', value: parseFloat((vol / 1000).toFixed(4)), unit: 'Liters' },
+          { label: 'Total Surface Area', value: roundHalfUp(sa, 4), unit: 'sq units' },
+          { label: 'Lateral Surface Area', value: roundHalfUp(lateral, 4), unit: 'sq units' },
+          { label: 'Base Area', value: roundHalfUp(Math.PI * r * r, 4), unit: 'sq units' },
+          { label: 'Capacity (if input in cm)', value: roundHalfUp(vol / 1000, 4), unit: 'Liters' },
         ],
-        steps: [`Radius r = ${r}`, `Volume = π × ${r}² × ${h} = ${vol.toFixed(4)}`, `Surface Area = 2π·${r}(${r} + ${h}) = ${sa.toFixed(4)}`],
+        steps: [`Radius r = ${r}`, `Volume = π × ${r}² × ${h} = ${formatFixedHalfUp(vol, 4)}`, `Surface Area = 2π·${r}(${r} + ${h}) = ${formatFixedHalfUp(sa, 4)}`],
         formulaUsed: 'V = π·r²·h, SA = 2·π·r·(r+h)',
       };
     },
@@ -1430,16 +1431,16 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
       const vol = (4 / 3) * Math.PI * Math.pow(r, 3);
       const sa = 4 * Math.PI * r * r;
       return {
-        primaryValue: parseFloat(vol.toFixed(4)),
+        primaryValue: roundHalfUp(vol, 4),
         primaryUnit: 'cubic units (cm³)',
         primaryLabel: 'Sphere Volume',
         secondaryOutputs: [
-          { label: 'Surface Area', value: parseFloat(sa.toFixed(4)), unit: 'sq units' },
-          { label: 'Diameter', value: parseFloat((2 * r).toFixed(4)), unit: 'units' },
-          { label: 'Circumference (Great Circle)', value: parseFloat((2 * Math.PI * r).toFixed(4)), unit: 'units' },
-          { label: 'Capacity (if input in cm)', value: parseFloat((vol / 1000).toFixed(4)), unit: 'Liters' },
+          { label: 'Surface Area', value: roundHalfUp(sa, 4), unit: 'sq units' },
+          { label: 'Diameter', value: roundHalfUp(2 * r, 4), unit: 'units' },
+          { label: 'Circumference (Great Circle)', value: roundHalfUp(2 * Math.PI * r, 4), unit: 'units' },
+          { label: 'Capacity (if input in cm)', value: roundHalfUp(vol / 1000, 4), unit: 'Liters' },
         ],
-        steps: [`Radius r = ${r}`, `Volume = (4/3) × π × ${r}³ = ${vol.toFixed(4)}`, `Surface Area = 4 × π × ${r}² = ${sa.toFixed(4)}`],
+        steps: [`Radius r = ${r}`, `Volume = (4/3) × π × ${r}³ = ${formatFixedHalfUp(vol, 4)}`, `Surface Area = 4 × π × ${r}² = ${formatFixedHalfUp(sa, 4)}`],
         formulaUsed: 'V = (4/3)·π·r³, SA = 4·π·r²',
       };
     },

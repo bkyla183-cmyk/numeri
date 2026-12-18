@@ -1,10 +1,10 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 2): number => {
   if (!Number.isFinite(n)) return 0;
-  const r = Number(n.toFixed(d));
-  return Object.is(r, -0) ? 0 : r;
+  return roundHalfUp(n, d);
 };
 
 export const batch4HomeTechSpecs: CalculatorSpec[] = [
@@ -13,7 +13,7 @@ export const batch4HomeTechSpecs: CalculatorSpec[] = [
     slug: 'drywall-sheetrock-estimator-calculator',
     title: 'Drywall Sheetrock, Joint Compound & Screws Estimator',
     category: 'home-tech',
-    formulaDisplay: 'Sheets = ceil((WallArea + CeilingArea − Openings) × (1 + Waste%) ÷ SheetSqFt)',
+    formulaDisplay: 'Sheets = ceil((WallArea + CeilingArea − Openings) × (1 + Waste%) ÷ SheetSqFt); Mud = NetArea×0.053 gal; Screws = 36/sheet',
     inputs: [
       { id: 'roomPerimeterFt', label: 'Total Wall Length / Perimeter', type: 'number', unit: 'ft', defaultValue: 64, min: 4, max: 10000, step: 2 },
       { id: 'wallHeightFt', label: 'Ceiling Height', type: 'number', unit: 'ft', defaultValue: 9, min: 6, max: 30, step: 0.5 },
@@ -155,7 +155,7 @@ export const batch4HomeTechSpecs: CalculatorSpec[] = [
     slug: 'wallpaper-rolls-pattern-repeat-calculator',
     title: 'Wallpaper Rolls & Pattern Match Repeat Calculator',
     category: 'home-tech',
-    formulaDisplay: 'UsableDrops = floor(RollLength ÷ (WallHeight + Repeat + Trim)) | Drops = ceil(Width ÷ RollWidth)',
+    formulaDisplay: 'UsableDrops = floor(RollLength ÷ (WallHeight + Repeat÷12 + 0.33 ft [4" trim])); Drops = ceil(Width_in ÷ RollWidth_in)',
     inputs: [
       { id: 'wallWidthFt', label: 'Total Wall Width', type: 'number', unit: 'ft', defaultValue: 42, min: 1, max: 1000, step: 1 },
       { id: 'wallHeightFt', label: 'Wall Height', type: 'number', unit: 'ft', defaultValue: 9, min: 2, max: 30, step: 0.5 },
@@ -359,7 +359,7 @@ export const batch4HomeTechSpecs: CalculatorSpec[] = [
     slug: 'pool-volume-chlorine-chemical-calculator',
     title: 'Swimming Pool Volume, Turnover Flow & Chlorine Calculator',
     category: 'home-tech',
-    formulaDisplay: 'Pool_Gal = Length × Width × AvgDepth × 7.48052 gal/ft³',
+    formulaDisplay: 'Pool_Gal = L × W × AvgDepth × 7.48052 gal/ft³; 10% Chlorine_oz = (Gal ÷ 1,000) × ppm × 1.3',
     inputs: [
       { id: 'lengthFt', label: 'Pool Length', type: 'number', unit: 'ft', defaultValue: 32, min: 4, max: 500, step: 1 },
       { id: 'widthFt', label: 'Pool Width', type: 'number', unit: 'ft', defaultValue: 16, min: 4, max: 500, step: 1 },
@@ -711,7 +711,7 @@ export const batch4HomeTechSpecs: CalculatorSpec[] = [
     slug: 'ups-battery-runtime-va-watts-calculator',
     title: 'UPS Uninterruptible Power Supply Runtime & VA Sizing Calculator',
     category: 'home-tech',
-    formulaDisplay: 'Runtime_Min ≈ [(Battery_V × Ah × N_bat × Eff) ÷ Load_W] × 60 × PeukertFactor',
+    formulaDisplay: 'Runtime_Min = [(Battery_V × Ah × Eff%) ÷ Load_W] × 60 × 0.85 (Peukert SLA factor); Load% = Load_W ÷ (VA × 0.8 PF)',
     inputs: [
       { id: 'loadWatts', label: 'Connected IT / Server Load', type: 'number', unit: 'W', defaultValue: 300, min: 5, max: 100000, step: 25 },
       { id: 'upsVa', label: 'UPS Nameplate Rating', type: 'number', unit: 'VA', defaultValue: 1500, min: 100, max: 500000, step: 100 },
@@ -743,7 +743,7 @@ export const batch4HomeTechSpecs: CalculatorSpec[] = [
     slug: 'rack-power-pdu-circuit-load-calculator',
     title: 'Data Center Server Rack Power, NEC 80% PDU Load & Cooling BTU Calculator',
     category: 'home-tech',
-    formulaDisplay: 'MaxContAmps = BreakerAmps × 0.80   |   Rack_BTU/hr = Total_Watts × 3.41214',
+    formulaDisplay: 'Amps = Total_Watts ÷ (Voltage × PF)   |   MaxContAmps = BreakerAmps × 0.80   |   Rack_BTU/hr = Total_Watts × 3.41214',
     inputs: [
       { id: 'serverWatts', label: 'Total Rack IT Power Draw', type: 'number', unit: 'W', defaultValue: 2800, min: 10, max: 100000, step: 100 },
       { id: 'voltage', label: 'PDU Supply Voltage', type: 'select', defaultValue: '208', options: [{ label: '120V Single-Phase (NA)', value: '120' }, { label: '208V Single-Phase (Rack PDU)', value: '208' }, { label: '230V Single-Phase (EU/UK)', value: '230' }] },
@@ -991,9 +991,10 @@ export const batch4HomeTechSpecs: CalculatorSpec[] = [
       const [vk, ak, mins] = [v.videoKbps, v.audioKbps, v.durationMin].map(parseNum);
       if ([vk, ak, mins].some(Number.isNaN) || vk < 0 || ak < 0 || (vk + ak) <= 0 || mins <= 0) return calcError('Combined bitrate and duration must be positive.');
       const totalKbps = vk + ak;
-      const totalMb = (totalKbps * mins * 60) / 8000;
-      const totalGb = totalMb / 1000;
-      const totalGib = totalMb / 1024;
+      const totalBytes = (totalKbps * 1000 * mins * 60) / 8;
+      const totalMb = totalBytes / 1e6;
+      const totalGb = totalBytes / 1e9;
+      const totalGib = totalBytes / (1024 ** 3);
       return {
         primaryValue: fmt(totalGb, 2),
         primaryUnit: 'GB (Decimal)',

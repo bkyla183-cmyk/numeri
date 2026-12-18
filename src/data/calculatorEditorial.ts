@@ -7,7 +7,28 @@ import { batch1FinanceEditorial } from './editorial/batch1FinanceEditorial.ts';
 import { batch2Editorial } from './editorial/batch2Editorial.ts';
 import { batch3Editorial } from './editorial/batch3Editorial.ts';
 import { batch4Editorial } from './editorial/batch4Editorial.ts';
+import stage1FinEd from './editorial/shards/stage1-finance-business.json';
+import stage1MathEd from './editorial/shards/stage1-math-stats-geo.json';
+import stage1HealthEd from './editorial/shards/stage1-health-fitness.json';
+import stage1DateEduEd from './editorial/shards/stage1-date-edu.json';
+import stage1ScienceEd from './editorial/shards/stage1-science-utilities.json';
+import stage2FinEd from './editorial/shards/stage2-finance-business.json';
+import stage2MathEd from './editorial/shards/stage2-math-stats-geo.json';
+import stage2HealthEd from './editorial/shards/stage2-health-fitness.json';
+import stage2DateEduEd from './editorial/shards/stage2-date-edu.json';
+import stage2ScienceEd from './editorial/shards/stage2-science-utilities.json';
+import stage3FinEd from './editorial/shards/stage3-finance-business.json';
+import stage3MathEd from './editorial/shards/stage3-math-stats-geo.json';
+import stage3HealthEd from './editorial/shards/stage3-health-fitness.json';
+import stage3DateEduEd from './editorial/shards/stage3-date-edu.json';
+import stage3ScienceEd from './editorial/shards/stage3-science-utilities.json';
+import stage4FinEd from './editorial/shards/stage4-finance-business.json';
+import stage4MathEd from './editorial/shards/stage4-math-stats-geo.json';
+import stage4HealthEd from './editorial/shards/stage4-health-fitness.json';
+import stage4DateEduEd from './editorial/shards/stage4-date-edu.json';
+import stage4ScienceEd from './editorial/shards/stage4-science-utilities.json';
 import { enrichCoreEditorial } from './editorial/core75EeatEnrichment.ts';
+import p4OverviewExpansions from './editorial/p4OverviewExpansions.json';
 import allCalcsRaw from './allCalculatorsData.json';
 
 export interface EditorialReference {
@@ -85,13 +106,35 @@ const rawBespokeEditorials: Record<string, EditorialSection> = {
   ...batch2Editorial,
   ...batch3Editorial,
   ...batch4Editorial,
+  ...(stage1FinEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage1MathEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage1HealthEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage1DateEduEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage1ScienceEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage2FinEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage2MathEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage2HealthEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage2DateEduEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage2ScienceEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage3FinEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage3MathEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage3HealthEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage3DateEduEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage3ScienceEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage4FinEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage4MathEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage4HealthEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage4DateEduEd.editorials as unknown as Record<string, EditorialSection>),
+  ...(stage4ScienceEd.editorials as unknown as Record<string, EditorialSection>),
 };
 
+const p4OverviewsMap = p4OverviewExpansions as Record<string, string>;
+
 export const bespokeEditorials: Record<string, EditorialSection> = Object.fromEntries(
-  Object.entries(rawBespokeEditorials).map(([slug, ed]) => [
-    slug,
-    enrichCoreEditorial(slug, slugCategoryMap.get(slug) || 'math', ed),
-  ])
+  Object.entries(rawBespokeEditorials).map(([slug, ed]) => {
+    const withExpandedOverview = p4OverviewsMap[slug] ? { ...ed, overview: p4OverviewsMap[slug] } : ed;
+    return [slug, enrichCoreEditorial(slug, slugCategoryMap.get(slug) || 'math', withExpandedOverview)];
+  })
 );
 
 /**

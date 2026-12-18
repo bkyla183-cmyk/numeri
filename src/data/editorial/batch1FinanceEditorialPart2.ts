@@ -157,7 +157,7 @@ export const batch1FinanceEditorialPart2: Record<string, EditorialSection> = {
         'Deterministic constant-return model; real equity sequences experience volatility and sequence-of-returns risk.',
         'Assumes withdrawal taxes and healthcare costs are already included inside your Annual Expenses input.',
       ],
-      nonAdviceDisclaimer: 'Deterministic educational retirement model; market returns are never guaranteed. Consult a fiduciary planner before retiring.',
+      nonAdviceDisclaimer: 'Deterministic educational retirement model; market returns are never fixed. Consult a fiduciary planner before retiring.',
     },
     relatedCalculatorSlugs: ['roth-ira-vs-traditional-ira-calculator', 'real-rate-of-return-calculator', 'cagr-calculator', 'net-worth-calculator'],
   },
@@ -168,7 +168,7 @@ export const batch1FinanceEditorialPart2: Record<string, EditorialSection> = {
     detailedExplanation:
       'Following Australia’s legislated rise of the Super Guarantee to 12.00% and the FY 2026–27 indexation of the Concessional Contributions Cap to A$32,500 (from A$30,000), accurately separating employer SG, salary sacrifice, 15% fund contributions tax, high-earner Division 293 surcharge, and annual percentage + fixed dollar admin fees is essential for Australian retirement modeling.',
     formulaDisplay: {
-      formula: 'B_y = B_(y−1)(1 + r_net − f%) + [0.85(SG + Sac) − Div293] + AfterTax − FixedFee   |   Real = B_N ÷ (1 + CPI)^N',
+      formula: 'B_y = B_(y−1)(1 + r_gross − f%) + [0.85(SG + Sac) − Div293] + AfterTax − FixedFee   |   Real = B_N ÷ (1 + CPI)^N',
       variableDefinitions: [
         { symbol: 'SG', name: 'Employer Super Guarantee', description: 'min(Salary, A$270,830 FY26–27 Max Base) × SG% (12.0%)', unit: 'A$/yr' },
         { symbol: 'Concessional', name: 'SG + Salary Sacrifice', description: 'Checked against A$32,500 ATO FY 2026–27 concessional cap', unit: 'A$/yr' },
@@ -359,7 +359,7 @@ export const batch1FinanceEditorialPart2: Record<string, EditorialSection> = {
       points: [
         '2026 CRA Contribution Limits: RRSP maximum is 18% of 2025 earned income up to C$33,810 (plus unused room on your CRA Notice of Assessment); TFSA annual dollar limit is C$7,000 (C$109,000 cumulative if 18+ since 2009).',
         'Separated OAS Recovery Tax Periods: 2025 net income above C$93,454 triggers the 15% OAS clawback during the July 2026 – June 2027 benefit period; 2026 net income above C$95,323 triggers recovery tax during July 2027 – June 2028.',
-        'TFSA Immunity: Withdrawals from a TFSA never count as taxable income and never reduce OAS or Guaranteed Income Supplement (GIS) benefits.',
+        'TFSA Immunity: Withdrawals from a TFSA never count as taxable income and never reduce OAS or Fixed Income Supplement (GIS) benefits.',
       ],
     },
     countryContext: {
@@ -380,7 +380,7 @@ export const batch1FinanceEditorialPart2: Record<string, EditorialSection> = {
     },
     proTips: [
       'Factor the 15% OAS clawback directly into your Expected Retirement Marginal Tax Rate input if your future RRIF + CPP + dividend income will exceed C$95,323.',
-      'Lower-income retirees eligible for Guaranteed Income Supplement (GIS) face steep effective clawbacks on RRSP/RRIF withdrawals and almost always favor TFSA first.',
+      'Lower-income retirees eligible for Fixed Income Supplement (GIS) face steep effective clawbacks on RRSP/RRIF withdrawals and almost always favor TFSA first.',
     ],
     editorialReview: {
       reviewedBy: 'Numeriq Canada Retirement & Tax Desk',
@@ -517,7 +517,7 @@ export const batch1FinanceEditorialPart2: Record<string, EditorialSection> = {
       points: [
         'IRS Pub 550 Reinvested Dividend Rule: Even when dividends are automatically reinvested via DRIP without touching your checking account, they remain taxable in the year paid (qualified vs. ordinary via Form 1099-DIV), raising your share cost basis to avoid double taxation upon sale.',
         'UK / Canada / Australia Tax Wrappers: Setting Dividend Tax Rate to 0% models Stocks & Shares ISA, TFSA, Roth IRA, or Canadian/US retirement accounts.',
-        'Non-Guaranteed Distributions: Corporate boards can cut or suspend dividends during downturns; yield is expressed here as a constant percentage of prevailing share price.',
+        'Non-Fixed Distributions: Corporate boards can cut or suspend dividends during downturns; yield is expressed here as a constant percentage of prevailing share price.',
       ],
     },
     countryContext: {
@@ -539,7 +539,7 @@ export const batch1FinanceEditorialPart2: Record<string, EditorialSection> = {
     },
     proTips: [
       'Test switching Dividend Tax from 15% down to 0% to quantify the exact 15-year tax-shelter advantage of holding dividend ETFs inside an ISA, TFSA, or Roth IRA.',
-      'Reinvesting dividends works best during accumulation; near retirement, turning DRIP off turns payouts into natural spendable income without selling shares.',
+      'Reinvesting dividends is most effective during accumulation; near retirement, turning DRIP off turns payouts into natural spendable income without selling shares.',
     ],
     editorialReview: {
       reviewedBy: 'Numeriq Investment Analytics Desk',
@@ -565,7 +565,7 @@ export const batch1FinanceEditorialPart2: Record<string, EditorialSection> = {
     overview:
       'The Dollar-Cost Averaging (DCA) Calculator converts an expected effective annual return net of fund expense ratio into exact periodic compounding across Monthly, Bi-Weekly, or Weekly purchases—computing pre-tax and after-tax ending balances alongside an explicit harmonic-mean volatility proof.',
     detailedExplanation:
-      'Fixing a steady dollar deposit across fixed calendar intervals buys fewer shares when equity markets rally and more shares automatically during pullbacks, lowering average cost per share below the arithmetic average share price. To guarantee consistency across Monthly (12/yr), Bi-Weekly (26/yr), and Weekly (52/yr) cadences, this engine converts net effective annual return r_net = (1+r)(1−f) − 1 via exact fractional exponentiation r_p = (1 + r_net)^(1/k) − 1.',
+      'Fixing a steady dollar deposit across fixed calendar intervals buys fewer shares when equity markets rally and more shares automatically during pullbacks, lowering average cost per share below the arithmetic average share price. To keep consistency across Monthly (12/yr), Bi-Weekly (26/yr), and Weekly (52/yr) cadences, this engine converts net effective annual return r_net = (1+r)(1−f) − 1 via exact fractional exponentiation r_p = (1 + r_net)^(1/k) − 1.',
     formulaDisplay: {
       formula: 'r_net = (1 + r)(1 − f) − 1   |   r_p = (1 + r_net)^(1/k) − 1   |   FV = C × [(1 + r_p)^N − 1] ÷ r_p',
       variableDefinitions: [
@@ -614,7 +614,7 @@ export const batch1FinanceEditorialPart2: Record<string, EditorialSection> = {
     ],
     commonMistakes: {
       title: 'Pausing Automated Buys During a 20% Market Correction',
-      explanation: 'Stopping your monthly DCA plan when markets fall breaks the mathematical mechanism—missing the cheap shares is precisely what destroys the average cost advantage.',
+      explanation: 'Stopping your monthly DCA plan when markets fall breaks the mathematical mechanism—missing the cheap shares is specifically what destroys the average cost advantage.',
     },
     proTips: [
       'Negative expected returns (e.g., −10% stress test) evaluate smoothly via negative fractional exponentiation without division-by-zero traps.',
@@ -711,7 +711,7 @@ export const batch1FinanceEditorialPart2: Record<string, EditorialSection> = {
       taxOrRegulationYear: '2026 Risk Management Standard',
       limitations: [
         'Standard stop-loss orders do not guarantee execution at the stop price during market halts or overnight gaps.',
-        'Does not enforce FINRA Pattern Day Trader (PDT) or brokerage margin-call requirements automatically.',
+        'Does not enforce Pattern Day Trader (PDT) or brokerage margin-call requirements automatically.',
       ],
       nonAdviceDisclaimer: 'Educational position-sizing math only; not an inducement to trade equities, options, or CFDs.',
     },

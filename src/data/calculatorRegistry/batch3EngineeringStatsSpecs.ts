@@ -1,10 +1,10 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 2): number => {
   if (!Number.isFinite(n)) return 0;
-  const rounded = Number(n.toFixed(d));
-  return Object.is(rounded, -0) ? 0 : rounded;
+  return roundHalfUp(n, d);
 };
 
 // Normal CDF using Abramowitz & Stegun 7.1.26 erf approximation (< 1.5e-7 max error)
@@ -435,7 +435,7 @@ export const batch3EngineeringStatsSpecs: CalculatorSpec[] = [
     slug: 'tile-flooring-calculator',
     title: 'Tile, Flooring & Grout Coverage Calculator',
     category: 'home-tech',
-    formulaDisplay: 'Tiles = ceil[Area(1+Waste) ÷ (L×W)]  |  Boxes = ceil(OrderSqFt ÷ SqFtPerBox)',
+    formulaDisplay: 'Tiles = ceil[Area(1+Waste) ÷ (L×W)] | Boxes = ceil(OrderSqFt ÷ SqFtPerBox) | Grout_lb ≈ [(L+W)/(L·W)]·Joint·0.375"·(100/12)·OrderSqFt·1.1',
     inputs: [
       { id: 'roomLengthFt', label: 'Room Length (ft)', defaultValue: 16, type: 'number', min: 1, max: 500, step: 0.5, unit: 'ft' },
       { id: 'roomWidthFt', label: 'Room Width (ft)', defaultValue: 12, type: 'number', min: 1, max: 500, step: 0.5, unit: 'ft' },
@@ -679,8 +679,9 @@ export const batch3EngineeringStatsSpecs: CalculatorSpec[] = [
       const estDays = Math.ceil(totalSample / daily);
 
       return {
+        primaryLabel: 'Required Sample Size PER GROUP (Per Variant)',
         primaryValue: nPerVariant,
-        primaryUnit: `Users Per Variant (${totalSample.toLocaleString()} Total Across A & B)`,
+        primaryUnit: `users per group (${totalSample.toLocaleString()} total across A & B)`,
         secondaryOutputs: [
           { label: 'Total Test Visitors (A + B)', value: totalSample.toLocaleString(), unit: 'users' },
           { label: 'Target Variant Rate (B)', value: fmt(p2 * 100, 2), unit: `%(+${fmt((p2 - p1) * 100, 2)} pp)` },

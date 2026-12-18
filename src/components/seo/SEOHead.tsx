@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CalculatorItem, CalculatorCategory, BlogPost } from '../../types';
-import { calculators, calcCategories } from '../../data';
+import { TOTAL_CALCULATORS, calcCategories } from '../../data/lightCatalog';
+import type { EditorialSection } from '../../data/calculatorEditorial';
 
 interface Props {
   title?: string;
@@ -23,18 +24,52 @@ export const SEOHead: React.FC<Props> = ({
   type = 'website',
   isNoindex = false,
 }) => {
+  const [editorialMeta, setEditorialMeta] = useState<EditorialSection | null>(null);
+
   useEffect(() => {
+    if (!calculator) {
+      setEditorialMeta(null);
+      return;
+    }
+    let cancelled = false;
+    import('../../engine').then(async (eng) => {
+      const cached = eng.getCachedCalculatorEditorial(calculator.slug);
+      if (cached) {
+        if (!cancelled) setEditorialMeta(cached);
+        return;
+      }
+      const loaded = await eng.loadCalculatorEditorialAsync(
+        calculator.slug,
+        calculator.name,
+        calculator.category_slug,
+        calculator.formula
+      );
+      if (!cancelled) setEditorialMeta(loaded);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [calculator]);
+
+  useEffect(() => {
+    const cleanPath = (() => {
+      const stripped = (canonicalPath || '/').split('?')[0].split('#')[0];
+      if (stripped === '' || stripped === '/') return '/';
+      return stripped.replace(/\/+$/, '');
+    })();
+
     const shouldNoindex =
-      isNoindex || canonicalPath === '/404' || canonicalPath === '/saved' || canonicalPath === '/compare';
+      isNoindex || cleanPath === '/404' || cleanPath === '/saved' || cleanPath === '/compare';
 
     // 1. Determine Title (exact parity with scripts/prerender.ts)
     let pageTitle = 'Numeriq – Practical Online Calculators & Clear Answers';
     if (calculator) {
-      const legacyStyle = `${calculator.name} – Free Online Calculator | Numeriq`;
-      pageTitle =
-        calculator.name.length <= 28 && !/converter/i.test(calculator.name)
-          ? legacyStyle
-          : calculator.meta_title || `${calculator.name} | Numeriq`;
+      if (calculator.meta_title) {
+        pageTitle = calculator.meta_title;
+      } else {
+        const withBrand = `${calculator.name} | Numeriq`;
+        pageTitle = withBrand.length <= 60 ? withBrand : calculator.name;
+      }
     } else if (post) {
       const fullHubTitle = `${post.title} | Numeriq Knowledge Hub`;
       pageTitle = fullHubTitle.length <= 76 ? fullHubTitle : `${post.title} | Numeriq`;
@@ -47,7 +82,7 @@ export const SEOHead: React.FC<Props> = ({
 
     // 2. Determine Description
     let pageDesc =
-      `Access ${calculators.length} curated, double-precision online calculators for mortgage, loans, tax, BMI, calories, GPA, statistics, and unit conversions.`;
+      `Access ${TOTAL_CALCULATORS} curated, double-precision online calculators for mortgage, loans, tax, BMI, calories, GPA, statistics, and unit conversions.`;
     if (calculator) {
       pageDesc = calculator.meta_description || calculator.description;
     } else if (post) {
@@ -67,6 +102,9 @@ export const SEOHead: React.FC<Props> = ({
     };
 
     setMeta('name', 'description', pageDesc);
+    if (category?.slug === 'math' || category?.slug === 'health-fitness' || category?.slug === 'unit-converters' || category?.slug === 'business-tax' || category?.slug === 'home-tech' || category?.slug === 'science' || category?.slug === 'geometry') {
+      setMeta('name', 'author', 'Numeriq');
+    }
     setMeta('property', 'og:site_name', 'Numeriq');
     setMeta('property', 'og:title', pageTitle);
     setMeta('property', 'og:description', pageDesc);
@@ -88,9 +126,9 @@ export const SEOHead: React.FC<Props> = ({
         : '';
 
     const fullCanonical = currentOrigin
-      ? canonicalPath === '/' || canonicalPath === ''
+      ? cleanPath === '/'
         ? `${currentOrigin}/`
-        : `${currentOrigin}${canonicalPath}`
+        : `${currentOrigin}${cleanPath}`
       : '';
 
     if (currentOrigin) {
@@ -103,6 +141,9 @@ export const SEOHead: React.FC<Props> = ({
 
     if (fullCanonical && !shouldNoindex) {
       setMeta('property', 'og:url', fullCanonical);
+    } else {
+      const staleOgUrl = document.querySelector('meta[property="og:url"]');
+      if (staleOgUrl) staleOgUrl.remove();
     }
 
     let canonicalTag = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -127,7 +168,7 @@ export const SEOHead: React.FC<Props> = ({
     }
     sitemapTag.setAttribute('href', currentOrigin ? `${currentOrigin}/sitemap.xml` : '/sitemap.xml');
 
-    // 4. Schema.org JSON-LD Generation
+    // 4. Schema.org JSON-LD Generation (full parity with scripts/prerender.ts)
     const existingScript = document.getElementById('numeriq-jsonld');
     if (existingScript) {
       existingScript.remove();
@@ -138,6 +179,7 @@ export const SEOHead: React.FC<Props> = ({
     if (calculator && currentOrigin) {
       const calcCanonical = `${currentOrigin}/calculator/${calculator.slug}`;
       const cat = calcCategories.find((c) => c.slug === calculator.category_slug);
+      const editorial = editorialMeta;
 
       schemaGraph.push({
         '@type': 'WebApplication',
@@ -148,8 +190,8 @@ export const SEOHead: React.FC<Props> = ({
         url: calcCanonical,
         description: calculator.description,
         inLanguage: ['en-US', 'en-GB', 'en-CA', 'en-AU'],
-        dateModified: '2026-11-20',
-        author: { '@type': 'Organization', name: 'Numeriq Editorial Team' },
+        dateModified: editorial?.eeat?.lastVerifiedDate || '2026-11-20',
+        ...(editorial?.eeat?.authorRole ? { author: { '@type': 'Organization', name: editorial.eeat.authorRole } } : {}),
         publisher: { '@type': 'Organization', name: 'Numeriq', url: `${currentOrigin}/` },
         publishingPrinciples: `${currentOrigin}/about`,
         offers: {
@@ -217,11 +259,16 @@ export const SEOHead: React.FC<Props> = ({
         headline: post.title,
         description: post.excerpt,
         url: postCanonical,
+        image: `${currentOrigin}/og-image.jpg`,
         inLanguage: 'en-US',
-        author: {
-          '@type': 'Organization',
-          name: post.author || 'Numeriq Editorial Team',
-        },
+        ...(post.author?.trim()
+          ? {
+              author: {
+                '@type': 'Organization',
+                name: post.author.trim(),
+              },
+            }
+          : {}),
         publisher: {
           '@type': 'Organization',
           name: 'Numeriq',
@@ -231,8 +278,8 @@ export const SEOHead: React.FC<Props> = ({
             url: `${currentOrigin}/favicon.svg`,
           },
         },
-        datePublished: post.created_at || '2024-11-15T10:00:00Z',
-        dateModified: post.updated_at || post.created_at || '2024-11-15T10:00:00Z',
+        datePublished: post.published_at || post.created_at || '2024-11-15T10:00:00Z',
+        dateModified: post.updated_at || post.published_at || post.created_at || '2026-11-20T10:00:00Z',
       });
 
       schemaGraph.push({
@@ -243,7 +290,7 @@ export const SEOHead: React.FC<Props> = ({
           { '@type': 'ListItem', position: 3, name: post.title, item: postCanonical },
         ],
       });
-    } else if (currentOrigin && !shouldNoindex && (canonicalPath === '/' || canonicalPath === '')) {
+    } else if (currentOrigin && !shouldNoindex && cleanPath === '/') {
       schemaGraph.push({
         '@type': 'Organization',
         '@id': `${currentOrigin}/#organization`,
@@ -253,6 +300,8 @@ export const SEOHead: React.FC<Props> = ({
           '@type': 'ImageObject',
           url: `${currentOrigin}/favicon.svg`,
         },
+        image: `${currentOrigin}/og-image.jpg`,
+        description: 'Practical Calculators. Clear Answers.',
       });
 
       schemaGraph.push({
@@ -261,7 +310,7 @@ export const SEOHead: React.FC<Props> = ({
         name: 'Numeriq',
         url: `${currentOrigin}/`,
         description:
-          `Focused collection of ${calculators.length} curated interactive online calculators for finance, mathematics, statistics, health, and unit conversions.`,
+          `Focused collection of ${TOTAL_CALCULATORS} curated interactive online calculators for finance, mathematics, statistics, health, and unit conversions.`,
         inLanguage: ['en-US', 'en-GB', 'en-CA', 'en-AU'],
         publisher: { '@id': `${currentOrigin}/#organization` },
         potentialAction: {
@@ -269,6 +318,33 @@ export const SEOHead: React.FC<Props> = ({
           target: `${currentOrigin}/calculators?q={search_term_string}`,
           'query-input': 'required name=search_term_string',
         },
+      });
+    } else if (currentOrigin && !shouldNoindex && (cleanPath === '/calculators' || cleanPath === '/categories' || cleanPath === '/blog')) {
+      schemaGraph.push({
+        '@type': 'CollectionPage',
+        '@id': `${currentOrigin}${cleanPath}`,
+        name: pageTitle,
+        description: pageDesc,
+        url: `${currentOrigin}${cleanPath}`,
+      });
+    } else if (
+      currentOrigin &&
+      !shouldNoindex &&
+      (cleanPath === '/about' ||
+        cleanPath === '/methodology' ||
+        cleanPath === '/editorial-policy' ||
+        cleanPath === '/privacy' ||
+        cleanPath === '/terms' ||
+        cleanPath === '/disclaimer' ||
+        cleanPath === '/contact')
+    ) {
+      schemaGraph.push({
+        '@type': 'WebPage',
+        '@id': `${currentOrigin}${cleanPath}`,
+        name: pageTitle,
+        description: pageDesc,
+        url: `${currentOrigin}${cleanPath}`,
+        inLanguage: 'en-US',
       });
     }
 
@@ -282,7 +358,7 @@ export const SEOHead: React.FC<Props> = ({
       });
       document.head.appendChild(scriptTag);
     }
-  }, [title, description, canonicalPath, calculator, category, post, type, isNoindex]);
+  }, [title, description, canonicalPath, calculator, category, post, type, isNoindex, editorialMeta]);
 
   return null;
 };

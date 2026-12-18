@@ -1,18 +1,16 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 2): number => {
   if (!Number.isFinite(n)) return 0;
-  const rounded = Number(n.toFixed(d));
-  return Object.is(rounded, -0) ? 0 : rounded;
+  return roundHalfUp(n, d);
 };
 
 const fmtCurrency = (n: number, sym = '$'): string => {
-  const abs = Math.abs(n).toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-  return n < 0 ? `-${sym}${abs}` : `${sym}${abs}`;
+  const r = roundHalfUp(n, 2);
+  const abs = formatNumberHalfUp(Math.abs(r), 2, { minDecimals: 2 });
+  return r < 0 ? `-${sym}${abs}` : `${sym}${abs}`;
 };
 
 type FilingStatus = 'single' | 'mfj' | 'hoh' | 'mfs';
@@ -250,8 +248,8 @@ export const batch2TaxBusinessSpecs: CalculatorSpec[] = [
         options: [
           { label: 'None', value: 'none' },
           { label: 'Plan 2 (£29,385 threshold @ 9%)', value: 'plan2' },
-          { label: 'Plan 1 (£26,065 threshold @ 9%)', value: 'plan1' },
-          { label: 'Plan 4 Scotland (£32,745 threshold @ 9%)', value: 'plan4' },
+          { label: 'Plan 1 (£26,900 threshold @ 9%)', value: 'plan1' },
+          { label: 'Plan 4 Scotland (£33,795 threshold @ 9%)', value: 'plan4' },
           { label: 'Plan 5 (£25,000 threshold @ 9%)', value: 'plan5' },
           { label: 'Postgraduate Loan (£21,000 threshold @ 6%)', value: 'pg' },
         ],
@@ -279,8 +277,8 @@ export const batch2TaxBusinessSpecs: CalculatorSpec[] = [
       if (region === 'scotland') {
         // 2026-27 Scottish Income Tax widths above PA
         const scotBands = [
-          { max: 2827, rate: 0.19 }, // Starter 19%
-          { max: 14921, rate: 0.2 }, // Basic 20%
+          { max: 3967, rate: 0.19 }, // Starter 19% (£12,571–£16,537)
+          { max: 16956, rate: 0.2 }, // Basic 20% (£16,538–£29,526)
           { max: 31092, rate: 0.21 }, // Intermediate 21%
           { max: 62430, rate: 0.42 }, // Higher 42%
           { max: 125140 - pa, rate: 0.45 }, // Advanced 45% up to £125,140 total
@@ -305,9 +303,9 @@ export const batch2TaxBusinessSpecs: CalculatorSpec[] = [
       // Student loan (on salary-sacrificed NI-able earnings)
       const slConfigs: Record<string, { thresh: number; rate: number }> = {
         none: { thresh: Infinity, rate: 0 },
-        plan1: { thresh: 26065, rate: 0.09 },
+        plan1: { thresh: 26900, rate: 0.09 },
         plan2: { thresh: 29385, rate: 0.09 },
-        plan4: { thresh: 32745, rate: 0.09 },
+        plan4: { thresh: 33795, rate: 0.09 },
         plan5: { thresh: 25000, rate: 0.09 },
         pg: { thresh: 21000, rate: 0.06 },
       };

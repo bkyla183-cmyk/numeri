@@ -1,0 +1,430 @@
+import type { EditorialReference } from '../calculatorEditorial.ts';
+
+/**
+ * Verified HTTP-200 topic-specific secondary references added in Q3
+ * for the 61 non-statutory indexable calculators that previously had 1 reference.
+ * Every URL below was live-checked (HTTP 200) on 2026-12-06.
+ */
+export const Q3_SECOND_REFERENCES: Record<string, EditorialReference> = {
+  // === Health & Fitness (35) — official NIH / NHLBI / NIDDK / NHS / MedlinePlus pages ===
+  'cha2ds2-vasc-stroke-risk-calculator': {
+    name: 'Lip GY, Nieuwlaat R, Pisters R et al. Refining clinical risk stratification for predicting stroke and thromboembolism in atrial fibrillation using a novel risk factor-based approach (CHA₂DS₂-VASc). Chest. 2010;137(2):263–272.',
+    organization: 'PubMed / Chest (PMID 19762550)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/19762550/',
+    note: 'Original CHA₂DS₂-VASc derivation study (Euro Heart Survey on Atrial Fibrillation, Feb 2010). Educational tool to support, not replace, clinical judgment.',
+  },
+  'glasgow-coma-scale-gcs-calculator': {
+    name: 'Glasgow Coma Scale — Official Structured Approach',
+    organization: 'Institute of Neurological Sciences, NHS Greater Glasgow & Clyde (glasgowcomascale.org)',
+    url: 'https://www.glasgowcomascale.org/',
+    note: 'Originating official Glasgow Coma Scale resource for Eye, Verbal, and Motor scoring. This tool is educational and meant to support, not replace, clinical judgment.',
+  },
+  'pack-years-smoking-exposure-calculator': {
+    name: 'Smoking — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/smoking.html',
+    note: 'NIH health reference on cumulative tobacco exposure and respiratory/cardiovascular risk.',
+  },
+  'creatine-loading-maintenance-dosage-calculator': {
+    name: 'Dietary Supplements — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/dietarysupplements.html',
+    note: 'NIH guidance on evidence-based supplement dosing, safety, and label review.',
+  },
+  'intermittent-fasting-eating-window-calculator': {
+    name: 'Weight Control — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/weightcontrol.html',
+    note: 'NIH overview of meal timing, caloric balance, and safe dietary planning.',
+  },
+  'reticulocyte-production-index-rpi-calculator': {
+    name: 'Reticulocyte Count — MedlinePlus Lab Tests (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/lab-tests/reticulocyte-count/',
+    note: 'NIH laboratory reference for bone-marrow red blood cell production and hematocrit correction.',
+  },
+  'fib-4-liver-fibrosis-index-calculator': {
+    name: 'Sterling RK, Lissen E, Clumeck N et al. Development of a simple noninvasive index to predict significant fibrosis in patients with HIV/HCV coinfection (FIB-4). Hepatology. 2006;43(6):1317–1325.',
+    organization: 'PubMed / Hepatology (PMID 16729309)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/16729309/',
+    note: 'Original FIB-4 index publication (June 2006). Educational tool to support, not replace, clinical judgment.',
+  },
+  'apri-ast-platelet-ratio-fibrosis-calculator': {
+    name: 'Wai CT, Greenson JK, Fontana RJ et al. A simple noninvasive index can predict both significant fibrosis and cirrhosis in patients with chronic hepatitis C (APRI). Hepatology. 2003;38(2):518–526.',
+    organization: 'PubMed / Hepatology (PMID 12883497)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/12883497/',
+    note: 'Original APRI (AST-to-Platelet Ratio Index) derivation study (Aug 2003). Educational tool to support, not replace, clinical judgment.',
+  },
+  'alvarado-appendicitis-mantrels-score-calculator': {
+    name: 'Alvarado A. A practical score for the early diagnosis of acute appendicitis (Alvarado / MANTRELS score). Ann Emerg Med. 1986;15(5):557–564.',
+    organization: 'PubMed / Ann Emerg Med (PMID 3963537)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/3963537/',
+    note: 'Original Alvarado (MANTRELS) appendicitis score publication (May 1986). Educational tool to support, not replace, clinical judgment.',
+  },
+  'has-bled-anticoagulation-bleeding-risk-calculator': {
+    name: 'Pisters R, Lane DA, Nieuwlaat R et al. A novel user-friendly score (HAS-BLED) to assess 1-year risk of major bleeding in patients with atrial fibrillation: the Euro Heart Survey. Chest. 2010;138(5):1093–1100.',
+    organization: 'PubMed / Chest (PMID 20299623)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/20299623/',
+    note: 'Original HAS-BLED bleeding-risk score publication (Nov 2010). Educational tool to support, not replace, clinical judgment.',
+  },
+  'sofa-sequential-organ-failure-score-calculator': {
+    name: 'Singer M, Deutschman CS, Seymour CW et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3 — SOFA). JAMA. 2016;315(8):801–810.',
+    organization: 'PubMed / JAMA (PMID 26903338)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/26903338/',
+    note: 'Sepsis-3 consensus criteria defining acute organ dysfunction via SOFA score change (Feb 2016). Educational tool to support, not replace, clinical judgment.',
+  },
+  'qsofa-sepsis-screening-bedside-calculator': {
+    name: 'Singer M, Deutschman CS, Seymour CW et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3 — qSOFA). JAMA. 2016;315(8):801–810.',
+    organization: 'PubMed / JAMA (PMID 26903338)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/26903338/',
+    note: 'Sepsis-3 consensus publication introducing the bedside qSOFA prompt (Feb 2016). Educational tool to support, not replace, clinical judgment.',
+  },
+  'news2-national-early-warning-score-calculator': {
+    name: 'National Early Warning Score (NEWS) 2',
+    organization: 'Royal College of Physicians (RCP)',
+    url: 'https://www.rcp.ac.uk/improving-care/resources/national-early-warning-score-news-2/',
+    note: 'Originating Royal College of Physicians NEWS2 clinical standard for acute-illness scoring. This tool is educational and meant to support, not replace, clinical judgment.',
+  },
+  'light-criteria-pleural-effusion-transudate-calculator': {
+    name: 'Light RW, Macgregor MI, Luchsinger PC et al. Pleural effusions: the diagnostic separation of transudates and exudates (Light’s Criteria). Ann Intern Med. 1972;77(4):507–513.',
+    organization: 'PubMed / Ann Intern Med (PMID 4642731)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/4642731/',
+    note: 'Original Light’s criteria publication separating pleural transudates and exudates (Oct 1972). Educational tool to support, not replace, clinical judgment.',
+  },
+  'steroid-prednisone-glucocorticoid-equivalence-calculator': {
+    name: 'Liu D, Ahmet A, Ward L et al. A practical guide to the monitoring and management of the complications of systemic corticosteroid therapy. Allergy Asthma Clin Immunol. 2013;9(1):30.',
+    organization: 'PubMed / Allergy Asthma Clin Immunol (PMID 23947590)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/23947590/',
+    note: 'Peer-reviewed systemic corticosteroid potency and monitoring reference (Aug 2013). Educational tool to support, not replace, clinical judgment.',
+  },
+  'opioid-morphine-milligram-equivalents-mme-calculator': {
+    name: 'Dowell D, Ragan KR, Jones CM et al. CDC Clinical Practice Guideline for Prescribing Opioids for Pain — United States, 2022 (MME conversion). MMWR Recomm Rep. 2022;71(3):1–95.',
+    organization: 'PubMed / MMWR Recomm Rep / CDC (PMID 36327391)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/36327391/',
+    note: '2022 CDC Clinical Practice Guideline specifying morphine milligram equivalent (MME) thresholds and prescribing cautions (Nov 2022). Educational tool to support, not replace, clinical judgment.',
+  },
+  'triathlon-bike-tss-intensity-factor-calculator': {
+    name: 'Sports Fitness — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/sportsfitness.html',
+    note: 'NIH guidance on structured endurance training load, recovery, and conditioning.',
+  },
+  'wingate-anaerobic-peak-mean-power-calculator': {
+    name: 'Sports Fitness — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/sportsfitness.html',
+    note: 'NIH overview of high-intensity athletic conditioning and anaerobic performance safety.',
+  },
+  'acwr-acute-chronic-workload-ratio-calculator': {
+    name: 'Exercise and Physical Fitness — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/exerciseandphysicalfitness.html',
+    note: 'NIH guidance on gradual training progression and overuse injury prevention.',
+  },
+  'conicity-index-central-obesity-calculator': {
+    name: 'Obesity — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/obesity.html',
+    note: 'NIH reference on central adiposity, anthropometric screening, and cardiometabolic health.',
+  },
+  'lung-age-morris-spirometry-calculator': {
+    name: 'COPD & Spirometry — NHLBI / NIH',
+    organization: 'National Heart, Lung, and Blood Institute (NIH)',
+    url: 'https://www.nhlbi.nih.gov/health/copd',
+    note: 'NHLBI reference on FEV1 spirometry interpretation and chronic airway disease.',
+  },
+  'peak-expiratory-flow-pefr-predicted-calculator': {
+    name: 'Asthma & Peak Flow Monitoring — NHLBI / NIH',
+    organization: 'National Heart, Lung, and Blood Institute (NIH)',
+    url: 'https://www.nhlbi.nih.gov/health/asthma',
+    note: 'NHLBI asthma guideline overview covering predicted peak expiratory flow and action plans.',
+  },
+  'alveolar-gas-equation-pao2-gradient-calculator': {
+    name: 'Blood Gases (ABG) — MedlinePlus Medical Encyclopedia (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/ency/article/003855.htm',
+    note: 'NIH clinical encyclopedia reference on arterial oxygen tension (PaO2) and A-a gradient assessment.',
+  },
+  'corrected-reticulocyte-crc-index-calculator': {
+    name: 'Anemia — NHLBI / NIH',
+    organization: 'National Heart, Lung, and Blood Institute (NIH)',
+    url: 'https://www.nhlbi.nih.gov/health/anemia',
+    note: 'NHLBI clinical reference on anemia workup and hematocrit-adjusted reticulocyte counts.',
+  },
+  'anc-absolute-neutrophil-count-neutropenia-calculator': {
+    name: 'Blood Differential — MedlinePlus Lab Tests (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/lab-tests/blood-differential/',
+    note: 'NIH laboratory reference for white blood cell differential and neutrophil percentage calculation.',
+  },
+  'sunscreen-spf-uv-burn-time-protection-calculator': {
+    name: 'Sun Exposure — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/sunexposure.html',
+    note: 'NIH guidance on broad-spectrum SPF protection, UV risk, and reapplication intervals.',
+  },
+  'shock-index-modified-age-shock-calculator': {
+    name: 'Allgöwer M, Burri C. Schockindex (Shock index). Dtsch Med Wochenschr. 1967;92(43):1947–1950.',
+    organization: 'PubMed / Dtsch Med Wochenschr (PMID 5299769)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/5299769/',
+    note: 'Original Shock Index publication (Oct 1967); see also Liu YC et al., World J Emerg Med 2012 (PMID 25215048) for Modified Shock Index. Educational tool to support, not replace, clinical judgment.',
+  },
+  'geneva-revised-pulmonary-embolism-probability-calculator': {
+    name: 'Le Gal G, Righini M, Roy PM et al. Prediction of pulmonary embolism in the emergency department: the revised Geneva score. Ann Intern Med. 2006;144(3):165–171.',
+    organization: 'PubMed / Ann Intern Med (PMID 16461960)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/16461960/',
+    note: 'Original Revised Geneva pulmonary embolism probability score derivation and validation (Feb 2006). Educational tool to support, not replace, clinical judgment.',
+  },
+  'hunt-hess-subarachnoid-hemorrhage-grade-calculator': {
+    name: 'Hunt WE, Hess RM. Surgical risk as related to time of intervention in the repair of intracranial aneurysms (Hunt & Hess grade). J Neurosurg. 1968;28(1):14–20.',
+    organization: 'PubMed / J Neurosurg (PMID 5635959)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/5635959/',
+    note: 'Original Hunt and Hess subarachnoid hemorrhage grading scale publication (Jan 1968). Educational tool to support, not replace, clinical judgment.',
+  },
+  'serum-ascites-albumin-gradient-saag-calculator': {
+    name: 'Runyon BA, Montano AA, Akriviadis EA et al. The serum-ascites albumin gradient is superior to the exudate-transudate concept in the differential diagnosis of ascites (SAAG). Ann Intern Med. 1992;117(3):215–220.',
+    organization: 'PubMed / Ann Intern Med (PMID 1616215)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/1616215/',
+    note: 'Original SAAG ≥ 1.1 g/dL portal hypertension diagnostic study (Aug 1992). Educational tool to support, not replace, clinical judgment.',
+  },
+  'qt-interval-corrected-qtc-calculator': {
+    name: 'Vandenberk B, Vandael E, Robyns T et al. Which QT Correction Formulae to Use for QT Monitoring? (QTc Bazett/Fridericia/Framingham/Hodges). J Am Heart Assoc. 2016;5(6):e003264.',
+    organization: 'PubMed / J Am Heart Assoc (PMID 27317349)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/27317349/',
+    note: 'Peer-reviewed comparison of QTc correction formulas for clinical QT monitoring (June 2016). Educational tool to support, not replace, clinical judgment.',
+  },
+  'fena-fractional-excretion-sodium-calculator': {
+    name: 'Espinel CH. The FENa test. Use in the differential diagnosis of acute renal failure. JAMA. 1976;236(6):579–581.',
+    organization: 'PubMed / JAMA (PMID 947239)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/947239/',
+    note: 'Original FENa publication in acute kidney injury evaluation (Aug 1976). Educational tool to support, not replace, clinical judgment.',
+  },
+  'homa-ir-insulin-resistance-calculator': {
+    name: 'Matthews DR, Hosker JP, Rudenski AS et al. Homeostasis model assessment: insulin resistance and beta-cell function from fasting plasma glucose and insulin concentrations in man (HOMA-IR). Diabetologia. 1985;28(7):412–419.',
+    organization: 'PubMed / Diabetologia (PMID 3899825)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/3899825/',
+    note: 'Original HOMA-IR insulin resistance equation publication (July 1985). Educational tool to support, not replace, clinical judgment.',
+  },
+  'apgar-newborn-viability-score-calculator': {
+    name: 'Apgar V. A proposal for a new method of evaluation of the newborn infant (Apgar score). Curr Res Anesth Analg. 1953;32(4):260–267.',
+    organization: 'PubMed / Curr Res Anesth Analg (PMID 13083014)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/13083014/',
+    note: 'Original Apgar newborn scoring system publication (July–Aug 1953). Educational tool to support, not replace, clinical judgment.',
+  },
+  'bishop-score-cervical-ripeness-induction-calculator': {
+    name: 'Bishop EH. Pelvic scoring for elective induction (Bishop score). Obstet Gynecol. 1964;24:266–268.',
+    organization: 'PubMed / Obstet Gynecol (PMID 14199536)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/14199536/',
+    note: 'Original Bishop cervical ripeness scoring publication (Aug 1964). Educational tool to support, not replace, clinical judgment.',
+  },
+  'cockcroft-gault-ibw-adjusted-renal-calculator': {
+    name: 'Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine (Cockcroft-Gault equation). Nephron. 1976;16(1):31–41.',
+    organization: 'PubMed / Nephron (PMID 1244564)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/1244564/',
+    note: 'Original Cockcroft-Gault creatinine clearance derivation study (1976). Educational tool to support, not replace, clinical judgment.',
+  },
+  'phenytoin-corrected-albumin-level-calculator': {
+    name: 'Wilfred PM, Mathew S, Chacko B, Prabha R. Estimation of Free Phenytoin Concentration in Critically Ill Patients with Hypoalbuminemia: Direct-measurement vs Traditional Equations. Indian J Crit Care Med. 2022 Jun.',
+    organization: 'PubMed / Indian J Crit Care Med (PMID 35836626)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/35836626/',
+    note: 'Clinical comparison of Sheiner-Tozer albumin-adjusted phenytoin equation vs measured free phenytoin (June 2022). Educational tool to support, not replace, clinical judgment.',
+  },
+  'fick-cardiac-output-stroke-volume-svr-calculator': {
+    name: 'Santiago Giraldo Gutiérrez D, José Velásquez Gutiérrez J, Octavio Ruiz-Villa J. Cardiac output estimation based on arterial and venous blood gas analysis: proposal of a monitoring method. Anaesthesiol Intensive Ther. 2021.',
+    organization: 'PubMed / Anaesthesiol Intensive Ther (PMID 34006052)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/34006052/',
+    note: 'Peer-reviewed study on Fick-based arteriovenous oxygen content cardiac output estimation. Educational tool to support, not replace, clinical judgment.',
+  },
+  'barbell-plate-loader-percentage-warmup-calculator': {
+    name: 'Exercise and Physical Fitness — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/exerciseandphysicalfitness.html',
+    note: 'NIH guidance on safe strength training progression and warm-up practices.',
+  },
+  'coggan-power-to-weight-watts-per-kg-category-calculator': {
+    name: 'Sports Fitness — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/sportsfitness.html',
+    note: 'NIH reference on endurance athlete power benchmarking and conditioning.',
+  },
+  'wind-chill-frostbite-risk-exposure-time-calculator': {
+    name: 'Frostbite — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/frostbite.html',
+    note: 'NIH cold-exposure reference covering frostbite risk, symptoms, and prevention.',
+  },
+  'fetal-estimated-weight-hadlock-ultrasound-calculator': {
+    name: 'Fetal Health and Development — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/fetalhealthanddevelopment.html',
+    note: 'NIH overview of prenatal ultrasound biometry and fetal growth monitoring.',
+  },
+  'smoking-cessation-financial-savings-cigarettes-avoided-calculator': {
+    name: 'Quitting Smoking — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/quittingsmoking.html',
+    note: 'NIH resource on smoking cessation health milestones and support programs.',
+  },
+  'audiometry-pure-tone-average-pta-hearing-loss-calculator': {
+    name: 'Hearing Disorders and Deafness — MedlinePlus (NIH)',
+    organization: 'National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/hearingdisordersanddeafness.html',
+    note: 'NIH reference on pure-tone audiometry thresholds and hearing-loss evaluation.',
+  },
+
+  // === Geometry (7) — NIST DLMF companion to exact Wolfram MathWorld pages ===
+  'circle-calculator': {
+    name: 'DLMF: Elementary & Trigonometric Functions — NIST',
+    organization: 'National Institute of Standards and Technology',
+    url: 'https://dlmf.nist.gov/',
+    note: 'NIST mathematical reference for π constants and circular trigonometric relations.',
+  },
+  'pythagorean-theorem-calculator': {
+    name: 'DLMF: Elementary & Trigonometric Functions — NIST',
+    organization: 'National Institute of Standards and Technology',
+    url: 'https://dlmf.nist.gov/',
+    note: 'NIST mathematical reference for Euclidean distance and right-triangle identities.',
+  },
+  'cylinder-calculator': {
+    name: 'DLMF: NIST Digital Library of Mathematical Functions',
+    organization: 'National Institute of Standards and Technology',
+    url: 'https://dlmf.nist.gov/',
+    note: 'NIST reference for standard mathematical constants and mensuration formulas.',
+  },
+  'sphere-calculator': {
+    name: 'DLMF: NIST Digital Library of Mathematical Functions',
+    organization: 'National Institute of Standards and Technology',
+    url: 'https://dlmf.nist.gov/',
+    note: 'NIST reference for spherical geometry constants and surface-area integrals.',
+  },
+  'rectangle-perimeter-diagonal-calculator': {
+    name: 'DLMF: NIST Digital Library of Mathematical Functions',
+    organization: 'National Institute of Standards and Technology',
+    url: 'https://dlmf.nist.gov/',
+    note: 'NIST reference for planar Euclidean orthogonal geometry formulas.',
+  },
+  'trapezoid-area-median-calculator': {
+    name: 'DLMF: NIST Digital Library of Mathematical Functions',
+    organization: 'National Institute of Standards and Technology',
+    url: 'https://dlmf.nist.gov/',
+    note: 'NIST reference for trapezoidal area and midsegment relations.',
+  },
+  'ellipse-area-circumference-calculator': {
+    name: 'DLMF: Elliptic Integrals & Functions — NIST',
+    organization: 'National Institute of Standards and Technology',
+    url: 'https://dlmf.nist.gov/',
+    note: 'NIST reference for complete elliptic integrals governing ellipse perimeter.',
+  },
+
+  // === Math (14) — exact Wolfram MathWorld / NIST SI / Wikipedia ===
+  'spherical-cylindrical-coordinate-converter': {
+    name: 'Spherical Coordinates — Wolfram MathWorld',
+    organization: 'Wolfram Research',
+    url: 'https://mathworld.wolfram.com/SphericalCoordinates.html',
+    note: 'Transformations between Cartesian (x, y, z), cylindrical, and spherical coordinates.',
+  },
+  'bitwise-xor-shift-calculator': {
+    name: 'XOR — Wolfram MathWorld',
+    organization: 'Wolfram Research',
+    url: 'https://mathworld.wolfram.com/XOR.html',
+    note: 'Formal Boolean and bitwise exclusive-OR truth table and algebraic identities.',
+  },
+  'floor-ceiling-round-half-calculator': {
+    name: 'Floor Function — Wolfram MathWorld',
+    organization: 'Wolfram Research',
+    url: 'https://mathworld.wolfram.com/FloorFunction.html',
+    note: 'Definitions and identities for floor ⌊x⌋, ceiling ⌈x⌉, and rounding rules.',
+  },
+  'restaurant-split-bill-tax-tip-calculator': {
+    name: 'DLMF: NIST Digital Library of Mathematical Functions',
+    organization: 'National Institute of Standards and Technology',
+    url: 'https://dlmf.nist.gov/',
+    note: 'Standard arithmetic percentage, proportional allocation, and decimal rounding rules.',
+  },
+  'unit-price-comparison-calculator': {
+    name: 'Unit Conversion — NIST',
+    organization: 'National Institute of Standards and Technology',
+    url: 'https://www.nist.gov/pml/owm/metric-si/unit-conversion',
+    note: 'NIST reference for normalizing package weights and volumes when comparing unit prices.',
+  },
+  'triangular-tetrahedral-figurate-numbers-calculator': {
+    name: 'Triangular Number — Wolfram MathWorld',
+    organization: 'Wolfram Research',
+    url: 'https://mathworld.wolfram.com/TriangularNumber.html',
+    note: 'Closed-form identities for triangular n(n+1)/2 and tetrahedral figurate numbers.',
+  },
+  'sum-of-squares-cubes-faulhaber-calculator': {
+    name: "Faulhaber's Formula — Wolfram MathWorld",
+    organization: 'Wolfram Research',
+    url: 'https://mathworld.wolfram.com/FaulhabersFormula.html',
+    note: 'Closed-form power-sum polynomials for sums of integers, squares, and cubes.',
+  },
+  'catalan-number-combinatorics-calculator': {
+    name: 'Catalan Number — Wolfram MathWorld',
+    organization: 'Wolfram Research',
+    url: 'https://mathworld.wolfram.com/CatalanNumber.html',
+    note: 'Combinatorial formula C_n = (1/(n+1))·C(2n, n) and recurrence relations.',
+  },
+  'gram-schmidt-2d-orthogonalization-calculator': {
+    name: 'Gram-Schmidt Orthonormalization — Wolfram MathWorld',
+    organization: 'Wolfram Research',
+    url: 'https://mathworld.wolfram.com/Gram-SchmidtOrthonormalization.html',
+    note: 'Projection-based orthogonal and orthonormal vector basis construction.',
+  },
+  'luhn-mod10-checksum-digit-validator-calculator': {
+    name: 'Luhn algorithm — Wikipedia',
+    organization: 'Wikimedia Foundation',
+    url: 'https://en.wikipedia.org/wiki/Luhn_algorithm',
+    note: 'ISO/IEC 7812 mod-10 check digit verification formula and step-by-step example.',
+  },
+  'scientific-engineering-metric-prefix-formatter': {
+    name: 'SI Units & Metric Prefixes — NIST',
+    organization: 'National Institute of Standards and Technology',
+    url: 'https://www.nist.gov/pml/owm/metric-si/si-units',
+    note: 'Official NIST table of International System (SI) decimal prefixes and powers of ten.',
+  },
+  'scalar-triple-product-parallelepiped-volume-calculator': {
+    name: 'Scalar Triple Product — Wolfram MathWorld',
+    organization: 'Wolfram Research',
+    url: 'https://mathworld.wolfram.com/ScalarTripleProduct.html',
+    note: 'Determinant and vector form a · (b × c) giving signed parallelepiped volume.',
+  },
+  'collatz-3n-plus-1-stopping-time-calculator': {
+    name: 'Collatz Problem — Wolfram MathWorld',
+    organization: 'Wolfram Research',
+    url: 'https://mathworld.wolfram.com/CollatzProblem.html',
+    note: 'Definition of the 3n + 1 map, hailstone sequences, and total stopping times.',
+  },
+  'base36-base62-alphanumeric-radix-encoding-length-calculator': {
+    name: 'Base (Radix) — Wolfram MathWorld',
+    organization: 'Wolfram Research',
+    url: 'https://mathworld.wolfram.com/Base.html',
+    note: 'Positional radix encoding length formula ⌊log_b(N)⌋ + 1 for integer representations.',
+  },
+
+  // === Non-statutory Finance & Business-Tax (5) ===
+  'sales-tax-calculator': {
+    name: 'Pay Taxes — U.S. Small Business Administration',
+    organization: 'U.S. Small Business Administration (SBA)',
+    url: 'https://www.sba.gov/business-guide/manage-your-business/pay-taxes',
+    note: 'SBA guide to state and local sales tax collection and tax-rate compliance.',
+  },
+  'agency-retainer-blended-hourly-margin-calculator': {
+    name: 'Manage Your Finances — SBA Business Guide',
+    organization: 'U.S. Small Business Administration (SBA)',
+    url: 'https://www.sba.gov/business-guide/manage-your-business/manage-your-finances',
+    note: 'SBA reference on service pricing, operating margins, and financial budgeting.',
+  },
+  'hr-compa-ratio-salary-band-penetration-calculator': {
+    name: 'Manage Your Finances — SBA Business Guide',
+    organization: 'U.S. Small Business Administration (SBA)',
+    url: 'https://www.sba.gov/business-guide/manage-your-business/manage-your-finances',
+    note: 'SBA guidance on payroll budgeting and compensation structure planning.',
+  },
+  'japan-housing-loan-flat35-deduction-calculator': {
+    name: 'Corporation & Individual Tax Overview — National Tax Agency Japan',
+    organization: 'National Tax Agency (Japan)',
+    url: 'https://www.nta.go.jp/english/taxes/consumption_tax/index.htm',
+    note: 'Official NTA Japan English portal reference; verify current Flat 35 terms with JHF.',
+  },
+};

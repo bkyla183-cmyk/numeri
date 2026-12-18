@@ -1,6 +1,7 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError, parseLocalDate } from './validation';
 import { analyzeTextStats } from '../../utils/calculatorFormulas';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 export const activeUtilityDomainSpecs: CalculatorSpec[] = [
   {
@@ -80,13 +81,13 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         const f = (c * 9) / 5 + 32;
         const k = c + 273.15;
         return {
-          primaryValue: parseFloat((tu === 'f' ? c : f).toFixed(2)),
+          primaryValue: roundHalfUp(tu === 'f' ? c : f, 2),
           primaryUnit: tu === 'f' ? '°C (Celsius)' : '°F (Fahrenheit)',
           primaryLabel: tu === 'f' ? 'Converted to Celsius' : 'Converted to Fahrenheit',
           secondaryOutputs: [
-            { label: 'Celsius (°C)', value: `${c.toFixed(2)} °C` },
-            { label: 'Fahrenheit (°F)', value: `${f.toFixed(2)} °F` },
-            { label: 'Kelvin (K)', value: `${k.toFixed(2)} K` },
+            { label: 'Celsius (°C)', value: `${formatFixedHalfUp(c, 2)} °C` },
+            { label: 'Fahrenheit (°F)', value: `${formatFixedHalfUp(f, 2)} °F` },
+            { label: 'Kelvin (K)', value: `${formatFixedHalfUp(k, 2)} K` },
           ],
           steps: [`Converted ${val} ${tu.toUpperCase()} across thermodynamic Celsius/Fahrenheit/Kelvin scales.`],
           formulaUsed: '°F = °C × 9/5 + 32 | K = °C + 273.15',
@@ -99,14 +100,14 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         const toKg: Record<string, number> = { kg: 1, g: 0.001, lb: 0.45359237, oz: 0.028349523125, ton_us: 907.18474 };
         const kg = val * (toKg[wu] || 1);
         return {
-          primaryValue: parseFloat((kg / 0.45359237).toFixed(4)),
+          primaryValue: roundHalfUp(kg / 0.45359237, 4),
           primaryUnit: 'Pounds (lb)',
           primaryLabel: 'Converted to Pounds',
           secondaryOutputs: [
-            { label: 'Kilograms', value: `${parseFloat(kg.toFixed(4))} kg` },
-            { label: 'Grams', value: `${parseFloat((kg * 1000).toFixed(2))} g` },
-            { label: 'Ounces', value: `${parseFloat((kg / 0.028349523125).toFixed(2))} oz` },
-            { label: 'US Short Tons', value: `${parseFloat((kg / 907.18474).toFixed(5))} tons` },
+            { label: 'Kilograms', value: `${roundHalfUp(kg, 4)} kg` },
+            { label: 'Grams', value: `${roundHalfUp(kg * 1000, 2)} g` },
+            { label: 'Ounces', value: `${roundHalfUp(kg / 0.028349523125, 2)} oz` },
+            { label: 'US Short Tons', value: `${roundHalfUp(kg / 907.18474, 5)} tons` },
           ],
           steps: [`Normalized ${val} ${wu} using exact avoirdupois pound (1 lb = 0.45359237 kg).`],
           formulaUsed: 'SI Mass Normalization',
@@ -118,14 +119,14 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       const toMeters: Record<string, number> = { m: 1, ft: 0.3048, in: 0.0254, km: 1000, mi: 1609.344 };
       const m = val * (toMeters[u] || 1);
       return {
-        primaryValue: parseFloat((m / 0.3048).toFixed(4)),
+        primaryValue: roundHalfUp(m / 0.3048, 4),
         primaryUnit: 'Feet (ft)',
         primaryLabel: 'Converted to Feet',
         secondaryOutputs: [
-          { label: 'Meters', value: parseFloat(m.toFixed(4)) + ' m' },
-          { label: 'Inches', value: parseFloat((m / 0.0254).toFixed(2)) + ' in' },
-          { label: 'Kilometers', value: parseFloat((m / 1000).toFixed(6)) + ' km' },
-          { label: 'Miles', value: parseFloat((m / 1609.344).toFixed(6)) + ' mi' },
+          { label: 'Meters', value: roundHalfUp(m, 4) + ' m' },
+          { label: 'Inches', value: roundHalfUp(m / 0.0254, 2) + ' in' },
+          { label: 'Kilometers', value: roundHalfUp(m / 1000, 6) + ' km' },
+          { label: 'Miles', value: roundHalfUp(m / 1609.344, 6) + ' mi' },
         ],
         steps: [`Converted ${val} ${u} through exact international yard/pound SI definition (1 in = 0.0254 m).`],
         formulaUsed: 'SI Length Normalization',
@@ -176,14 +177,14 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       const btu = j / 1055.05585;
       const kcal = j / 4184;
       return {
-        primaryValue: parseFloat(kwh.toFixed(6)),
+        primaryValue: roundHalfUp(kwh, 6),
         primaryUnit: 'kWh',
         primaryLabel: 'Kilowatt-Hours',
         secondaryOutputs: [
-          { label: 'Joules (J) / kJ / MJ', value: `${j.toExponential(4)} J | ${(j / 1000).toFixed(2)} kJ | ${(j / 1e6).toFixed(4)} MJ` },
-          { label: 'Watt-Hours (Wh)', value: parseFloat(wh.toFixed(2)) + ' Wh' },
-          { label: 'BTUs', value: parseFloat(btu.toFixed(2)) + ' BTU' },
-          { label: 'Food Kilocalories (kcal)', value: parseFloat(kcal.toFixed(2)) + ' kcal' },
+          { label: 'Joules (J) / kJ / MJ', value: `${j.toExponential(4)} J | ${formatFixedHalfUp(j / 1000, 2)} kJ | ${formatFixedHalfUp(j / 1e6, 4)} MJ` },
+          { label: 'Watt-Hours (Wh)', value: roundHalfUp(wh, 2) + ' Wh' },
+          { label: 'BTUs', value: roundHalfUp(btu, 2) + ' BTU' },
+          { label: 'Food Kilocalories (kcal)', value: roundHalfUp(kcal, 2) + ' kcal' },
         ],
         steps: [`${val} ${u} = ${j.toLocaleString()} Joules`],
         formulaUsed: 'Thermodynamic Energy Equivalence',
@@ -227,16 +228,16 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
 
       const primary = unit === 'l_100km' ? usMpg : l100;
       return {
-        primaryValue: parseFloat(primary.toFixed(2)),
+        primaryValue: roundHalfUp(primary, 2),
         primaryUnit: unit === 'l_100km' ? 'MPG (US)' : 'L / 100km',
         primaryLabel: unit === 'l_100km' ? 'US Miles per Gallon' : 'Liters per 100 km',
         secondaryOutputs: [
-          { label: 'US MPG', value: `${usMpg.toFixed(2)} MPG (US)` },
-          { label: 'UK Imperial MPG', value: `${imperialMpg.toFixed(1)} MPG (UK)` },
-          { label: 'Kilometers per Liter', value: `${kmPerL.toFixed(2)} km/L` },
-          { label: 'Liters per 100 km', value: `${l100.toFixed(2)} L/100km` },
+          { label: 'US MPG', value: `${formatFixedHalfUp(usMpg, 2)} MPG (US)` },
+          { label: 'UK Imperial MPG', value: `${formatFixedHalfUp(imperialMpg, 1)} MPG (UK)` },
+          { label: 'Kilometers per Liter', value: `${formatFixedHalfUp(kmPerL, 2)} km/L` },
+          { label: 'Liters per 100 km', value: `${formatFixedHalfUp(l100, 2)} L/100km` },
         ],
-        steps: [`Normalized ${rawVal} (${unit}) → ${usMpg.toFixed(2)} US MPG = ${l100.toFixed(2)} L/100km`],
+        steps: [`Normalized ${rawVal} (${unit}) → ${formatFixedHalfUp(usMpg, 2)} US MPG = ${formatFixedHalfUp(l100, 2)} L/100km`],
         formulaUsed: 'L/100km = 235.215 / MPG (US)',
       };
     },
@@ -298,12 +299,12 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       const bits = bytes * 8;
 
       return {
-        primaryValue: parseFloat(mb.toFixed(2)),
+        primaryValue: roundHalfUp(mb, 2),
         primaryUnit: base === 1024 ? 'MB (MiB)' : 'MB (SI)',
         primaryLabel: `Megabytes (${base}-Basis)`,
         secondaryOutputs: [
-          { label: 'Gigabytes', value: `${parseFloat(gb.toFixed(4))} ${base === 1024 ? 'GiB' : 'GB'}` },
-          { label: 'Terabytes / Petabytes', value: `${tb.toFixed(6)} TB | ${pb.toExponential(3)} PB` },
+          { label: 'Gigabytes', value: `${roundHalfUp(gb, 4)} ${base === 1024 ? 'GiB' : 'GB'}` },
+          { label: 'Terabytes / Petabytes', value: `${formatFixedHalfUp(tb, 6)} ${base === 1024 ? 'TiB' : 'TB'} | ${pb.toExponential(3)} ${base === 1024 ? 'PiB' : 'PB'}` },
           { label: 'Bytes / Bits', value: `${Math.round(bytes).toLocaleString()} B | ${Math.round(bits).toLocaleString()} bits` },
         ],
         steps: [`Converted ${val} ${u} using ${base === 1024 ? 'binary 1,024' : 'decimal 1,000'} byte scaling.`],
@@ -353,16 +354,16 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       const primary = unit === 'tbsp' ? ml : tbsp;
 
       return {
-        primaryValue: parseFloat(primary.toFixed(2)),
+        primaryValue: roundHalfUp(primary, 2),
         primaryUnit: unit === 'tbsp' ? 'mL (Milliliters)' : 'Tablespoons',
         primaryLabel: unit === 'tbsp' ? 'Milliliters (mL)' : 'Tablespoons (Tbsp)',
         secondaryOutputs: [
-          { label: 'US Cups', value: `${parseFloat(c.toFixed(3))} cups` },
-          { label: 'Teaspoons (Tsp)', value: `${parseFloat(tsp.toFixed(2))} tsp` },
-          { label: 'Milliliters (mL)', value: `${parseFloat(ml.toFixed(1))} mL` },
-          { label: 'Fluid Ounces', value: `${parseFloat(floz.toFixed(2))} fl oz` },
+          { label: 'US Cups', value: `${roundHalfUp(c, 3)} cups` },
+          { label: 'Teaspoons (Tsp)', value: `${roundHalfUp(tsp, 2)} tsp` },
+          { label: 'Milliliters (mL)', value: `${roundHalfUp(ml, 1)} mL` },
+          { label: 'Fluid Ounces', value: `${roundHalfUp(floz, 2)} fl oz` },
         ],
-        steps: [`${rawVal} ${unit} = ${c.toFixed(3)} US cups = ${tbsp.toFixed(1)} tbsp = ${ml.toFixed(1)} mL`],
+        steps: [`${rawVal} ${unit} = ${formatFixedHalfUp(c, 3)} US cups = ${formatFixedHalfUp(tbsp, 1)} tbsp = ${formatFixedHalfUp(ml, 1)} mL`],
         formulaUsed: 'US Culinary Volume Standards',
       };
     },
@@ -374,7 +375,7 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
     formulaDisplay: 'Exact difference in Years, Months, and Days',
     inputs: [
       { id: 'birthDate', label: 'Birthdate (YYYY-MM-DD)', defaultValue: '1995-06-15', type: 'date' },
-      { id: 'asOfDate', label: 'Target "As-Of" Date (Optional)', defaultValue: '', type: 'date', advanced: true, helpText: 'Leave blank to measure as of today' },
+      { id: 'asOfDate', label: 'Target "As-Of" Date (Fixed Reference or Today)', defaultValue: '2026-11-20', type: 'date', helpText: 'Clear to measure as of today' },
     ],
     calculate: (v) => {
       const birth = parseLocalDate(v.birthDate || '1995-06-15');
@@ -460,7 +461,7 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       const utc2 = Date.UTC(end.getFullYear(), end.getMonth(), end.getDate());
       const inclusiveOffset = v.includeEndDate === 'yes' ? 1 : 0;
       const days = Math.round((utc2 - utc1) / 86400000) + inclusiveOffset;
-      const weeks = (days / 7).toFixed(1);
+      const weeks =formatFixedHalfUp(days / 7, 1);
 
       // O(1) weekday & weekend count across the exact span
       const fullWeeks = Math.floor(days / 7);
@@ -536,15 +537,15 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       const hrs = totalMin / 60;
       const grossPay = hrs * rate;
       return {
-        primaryValue: parseFloat(hrs.toFixed(2)),
+        primaryValue: roundHalfUp(hrs, 2),
         primaryUnit: 'hours',
         primaryLabel: 'Total Billable Hours',
         secondaryOutputs: [
           { label: 'Time in Hours & Minutes', value: `${Math.floor(totalMin / 60)} hrs ${Math.round(totalMin % 60)} mins` },
           { label: 'Shift Type', value: isOvernight ? 'Overnight (crosses midnight)' : 'Same Day' },
-          ...(rate > 0 ? [{ label: 'Gross Shift Pay', value: `$${grossPay.toFixed(2)}` }] : []),
+          ...(rate > 0 ? [{ label: 'Gross Shift Pay', value: `$${formatFixedHalfUp(grossPay, 2)}` }] : []),
         ],
-        steps: [`(${endMin} min - ${startMin} min) - ${breakMin} min break = ${totalMin} min = ${hrs.toFixed(2)} hrs`],
+        steps: [`(${endMin} min - ${startMin} min) - ${breakMin} min break = ${totalMin} min = ${formatFixedHalfUp(hrs, 2)} hrs`],
         formulaUsed: 'Timesheet Interval Calculation',
       };
     },
@@ -709,17 +710,69 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
     slug: 'time-zone-calculator',
     title: 'Time Zone & Meeting Offset Converter',
     category: 'date-time',
-    formulaDisplay: 'Target Local = Source Time + (To UTC - From UTC)',
+    formulaDisplay: 'UTC = Local Time − Zone Offset(date)   |   Target Local = UTC + Target Offset(date)',
     inputs: [
       {
         id: 'mode',
         label: 'Conversion Mode',
         type: 'select',
-        defaultValue: 'current',
+        defaultValue: 'iana',
         options: [
+          { label: 'IANA Time Zone (DST-Aware)', value: 'iana' },
+          { label: 'Fixed UTC Offset Meeting Shift', value: 'convert_meeting' },
           { label: 'Current Live Clock at UTC Offset', value: 'current' },
-          { label: 'Convert Specific Meeting Time Between Zones', value: 'convert_meeting' },
         ],
+      },
+      {
+        id: 'localDateTime',
+        label: 'Source Local Date & Time (YYYY-MM-DD HH:MM)',
+        defaultValue: '2025-06-15 09:00',
+        type: 'text',
+        visibleWhen: (v) => !v.mode || v.mode === 'iana',
+      },
+      {
+        id: 'fromZone',
+        label: 'Source IANA Time Zone',
+        type: 'select',
+        defaultValue: 'America/New_York',
+        options: [
+          { label: 'America/New_York (ET)', value: 'America/New_York' },
+          { label: 'America/Chicago (CT)', value: 'America/Chicago' },
+          { label: 'America/Denver (MT)', value: 'America/Denver' },
+          { label: 'America/Los_Angeles (PT)', value: 'America/Los_Angeles' },
+          { label: 'UTC', value: 'UTC' },
+          { label: 'Europe/London (UK)', value: 'Europe/London' },
+          { label: 'Europe/Paris (CET/CEST)', value: 'Europe/Paris' },
+          { label: 'Asia/Riyadh (AST)', value: 'Asia/Riyadh' },
+          { label: 'Asia/Dubai (GST)', value: 'Asia/Dubai' },
+          { label: 'Asia/Kolkata (IST)', value: 'Asia/Kolkata' },
+          { label: 'Asia/Singapore (SGT)', value: 'Asia/Singapore' },
+          { label: 'Asia/Tokyo (JST)', value: 'Asia/Tokyo' },
+          { label: 'Australia/Sydney (AET)', value: 'Australia/Sydney' },
+        ],
+        visibleWhen: (v) => !v.mode || v.mode === 'iana',
+      },
+      {
+        id: 'toZone',
+        label: 'Target IANA Time Zone',
+        type: 'select',
+        defaultValue: 'Europe/London',
+        options: [
+          { label: 'UTC', value: 'UTC' },
+          { label: 'Europe/London (UK)', value: 'Europe/London' },
+          { label: 'Europe/Paris (CET/CEST)', value: 'Europe/Paris' },
+          { label: 'America/New_York (ET)', value: 'America/New_York' },
+          { label: 'America/Chicago (CT)', value: 'America/Chicago' },
+          { label: 'America/Denver (MT)', value: 'America/Denver' },
+          { label: 'America/Los_Angeles (PT)', value: 'America/Los_Angeles' },
+          { label: 'Asia/Riyadh (AST)', value: 'Asia/Riyadh' },
+          { label: 'Asia/Dubai (GST)', value: 'Asia/Dubai' },
+          { label: 'Asia/Kolkata (IST)', value: 'Asia/Kolkata' },
+          { label: 'Asia/Singapore (SGT)', value: 'Asia/Singapore' },
+          { label: 'Asia/Tokyo (JST)', value: 'Asia/Tokyo' },
+          { label: 'Australia/Sydney (AET)', value: 'Australia/Sydney' },
+        ],
+        visibleWhen: (v) => !v.mode || v.mode === 'iana',
       },
       {
         id: 'hoursOffset',
@@ -729,7 +782,7 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         min: -12,
         max: 14,
         step: 0.5,
-        visibleWhen: (v) => !v.mode || v.mode === 'current' || v.mode === 'invalid_option',
+        visibleWhen: (v) => v.mode === 'current' || v.mode === 'invalid_option',
       },
       {
         id: 'meetingTime',
@@ -760,7 +813,128 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       },
     ],
     calculate: (v) => {
-      if (v.mode === 'convert_meeting') {
+      const mode = String(v.mode || 'iana');
+      if (mode === 'iana') {
+        const rawDt = String(v.localDateTime ?? '2025-06-15 09:00').trim();
+        const m = rawDt.match(/^(\d{4})-(\d{2})-(\d{2})[T\s]([01]?\d|2[0-3]):([0-5]\d)$/);
+        if (!m) {
+          return calcError('Enter source local date and time as YYYY-MM-DD HH:MM (24-hour clock).');
+        }
+        const [yr, mo, dy, hr, mn] = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4]), Number(m[5])];
+        const checkCal = new Date(Date.UTC(yr, mo - 1, dy));
+        if (checkCal.getUTCFullYear() !== yr || checkCal.getUTCMonth() !== mo - 1 || checkCal.getUTCDate() !== dy) {
+          return calcError('Invalid calendar date.');
+        }
+        const fromZone = String(v.fromZone || 'America/New_York').trim();
+        const toZone = String(v.toZone || 'Europe/London').trim();
+        const getWallParts = (ms: number, tz: string) => {
+          const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: tz,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hourCycle: 'h23',
+          }).formatToParts(new Date(ms));
+          const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? NaN);
+          return { yr: get('year'), mo: get('month'), dy: get('day'), hr: get('hour') % 24, mn: get('minute') };
+        };
+        const fmtZone = (ms: number, tz: string) => {
+          const wp = getWallParts(ms, tz);
+          const pad = (x: number) => String(x).padStart(2, '0');
+          return `${wp.yr}-${pad(wp.mo)}-${pad(wp.dy)} ${pad(wp.hr)}:${pad(wp.mn)}`;
+        };
+        const fmtOffset = (ms: number, tz: string) => {
+          const wp = getWallParts(ms, tz);
+          const asUtc = Date.UTC(wp.yr, wp.mo - 1, wp.dy, wp.hr, wp.mn);
+          const diffMin = Math.round((asUtc - ms) / 60000);
+          const sign = diffMin >= 0 ? '+' : '-';
+          const abs = Math.abs(diffMin);
+          return `UTC${sign}${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;
+        };
+
+        // Scan UTC candidate offsets across [-14h, +14h] in 15-minute increments to find ALL instants matching wall clock
+        const naiveUtc = Date.UTC(yr, mo - 1, dy, hr, mn);
+        const matches: number[] = [];
+        try {
+          for (let offMin = -14 * 60; offMin <= 14 * 60; offMin += 15) {
+            const candidateMs = naiveUtc - offMin * 60000;
+            const wp = getWallParts(candidateMs, fromZone);
+            if (wp.yr === yr && wp.mo === mo && wp.dy === dy && wp.hr === hr && wp.mn === mn) {
+              if (!matches.includes(candidateMs)) matches.push(candidateMs);
+            }
+          }
+          // Validate target timezone too
+          getWallParts(naiveUtc, toZone);
+        } catch {
+          return calcError('Unsupported IANA time zone identifier.');
+        }
+        matches.sort((a, b) => a - b);
+
+        if (matches.length === 0) {
+          return {
+            primaryValue: 'Nonexistent Local Time (DST Gap)',
+            primaryLabel: `${rawDt} does not exist in ${fromZone}`,
+            secondaryOutputs: [
+              { label: 'DST Transition Status', value: 'Spring-forward gap (clock skipped this hour)' },
+              { label: 'Source Zone', value: fromZone },
+              { label: 'Target Zone', value: toZone },
+            ],
+            steps: [
+              `Checked all UTC offsets [-14:00, +14:00] for ${rawDt} in ${fromZone}.`,
+              'Found 0 valid UTC instants: clocks jumped forward across this local time.',
+            ],
+            formulaUsed: 'IANA tzdb Wall-Clock Inverse Lookup (DST-Aware)',
+          };
+        }
+
+        if (matches.length >= 2) {
+          const firstMs = matches[0];
+          const secondMs = matches[1];
+          const t1 = fmtZone(firstMs, toZone);
+          const t2 = fmtZone(secondMs, toZone);
+          return {
+            primaryValue: `Ambiguous (Occurs Twice): ${t1} / ${t2}`,
+            primaryLabel: `${rawDt} in ${fromZone} → ${toZone} (DST Fall-Back)`,
+            secondaryOutputs: [
+              { label: 'DST Transition Status', value: 'Fall-back ambiguity (local time occurs twice)' },
+              { label: `1st Occurrence (${fmtOffset(firstMs, fromZone)})`, value: `${new Date(firstMs).toISOString().slice(0, 16).replace('T', ' ')} UTC → ${t1} ${toZone}` },
+              { label: `2nd Occurrence (${fmtOffset(secondMs, fromZone)})`, value: `${new Date(secondMs).toISOString().slice(0, 16).replace('T', ' ')} UTC → ${t2} ${toZone}` },
+            ],
+            steps: [
+              `Checked all UTC offsets for ${rawDt} in ${fromZone}.`,
+              `Found 2 valid UTC instants due to fall-back: ${fmtOffset(firstMs, fromZone)} and ${fmtOffset(secondMs, fromZone)}.`,
+              `Target times in ${toZone}: ${t1} (earlier) and ${t2} (later).`,
+            ],
+            formulaUsed: 'IANA tzdb Wall-Clock Inverse Lookup (DST-Aware)',
+          };
+        }
+
+        const instantMs = matches[0];
+        const targetStr = fmtZone(instantMs, toZone);
+        const utcStr = new Date(instantMs).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+        const srcOff = fmtOffset(instantMs, fromZone);
+        const dstOff = fmtOffset(instantMs, toZone);
+        return {
+          primaryValue: targetStr,
+          primaryUnit: toZone,
+          primaryLabel: `${rawDt} (${fromZone}) in ${toZone}`,
+          secondaryOutputs: [
+            { label: 'UTC Instant', value: utcStr },
+            { label: 'Source Offset', value: `${fromZone} (${srcOff})` },
+            { label: 'Target Offset', value: `${toZone} (${dstOff})` },
+            { label: 'DST Transition Status', value: 'Unique valid local time' },
+          ],
+          steps: [
+            `Resolve ${rawDt} in ${fromZone} (${srcOff}) → ${utcStr}.`,
+            `Project ${utcStr} into ${toZone} (${dstOff}) → ${targetStr}.`,
+          ],
+          formulaUsed: 'IANA tzdb Wall-Clock Inverse Lookup (DST-Aware)',
+        };
+      }
+
+      if (mode === 'convert_meeting') {
         const m = String(v.meetingTime ?? '09:00').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
         if (!m) return calcError('Enter a valid 24-hour meeting time in HH:MM format.');
         const fromOff = parseNum(v.fromOffset);
@@ -848,17 +1022,17 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       const totalPoints = priorGpa * priorCredits + semPoints;
       const cumGpa = totalPoints / totalCredits;
       return {
-        primaryOutput: parseFloat(cumGpa.toFixed(2)),
+        primaryOutput: roundHalfUp(cumGpa, 2),
         primaryUnit: 'Cumulative GPA',
         secondaryOutputs: [
-          { label: 'Semester GPA', value: parseFloat(semGpa.toFixed(2)) },
+          { label: 'Semester GPA', value: roundHalfUp(semGpa, 2) },
           { label: 'Semester Total Credits', value: semCredits, unit: 'hrs' },
           { label: 'Total Accumulated Credits', value: totalCredits, unit: 'hrs' },
         ],
         steps: [
           'Semester Points = Σ(Credits × Grade Points)',
-          `Semester GPA = ${semPoints.toFixed(2)} ÷ ${semCredits} = ${semGpa.toFixed(2)}`,
-          `Cumulative GPA = ${totalPoints.toFixed(2)} ÷ ${totalCredits} = ${cumGpa.toFixed(2)}`,
+          `Semester GPA = ${formatFixedHalfUp(semPoints, 2)} ÷ ${semCredits} = ${formatFixedHalfUp(semGpa, 2)}`,
+          `Cumulative GPA = ${formatFixedHalfUp(totalPoints, 2)} ÷ ${totalCredits} = ${formatFixedHalfUp(cumGpa, 2)}`,
         ],
       };
     },
@@ -886,18 +1060,18 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       if (needed > 100) feasibility = 'Requires Extra Credit (> 100%)';
       else if (needed <= 0) feasibility = 'Already Secured (≤ 0% needed)';
       return {
-        primaryOutput: parseFloat(needed.toFixed(1)),
+        primaryOutput: roundHalfUp(needed, 1),
         primaryUnit: '% Score Needed',
         secondaryOutputs: [
           { label: 'Feasibility Status', value: feasibility },
           { label: 'Target Grade', value: target, unit: '%' },
           { label: 'Current Standing', value: current, unit: '%' },
-          { label: 'Max Possible Course Grade (100% Final)', value: parseFloat((current * wCurrent + 100 * wFinal).toFixed(1)), unit: '%' },
+          { label: 'Max Possible Course Grade (100% Final)', value: roundHalfUp(current * wCurrent + 100 * wFinal, 1), unit: '%' },
         ],
         steps: [
-          `Current Weight = 100% - ${finalWeightPct}% = ${(wCurrent * 100).toFixed(0)}%`,
-          `Points from Coursework = ${current}% × ${wCurrent.toFixed(2)} = ${(current * wCurrent).toFixed(2)}%`,
-          `Score Needed = (${target} - ${(current * wCurrent).toFixed(2)}) ÷ ${wFinal.toFixed(2)} = ${needed.toFixed(1)}% (${feasibility})`,
+          `Current Weight = 100% - ${finalWeightPct}% = ${formatFixedHalfUp(wCurrent * 100, 0)}%`,
+          `Points from Coursework = ${current}% × ${formatFixedHalfUp(wCurrent, 2)} = ${formatFixedHalfUp(current * wCurrent, 2)}%`,
+          `Score Needed = (${target} - ${formatFixedHalfUp(current * wCurrent, 2)}) ÷ ${formatFixedHalfUp(wFinal, 2)} = ${formatFixedHalfUp(needed, 1)}% (${feasibility})`,
         ],
       };
     },
@@ -996,13 +1170,13 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
 
       return {
         primaryOutput: gpa,
-        primaryUnit: `Grade ${letter} (${p.toFixed(1)}%)`,
+        primaryUnit: `Grade ${letter} (${formatFixedHalfUp(p, 1)}%)`,
         secondaryOutputs: [
           { label: 'Letter Grade', value: letter },
-          { label: 'Percentage Score', value: `${p.toFixed(2)}%` },
+          { label: 'Percentage Score', value: `${formatFixedHalfUp(p, 2)}%` },
           { label: 'Evaluation Tier', value: tier },
         ],
-        steps: [`Computed Percentage: ${p.toFixed(2)}%`, `Scale Mapping: ${p.toFixed(2)}% → ${letter} (${gpa} GPA)`],
+        steps: [`Computed Percentage: ${formatFixedHalfUp(p, 2)}%`, `Scale Mapping: ${formatFixedHalfUp(p, 2)}% → ${letter} (${gpa} GPA)`],
       };
     },
   },
@@ -1036,12 +1210,12 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         primaryUnit: 'Words Per Minute (WPM)',
         secondaryOutputs: [
           { label: 'Reader Category', value: speedTier },
-          { label: `Time per Target (${(targetWords / 1000).toFixed(0)}k words)`, value: parseFloat(hoursPerBook.toFixed(1)), unit: 'hours' },
+          { label: `Time per Target (${formatFixedHalfUp(targetWords / 1000, 0)}k words)`, value: roundHalfUp(hoursPerBook, 1), unit: 'hours' },
           { label: 'Pages Per Hour (~250 words/page)', value: Math.round((wpm * 60) / 250), unit: 'pages' },
         ],
         steps: [
-          `Elapsed Time = ${totalMin.toFixed(2)} minutes`,
-          `WPM = ${w} ÷ ${totalMin.toFixed(2)} = ${Math.round(wpm)} WPM`,
+          `Elapsed Time = ${formatFixedHalfUp(totalMin, 2)} minutes`,
+          `WPM = ${w} ÷ ${formatFixedHalfUp(totalMin, 2)} = ${Math.round(wpm)} WPM`,
         ],
       };
     },
@@ -1058,7 +1232,7 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         rows: 5,
         placeholder: 'Paste your essay, article, blog post, or speech script here...',
         defaultValue:
-          'Accurate financial and scientific calculations rely on transparent formulas, clear units, and realistic boundary assumptions. Whether analyzing compound investment growth or evaluating statistical confidence intervals, inspecting intermediate steps helps verify every output before making important decisions.',
+          'Clear financial and scientific calculations rely on transparent formulas, clear units, and realistic boundary assumptions. Whether analyzing compound investment growth or evaluating statistical confidence intervals, inspecting intermediate steps helps verify every output before making important decisions.',
       },
     ],
     calculate: (inputs) => {
@@ -1071,7 +1245,7 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
           primaryUnit: 'Words',
           secondaryOutputs: [
             { label: 'Est. Characters (with spaces)', value: charsWithSpaces },
-            { label: 'Silent Reading Time (@ 225 WPM)', value: parseFloat((words / 225).toFixed(1)), unit: 'min' },
+            { label: 'Silent Reading Time (@ 225 WPM)', value: roundHalfUp(words / 225, 1), unit: 'min' },
           ],
           steps: ['Legacy numeric word count mode.'],
         };
@@ -1087,14 +1261,14 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
           { label: 'Characters (with spaces)', value: stats.charsWithSpaces },
           { label: 'Characters (no spaces)', value: stats.charsNoSpaces },
           { label: 'Sentences / Paragraphs', value: `${stats.sentences} sentences / ${stats.paragraphs} paragraphs` },
-          { label: 'Unique Words / Avg Length', value: `${stats.uniqueWords} unique | ${stats.avgWordLength.toFixed(1)} chars` },
-          { label: 'Reading Time (225 WPM)', value: stats.readingMin < 1 && stats.words > 0 ? `${Math.round(stats.readingMin * 60)} sec` : `${stats.readingMin.toFixed(1)} min` },
-          { label: 'Speaking Time (135 WPM)', value: stats.speakingMin < 1 && stats.words > 0 ? `${Math.round(stats.speakingMin * 60)} sec` : `${stats.speakingMin.toFixed(1)} min` },
+          { label: 'Unique Words / Avg Length', value: `${stats.uniqueWords} unique | ${formatFixedHalfUp(stats.avgWordLength, 1)} chars` },
+          { label: 'Reading Time (225 WPM)', value: stats.readingMin < 1 && stats.words > 0 ? `${Math.round(stats.readingMin * 60)} sec` : `${formatFixedHalfUp(stats.readingMin, 1)} min` },
+          { label: 'Speaking Time (135 WPM)', value: stats.speakingMin < 1 && stats.words > 0 ? `${Math.round(stats.speakingMin * 60)} sec` : `${formatFixedHalfUp(stats.speakingMin, 1)} min` },
         ],
         steps: [
           `Tokenized ${stats.words} words and ${stats.uniqueWords} unique normalized terms.`,
           `Measured ${stats.charsWithSpaces} total characters (${stats.charsNoSpaces} non-whitespace), ${stats.sentences} sentences, and ${stats.paragraphs} paragraphs.`,
-          `Silent reading @ 225 WPM = ${stats.readingMin.toFixed(2)} min | Speech @ 135 WPM = ${stats.speakingMin.toFixed(2)} min.`,
+          `Silent reading @ 225 WPM = ${formatFixedHalfUp(stats.readingMin, 2)} min | Speech @ 135 WPM = ${formatFixedHalfUp(stats.speakingMin, 2)} min.`,
         ],
         formulaUsed: 'Unicode Whitespace Word & Punctuation Sentence Tokenizer',
       };
@@ -1156,14 +1330,14 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         if (t <= 0) return calcError('Elapsed time must be greater than zero.');
         const d = vel * t;
         return {
-          primaryValue: parseFloat(d.toFixed(3)),
+          primaryValue: roundHalfUp(d, 3),
           primaryUnit: 'meters (m)',
           primaryLabel: 'Displacement (Δx)',
           secondaryOutputs: [
-            { label: 'Kilometers (km)', value: `${(d / 1000).toFixed(4)} km` },
-            { label: 'Miles (mi)', value: `${(d / 1609.344).toFixed(4)} mi` },
+            { label: 'Kilometers (km)', value: `${formatFixedHalfUp(d / 1000, 4)} km` },
+            { label: 'Miles (mi)', value: `${formatFixedHalfUp(d / 1609.344, 4)} mi` },
           ],
-          steps: [`Δx = ${vel} m/s × ${t} s = ${d.toFixed(3)} m`],
+          steps: [`Δx = ${vel} m/s × ${t} s = ${formatFixedHalfUp(d, 3)} m`],
           formulaUsed: 'Δx = v × Δt',
         };
       }
@@ -1176,14 +1350,14 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         const t = d / vel;
         if (t < 0) return calcError('Displacement and velocity must share the same sign so time is non-negative.');
         return {
-          primaryValue: parseFloat(t.toFixed(3)),
+          primaryValue: roundHalfUp(t, 3),
           primaryUnit: 'seconds (s)',
           primaryLabel: 'Time Elapsed (Δt)',
           secondaryOutputs: [
-            { label: 'Minutes', value: `${(t / 60).toFixed(2)} min` },
-            { label: 'Hours', value: `${(t / 3600).toFixed(4)} hrs` },
+            { label: 'Minutes', value: `${formatFixedHalfUp(t / 60, 2)} min` },
+            { label: 'Hours', value: `${formatFixedHalfUp(t / 3600, 4)} hrs` },
           ],
-          steps: [`Δt = ${d} m / ${vel} m/s = ${t.toFixed(3)} s`],
+          steps: [`Δt = ${d} m / ${vel} m/s = ${formatFixedHalfUp(t, 3)} s`],
           formulaUsed: 'Δt = Δx / v',
         };
       }
@@ -1196,14 +1370,14 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       const kmh = vel * 3.6;
       const mph = vel * 2.23694;
       return {
-        primaryValue: parseFloat(vel.toFixed(3)),
+        primaryValue: roundHalfUp(vel, 3),
         primaryUnit: 'm/s',
         primaryLabel: 'Average Velocity',
         secondaryOutputs: [
-          { label: 'Kilometers per Hour', value: `${kmh.toFixed(2)} km/h` },
-          { label: 'Miles per Hour', value: `${mph.toFixed(2)} mph` },
+          { label: 'Kilometers per Hour', value: `${formatFixedHalfUp(kmh, 2)} km/h` },
+          { label: 'Miles per Hour', value: `${formatFixedHalfUp(mph, 2)} mph` },
         ],
-        steps: [`v = ${d} m / ${t} s = ${vel.toFixed(3)} m/s`],
+        steps: [`v = ${d} m / ${t} s = ${formatFixedHalfUp(vel, 3)} m/s`],
         formulaUsed: 'v = Δx / Δt',
       };
     },
@@ -1268,15 +1442,15 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         const volts = i * r;
         const power = volts * i;
         return {
-          primaryValue: parseFloat(volts.toFixed(4)),
+          primaryValue: roundHalfUp(volts, 4),
           primaryUnit: 'Volts (V)',
           primaryLabel: 'Voltage (V)',
           secondaryOutputs: [
-            { label: 'Electric Power (P)', value: `${power.toFixed(2)} Watts (W)` },
+            { label: 'Electric Power (P)', value: `${formatFixedHalfUp(power, 2)} Watts (W)` },
             { label: 'Current (I)', value: `${i} A` },
             { label: 'Resistance (R)', value: `${r} Ω` },
           ],
-          steps: [`V = I × R = ${i} A × ${r} Ω = ${volts.toFixed(4)} V`, `P = V × I = ${power.toFixed(2)} W`],
+          steps: [`V = I × R = ${i} A × ${r} Ω = ${formatFixedHalfUp(volts, 4)} V`, `P = V × I = ${formatFixedHalfUp(power, 2)} W`],
           formulaUsed: 'V = I·R, P = I²·R',
         };
       }
@@ -1290,15 +1464,15 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         if (r <= 0) return calcError('Voltage and current must yield positive resistance.');
         const power = volts * i;
         return {
-          primaryValue: parseFloat(r.toFixed(4)),
+          primaryValue: roundHalfUp(r, 4),
           primaryUnit: 'Ohms (Ω)',
           primaryLabel: 'Resistance (R)',
           secondaryOutputs: [
-            { label: 'Electric Power (P)', value: `${power.toFixed(2)} Watts (W)` },
+            { label: 'Electric Power (P)', value: `${formatFixedHalfUp(power, 2)} Watts (W)` },
             { label: 'Voltage (V)', value: `${volts} V` },
             { label: 'Current (I)', value: `${i} A` },
           ],
-          steps: [`R = V / I = ${volts} V / ${i} A = ${r.toFixed(4)} Ω`, `P = V × I = ${power.toFixed(2)} W`],
+          steps: [`R = V / I = ${volts} V / ${i} A = ${formatFixedHalfUp(r, 4)} Ω`, `P = V × I = ${formatFixedHalfUp(power, 2)} W`],
           formulaUsed: 'R = V/I, P = V·I',
         };
       }
@@ -1310,15 +1484,15 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       const current = volts / res;
       const power = volts * current;
       return {
-        primaryValue: parseFloat(current.toFixed(4)),
+        primaryValue: roundHalfUp(current, 4),
         primaryUnit: 'Amps (A)',
         primaryLabel: 'Current (I)',
         secondaryOutputs: [
-          { label: 'Electric Power Dissipation (P)', value: `${power.toFixed(2)} Watts (W)` },
+          { label: 'Electric Power Dissipation (P)', value: `${formatFixedHalfUp(power, 2)} Watts (W)` },
           { label: 'Voltage (V)', value: `${volts} V` },
           { label: 'Resistance (R)', value: `${res} Ω` },
         ],
-        steps: [`I = V / R = ${volts} V / ${res} Ω = ${current.toFixed(4)} A`, `P = V × I = ${volts} × ${current.toFixed(4)} = ${power.toFixed(2)} W`],
+        steps: [`I = V / R = ${volts} V / ${res} Ω = ${formatFixedHalfUp(current, 4)} A`, `P = V × I = ${volts} × ${formatFixedHalfUp(current, 4)} = ${formatFixedHalfUp(power, 2)} W`],
         formulaUsed: 'V = I·R, P = V·I',
       };
     },
@@ -1423,14 +1597,14 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         const v1 = (m2 * v2) / m1;
         const solventToAdd = v2 - v1;
         return {
-          primaryValue: parseFloat((v1 * 1000).toFixed(2)),
+          primaryValue: roundHalfUp(v1 * 1000, 2),
           primaryUnit: 'mL of Stock (V₁)',
           primaryLabel: 'Required Stock Volume (V₁)',
           secondaryOutputs: [
-            { label: 'V₁ in Liters', value: `${v1.toFixed(4)} L` },
-            { label: 'Solvent to Add', value: `${(solventToAdd * 1000).toFixed(2)} mL` },
+            { label: 'V₁ in Liters', value: `${formatFixedHalfUp(v1, 4)} L` },
+            { label: 'Solvent to Add', value: `${formatFixedHalfUp(solventToAdd * 1000, 2)} mL` },
           ],
-          steps: [`V₁ = (${m2} M × ${v2} L) / ${m1} M = ${v1.toFixed(4)} L = ${(v1 * 1000).toFixed(2)} mL`],
+          steps: [`V₁ = (${m2} M × ${v2} L) / ${m1} M = ${formatFixedHalfUp(v1, 4)} L = ${formatFixedHalfUp(v1 * 1000, 2)} mL`],
           formulaUsed: 'M₁V₁ = M₂V₂',
         };
       }
@@ -1447,14 +1621,14 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         const n = mass / mw;
         const m = n / vol;
         return {
-          primaryValue: parseFloat(m.toFixed(4)),
+          primaryValue: roundHalfUp(m, 4),
           primaryUnit: 'mol / L (M)',
           primaryLabel: 'Molarity (M)',
           secondaryOutputs: [
-            { label: 'Moles of Solute (n)', value: `${n.toFixed(4)} mol` },
-            { label: 'Millimolar (mM)', value: `${(m * 1000).toFixed(2)} mM` },
+            { label: 'Moles of Solute (n)', value: `${formatFixedHalfUp(n, 4)} mol` },
+            { label: 'Millimolar (mM)', value: `${formatFixedHalfUp(m * 1000, 2)} mM` },
           ],
-          steps: [`n = ${mass} g / ${mw} g/mol = ${n.toFixed(4)} mol`, `M = ${n.toFixed(4)} / ${vol} L = ${m.toFixed(4)} M`],
+          steps: [`n = ${mass} g / ${mw} g/mol = ${formatFixedHalfUp(n, 4)} mol`, `M = ${formatFixedHalfUp(n, 4)} / ${vol} L = ${formatFixedHalfUp(m, 4)} M`],
           formulaUsed: 'M = (mass / MW) / V',
         };
       }
@@ -1463,14 +1637,14 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       if (isNaN(n) || n < 0) return calcError('Moles must be ≥ 0.');
       const m = n / vol;
       return {
-        primaryValue: parseFloat(m.toFixed(4)),
+        primaryValue: roundHalfUp(m, 4),
         primaryUnit: 'mol / L (M)',
         primaryLabel: 'Molarity (M)',
         secondaryOutputs: [
-          { label: 'Millimolar (mM)', value: `${(m * 1000).toFixed(2)} mM` },
-          { label: 'Micromolar (µM)', value: `${(m * 1e6).toFixed(0)} µM` },
+          { label: 'Millimolar (mM)', value: `${formatFixedHalfUp(m * 1000, 2)} mM` },
+          { label: 'Micromolar (µM)', value: `${formatFixedHalfUp(m * 1e6, 0)} µM` },
         ],
-        steps: [`M = ${n} mol / ${vol} L = ${m.toFixed(4)} M`],
+        steps: [`M = ${n} mol / ${vol} L = ${formatFixedHalfUp(m, 4)} M`],
         formulaUsed: 'M = n / V',
       };
     },
@@ -1579,14 +1753,14 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       if (ph < 6.99) desc = 'Acidic Solution';
       else if (ph > 7.01) desc = 'Basic / Alkaline Solution';
       return {
-        primaryValue: parseFloat(ph.toFixed(2)),
+        primaryValue: roundHalfUp(ph, 2),
         primaryLabel: `pH (${desc})`,
         secondaryOutputs: [
-          { label: 'pOH Equivalent', value: parseFloat(poh.toFixed(2)) },
+          { label: 'pOH Equivalent', value: roundHalfUp(poh, 2) },
           { label: 'Hydrogen [H⁺]', value: Number.isFinite(h) ? h.toExponential(3) + ' M' : 'Out of Range' },
           { label: 'Hydroxide [OH⁻]', value: Number.isFinite(oh) ? oh.toExponential(3) + ' M' : 'Out of Range' },
         ],
-        steps: [`pH = ${ph.toFixed(2)}, pOH = ${poh.toFixed(2)}`, `[H⁺] = ${h.toExponential(3)} M | [OH⁻] = ${oh.toExponential(3)} M`],
+        steps: [`pH = ${formatFixedHalfUp(ph, 2)}, pOH = ${formatFixedHalfUp(poh, 2)}`, `[H⁺] = ${h.toExponential(3)} M | [OH⁻] = ${oh.toExponential(3)} M`],
         formulaUsed: 'Sørensen pH & Water Autoionization Equilibrium',
       };
     },
@@ -1650,14 +1824,14 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         const vel = Math.sqrt((2 * ke) / m);
         const relNote = vel > 0.1 * 299792458 ? 'Exceeds 0.1c (relativistic effects apply)' : 'Classical Newtonian regime';
         return {
-          primaryValue: parseFloat(vel.toFixed(3)),
+          primaryValue: roundHalfUp(vel, 3),
           primaryUnit: 'm/s',
           primaryLabel: 'Object Velocity (v)',
           secondaryOutputs: [
-            { label: 'km/h & mph', value: `${(vel * 3.6).toFixed(2)} km/h | ${(vel * 2.23694).toFixed(2)} mph` },
+            { label: 'km/h & mph', value: `${formatFixedHalfUp(vel * 3.6, 2)} km/h | ${formatFixedHalfUp(vel * 2.23694, 2)} mph` },
             { label: 'Physics Regime', value: relNote },
           ],
-          steps: [`v = √(2 × ${ke} / ${m}) = ${vel.toFixed(3)} m/s`],
+          steps: [`v = √(2 × ${ke} / ${m}) = ${formatFixedHalfUp(vel, 3)} m/s`],
           formulaUsed: 'v = √(2·KE / m)',
         };
       }
@@ -1670,11 +1844,11 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         }
         const m = (2 * ke) / (vel * vel);
         return {
-          primaryValue: parseFloat(m.toFixed(4)),
+          primaryValue: roundHalfUp(m, 4),
           primaryUnit: 'kg',
           primaryLabel: 'Object Mass (m)',
-          secondaryOutputs: [{ label: 'Mass in Grams', value: `${(m * 1000).toFixed(2)} g` }],
-          steps: [`m = (2 × ${ke}) / (${vel})² = ${m.toFixed(4)} kg`],
+          secondaryOutputs: [{ label: 'Mass in Grams', value: `${formatFixedHalfUp(m * 1000, 2)} g` }],
+          steps: [`m = (2 × ${ke}) / (${vel})² = ${formatFixedHalfUp(m, 4)} kg`],
           formulaUsed: 'm = 2·KE / v²',
         };
       }
@@ -1688,13 +1862,13 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       const relWarning = Math.abs(vel) > 0.1 * 299792458 ? 'Relativistic regime (> 0.1c)' : 'Classical Newtonian';
 
       return {
-        primaryValue: parseFloat(ke.toFixed(3)),
+        primaryValue: roundHalfUp(ke, 3),
         primaryUnit: 'Joules (J)',
         primaryLabel: 'Kinetic Energy (KE)',
         secondaryOutputs: [
-          { label: 'Kilojoules (kJ)', value: (ke / 1000).toFixed(4) },
-          { label: 'Calorie Equivalent', value: (ke / 4184).toFixed(4) },
-          { label: 'Momentum (p = m·v)', value: `${(m * vel).toFixed(2)} kg·m/s` },
+          { label: 'Kilojoules (kJ)', value:formatFixedHalfUp(ke / 1000, 4) },
+          { label: 'Calorie Equivalent', value:formatFixedHalfUp(ke / 4184, 4) },
+          { label: 'Momentum (p = m·v)', value: `${formatFixedHalfUp(m * vel, 2)} kg·m/s` },
           { label: 'Physics Regime', value: relWarning },
         ],
         steps: [`KE = 0.5 × ${m} kg × (${vel} m/s)² = 0.5 × ${m} × ${vel * vel} = ${ke} J`],
@@ -1789,7 +1963,7 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         }
         const radiusFt = diaIn / 2 / 12;
         singleCuFt = Math.PI * radiusFt * radiusFt * hFt;
-        stepDetail = `Column Vol = π × (${(diaIn / 2).toFixed(1)}/12)² × ${hFt} ft = ${singleCuFt.toFixed(2)} cu ft each`;
+        stepDetail = `Column Vol = π × (${formatFixedHalfUp(diaIn / 2, 1)}/12)² × ${hFt} ft = ${formatFixedHalfUp(singleCuFt, 2)} cu ft each`;
       } else {
         const l = parseNum(v.lengthFt);
         const w = parseNum(v.widthFt);
@@ -1798,7 +1972,7 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
           return calcError('Length, width, and thickness must be positive numbers.');
         }
         singleCuFt = l * w * (dIn / 12);
-        stepDetail = `Slab Vol = ${l} × ${w} × (${dIn}/12) = ${singleCuFt.toFixed(1)} cu ft`;
+        stepDetail = `Slab Vol = ${l} × ${w} × (${dIn}/12) = ${formatFixedHalfUp(singleCuFt, 1)} cu ft`;
       }
 
       const cuFt = singleCuFt * qty * (1 + waste / 100);
@@ -1808,15 +1982,15 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       const bags80 = cuYards * 34;
 
       return {
-        primaryValue: parseFloat(cuYards.toFixed(2)),
+        primaryValue: roundHalfUp(cuYards, 2),
         primaryUnit: 'Cubic Yards',
         primaryLabel: waste > 0 ? `Concrete Volume (+${waste}% Overage)` : 'Concrete Volume Required',
         secondaryOutputs: [
-          { label: 'Cubic Feet / Cubic Meters', value: `${cuFt.toFixed(1)} ft³ | ${cuMeters.toFixed(2)} m³` },
+          { label: 'Cubic Feet / Cubic Meters', value: `${formatFixedHalfUp(cuFt, 1)} ft³ | ${formatFixedHalfUp(cuMeters, 2)} m³` },
           { label: '60 lb Premix Bags (~0.60 ft³/bag)', value: `${Math.ceil(bags60)} bags` },
           { label: '80 lb Premix Bags (~0.80 ft³/bag)', value: `${Math.ceil(bags80)} bags` },
         ],
-        steps: [stepDetail, `Total across ${qty} unit(s)${waste > 0 ? ` + ${waste}% overage` : ''} = ${cuYards.toFixed(2)} yd³`],
+        steps: [stepDetail, `Total across ${qty} unit(s)${waste > 0 ? ` + ${waste}% overage` : ''} = ${formatFixedHalfUp(cuYards, 2)} yd³`],
         formulaUsed: v.shape === 'column' ? 'Yards = (π·r²·H × Qty) / 27' : 'Yards = (L × W × D_ft × Qty) / 27',
       };
     },
@@ -1868,13 +2042,13 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
         primaryUnit: 'Gallons',
         primaryLabel: 'Paint Cans Needed (1 Gallon each)',
         secondaryOutputs: [
-          { label: 'Exact Gallons / Liters', value: `${exactGallons.toFixed(2)} gal (${(exactGallons * 3.78541).toFixed(1)} L)` },
-          { label: 'Net Paintable Area', value: `${netArea.toFixed(0)} sq ft` },
-          { label: `Total Paint Surface (${coats} coats)`, value: `${totalCoverage.toFixed(0)} sq ft` },
+          { label: 'Exact Gallons / Liters', value: `${formatFixedHalfUp(exactGallons, 2)} gal (${formatFixedHalfUp(exactGallons * 3.78541, 1)} L)` },
+          { label: 'Net Paintable Area', value: `${formatFixedHalfUp(netArea, 0)} sq ft` },
+          { label: `Total Paint Surface (${coats} coats)`, value: `${formatFixedHalfUp(totalCoverage, 0)} sq ft` },
         ],
         steps: [
-          `Net surface = 2(${l}+${w}) × ${h}${ceilingArea > 0 ? ` + ${ceilingArea.toFixed(0)} ceiling` : ''} - ${openings} = ${netArea.toFixed(0)} sq ft`,
-          `Total with ${coats} coats = ${totalCoverage.toFixed(0)} sq ft / ${cov} = ${exactGallons.toFixed(2)} → Buy ${gallons} gal`,
+          `Net surface = 2(${l}+${w}) × ${h}${ceilingArea > 0 ? ` + ${formatFixedHalfUp(ceilingArea, 0)} ceiling` : ''} - ${openings} = ${formatFixedHalfUp(netArea, 0)} sq ft`,
+          `Total with ${coats} coats = ${formatFixedHalfUp(totalCoverage, 0)} sq ft / ${cov} = ${formatFixedHalfUp(exactGallons, 2)} → Buy ${gallons} gal`,
         ],
         formulaUsed: 'Gallons = (Net Sq Ft × Coats) / Coverage Rate',
       };
@@ -1916,16 +2090,16 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       const paybackYrs = costPerW > 0 && annualSavings > 0 ? estCost / annualSavings : 0;
 
       return {
-        primaryValue: parseFloat(systemKw.toFixed(2)),
+        primaryValue: roundHalfUp(systemKw, 2),
         primaryUnit: 'kW DC',
         primaryLabel: 'Recommended Solar System Size',
         secondaryOutputs: [
           { label: `${panelW}W Solar Panels Needed`, value: `${panelsCount} panels` },
-          { label: 'Estimated Annual Utility Savings', value: `$${annualSavings.toFixed(2)}` },
+          { label: 'Estimated Annual Utility Savings', value: `$${formatFixedHalfUp(annualSavings, 2)}` },
           { label: 'Roof Area Required (~21 sq ft/panel)', value: `~${panelsCount * 21} sq ft` },
-          ...(costPerW > 0 ? [{ label: 'Gross Cost / Simple Payback', value: `$${Math.round(estCost).toLocaleString()} (${paybackYrs.toFixed(1)} yrs)` }] : []),
+          ...(costPerW > 0 ? [{ label: 'Gross Cost / Simple Payback', value: `$${Math.round(estCost).toLocaleString()} (${formatFixedHalfUp(paybackYrs, 1)} yrs)` }] : []),
         ],
-        steps: [`Target Annual ${annualKwh.toFixed(0)} kWh / (${sun} hrs × 365 × ${eff}) = ${systemKw.toFixed(2)} kW`],
+        steps: [`Target Annual ${formatFixedHalfUp(annualKwh, 0)} kWh / (${sun} hrs × 365 × ${eff}) = ${formatFixedHalfUp(systemKw, 2)} kW`],
         formulaUsed: 'PVWatts Photovoltaic Sizing Model',
       };
     },
@@ -1971,19 +2145,19 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
       const annualCost = annualKwh * rate;
       const avgCalendarMonthCost = annualCost / 12;
       return {
-        primaryValue: parseFloat(monthlyCost.toFixed(2)),
+        primaryValue: roundHalfUp(monthlyCost, 2),
         primaryUnit: '$ / month',
         primaryLabel: `Electricity Cost (${days}-Day Billing Cycle)`,
         secondaryOutputs: [
-          { label: 'Energy Consumed in Billing Cycle', value: `${monthlyKwh.toFixed(1)} kWh` },
-          { label: 'Average Calendar Month (30.42 days)', value: `$${avgCalendarMonthCost.toFixed(2)}` },
-          { label: 'Annual Electricity Cost (365 days)', value: `$${annualCost.toFixed(2)}` },
-          { label: 'Daily Energy Consumption', value: `${dailyKwh.toFixed(2)} kWh / day` },
+          { label: 'Energy Consumed in Billing Cycle', value: `${formatFixedHalfUp(monthlyKwh, 1)} kWh` },
+          { label: 'Average Calendar Month (30.42 days)', value: `$${formatFixedHalfUp(avgCalendarMonthCost, 2)}` },
+          { label: 'Annual Electricity Cost (365 days)', value: `$${formatFixedHalfUp(annualCost, 2)}` },
+          { label: 'Daily Energy Consumption', value: `${formatFixedHalfUp(dailyKwh, 2)} kWh / day` },
         ],
         steps: [
-          `Daily Consumption = (${w} W × ${h} hrs × ${qty}) / 1000 = ${dailyKwh.toFixed(2)} kWh/day.`,
-          `Billing Cycle Cost (${days} days) = ${dailyKwh.toFixed(2)} kWh × ${days} days × $${rate}/kWh = $${monthlyCost.toFixed(2)}.`,
-          `Annual Benchmark (365 days) = ${dailyKwh.toFixed(2)} kWh × 365 days × $${rate}/kWh = $${annualCost.toFixed(2)}.`,
+          `Daily Consumption = (${w} W × ${h} hrs × ${qty}) / 1000 = ${formatFixedHalfUp(dailyKwh, 2)} kWh/day.`,
+          `Billing Cycle Cost (${days} days) = ${formatFixedHalfUp(dailyKwh, 2)} kWh × ${days} days × $${rate}/kWh = $${formatFixedHalfUp(monthlyCost, 2)}.`,
+          `Annual Benchmark (365 days) = ${formatFixedHalfUp(dailyKwh, 2)} kWh × 365 days × $${rate}/kWh = $${formatFixedHalfUp(annualCost, 2)}.`,
         ],
         formulaUsed: 'Cost = (Power in kW × Daily Hours × Qty × Days) × Rate/kWh',
       };

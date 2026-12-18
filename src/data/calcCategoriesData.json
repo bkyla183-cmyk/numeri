@@ -6,7 +6,7 @@
     "description": "Mortgages, loans, retirement, compound interest, ROI, inflation, and currency conversions.",
     "icon": "💰",
     "color": "emerald",
-    "calculator_count": 95,
+    "calculator_count": 145,
     "sort_order": 1
   },
   {
@@ -16,7 +16,7 @@
     "description": "Income tax, sales tax, VAT, salary-to-hourly conversions, take-home pay, margins, and break-even.",
     "icon": "🧾",
     "color": "teal",
-    "calculator_count": 60,
+    "calculator_count": 120,
     "sort_order": 2
   },
   {
@@ -26,7 +26,7 @@
     "description": "Scientific math, percentages, fractions, discounts, tips, linear/quadratic equations, and logarithms.",
     "icon": "➗",
     "color": "blue",
-    "calculator_count": 50,
+    "calculator_count": 110,
     "sort_order": 3
   },
   {
@@ -36,7 +36,7 @@
     "description": "Standard deviation, z-scores, confidence intervals, permutations, and combinations.",
     "icon": "📊",
     "color": "violet",
-    "calculator_count": 35,
+    "calculator_count": 65,
     "sort_order": 4
   },
   {
@@ -46,7 +46,7 @@
     "description": "Pythagorean theorem, circles, triangles, cylinders, and spheres.",
     "icon": "📐",
     "color": "amber",
-    "calculator_count": 30,
+    "calculator_count": 70,
     "sort_order": 5
   },
   {
@@ -56,7 +56,7 @@
     "description": "BMI, TDEE calories, body fat, ideal weight, heart rate zones, macros, pacing, and pregnancy dates.",
     "icon": "❤️",
     "color": "rose",
-    "calculator_count": 60,
+    "calculator_count": 120,
     "sort_order": 6
   },
   {
@@ -66,7 +66,7 @@
     "description": "Multi-unit metric/imperial conversion plus data storage, fuel economy, energy, and cooking units.",
     "icon": "⚖️",
     "color": "cyan",
-    "calculator_count": 30,
+    "calculator_count": 100,
     "sort_order": 7
   },
   {
@@ -76,7 +76,7 @@
     "description": "Exact age, days between dates, business days, work hours, and UTC time zones.",
     "icon": "📅",
     "color": "sky",
-    "calculator_count": 25,
+    "calculator_count": 55,
     "sort_order": 8
   },
   {
@@ -86,7 +86,7 @@
     "description": "GPA, final exam grade needed, grade scale conversion, word counts, and reading speed.",
     "icon": "🎓",
     "color": "indigo",
-    "calculator_count": 25,
+    "calculator_count": 50,
     "sort_order": 9
   },
   {
@@ -96,7 +96,7 @@
     "description": "Core physics and chemistry equations including Ohm's law, kinetic energy, velocity, pH, and molarity.",
     "icon": "🔬",
     "color": "purple",
-    "calculator_count": 40,
+    "calculator_count": 80,
     "sort_order": 10
   },
   {
@@ -106,7 +106,7 @@
     "description": "Concrete volume, wall paint coverage, electricity cost, solar sizing, and IPv4 CIDR subnets.",
     "icon": "🏠",
     "color": "orange",
-    "calculator_count": 50,
+    "calculator_count": 85,
     "sort_order": 11
   }
 ]

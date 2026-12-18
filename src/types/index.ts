@@ -15,6 +15,7 @@ export interface CalculatorItem {
   slug: string;
   description: string;
   category_slug: string;
+  subcategory?: string;
   formula?: string;
   is_featured: boolean;
   is_popular: boolean;
@@ -31,7 +32,7 @@ export interface BlogPost {
   excerpt: string;
   featured_image?: string;
   images?: string;
-  author: string;
+  author?: string;
   author_avatar?: string;
   created_at?: string;
   published_at?: string;

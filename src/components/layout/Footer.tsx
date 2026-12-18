@@ -1,10 +1,11 @@
 import React from 'react';
-import { calculators, calcCategories, posts } from '../../data';
+import { TOTAL_CALCULATORS, TOTAL_CATEGORIES, TOTAL_POSTS, calcCategories } from '../../data/lightCatalog';
+import { NumeriqIconMark } from '../brand/NumeriqLogo';
 
 interface Props {
   onSelectCalculator: (slug: string) => void;
   onSelectCategory: (slug: string) => void;
-  onNavigate: (view: 'home' | 'calculators' | 'categories' | 'blog' | 'saved' | 'privacy' | 'terms' | 'about' | 'contact' | 'disclaimer') => void;
+  onNavigate: (view: 'home' | 'calculators' | 'categories' | 'blog' | 'saved' | 'privacy' | 'terms' | 'about' | 'methodology' | 'editorial-policy' | 'contact' | 'disclaimer') => void;
   onOpenShortcuts?: () => void;
 }
 
@@ -21,95 +22,47 @@ export const Footer: React.FC<Props> = ({
           {/* Brand Info */}
           <div className="col-span-2 space-y-3">
             <div className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-teal-600 flex items-center justify-center text-white font-mono text-xs font-black">
-                N
-              </span>
+              <NumeriqIconMark className="w-7 h-7 shrink-0 rounded-md" />
               <span className="text-base font-bold text-slate-900 dark:text-slate-100">
                 Numeriq
               </span>
             </div>
-            <p className="text-xs text-slate-500 max-w-sm leading-relaxed">
-              Practical Calculators. Clear Answers. Numeriq provides {calculators.length} curated interactive calculators across {calcCategories.length} focused categories alongside {posts.length} educational formula guides.
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
+              Practical Calculators. Clear Answers. Numeriq provides {TOTAL_CALCULATORS} curated interactive calculators across {TOTAL_CATEGORIES} focused categories alongside {TOTAL_POSTS} educational formula guides.
             </p>
             <div className="pt-2 text-[11px] text-slate-400">
               Double-precision calculation engine · Client-side privacy first.
             </div>
           </div>
 
-          {/* Core Categories */}
+          {/* Completed Categories */}
           <div>
-            <h4 className="font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wider mb-3 text-[11px]">
-              Categories
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="/category/math"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onSelectCategory('math');
-                  }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
-                >
-                  Math &amp; Algebra
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/category/finance"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onSelectCategory('finance');
-                  }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
-                >
-                  Finance &amp; Banking
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/category/health-fitness"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onSelectCategory('health-fitness');
-                  }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
-                >
-                  Health &amp; Fitness
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/category/unit-converters"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onSelectCategory('unit-converters');
-                  }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
-                >
-                  Unit Converters
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/categories"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('categories');
-                  }}
-                  className="hover:text-indigo-600 dark:hover:text-indigo-400 font-medium cursor-pointer block"
-                >
-                  All {calcCategories.length} Categories →
-                </a>
-              </li>
+            <h2 className="font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wider mb-3 text-[11px]">
+              Categories ({TOTAL_CATEGORIES})
+            </h2>
+            <ul className="space-y-1.5">
+              {calcCategories.map((cat) => (
+                <li key={cat.slug}>
+                  <a
+                    href={`/category/${cat.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectCategory(cat.slug);
+                    }}
+                    className="nq-focus-ring rounded hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
+                  >
+                    {cat.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Popular Tools */}
           <div>
-            <h4 className="font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wider mb-3 text-[11px]">
+            <h2 className="font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wider mb-3 text-[11px]">
               Popular Calculators
-            </h4>
+            </h2>
             <ul className="space-y-2">
               <li>
                 <a
@@ -118,7 +71,7 @@ export const Footer: React.FC<Props> = ({
                     e.preventDefault();
                     onSelectCalculator('percentage-calculator');
                   }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
+                  className="nq-focus-ring rounded hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
                 >
                   Percentage Calculator
                 </a>
@@ -130,7 +83,7 @@ export const Footer: React.FC<Props> = ({
                     e.preventDefault();
                     onSelectCalculator('mortgage-calculator');
                   }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
+                  className="nq-focus-ring rounded hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
                 >
                   Mortgage Calculator
                 </a>
@@ -142,7 +95,7 @@ export const Footer: React.FC<Props> = ({
                     e.preventDefault();
                     onSelectCalculator('compound-interest-calculator');
                   }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
+                  className="nq-focus-ring rounded hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
                 >
                   Compound Interest
                 </a>
@@ -154,7 +107,7 @@ export const Footer: React.FC<Props> = ({
                     e.preventDefault();
                     onSelectCalculator('bmi-calculator');
                   }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
+                  className="nq-focus-ring rounded hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
                 >
                   BMI Calculator
                 </a>
@@ -166,7 +119,7 @@ export const Footer: React.FC<Props> = ({
                     e.preventDefault();
                     onSelectCalculator('calorie-calculator');
                   }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
+                  className="nq-focus-ring rounded hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
                 >
                   Calorie &amp; TDEE
                 </a>
@@ -178,7 +131,7 @@ export const Footer: React.FC<Props> = ({
                     e.preventDefault();
                     onSelectCalculator('scientific-calculator');
                   }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
+                  className="nq-focus-ring rounded hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
                 >
                   Scientific Calculator
                 </a>
@@ -188,9 +141,9 @@ export const Footer: React.FC<Props> = ({
 
           {/* Legal & Compliance (Mandatory for Google AdSense) */}
           <div>
-            <h4 className="font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wider mb-3 text-[11px]">
+            <h2 className="font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wider mb-3 text-[11px]">
               Trust &amp; Legal
-            </h4>
+            </h2>
             <ul className="space-y-2">
               <li>
                 <a
@@ -199,7 +152,7 @@ export const Footer: React.FC<Props> = ({
                     e.preventDefault();
                     onNavigate('about');
                   }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
+                  className="nq-focus-ring rounded hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
                 >
                   About Us &amp; Standards
                 </a>
@@ -211,7 +164,7 @@ export const Footer: React.FC<Props> = ({
                     e.preventDefault();
                     onNavigate('privacy');
                   }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
+                  className="nq-focus-ring rounded hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
                 >
                   Privacy Policy (GDPR/CCPA)
                 </a>
@@ -223,7 +176,7 @@ export const Footer: React.FC<Props> = ({
                     e.preventDefault();
                     onNavigate('terms');
                   }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
+                  className="nq-focus-ring rounded hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
                 >
                   Terms of Service
                 </a>
@@ -235,9 +188,33 @@ export const Footer: React.FC<Props> = ({
                     e.preventDefault();
                     onNavigate('disclaimer');
                   }}
-                  className="hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
+                  className="nq-focus-ring rounded hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
                 >
                   Medical &amp; Financial Disclaimer
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/methodology"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('methodology');
+                  }}
+                  className="nq-focus-ring rounded hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
+                >
+                  Methodology &amp; Sources
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/editorial-policy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('editorial-policy');
+                  }}
+                  className="nq-focus-ring rounded hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer block"
+                >
+                  Editorial Policy
                 </a>
               </li>
               <li>
@@ -247,7 +224,7 @@ export const Footer: React.FC<Props> = ({
                     e.preventDefault();
                     onNavigate('contact');
                   }}
-                  className="hover:text-indigo-600 dark:hover:text-indigo-400 font-medium cursor-pointer block"
+                  className="nq-focus-ring rounded hover:text-blue-600 dark:hover:text-cyan-400 font-medium cursor-pointer block"
                 >
                   Contact &amp; Support →
                 </a>
@@ -267,7 +244,7 @@ export const Footer: React.FC<Props> = ({
                 e.preventDefault();
                 onNavigate('privacy');
               }}
-              className="hover:underline"
+              className="nq-focus-ring rounded hover:underline"
             >
               Privacy
             </a>
@@ -277,7 +254,7 @@ export const Footer: React.FC<Props> = ({
                 e.preventDefault();
                 onNavigate('terms');
               }}
-              className="hover:underline"
+              className="nq-focus-ring rounded hover:underline"
             >
               Terms
             </a>
@@ -287,7 +264,7 @@ export const Footer: React.FC<Props> = ({
                 e.preventDefault();
                 onNavigate('about');
               }}
-              className="hover:underline"
+              className="nq-focus-ring rounded hover:underline"
             >
               Editorial Policy
             </a>
@@ -297,7 +274,7 @@ export const Footer: React.FC<Props> = ({
                 e.preventDefault();
                 onNavigate('contact');
               }}
-              className="hover:underline"
+              className="nq-focus-ring rounded hover:underline"
             >
               Support
             </a>
@@ -306,7 +283,7 @@ export const Footer: React.FC<Props> = ({
                 type="button"
                 onClick={onOpenShortcuts}
                 aria-keyshortcuts="?"
-                className="hover:underline cursor-pointer"
+                className="nq-focus-ring rounded hover:underline cursor-pointer"
               >
                 Shortcuts (?)
               </button>

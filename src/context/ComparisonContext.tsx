@@ -1,5 +1,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { calculators } from '../data';
+import {
+  featuredCalculators,
+  findCachedCalculator,
+  loadCalculatorBySlugAsync,
+  loadCategoryCalculatorsAsync,
+} from '../data/lightCatalog';
 import { parseChartNumericValue } from '../utils/chartBuilder';
 
 export type ComparisonPaneId = 'left' | 'right';
@@ -73,37 +78,63 @@ export const COMPARISON_PRESETS: ComparisonPreset[] = [
   },
 ];
 
+const PAIR_OVERRIDES: Record<string, string> = {
+  'loan-calculator': 'savings-goal-calculator',
+  'savings-goal-calculator': 'loan-calculator',
+  'mortgage-calculator': 'compound-interest-calculator',
+  'compound-interest-calculator': 'mortgage-calculator',
+  'car-loan-calculator': 'savings-goal-calculator',
+  'student-loan-calculator': 'compound-interest-calculator',
+  'credit-card-payoff-calculator': 'emergency-fund-calculator',
+  'emergency-fund-calculator': 'credit-card-payoff-calculator',
+  'rent-vs-buy-calculator': 'mortgage-calculator',
+  'bmi-calculator': 'calorie-calculator',
+  'calorie-calculator': 'bmi-calculator',
+};
+
 export function getDefaultComparePair(sourceSlug?: string): { leftSlug: string; rightSlug: string } {
-  if (!sourceSlug || !calculators.some((c) => c.slug === sourceSlug)) {
+  if (!sourceSlug) {
     return { leftSlug: 'loan-calculator', rightSlug: 'savings-goal-calculator' };
   }
 
-  const pairOverrides: Record<string, string> = {
-    'loan-calculator': 'savings-goal-calculator',
-    'savings-goal-calculator': 'loan-calculator',
-    'mortgage-calculator': 'compound-interest-calculator',
-    'compound-interest-calculator': 'mortgage-calculator',
-    'car-loan-calculator': 'savings-goal-calculator',
-    'student-loan-calculator': 'compound-interest-calculator',
-    'credit-card-payoff-calculator': 'emergency-fund-calculator',
-    'emergency-fund-calculator': 'credit-card-payoff-calculator',
-    'rent-vs-buy-calculator': 'mortgage-calculator',
-    'bmi-calculator': 'calorie-calculator',
-    'calorie-calculator': 'bmi-calculator',
-  };
-
-  if (pairOverrides[sourceSlug] && calculators.some((c) => c.slug === pairOverrides[sourceSlug])) {
-    return { leftSlug: sourceSlug, rightSlug: pairOverrides[sourceSlug] };
+  if (PAIR_OVERRIDES[sourceSlug]) {
+    return { leftSlug: sourceSlug, rightSlug: PAIR_OVERRIDES[sourceSlug] };
   }
 
-  const source = calculators.find((c) => c.slug === sourceSlug);
+  const source = findCachedCalculator(sourceSlug);
   const peer =
-    calculators.find((c) => c.category_slug === source?.category_slug && c.slug !== sourceSlug) ||
-    calculators.find((c) => c.slug !== sourceSlug && c.slug === 'savings-goal-calculator') ||
-    calculators.find((c) => c.slug !== sourceSlug);
+    (source &&
+      featuredCalculators.find(
+        (c) => c.category_slug === source.category_slug && c.slug !== sourceSlug
+      )) ||
+    featuredCalculators.find((c) => c.slug !== sourceSlug && c.slug === 'savings-goal-calculator') ||
+    featuredCalculators.find((c) => c.slug !== sourceSlug);
 
   return {
     leftSlug: sourceSlug,
+    rightSlug: peer?.slug || 'savings-goal-calculator',
+  };
+}
+
+export async function getDefaultComparePairAsync(
+  sourceSlug?: string
+): Promise<{ leftSlug: string; rightSlug: string }> {
+  if (!sourceSlug) {
+    return { leftSlug: 'loan-calculator', rightSlug: 'savings-goal-calculator' };
+  }
+  const source = await loadCalculatorBySlugAsync(sourceSlug);
+  if (!source) {
+    return { leftSlug: 'loan-calculator', rightSlug: 'savings-goal-calculator' };
+  }
+  if (PAIR_OVERRIDES[source.slug]) {
+    return { leftSlug: source.slug, rightSlug: PAIR_OVERRIDES[source.slug] };
+  }
+  const sameCategory = await loadCategoryCalculatorsAsync(source.category_slug);
+  const peer =
+    sameCategory.find((c) => c.slug !== source.slug) ||
+    featuredCalculators.find((c) => c.slug !== source.slug);
+  return {
+    leftSlug: source.slug,
     rightSlug: peer?.slug || 'savings-goal-calculator',
   };
 }

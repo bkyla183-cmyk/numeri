@@ -211,7 +211,7 @@ export const calculatorFaqsPart2: Record<string, FAQItem[]> = {
     },
     {
       question: 'Why is US metric tablespoon 15 mL while US customary is ~14.79 mL?',
-      answer: 'Food nutrition labeling (FDA/USDA) defines a convenient 15 mL metric tablespoon and 240 mL cup, whereas US customary liquid volume derives 14.7868 mL and 236.588 mL from the 231-cubic-inch gallon.',
+      answer: 'Standard food nutrition labeling defines a convenient 15 mL metric tablespoon and 240 mL cup, whereas US customary liquid volume derives 14.7868 mL and 236.588 mL from the 231-cubic-inch gallon.',
     },
     {
       question: 'Does weight in grams always convert identically for flour, sugar, and water?',
@@ -225,71 +225,71 @@ export const calculatorFaqsPart2: Record<string, FAQItem[]> = {
   'age-calculator': [
     {
       question: 'How does the Age Calculator handle differing month lengths and leap years?',
-      answer: 'It calculates calendar years, exact remaining months based on the actual previous month length (28, 29, 30, or 31 days), and total elapsed days using UTC calendar timestamps so Daylight Saving shifts never distort the count.',
+      answer: 'It calculates completed calendar years, remaining months by borrowing the actual previous month length (28, 29, 30, or 31 days), and total elapsed days on UTC calendar timestamps so Daylight Saving shifts never distort the count.',
     },
     {
-      question: 'When is February 29 birthday celebrated in non-leap years?',
-      answer: 'Exact chronological day counts still track the precise elapsed days from birth, while legal age milestones generally advance on February 28 or March 1 depending on jurisdiction.',
+      question: 'When is a February 29 birthday counted in non-leap years?',
+      answer: 'Cumulative elapsed day totals count every calendar day from birth, while legal age milestones in non-leap years advance on February 28 or March 1 depending on jurisdiction.',
     },
     {
-      question: 'Does the calculator show how many total days and hours I have lived?',
-      answer: 'Yes. Alongside years/months/days, it reports total days lived, total hours, and a countdown until your upcoming birthday.',
+      question: 'Can I calculate age on a past or future reference date instead of today?',
+      answer: 'Yes. Set the As-Of Reference Date field to any YYYY-MM-DD date (preloaded with 2026-11-20 for repeatable examples) to check school enrollment cutoffs, retirement milestones, or historical ages.',
     },
   ],
   'days-between-dates-calculator': [
     {
-      question: 'Does the day count exclude the start date or count both endpoints?',
-      answer: 'Standard date subtraction counts elapsed calendar days between Start Date and End Date (for example, May 1 to May 2 equals 1 day elapsed).',
+      question: 'Does the day count exclude the end date or count both endpoints?',
+      answer: 'By default (Include End Date = no), date subtraction counts elapsed intervals between Start Date and End Date (for example, May 1 to May 2 equals 1 day). Switch Include End Date to "yes" to add +1 day and count both endpoints inclusively.',
     },
     {
       question: 'How does Daylight Saving Time affect date differences?',
       answer: 'Evaluating UTC midnight calendar dates prevents 23-hour spring-forward or 25-hour fall-back transitions from causing fractional rounding errors of ±1 day.',
     },
     {
-      question: 'Does the calculator also show business days and weekend days?',
-      answer: 'Yes. It separates total calendar days into weekday business days (Monday–Friday) and Saturday/Sunday weekend days.',
+      question: 'Does the calculator separate weekdays from weekend days?',
+      answer: 'Yes. Alongside total calendar days and weeks, it lists the split between Monday–Friday weekdays and Saturday–Sunday weekend days across the span.',
     },
   ],
   'hours-calculator': [
     {
       question: 'Why do payroll systems require decimal hours instead of hours:minutes?',
-      answer: 'You cannot multiply "8:45" directly by $25/hour—instead 45 minutes converts to 45 ÷ 60 = 0.75 hours, so 8.75 × $25 = $218.75.',
+      answer: 'You cannot multiply "7:45" directly by an hourly wage rate—instead 45 minutes converts to 45 ÷ 60 = 0.75 hours, so 7.75 × $20 = $155.00 rather than 7.45 × $20 = $149.00.',
     },
     {
-      question: 'How are unpaid meal breaks subtracted in the Time Card calculator?',
-      answer: 'Enter shift length parameters and unpaid break minutes; the engine deducts break duration before computing daily net paid hours and weekly/gross wage totals.',
+      question: 'How are unpaid meal breaks subtracted in the Hours Calculator?',
+      answer: 'Enter unpaid break length in whole minutes; the engine subtracts that break from total elapsed shift minutes before reporting net H:MM and decimal hours.',
     },
     {
       question: 'Does the calculator handle overnight shifts that cross midnight?',
-      answer: 'When clock-out is entered later on the same cycle or adjusted beyond clock-in, elapsed minutes accurately compute total shift duration without negative errors.',
+      answer: 'Yes. When the clock-out time is earlier than the clock-in time (for example, 22:00 to 06:30), the engine adds 24 hours (1,440 minutes) so total overnight duration is computed without negative results.',
     },
   ],
   'business-days-calculator': [
     {
       question: 'What is the difference between calendar days and business days?',
-      answer: 'Calendar days count every day including Saturdays, Sundays, and public holidays, whereas business days count only Monday–Friday working days excluding listed public holidays.',
+      answer: 'Calendar days count every day including weekends and public holidays, whereas business days count only working days (Mon–Fri or Sun–Thu) excluding any custom holiday dates entered.',
     },
     {
-      question: 'Why are holidays subtracted after counting weekdays?',
-      answer: 'If an observed public holiday falls on a weekday, it reduces net shipping or SLA working days by 1. Holidays falling on Saturday or Sunday are already excluded by weekend filtering.',
+      question: 'What happens if a holiday I enter falls on a weekend?',
+      answer: 'Weekend days are already excluded by the workweek rule, so entering a Saturday or Sunday date in the Holidays field will not double-subtract a day from the total.',
     },
     {
-      question: 'Where are business-day calculations used most often?',
-      answer: 'They govern ACH bank clearing windows, shipping transit SLAs, contract notice deadlines, and corporate PTO accrual planning.',
+      question: 'Can I project a target due date by adding business days?',
+      answer: 'Yes. Switch Mode to add or subtract business days from a starting date to compute shipping transit SLAs, ACH settlement windows, or contract response deadlines.',
     },
   ],
   'time-zone-calculator': [
     {
-      question: 'What is UTC (Coordinated Universal Time)?',
-      answer: 'UTC is the primary global timekeeping standard from which all regional time zones are expressed as positive or negative hour offsets (such as UTC−5 for US Eastern Standard Time or UTC+4 for Gulf Standard Time).',
+      question: 'What happens when I enter a nonexistent spring-forward DST time?',
+      answer: 'When clocks skip ahead (such as 2025-03-09 02:30 in America/New_York, where 02:00 jumps to 03:00), the IANA mode flags the input as a Nonexistent Local Time (DST Gap) instead of silently shifting the hour.',
     },
     {
-      question: 'Why does EST vs. EDT differ by one hour?',
-      answer: 'EST (UTC−5) applies during winter Standard Time, whereas EDT (UTC−4) applies during Daylight Saving Time between March and November. Regions like Dubai (GST, UTC+4) do not observe DST, shifting relative differences seasonally.',
+      question: 'How does the converter handle ambiguous fall-back repeated hours?',
+      answer: 'When clocks roll back (such as 2025-11-02 01:30 in America/New_York), that local wall-clock time occurs twice—first in Daylight Time (UTC−04:00) and one hour later in Standard Time (UTC−05:00). The calculator flags it as ambiguous and displays both UTC instants.',
     },
     {
-      question: 'How should international teams schedule recurring cross-timezone meetings?',
-      answer: 'Anchor recurring calendars to the host city’s local IANA zone rather than a fixed UTC offset so Daylight Saving shifts propagate cleanly.',
+      question: 'Why does the hour difference between New York and London change in March and October?',
+      answer: 'North America and Europe transition to and from Daylight Saving Time on different weeks, temporarily reducing the usual 5-hour gap to 4 hours until both regions have switched.',
     },
   ],
 
@@ -321,7 +321,7 @@ export const calculatorFaqsPart2: Record<string, FAQItem[]> = {
     },
     {
       question: 'What if the final exam needed score is negative?',
-      answer: 'A negative required score means you have already secured enough weighted points during the semester to guarantee your target letter grade regardless of how low you score—though you should still check syllabus minimum-passing rules.',
+      answer: 'A negative required score means you have already secured enough weighted points during the semester to secure your target letter grade regardless of how low you score—though you should still check syllabus minimum-passing rules.',
     },
   ],
   'grade-calculator': [

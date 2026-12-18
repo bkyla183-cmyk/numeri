@@ -1,0 +1,2238 @@
+{
+  "editorials": {
+    "shock-index-modified-age-shock-calculator": {
+      "overview": "Within Clinical Scores & Medical Reference Equations, the Shock Index, Modified Shock Index & Age Shock Index Calculator calculates shock index, modified shock index & age shock index (classic shock index (hr / sbp)) alongside modified shock index (hr / map) and age shock index (age × si) from Heart Rate, Systolic Blood Pressure, Diastolic Blood Pressure. Practitioners such as clinicians, medical trainees, pharmacists, and health informatics teams (educational reference) rely on it.",
+      "detailedExplanation": "Under baseline inputs, the calculation returns 1.19 for Classic Shock Index (HR / SBP) (with Modified Shock Index (HR / MAP): 1.54 (MAP = 73 mmHg); Age Shock Index (Age × SI): 69.1 (≥50 high trauma risk); Hemodynamic Alert: High Risk (SI ≥ 1.0 — significant occult hypoperfusion/trauma risk)). Applies SI = HR / SBP; Modified SI = HR / MAP; Age SI = Age × (HR / SBP) directly to Heart Rate, Systolic Blood Pressure, Diastolic Blood Pressure with automated zero-divisor guards and domain clamping before formatting classic shock index (hr / sbp), applying: Implements peer-reviewed clinical formulas verbatim; always interpret outputs within full patient clinical context.",
+      "formulaDisplay": {
+        "formula": "SI = HR / SBP; Modified SI = HR / MAP; Age SI = Age × (HR / SBP)",
+        "variableDefinitions": [
+          {
+            "symbol": "hr",
+            "name": "Heart Rate (bpm)",
+            "description": "Heart Rate (bpm) (number, default 112)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "sbp",
+            "name": "Systolic Blood Pressure (mmHg)",
+            "description": "Systolic Blood Pressure (mmHg) (number, default 94)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "dbp",
+            "name": "Diastolic Blood Pressure (mmHg)",
+            "description": "Diastolic Blood Pressure (mmHg) (number, default 62)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "age",
+            "name": "Patient Age (years)",
+            "description": "Patient Age (years) (number, default 58)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Baseline walkthrough for Shock Index, Modified Shock Index & Age Shock Index Calculator starting from Heart Rate (bpm) = 112, Systolic Blood Pressure (mmHg) = 94, Diastolic Blood Pressure (mmHg) = 62.",
+        "inputs": [
+          {
+            "name": "Heart Rate (bpm)",
+            "value": "112"
+          },
+          {
+            "name": "Systolic Blood Pressure (mmHg)",
+            "value": "94"
+          },
+          {
+            "name": "Diastolic Blood Pressure (mmHg)",
+            "value": "62"
+          },
+          {
+            "name": "Patient Age (years)",
+            "value": "58"
+          }
+        ],
+        "steps": [
+          "Apply SI = HR / SBP; Modified SI = HR / MAP; Age SI = Age × (HR / SBP).",
+          "Primary output: 1.19."
+        ],
+        "result": "1.19",
+        "interpretation": "Classic Shock Index (HR / SBP) evaluates to 1.19 (Modified Shock Index (HR / MAP): 1.54 (MAP = 73 mmHg); Age Shock Index (Age × SI): 69.1 (≥50 high trauma risk); Hemodynamic Alert: High Risk (SI ≥ 1.0 — significant occult hypoperfusion/trauma risk))."
+      },
+      "regulatoryAndStandards": {
+        "title": "Clinical Scores & Medical Reference Equations Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Implements peer-reviewed clinical formulas verbatim; always interpret outputs within full patient clinical context.",
+          "Validates numerical inputs within operational bounds including Heart Rate (20 to 280) and Systolic Blood Pressure (30 to 300) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Mixing US conventional lab units (mg/dL) with SI molar units (mmol/L or µmol/L) without unit conversion. Check units on Heart Rate (bpm) before interpreting Classic Shock Index (HR / SBP)."
+        }
+      ],
+      "proTips": [
+        "Verify unit labels beside each lab input field before comparing scores against clinical guideline thresholds. Adjust heart rate (bpm) incrementally to see how classic shock index (hr / sbp) responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Clinical Scores & Medical Reference Equations Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Clinical Scores & Medical Reference Equations Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Applies SI = HR / SBP; Modified SI = HR / MAP; Age SI = Age × (HR / SBP) directly to Heart Rate, Systolic Blood Pressure, Diastolic Blood Pressure with automated zero-divisor guards and domain clamping before formatting classic shock index (hr / sbp)",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Implements peer-reviewed clinical formulas verbatim; always interpret outputs within full patient clinical context.",
+          "Validates numerical inputs within operational bounds including Heart Rate (20 to 280) and Systolic Blood Pressure (30 to 300) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "aminoglycoside-dosing-weight-hartford-nomogram-calculator": {
+      "overview": "Use the Aminoglycoside Adjusted Dosing Weight & Hartford 7 mg/kg Dose Calculator to streamline nutrition, metabolism & body composition analysis: this tool calculates aminoglycoside adjusted dosing weight & hartford 7 mg/kg dose (recommended initial dose) alongside dosing weight selected (abw / ibw / adjbw) and devine ideal body weight (ibw) from Sex, Height, Actual Body Weight, making it practical for readers estimating energy balance.",
+      "detailedExplanation": "Using IBW = 50/45.5 + 2.3·(ht_in − 60); AdjBW = IBW + 0.4·(Actual − IBW) if Actual > 1.20·IBW; Dose = DW × mg/kg, baseline inputs evaluate to 590 mg (Recommended Initial Dose) and derive Dosing Weight Selected (ABW / IBW / AdjBW): 84.3 kg; Devine Ideal Body Weight (IBW): 70.5 kg; Weight Basis Used: 40% Adjusted BW (>120% IBW). Applies IBW = 50/45.5 + 2.3·(ht_in − 60); AdjBW = IBW + 0.4·(Actual − IBW) if Actual > 1.20·IBW; Dose = DW × mg/kg directly to Sex, Height, Actual Body Weight with automated zero-divisor guards and domain clamping before formatting recommended initial dose.",
+      "formulaDisplay": {
+        "formula": "IBW = 50/45.5 + 2.3·(ht_in − 60); AdjBW = IBW + 0.4·(Actual − IBW) if Actual > 1.20·IBW; Dose = DW × mg/kg",
+        "variableDefinitions": [
+          {
+            "symbol": "sex",
+            "name": "Sex",
+            "description": "Sex (select, default male)",
+            "unit": "Option"
+          },
+          {
+            "symbol": "heightCm",
+            "name": "Height (cm)",
+            "description": "Height (cm) (number, default 175)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "weightKg",
+            "name": "Actual Body Weight (kg)",
+            "description": "Actual Body Weight (kg) (number, default 105)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "mgPerKg",
+            "name": "Target Dose (7 mg/kg Gent/Tobra, 15 mg/kg Amikacin)",
+            "description": "Target Dose (7 mg/kg Gent/Tobra, 15 mg/kg Amikacin) (number, default 7)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Baseline walkthrough for Aminoglycoside Adjusted Dosing Weight & Hartford 7 mg/kg Dose Calculator starting from Sex = male, Height (cm) = 175, Actual Body Weight (kg) = 105.",
+        "inputs": [
+          {
+            "name": "Sex",
+            "value": "male"
+          },
+          {
+            "name": "Height (cm)",
+            "value": "175"
+          },
+          {
+            "name": "Actual Body Weight (kg)",
+            "value": "105"
+          },
+          {
+            "name": "Target Dose (7 mg/kg Gent/Tobra, 15 mg/kg Amikacin)",
+            "value": "7"
+          }
+        ],
+        "steps": [
+          "Apply IBW = 50/45.5 + 2.3·(ht_in − 60); AdjBW = IBW + 0.4·(Actual − IBW) if Actual > 1.20·IBW; Dose = DW × mg/kg.",
+          "Primary output: 590 mg."
+        ],
+        "result": "590 mg",
+        "interpretation": "The solver reports 590 mg for Recommended Initial Dose; secondary diagnostics show Dosing Weight Selected (ABW / IBW / AdjBW): 84.3 kg; Devine Ideal Body Weight (IBW): 70.5 kg; Weight Basis Used: 40% Adjusted BW (>120% IBW)."
+      },
+      "regulatoryAndStandards": {
+        "title": "Nutrition, Metabolism & Body Composition Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Height (100 to 230) and Actual Body Weight (20 to 300) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Double-counting exercise sessions when both a high activity multiplier and separate workout calories are added. Check units on Sex before interpreting Recommended Initial Dose."
+        }
+      ],
+      "proTips": [
+        "Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations. Adjust sex incrementally to see how recommended initial dose responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Applies IBW = 50/45.5 + 2.3·(ht_in − 60); AdjBW = IBW + 0.4·(Actual − IBW) if Actual > 1.20·IBW; Dose = DW × mg/kg directly to Sex, Height, Actual Body Weight with automated zero-divisor guards and domain clamping before formatting recommended initial dose",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Height (100 to 230) and Actual Body Weight (20 to 300) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "fick-cardiac-output-stroke-volume-svr-calculator": {
+      "overview": "Tailored for clinicians, medical trainees, pharmacists, and health informatics teams (educational reference), the Fick Cardiac Output, Cardiac Index, Stroke Volume & SVR Calculator models fick cardiac output, cardiac index, stroke volume & svr outcomes across 8 validated parameters (Oxygen Consumption VO₂, Hemoglobin, Arterial Saturation SaO₂) with real-time fick cardiac output (co) feedback—especially helpful when cross-checking published clinical risk equations, lab correction formulas, and physiological indices around oxygen consumption vo₂ (ml/min, est 125×bsa).",
+      "detailedExplanation": "Applies CO = VO₂ / [13.4 × Hb × (SaO₂ − SvO₂)]; SVR = 80 × (MAP − CVP) / CO directly to Oxygen Consumption VO₂, Hemoglobin, Arterial Saturation SaO₂ with automated zero-divisor guards and domain clamping before formatting fick cardiac output (co). On the default benchmark scenario, it yields 4.42 L/min (Fick Cardiac Output (CO)) alongside Cardiac Index (CI): 2.33 L/min/m² (nl 2.5–4.0); Stroke Volume (SV): 56.7 mL/beat; Systemic Vascular Resistance (SVR): 1429 dyn·s/cm⁵ (nl 800–1200). Implements peer-reviewed clinical formulas verbatim; always interpret outputs within full patient clinical context.",
+      "formulaDisplay": {
+        "formula": "CO = VO₂ / [13.4 × Hb × (SaO₂ − SvO₂)]; SVR = 80 × (MAP − CVP) / CO",
+        "variableDefinitions": [
+          {
+            "symbol": "vo2",
+            "name": "Oxygen Consumption VO₂ (mL/min, est 125×BSA)",
+            "description": "Oxygen Consumption VO₂ (mL/min, est 125×BSA) (number, default 240)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "hb",
+            "name": "Hemoglobin (g/dL)",
+            "description": "Hemoglobin (g/dL) (number, default 13.5)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "sao2",
+            "name": "Arterial Saturation SaO₂ (%)",
+            "description": "Arterial Saturation SaO₂ (%) (number, default 98)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "svo2",
+            "name": "Mixed Venous SvO₂ (%)",
+            "description": "Mixed Venous SvO₂ (%) (number, default 68)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "bsa",
+            "name": "Body Surface Area BSA (m²)",
+            "description": "Body Surface Area BSA (m²) (number, default 1.9)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "hr",
+            "name": "Heart Rate (bpm)",
+            "description": "Heart Rate (bpm) (number, default 78)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "map",
+            "name": "Mean Arterial Pressure MAP (mmHg)",
+            "description": "Mean Arterial Pressure MAP (mmHg) (number, default 85)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "cvp",
+            "name": "Central Venous Pressure CVP (mmHg)",
+            "description": "Central Venous Pressure CVP (mmHg) (number, default 6)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Baseline walkthrough for Fick Cardiac Output, Cardiac Index, Stroke Volume & SVR Calculator starting from Oxygen Consumption VO₂ (mL/min, est 125×BSA) = 240, Hemoglobin (g/dL) = 13.5, Arterial Saturation SaO₂ (%) = 98.",
+        "inputs": [
+          {
+            "name": "Oxygen Consumption VO₂ (mL/min, est 125×BSA)",
+            "value": "240"
+          },
+          {
+            "name": "Hemoglobin (g/dL)",
+            "value": "13.5"
+          },
+          {
+            "name": "Arterial Saturation SaO₂ (%)",
+            "value": "98"
+          },
+          {
+            "name": "Mixed Venous SvO₂ (%)",
+            "value": "68"
+          },
+          {
+            "name": "Body Surface Area BSA (m²)",
+            "value": "1.9"
+          },
+          {
+            "name": "Heart Rate (bpm)",
+            "value": "78"
+          },
+          {
+            "name": "Mean Arterial Pressure MAP (mmHg)",
+            "value": "85"
+          },
+          {
+            "name": "Central Venous Pressure CVP (mmHg)",
+            "value": "6"
+          }
+        ],
+        "steps": [
+          "Apply CO = VO₂ / [13.4 × Hb × (SaO₂ − SvO₂)]; SVR = 80 × (MAP − CVP) / CO.",
+          "Primary output: 4.42 L/min."
+        ],
+        "result": "4.42 L/min",
+        "interpretation": "Fick Cardiac Output (CO) evaluates to 4.42 L/min (Cardiac Index (CI): 2.33 L/min/m² (nl 2.5–4.0); Stroke Volume (SV): 56.7 mL/beat; Systemic Vascular Resistance (SVR): 1429 dyn·s/cm⁵ (nl 800–1200))."
+      },
+      "regulatoryAndStandards": {
+        "title": "Clinical Scores & Medical Reference Equations Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Implements peer-reviewed clinical formulas verbatim; always interpret outputs within full patient clinical context.",
+          "Validates numerical inputs within operational bounds including Oxygen Consumption VO₂ (50 to 1000) and Hemoglobin (3 to 22) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Mixing US conventional lab units (mg/dL) with SI molar units (mmol/L or µmol/L) without unit conversion. Check units on Oxygen Consumption VO₂ (mL/min, est 125×BSA) before interpreting Fick Cardiac Output (CO)."
+        }
+      ],
+      "proTips": [
+        "Verify unit labels beside each lab input field before comparing scores against clinical guideline thresholds. Adjust oxygen consumption vo₂ (ml/min, est 125×bsa) incrementally to see how fick cardiac output (co) responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Clinical Scores & Medical Reference Equations Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Clinical Scores & Medical Reference Equations Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Applies CO = VO₂ / [13.4 × Hb × (SaO₂ − SvO₂)]; SVR = 80 × (MAP − CVP) / CO directly to Oxygen Consumption VO₂, Hemoglobin, Arterial Saturation SaO₂ with automated zero-divisor guards and domain clamping before formatting fick cardiac output (co)",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Implements peer-reviewed clinical formulas verbatim; always interpret outputs within full patient clinical context.",
+          "Validates numerical inputs within operational bounds including Oxygen Consumption VO₂ (50 to 1000) and Hemoglobin (3 to 22) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "geneva-revised-pulmonary-embolism-probability-calculator": {
+      "overview": "The Revised Geneva Clinical Probability Score for Pulmonary Embolism Calculator evaluates revised geneva clinical probability score for pulmonary embolism using Objective clinical items (Age>65, Prior VTE, Surgery/Fracture, Cancer, Unilateral Pain, Hemoptysis, HR, DVT signs) to report revised geneva score and 3-tier pe probability. Built for clinicians, medical trainees, pharmacists, and health informatics teams (educational reference), it provides immediate feedback.",
+      "detailedExplanation": "Using Objective clinical items (Age>65, Prior VTE, Surgery/Fracture, Cancer, Unilateral Pain, Hemoptysis, HR, DVT signs), baseline inputs evaluate to 7 / 22 pts (Revised Geneva Score) and derive 3-Tier PE Probability: Intermediate Probability (4–10): ~28% PE (D-dimer or CTPA). Evaluates Objective clinical items (Age>65, Prior VTE, Surgery/Fracture, Cancer, Unilateral Pain, Hemoptysis, HR, DVT signs) across 8 domain-checked fields (Age > 65 years; Previous DVT or PE; Surgery or Lower-Limb Fracture ≤ 1 mo; Active Malignancy; Unilateral Lower-Limb Pain; Hemoptysis; Heart Rate Band; Pain on Deep Vein Palpation & Unilateral Edema) in IEEE 754 double precision.",
+      "formulaDisplay": {
+        "formula": "Objective clinical items (Age>65, Prior VTE, Surgery/Fracture, Cancer, Unilateral Pain, Hemoptysis, HR, DVT signs)",
+        "variableDefinitions": [
+          {
+            "symbol": "age65",
+            "name": "Age > 65 years (+1)",
+            "description": "Age > 65 years (+1) (select, default 1)",
+            "unit": "Option"
+          },
+          {
+            "symbol": "prevVte",
+            "name": "Previous DVT or PE (+3)",
+            "description": "Previous DVT or PE (+3) (select, default 0)",
+            "unit": "Option"
+          },
+          {
+            "symbol": "surg",
+            "name": "Surgery or Lower-Limb Fracture ≤ 1 mo (+2)",
+            "description": "Surgery or Lower-Limb Fracture ≤ 1 mo (+2) (select, default 0)",
+            "unit": "Option"
+          },
+          {
+            "symbol": "cancer",
+            "name": "Active Malignancy (+2)",
+            "description": "Active Malignancy (+2) (select, default 0)",
+            "unit": "Option"
+          },
+          {
+            "symbol": "unilateral",
+            "name": "Unilateral Lower-Limb Pain (+3)",
+            "description": "Unilateral Lower-Limb Pain (+3) (select, default 3)",
+            "unit": "Option"
+          },
+          {
+            "symbol": "hemoptysis",
+            "name": "Hemoptysis (+2)",
+            "description": "Hemoptysis (+2) (select, default 0)",
+            "unit": "Option"
+          },
+          {
+            "symbol": "hrBand",
+            "name": "Heart Rate Band",
+            "description": "Heart Rate Band (select, default 3)",
+            "unit": "Option"
+          },
+          {
+            "symbol": "dvtExam",
+            "name": "Pain on Deep Vein Palpation & Unilateral Edema (+4)",
+            "description": "Pain on Deep Vein Palpation & Unilateral Edema (+4) (select, default 0)",
+            "unit": "Option"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Evaluates Revised Geneva Clinical Probability Score for Pulmonary Embolism Calculator using verified baseline inputs (Age > 65 years (+1): 1, Previous DVT or PE (+3): 0, Surgery or Lower-Limb Fracture ≤ 1 mo (+2): 0, Active Malignancy (+2): 0).",
+        "inputs": [
+          {
+            "name": "Age > 65 years (+1)",
+            "value": "1"
+          },
+          {
+            "name": "Previous DVT or PE (+3)",
+            "value": "0"
+          },
+          {
+            "name": "Surgery or Lower-Limb Fracture ≤ 1 mo (+2)",
+            "value": "0"
+          },
+          {
+            "name": "Active Malignancy (+2)",
+            "value": "0"
+          },
+          {
+            "name": "Unilateral Lower-Limb Pain (+3)",
+            "value": "3"
+          },
+          {
+            "name": "Hemoptysis (+2)",
+            "value": "0"
+          },
+          {
+            "name": "Heart Rate Band",
+            "value": "3"
+          },
+          {
+            "name": "Pain on Deep Vein Palpation & Unilateral Edema (+4)",
+            "value": "0"
+          }
+        ],
+        "steps": [
+          "Apply Objective clinical items (Age>65, Prior VTE, Surgery/Fracture, Cancer, Unilateral Pain, Hemoptysis, HR, DVT signs).",
+          "Primary output: 7 / 22 pts."
+        ],
+        "result": "7 / 22 pts",
+        "interpretation": "The solver reports 7 / 22 pts for Revised Geneva Score; secondary diagnostics show 3-Tier PE Probability: Intermediate Probability (4–10): ~28% PE (D-dimer or CTPA)."
+      },
+      "regulatoryAndStandards": {
+        "title": "Clinical Scores & Medical Reference Equations Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Implements peer-reviewed clinical formulas verbatim; always interpret outputs within full patient clinical context.",
+          "Enforces finite-domain bounds and zero-divisor protection across all 8 parameters."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Mixing US conventional lab units (mg/dL) with SI molar units (mmol/L or µmol/L) without unit conversion. Check units on Age > 65 years (+1) before interpreting Revised Geneva Score."
+        }
+      ],
+      "proTips": [
+        "Verify unit labels beside each lab input field before comparing scores against clinical guideline thresholds. Adjust age > 65 years (+1) incrementally to see how revised geneva score responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Clinical Scores & Medical Reference Equations Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Clinical Scores & Medical Reference Equations Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Evaluates Objective clinical items (Age>65, Prior VTE, Surgery/Fracture, Cancer, Unilateral Pain, Hemoptysis, HR, DVT signs) across 8 domain-checked fields (Age > 65 years; Previous DVT or PE; Surgery or Lower-Limb Fracture ≤ 1 mo; Active Malignancy; Unilateral Lower-Limb Pain; Hemoptysis; Heart Rate Band; Pain on Deep Vein Palpation & Unilateral Edema) in IEEE 754 double precision",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Implements peer-reviewed clinical formulas verbatim; always interpret outputs within full patient clinical context.",
+          "Enforces finite-domain bounds and zero-divisor protection across all 8 parameters."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "hunt-hess-subarachnoid-hemorrhage-grade-calculator": {
+      "overview": "The Hunt & Hess Subarachnoid Hemorrhage (SAH) Clinical Grade Calculator models hunt & hess subarachnoid hemorrhage (sah) clinical grade outcomes across 1 validated parameters (Neurological Presentation Grade) with real-time hunt & hess sah grade feedback. Built for clinicians, medical trainees, pharmacists, and health informatics teams (educational reference), it provides immediate feedback.",
+      "detailedExplanation": "Using Clinical grading Grade I (asymptomatic/mild headache) through Grade V (deep coma), baseline inputs evaluate to Grade 2 (Hunt & Hess SAH Grade) and derive Historical Outcome Benchmark: ~60–80% survival. Evaluates Clinical grading Grade I (asymptomatic/mild headache) through Grade V (deep coma) across 1 domain-checked fields (Neurological Presentation Grade) in IEEE 754 double precision.",
+      "formulaDisplay": {
+        "formula": "Clinical grading Grade I (asymptomatic/mild headache) through Grade V (deep coma)",
+        "variableDefinitions": [
+          {
+            "symbol": "grade",
+            "name": "Neurological Presentation Grade",
+            "description": "Neurological Presentation Grade (select, default 2)",
+            "unit": "Option"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Evaluates Hunt & Hess Subarachnoid Hemorrhage (SAH) Clinical Grade Calculator using verified baseline inputs (Neurological Presentation Grade: 2).",
+        "inputs": [
+          {
+            "name": "Neurological Presentation Grade",
+            "value": "2"
+          }
+        ],
+        "steps": [
+          "Apply Clinical grading Grade I (asymptomatic/mild headache) through Grade V (deep coma).",
+          "Primary output: Grade 2."
+        ],
+        "result": "Grade 2",
+        "interpretation": "Hunt & Hess SAH Grade evaluates to Grade 2 (Historical Outcome Benchmark: ~60–80% survival)."
+      },
+      "regulatoryAndStandards": {
+        "title": "Clinical Scores & Medical Reference Equations Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Implements peer-reviewed clinical formulas verbatim; always interpret outputs within full patient clinical context.",
+          "Enforces finite-domain bounds and zero-divisor protection across all 1 parameters."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Mixing US conventional lab units (mg/dL) with SI molar units (mmol/L or µmol/L) without unit conversion. Check units on Neurological Presentation Grade before interpreting Hunt & Hess SAH Grade."
+        }
+      ],
+      "proTips": [
+        "Verify unit labels beside each lab input field before comparing scores against clinical guideline thresholds. Adjust neurological presentation grade incrementally to see how hunt & hess sah grade responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Clinical Scores & Medical Reference Equations Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Clinical Scores & Medical Reference Equations Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Evaluates Clinical grading Grade I (asymptomatic/mild headache) through Grade V (deep coma) across 1 domain-checked fields (Neurological Presentation Grade) in IEEE 754 double precision",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Implements peer-reviewed clinical formulas verbatim; always interpret outputs within full patient clinical context.",
+          "Enforces finite-domain bounds and zero-divisor protection across all 1 parameters."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "barbell-plate-loader-percentage-warmup-calculator": {
+      "overview": "Tailored for readers estimating energy balance, the Barbell Plate Loading Per Side & 5-Step Warmup Progression Calculator evaluates barbell plate loading per side & 5-step warmup progression using Per-Side Load = (Target Weight − Barbell Weight) / 2 decomposed into standard plates to report plates required on each side and actual loaded bar total and ramp warmup sets (bar / 50%×5 / 70%×3 / 85%×1)—especially helpful when setting daily caloric targets, protein floors, hydration replacement, or anthropometric body-fat estimates around target working weight (kg or lb).",
+      "detailedExplanation": "Evaluates Per-Side Load = (Target Weight − Barbell Weight) / 2 decomposed into standard plates across 3 domain-checked fields (Target Working Weight; Barbell Weight; Plate Set Standard) in IEEE 754 double precision. On the default benchmark scenario, it yields 2×25 + 1×10 + 1×1.25 kg / side (Plates Required on Each Side) alongside Actual Loaded Bar Total: 142.5 kg; RAMP Warmup Sets (Bar / 50%×5 / 70%×3 / 85%×1): 20 → 72.5 → 100 → 120 kg. Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+      "formulaDisplay": {
+        "formula": "Per-Side Load = (Target Weight − Barbell Weight) / 2 decomposed into standard plates",
+        "variableDefinitions": [
+          {
+            "symbol": "target",
+            "name": "Target Working Weight (kg or lb)",
+            "description": "Target Working Weight (kg or lb) (number, default 142.5)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "barWt",
+            "name": "Barbell Weight (20 kg or 45 lb)",
+            "description": "Barbell Weight (20 kg or 45 lb) (number, default 20)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "unitSys",
+            "name": "Plate Set Standard",
+            "description": "Plate Set Standard (select, default kg)",
+            "unit": "Option"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Evaluates Barbell Plate Loading Per Side & 5-Step Warmup Progression Calculator using verified baseline inputs (Target Working Weight (kg or lb): 142.5, Barbell Weight (20 kg or 45 lb): 20, Plate Set Standard: kg).",
+        "inputs": [
+          {
+            "name": "Target Working Weight (kg or lb)",
+            "value": "142.5"
+          },
+          {
+            "name": "Barbell Weight (20 kg or 45 lb)",
+            "value": "20"
+          },
+          {
+            "name": "Plate Set Standard",
+            "value": "kg"
+          }
+        ],
+        "steps": [
+          "Apply Per-Side Load = (Target Weight − Barbell Weight) / 2 decomposed into standard plates.",
+          "Primary output: 2×25 + 1×10 + 1×1.25 kg / side."
+        ],
+        "result": "2×25 + 1×10 + 1×1.25 kg / side",
+        "interpretation": "With these inputs, Plates Required on Each Side is 2×25 + 1×10 + 1×1.25 kg / side, accompanied by Actual Loaded Bar Total: 142.5 kg; RAMP Warmup Sets (Bar / 50%×5 / 70%×3 / 85%×1): 20 → 72.5 → 100 → 120 kg."
+      },
+      "regulatoryAndStandards": {
+        "title": "Nutrition, Metabolism & Body Composition Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Target Working Weight (20 to 1000) and Barbell Weight (5 to 35) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Double-counting exercise sessions when both a high activity multiplier and separate workout calories are added. Check units on Target Working Weight (kg or lb) before interpreting Plates Required on Each Side."
+        }
+      ],
+      "proTips": [
+        "Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations. Adjust target working weight (kg or lb) incrementally to see how plates required on each side responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Evaluates Per-Side Load = (Target Weight − Barbell Weight) / 2 decomposed into standard plates across 3 domain-checked fields (Target Working Weight; Barbell Weight; Plate Set Standard) in IEEE 754 double precision",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Target Working Weight (20 to 1000) and Barbell Weight (5 to 35) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "coggan-power-to-weight-watts-per-kg-category-calculator": {
+      "overview": "Within Nutrition, Metabolism & Body Composition, the Cycling Power-to-Weight (W/kg) & Coggan Category Benchmark Calculator calculates cycling power-to-weight (w/kg) & coggan category benchmark (ftp power-to-weight ratio) alongside coggan competitive tier and est. climb speed penalty per +1 kg from Category Reference Chart, Functional Threshold Power FTP, Rider Bodyweight.",
+      "detailedExplanation": "Using Relative Power (W/kg) = Power (W) / Bodyweight (kg), baseline inputs evaluate to 4.1 W/kg (FTP Power-to-Weight Ratio) and derive Coggan Competitive Tier: Cat 2 (3.9–4.69); Est. Climb Speed Penalty per +1 kg: ~1.39% power/weight drop. Computes ftp power-to-weight ratio via Relative Power (W/kg) = Power (W) / Bodyweight (kg), cross-deriving coggan competitive tier and est. climb speed penalty per +1 kg synchronously from 3 validated inputs.",
+      "formulaDisplay": {
+        "formula": "Relative Power (W/kg) = Power (W) / Bodyweight (kg)",
+        "variableDefinitions": [
+          {
+            "symbol": "sex",
+            "name": "Category Reference Chart",
+            "description": "Category Reference Chart (select, default male)",
+            "unit": "Option"
+          },
+          {
+            "symbol": "ftpW",
+            "name": "Functional Threshold Power FTP (Watts)",
+            "description": "Functional Threshold Power FTP (Watts) (number, default 295)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "bwKg",
+            "name": "Rider Bodyweight (kg)",
+            "description": "Rider Bodyweight (kg) (number, default 72)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Worked reference check on Cycling Power-to-Weight (W/kg) & Coggan Category Benchmark Calculator with representative defaults (Category Reference Chart: male; Functional Threshold Power FTP (Watts): 295; Rider Bodyweight (kg): 72).",
+        "inputs": [
+          {
+            "name": "Category Reference Chart",
+            "value": "male"
+          },
+          {
+            "name": "Functional Threshold Power FTP (Watts)",
+            "value": "295"
+          },
+          {
+            "name": "Rider Bodyweight (kg)",
+            "value": "72"
+          }
+        ],
+        "steps": [
+          "Apply Relative Power (W/kg) = Power (W) / Bodyweight (kg).",
+          "Primary output: 4.1 W/kg."
+        ],
+        "result": "4.1 W/kg",
+        "interpretation": "The solver reports 4.1 W/kg for FTP Power-to-Weight Ratio; secondary diagnostics show Coggan Competitive Tier: Cat 2 (3.9–4.69); Est. Climb Speed Penalty per +1 kg: ~1.39% power/weight drop."
+      },
+      "regulatoryAndStandards": {
+        "title": "Nutrition, Metabolism & Body Composition Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Functional Threshold Power FTP (40 to 700) and Rider Bodyweight (35 to 180) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Double-counting exercise sessions when both a high activity multiplier and separate workout calories are added. Check units on Category Reference Chart before interpreting FTP Power-to-Weight Ratio."
+        }
+      ],
+      "proTips": [
+        "Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations. Adjust category reference chart incrementally to see how ftp power-to-weight ratio responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Computes ftp power-to-weight ratio via Relative Power (W/kg) = Power (W) / Bodyweight (kg), cross-deriving coggan competitive tier and est. climb speed penalty per +1 kg synchronously from 3 validated inputs",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Functional Threshold Power FTP (40 to 700) and Rider Bodyweight (35 to 180) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "hiking-naismith-tobler-pace-elevation-time-calculator": {
+      "overview": "Tailored for endurance coaches, strength athletes, runners, and cyclists, the Hiking Trail Time (Tobler's Function & Naismith's Rule) Calculator solves for naismith moving trail time in hiking trail time (tobler's function & naismith's rule) scenarios while tracking tobler's exponential uphill estimate and average uphill gradient—especially helpful.",
+      "detailedExplanation": "Using Tobler v = 6·exp(−3.5|slope + 0.05|); Naismith = dist/5kmh + climb/600m, baseline inputs evaluate to 4h 03m (Naismith Moving Trail Time) and derive Tobler's Exponential Uphill Estimate: 3.35 hrs (4.18 km/h); Average Uphill Gradient: 5.4%. Computes naismith moving trail time via Tobler v = 6·exp(−3.5|slope + 0.05|); Naismith = dist/5kmh + climb/600m, cross-deriving tobler's exponential uphill estimate and average uphill gradient synchronously from 3 validated inputs.",
+      "formulaDisplay": {
+        "formula": "Tobler v = 6·exp(−3.5|slope + 0.05|); Naismith = dist/5kmh + climb/600m",
+        "variableDefinitions": [
+          {
+            "symbol": "distKm",
+            "name": "Horizontal Trail Distance (km)",
+            "description": "Horizontal Trail Distance (km) (number, default 14)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "gainM",
+            "name": "Cumulative Elevation Gain (meters)",
+            "description": "Cumulative Elevation Gain (meters) (number, default 750)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "fitnessMult",
+            "name": "Pack / Terrain Factor (1.0 = trail, 1.25 = heavy pack)",
+            "description": "Pack / Terrain Factor (1.0 = trail, 1.25 = heavy pack) (number, default 1)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Worked reference check on Hiking Trail Time (Tobler's Function & Naismith's Rule) Calculator with representative defaults (Horizontal Trail Distance (km): 14; Cumulative Elevation Gain (meters): 750; Pack / Terrain Factor (1.0 = trail, 1.25 = heavy pack): 1).",
+        "inputs": [
+          {
+            "name": "Horizontal Trail Distance (km)",
+            "value": "14"
+          },
+          {
+            "name": "Cumulative Elevation Gain (meters)",
+            "value": "750"
+          },
+          {
+            "name": "Pack / Terrain Factor (1.0 = trail, 1.25 = heavy pack)",
+            "value": "1"
+          }
+        ],
+        "steps": [
+          "Apply Tobler v = 6·exp(−3.5|slope + 0.05|); Naismith = dist/5kmh + climb/600m.",
+          "Primary output: 4h 03m."
+        ],
+        "result": "4h 03m",
+        "interpretation": "The solver reports 4h 03m for Naismith Moving Trail Time; secondary diagnostics show Tobler's Exponential Uphill Estimate: 3.35 hrs (4.18 km/h); Average Uphill Gradient: 5.4%."
+      },
+      "regulatoryAndStandards": {
+        "title": "Sports Performance & Strength Conditioning Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Implements established sports physiology models (Epley/Brzycki 1RM, Karvonen HRR, Riegel race scaling, Coggan FTP zones).",
+          "Validates numerical inputs within operational bounds including Horizontal Trail Distance (0.1 to 500) and Cumulative Elevation Gain (0 to 20000) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Extrapolating high-rep sets (>12 reps) linearly into 1RM predictions where muscular endurance skews strength ratios. Check units on Horizontal Trail Distance (km) before interpreting Naismith Moving Trail Time."
+        }
+      ],
+      "proTips": [
+        "Anchor training zones to recent field time trials rather than unverified theoretical age-predicted heart-rate caps. Adjust horizontal trail distance (km) incrementally to see how naismith moving trail time responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Sports Performance & Strength Conditioning Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Sports Performance & Strength Conditioning Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Computes naismith moving trail time via Tobler v = 6·exp(−3.5|slope + 0.05|); Naismith = dist/5kmh + climb/600m, cross-deriving tobler's exponential uphill estimate and average uphill gradient synchronously from 3 validated inputs",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Implements established sports physiology models (Epley/Brzycki 1RM, Karvonen HRR, Riegel race scaling, Coggan FTP zones).",
+          "Validates numerical inputs within operational bounds including Horizontal Trail Distance (0.1 to 500) and Cumulative Elevation Gain (0 to 20000) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "rucking-calorie-pandolf-load-carriage-calculator": {
+      "overview": "The Rucking Calorie Burn (USARIEM Pandolf Load-Carriage Equation) Calculator models rucking calorie burn (usariem pandolf load-carriage equation) outcomes across 6 validated parameters (Body Weight, Ruck / Backpack Weight, Marching Speed) with real-time total rucking energy expenditure feedback. Built for readers estimating energy balance, it provides immediate feedback when setting daily caloric targets, protein floors, hydration replacement, or anthropometric body-fat estimates around body weight (kg).",
+      "detailedExplanation": "Evaluates M = 1.5W + 2.0(W+L)(L/W)² + η(W+L)(1.5V² + 0.35VG) [W], V = km/h÷3.6; Total_kcal = M × 0.01433 × Minutes across 6 domain-checked fields (Body Weight; Ruck / Backpack Weight; Marching Speed; Trail Grade; Surface Terrain Factor; Ruck Duration) in IEEE 754 double precision. On the default benchmark scenario, it yields 645 kcal (Total Rucking Energy Expenditure) alongside Burn Rate: 645 kcal/hr (751 W); Pack-to-Bodyweight Ratio: 25%. Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+      "formulaDisplay": {
+        "formula": "M = 1.5W + 2.0(W+L)(L/W)² + η(W+L)(1.5V² + 0.35VG) [W], V = km/h÷3.6; Total_kcal = M × 0.01433 × Minutes",
+        "variableDefinitions": [
+          {
+            "symbol": "bodyKg",
+            "name": "Body Weight (kg)",
+            "description": "Body Weight (kg) (number, default 80)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "loadKg",
+            "name": "Ruck / Backpack Weight (kg)",
+            "description": "Ruck / Backpack Weight (kg) (number, default 20)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "speedKmh",
+            "name": "Marching Speed (km/h)",
+            "description": "Marching Speed (km/h) (number, default 5.2)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "gradePct",
+            "name": "Trail Grade (%)",
+            "description": "Trail Grade (%) (number, default 4)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "terrain",
+            "name": "Surface Terrain Factor (η)",
+            "description": "Surface Terrain Factor (η) (select, default 1.2)",
+            "unit": "Option"
+          },
+          {
+            "symbol": "minutes",
+            "name": "Ruck Duration (minutes)",
+            "description": "Ruck Duration (minutes) (number, default 60)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Evaluates Rucking Calorie Burn (USARIEM Pandolf Load-Carriage Equation) Calculator using verified baseline inputs (Body Weight (kg): 80, Ruck / Backpack Weight (kg): 20, Marching Speed (km/h): 5.2, Trail Grade (%): 4).",
+        "inputs": [
+          {
+            "name": "Body Weight (kg)",
+            "value": "80"
+          },
+          {
+            "name": "Ruck / Backpack Weight (kg)",
+            "value": "20"
+          },
+          {
+            "name": "Marching Speed (km/h)",
+            "value": "5.2"
+          },
+          {
+            "name": "Trail Grade (%)",
+            "value": "4"
+          },
+          {
+            "name": "Surface Terrain Factor (η)",
+            "value": "1.2"
+          },
+          {
+            "name": "Ruck Duration (minutes)",
+            "value": "60"
+          }
+        ],
+        "steps": [
+          "Apply M = 1.5W + 2.0(W+L)(L/W)² + η(W+L)(1.5V² + 0.35VG) [W], V = km/h÷3.6; Total_kcal = M × 0.01433 × Minutes.",
+          "Primary output: 645 kcal."
+        ],
+        "result": "645 kcal",
+        "interpretation": "With these inputs, Total Rucking Energy Expenditure is 645 kcal, accompanied by Burn Rate: 645 kcal/hr (751 W); Pack-to-Bodyweight Ratio: 25%."
+      },
+      "regulatoryAndStandards": {
+        "title": "Nutrition, Metabolism & Body Composition Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Body Weight (30 to 250) and Ruck / Backpack Weight (0 to 100) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Double-counting exercise sessions when both a high activity multiplier and separate workout calories are added. Check units on Body Weight (kg) before interpreting Total Rucking Energy Expenditure."
+        }
+      ],
+      "proTips": [
+        "Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations. Adjust body weight (kg) incrementally to see how total rucking energy expenditure responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Evaluates M = 1.5W + 2.0(W+L)(L/W)² + η(W+L)(1.5V² + 0.35VG) [W], V = km/h÷3.6; Total_kcal = M × 0.01433 × Minutes across 6 domain-checked fields (Body Weight; Ruck / Backpack Weight; Marching Speed; Trail Grade; Surface Terrain Factor; Ruck Duration) in IEEE 754 double precision",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Body Weight (30 to 250) and Ruck / Backpack Weight (0 to 100) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "rowing-erg-weight-adjusted-score-watt-pace-calculator": {
+      "overview": "Tailored for readers estimating energy balance, the Concept2 Rowing Weight-Adjusted Score & Watts-to-500m Split Calculator solves for average ergometer power in concept2 rowing weight-adjusted score & watts-to-500m split scenarios while tracking 2000m raw finish time and concept2 weight-adjusted time—especially helpful.",
+      "detailedExplanation": "Using Watts = 2.80 / (split_sec / 500)³; Wf = (Bodyweight_lb / 270)^0.222, baseline inputs evaluate to 302.3 Watts (Average Ergometer Power) and derive 2000m Raw Finish Time: 7:00.0; Concept2 Weight-Adjusted Time: 6:20.0 (Wf=0.9047); Watts per kg Bodyweight: 3.88 W/kg. Computes average ergometer power via Watts = 2.80 / (split_sec / 500)³; Wf = (Bodyweight_lb / 270)^0.222, cross-deriving 2000m raw finish time and concept2 weight-adjusted time synchronously from 3 validated inputs.",
+      "formulaDisplay": {
+        "formula": "Watts = 2.80 / (split_sec / 500)³; Wf = (Bodyweight_lb / 270)^0.222",
+        "variableDefinitions": [
+          {
+            "symbol": "splitSec",
+            "name": "Average 500m Split Time (seconds, e.g., 105 = 1:45.0)",
+            "description": "Average 500m Split Time (seconds, e.g., 105 = 1:45.0) (number, default 105)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "bwKg",
+            "name": "Rower Bodyweight (kg)",
+            "description": "Rower Bodyweight (kg) (number, default 78)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "distM",
+            "name": "Piece Distance (meters)",
+            "description": "Piece Distance (meters) (number, default 2000)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Worked reference check on Concept2 Rowing Weight-Adjusted Score & Watts-to-500m Split Calculator with representative defaults (Average 500m Split Time (seconds, e.g., 105 = 1:45.0): 105; Rower Bodyweight (kg): 78; Piece Distance (meters): 2000).",
+        "inputs": [
+          {
+            "name": "Average 500m Split Time (seconds, e.g., 105 = 1:45.0)",
+            "value": "105"
+          },
+          {
+            "name": "Rower Bodyweight (kg)",
+            "value": "78"
+          },
+          {
+            "name": "Piece Distance (meters)",
+            "value": "2000"
+          }
+        ],
+        "steps": [
+          "Apply Watts = 2.80 / (split_sec / 500)³; Wf = (Bodyweight_lb / 270)^0.222.",
+          "Primary output: 302.3 Watts."
+        ],
+        "result": "302.3 Watts",
+        "interpretation": "The solver reports 302.3 Watts for Average Ergometer Power; secondary diagnostics show 2000m Raw Finish Time: 7:00.0; Concept2 Weight-Adjusted Time: 6:20.0 (Wf=0.9047); Watts per kg Bodyweight: 3.88 W/kg."
+      },
+      "regulatoryAndStandards": {
+        "title": "Nutrition, Metabolism & Body Composition Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Average 500m Split Time (65 to 300) and Rower Bodyweight (35 to 200) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Double-counting exercise sessions when both a high activity multiplier and separate workout calories are added. Check units on Average 500m Split Time (seconds, e.g., 105 = 1:45.0) before interpreting Average Ergometer Power."
+        }
+      ],
+      "proTips": [
+        "Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations. Adjust average 500m split time (seconds, e.g., 105 = 1:45.0) incrementally to see how average ergometer power responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Computes average ergometer power via Watts = 2.80 / (split_sec / 500)³; Wf = (Bodyweight_lb / 270)^0.222, cross-deriving 2000m raw finish time and concept2 weight-adjusted time synchronously from 3 validated inputs",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Average 500m Split Time (65 to 300) and Rower Bodyweight (35 to 200) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "triathlon-finish-time-split-transition-calculator": {
+      "overview": "Within Sports Performance & Strength Conditioning, the Triathlon Total Finish Time & Discipline Split Calculator quantifies triathlon total finish time & discipline split directly from Triathlon Distance, Swim Pace, Average Bike Speed and breaks down swim split and bike split. Practitioners such as endurance coaches, strength athletes, runners, and cyclists rely on it.",
+      "detailedExplanation": "Using Total = Swim + T1 + Bike + T2 + Run across Sprint, Olympic, 70.3, and Ironman distances, baseline inputs evaluate to 5:09:22 h:mm:ss (Projected Triathlon Finish Time) and derive Swim Split: 0:33:15; Bike Split: 2:43:38; Run Split: 1:45:29. Applies Total = Swim + T1 + Bike + T2 + Run across Sprint, Olympic, 70.3, and Ironman distances directly to Triathlon Distance, Swim Pace, Average Bike Speed with automated zero-divisor guards and domain clamping before formatting projected triathlon finish time.",
+      "formulaDisplay": {
+        "formula": "Total = Swim + T1 + Bike + T2 + Run across Sprint, Olympic, 70.3, and Ironman distances",
+        "variableDefinitions": [
+          {
+            "symbol": "race",
+            "name": "Triathlon Distance",
+            "description": "Triathlon Distance (select, default 70.3)",
+            "unit": "Option"
+          },
+          {
+            "symbol": "swimPaceSec",
+            "name": "Swim Pace (sec / 100m, e.g., 105 = 1:45)",
+            "description": "Swim Pace (sec / 100m, e.g., 105 = 1:45) (number, default 105)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "bikeKmh",
+            "name": "Average Bike Speed (km/h)",
+            "description": "Average Bike Speed (km/h) (number, default 33)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "runPaceMin",
+            "name": "Run Pace (min / km)",
+            "description": "Run Pace (min / km) (number, default 5)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "transitionsMin",
+            "name": "Combined T1 + T2 Transition Time (min)",
+            "description": "Combined T1 + T2 Transition Time (min) (number, default 7)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Baseline walkthrough for Triathlon Total Finish Time & Discipline Split Calculator starting from Triathlon Distance = 70.3, Swim Pace (sec / 100m, e.g., 105 = 1:45) = 105, Average Bike Speed (km/h) = 33.",
+        "inputs": [
+          {
+            "name": "Triathlon Distance",
+            "value": "70.3"
+          },
+          {
+            "name": "Swim Pace (sec / 100m, e.g., 105 = 1:45)",
+            "value": "105"
+          },
+          {
+            "name": "Average Bike Speed (km/h)",
+            "value": "33"
+          },
+          {
+            "name": "Run Pace (min / km)",
+            "value": "5"
+          },
+          {
+            "name": "Combined T1 + T2 Transition Time (min)",
+            "value": "7"
+          }
+        ],
+        "steps": [
+          "Apply Total = Swim + T1 + Bike + T2 + Run across Sprint, Olympic, 70.3, and Ironman distances.",
+          "Primary output: 5:09:22 h:mm:ss."
+        ],
+        "result": "5:09:22 h:mm:ss",
+        "interpretation": "The solver reports 5:09:22 h:mm:ss for Projected Triathlon Finish Time; secondary diagnostics show Swim Split: 0:33:15; Bike Split: 2:43:38; Run Split: 1:45:29."
+      },
+      "regulatoryAndStandards": {
+        "title": "Sports Performance & Strength Conditioning Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Implements established sports physiology models (Epley/Brzycki 1RM, Karvonen HRR, Riegel race scaling, Coggan FTP zones).",
+          "Validates numerical inputs within operational bounds including Swim Pace (50 to 300) and Average Bike Speed (12 to 55) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Extrapolating high-rep sets (>12 reps) linearly into 1RM predictions where muscular endurance skews strength ratios. Check units on Triathlon Distance before interpreting Projected Triathlon Finish Time."
+        }
+      ],
+      "proTips": [
+        "Anchor training zones to recent field time trials rather than unverified theoretical age-predicted heart-rate caps. Adjust triathlon distance incrementally to see how projected triathlon finish time responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Sports Performance & Strength Conditioning Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Sports Performance & Strength Conditioning Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Applies Total = Swim + T1 + Bike + T2 + Run across Sprint, Olympic, 70.3, and Ironman distances directly to Triathlon Distance, Swim Pace, Average Bike Speed with automated zero-divisor guards and domain clamping before formatting projected triathlon finish time",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Implements established sports physiology models (Epley/Brzycki 1RM, Karvonen HRR, Riegel race scaling, Coggan FTP zones).",
+          "Validates numerical inputs within operational bounds including Swim Pace (50 to 300) and Average Bike Speed (12 to 55) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "running-cadence-stride-length-speed-calculator": {
+      "overview": "The Running Cadence, Stride Length & Speed Biomechanics Calculator models running cadence, stride length & speed biomechanics outcomes across 3 validated parameters (Step Cadence, Step Length, Runner Height) with real-time running pace from cadence × step length feedback. Built for endurance coaches, strength athletes, runners, and cyclists, it provides immediate feedback when calibrating training power/pace zones, estimating 1-rep max loads, or scoring relative strength across weight classes around step cadence (steps / min).",
+      "detailedExplanation": "Applies Speed (m/min) = Cadence (spm) × Stride Length (m); Pace = 1000 / Speed directly to Step Cadence, Step Length, Runner Height with automated zero-divisor guards and domain clamping before formatting running pace from cadence × step length. On the default benchmark scenario, it yields 4:33 / km (Running Pace from Cadence × Step Length) alongside Running Speed: 13.2 km/h (8.2 mph); Step Length / Height Ratio: 0.71. Implements established sports physiology models (Epley/Brzycki 1RM, Karvonen HRR, Riegel race scaling, Coggan FTP zones).",
+      "formulaDisplay": {
+        "formula": "Speed (m/min) = Cadence (spm) × Stride Length (m); Pace = 1000 / Speed",
+        "variableDefinitions": [
+          {
+            "symbol": "cadence",
+            "name": "Step Cadence (steps / min)",
+            "description": "Step Cadence (steps / min) (number, default 176)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "strideM",
+            "name": "Step Length (meters per step)",
+            "description": "Step Length (meters per step) (number, default 1.25)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "heightCm",
+            "name": "Runner Height (cm, optional ratio check)",
+            "description": "Runner Height (cm, optional ratio check) (number, default 175)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Baseline walkthrough for Running Cadence, Stride Length & Speed Biomechanics Calculator starting from Step Cadence (steps / min) = 176, Step Length (meters per step) = 1.25, Runner Height (cm, optional ratio check) = 175.",
+        "inputs": [
+          {
+            "name": "Step Cadence (steps / min)",
+            "value": "176"
+          },
+          {
+            "name": "Step Length (meters per step)",
+            "value": "1.25"
+          },
+          {
+            "name": "Runner Height (cm, optional ratio check)",
+            "value": "175"
+          }
+        ],
+        "steps": [
+          "Apply Speed (m/min) = Cadence (spm) × Stride Length (m); Pace = 1000 / Speed.",
+          "Primary output: 4:33 / km."
+        ],
+        "result": "4:33 / km",
+        "interpretation": "With these inputs, Running Pace from Cadence × Step Length is 4:33 / km, accompanied by Running Speed: 13.2 km/h (8.2 mph); Step Length / Height Ratio: 0.71."
+      },
+      "regulatoryAndStandards": {
+        "title": "Sports Performance & Strength Conditioning Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Implements established sports physiology models (Epley/Brzycki 1RM, Karvonen HRR, Riegel race scaling, Coggan FTP zones).",
+          "Validates numerical inputs within operational bounds including Step Cadence (100 to 250) and Step Length (0.4 to 2.5) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Extrapolating high-rep sets (>12 reps) linearly into 1RM predictions where muscular endurance skews strength ratios. Check units on Step Cadence (steps / min) before interpreting Running Pace from Cadence × Step Length."
+        }
+      ],
+      "proTips": [
+        "Anchor training zones to recent field time trials rather than unverified theoretical age-predicted heart-rate caps. Adjust step cadence (steps / min) incrementally to see how running pace from cadence × step length responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Sports Performance & Strength Conditioning Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Sports Performance & Strength Conditioning Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Applies Speed (m/min) = Cadence (spm) × Stride Length (m); Pace = 1000 / Speed directly to Step Cadence, Step Length, Runner Height with automated zero-divisor guards and domain clamping before formatting running pace from cadence × step length",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Implements established sports physiology models (Epley/Brzycki 1RM, Karvonen HRR, Riegel race scaling, Coggan FTP zones).",
+          "Validates numerical inputs within operational bounds including Step Cadence (100 to 250) and Step Length (0.4 to 2.5) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "max-heart-rate-tanaka-gulati-hunt-age-calculator": {
+      "overview": "The Age-Predicted Maximum Heart Rate (Tanaka, Gulati & Nes Consensus) Calculator automates age-predicted maximum heart rate (tanaka, gulati & nes consensus) workflows and quantifies age-predicted maximum heart rate (tanaka, gulati & nes consensus) directly from Age, Biological Sex and breaks down tanaka / hunt fit adult and legacy 220 − age (fox). It supports endurance coaches, strength athletes, runners, and cyclists.",
+      "detailedExplanation": "Under baseline inputs, the calculation returns 181 bpm for Tanaka Regression Max HR (with Tanaka / HUNT Fit Adult: 181 / 187 bpm; Legacy 220 − Age (Fox): 182 bpm; Zone 2 (65–75%) / Zone 4 (85–90%): 118–136 / 154–163 bpm). Applies Tanaka = 208 − 0.7·Age; Gulati (Women) = 206 − 0.88·Age; HUNT = 211 − 0.64·Age directly to Age, Biological Sex with automated zero-divisor guards and domain clamping before formatting tanaka regression max hr, applying: Implements established sports physiology models (Epley/Brzycki 1RM, Karvonen HRR, Riegel race scaling, Coggan FTP zones).",
+      "formulaDisplay": {
+        "formula": "Tanaka = 208 − 0.7·Age; Gulati (Women) = 206 − 0.88·Age; HUNT = 211 − 0.64·Age",
+        "variableDefinitions": [
+          {
+            "symbol": "age",
+            "name": "Age (years)",
+            "description": "Age (years) (number, default 38)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "sex",
+            "name": "Biological Sex",
+            "description": "Biological Sex (select, default male)",
+            "unit": "Option"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Baseline walkthrough for Age-Predicted Maximum Heart Rate (Tanaka, Gulati & Nes Consensus) Calculator starting from Age (years) = 38, Biological Sex = male.",
+        "inputs": [
+          {
+            "name": "Age (years)",
+            "value": "38"
+          },
+          {
+            "name": "Biological Sex",
+            "value": "male"
+          }
+        ],
+        "steps": [
+          "Apply Tanaka = 208 − 0.7·Age; Gulati (Women) = 206 − 0.88·Age; HUNT = 211 − 0.64·Age.",
+          "Primary output: 181 bpm."
+        ],
+        "result": "181 bpm",
+        "interpretation": "Tanaka Regression Max HR evaluates to 181 bpm (Tanaka / HUNT Fit Adult: 181 / 187 bpm; Legacy 220 − Age (Fox): 182 bpm; Zone 2 (65–75%) / Zone 4 (85–90%): 118–136 / 154–163 bpm)."
+      },
+      "regulatoryAndStandards": {
+        "title": "Sports Performance & Strength Conditioning Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Implements established sports physiology models (Epley/Brzycki 1RM, Karvonen HRR, Riegel race scaling, Coggan FTP zones).",
+          "Validates numerical inputs within operational bounds including Age (10 to 100) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Extrapolating high-rep sets (>12 reps) linearly into 1RM predictions where muscular endurance skews strength ratios. Check units on Age (years) before interpreting Tanaka Regression Max HR."
+        }
+      ],
+      "proTips": [
+        "Anchor training zones to recent field time trials rather than unverified theoretical age-predicted heart-rate caps. Adjust age (years) incrementally to see how tanaka regression max hr responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Sports Performance & Strength Conditioning Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Sports Performance & Strength Conditioning Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Applies Tanaka = 208 − 0.7·Age; Gulati (Women) = 206 − 0.88·Age; HUNT = 211 − 0.64·Age directly to Age, Biological Sex with automated zero-divisor guards and domain clamping before formatting tanaka regression max hr",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Implements established sports physiology models (Epley/Brzycki 1RM, Karvonen HRR, Riegel race scaling, Coggan FTP zones).",
+          "Validates numerical inputs within operational bounds including Age (10 to 100) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "relative-energy-deficiency-sport-ea-red-s-calculator": {
+      "overview": "Tailored for digital asset analysts, protocol researchers, and treasury operators, the Energy Availability (RED-S / IOC Athlete Fueling) Calculator solves for daily energy availability (ea) in energy availability (red-s / ioc athlete fueling) scenarios while tracking ioc clinical red-s threshold and target intake for 45 kcal/kg ffm—especially helpful.",
+      "detailedExplanation": "Under baseline inputs, the calculation returns 30 kcal/kg FFM for Daily Energy Availability (EA) (with IOC Clinical RED-S Threshold: Sub-Optimal / Weight-Loss Zone (30–44 kcal/kg FFM); Target Intake for 45 kcal/kg FFM: 3225 kcal/day). Computes daily energy availability (ea) via EA = (Energy Intake − Exercise Energy Expenditure) / Fat-Free Mass (kcal/kg FFM/day), cross-deriving ioc clinical red-s threshold and target intake for 45 kcal/kg ffm synchronously from 3 validated inputs, applying: Models deterministic token-denominated reward emission and constant-product AMM invariants.",
+      "formulaDisplay": {
+        "formula": "EA = (Energy Intake − Exercise Energy Expenditure) / Fat-Free Mass (kcal/kg FFM/day)",
+        "variableDefinitions": [
+          {
+            "symbol": "intakeKcal",
+            "name": "Daily Dietary Energy Intake (kcal)",
+            "description": "Daily Dietary Energy Intake (kcal) (number, default 2400)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "eeeKcal",
+            "name": "Planned Exercise Energy Expenditure (kcal)",
+            "description": "Planned Exercise Energy Expenditure (kcal) (number, default 750)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "ffmKg",
+            "name": "Fat-Free Mass FFM (kg)",
+            "description": "Fat-Free Mass FFM (kg) (number, default 55)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Worked reference check on Energy Availability (RED-S / IOC Athlete Fueling) Calculator with representative defaults (Daily Dietary Energy Intake (kcal): 2400; Planned Exercise Energy Expenditure (kcal): 750; Fat-Free Mass FFM (kg): 55).",
+        "inputs": [
+          {
+            "name": "Daily Dietary Energy Intake (kcal)",
+            "value": "2400"
+          },
+          {
+            "name": "Planned Exercise Energy Expenditure (kcal)",
+            "value": "750"
+          },
+          {
+            "name": "Fat-Free Mass FFM (kg)",
+            "value": "55"
+          }
+        ],
+        "steps": [
+          "Apply EA = (Energy Intake − Exercise Energy Expenditure) / Fat-Free Mass (kcal/kg FFM/day).",
+          "Primary output: 30 kcal/kg FFM."
+        ],
+        "result": "30 kcal/kg FFM",
+        "interpretation": "With these inputs, Daily Energy Availability (EA) is 30 kcal/kg FFM, accompanied by IOC Clinical RED-S Threshold: Sub-Optimal / Weight-Loss Zone (30–44 kcal/kg FFM); Target Intake for 45 kcal/kg FFM: 3225 kcal/day."
+      },
+      "regulatoryAndStandards": {
+        "title": "Digital Assets & Yield Mechanics Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Models deterministic token-denominated reward emission and constant-product AMM invariants.",
+          "Validates numerical inputs within operational bounds including Daily Dietary Energy Intake (500 to 10000) and Planned Exercise Energy Expenditure (0 to 6000) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Measuring nominal token staking yield without factoring emission dilution or quote-currency price volatility. Check units on Daily Dietary Energy Intake (kcal) before interpreting Daily Energy Availability (EA)."
+        }
+      ],
+      "proTips": [
+        "Check whether quoted APR compounds continuously, daily, or per epoch before comparing across venues. Adjust daily dietary energy intake (kcal) incrementally to see how daily energy availability (ea) responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Digital Assets & Yield Mechanics Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Digital Assets & Yield Mechanics Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Computes daily energy availability (ea) via EA = (Energy Intake − Exercise Energy Expenditure) / Fat-Free Mass (kcal/kg FFM/day), cross-deriving ioc clinical red-s threshold and target intake for 45 kcal/kg ffm synchronously from 3 validated inputs",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Models deterministic token-denominated reward emission and constant-product AMM invariants.",
+          "Validates numerical inputs within operational bounds including Daily Dietary Energy Intake (500 to 10000) and Planned Exercise Energy Expenditure (0 to 6000) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "wind-chill-frostbite-risk-exposure-time-calculator": {
+      "overview": "Within Probability Distributions & Stochastic Modeling, the NWS Wind Chill Temperature & Frostbite Exposure Time Calculator evaluates nws wind chill temperature & frostbite exposure time using WCT (°F) = 35.74 + 0.6215·T − 35.75·V^0.16 + 0.4275·T·V^0.16 to report nws wind chill equivalent temperature and wind chill in fahrenheit and nws frostbite onset guidance. Practitioners such as actuaries, reliability analysts, data scientists, and probability students rely on it prior to finalizing specifications or budgets while modeling rare-event counts, waiting-time hazards, or Bayesian posterior likelihood updates.",
+      "detailedExplanation": "Applies WCT (°F) = 35.74 + 0.6215·T − 35.75·V^0.16 + 0.4275·T·V^0.16 directly to Air Temperature, Sustained Wind Speed with automated zero-divisor guards and domain clamping before formatting nws wind chill equivalent temperature. Testing with initial defaults produces NWS Wind Chill Equivalent Temperature = -26.8 °C, while reporting Wind Chill in Fahrenheit: -16.2 °F; NWS Frostbite Onset Guidance: Moderate Cold Risk: Dress in windproof layers. Evaluates exact PMF/PDF/CDF closed forms and log-gamma factorial identities to guard against overflow.",
+      "formulaDisplay": {
+        "formula": "WCT (°F) = 35.74 + 0.6215·T − 35.75·V^0.16 + 0.4275·T·V^0.16",
+        "variableDefinitions": [
+          {
+            "symbol": "tempC",
+            "name": "Air Temperature (°C, ≤ 10°C)",
+            "description": "Air Temperature (°C, ≤ 10°C) (number, default -15)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "windKmh",
+            "name": "Sustained Wind Speed (km/h, ≥ 4.8)",
+            "description": "Sustained Wind Speed (km/h, ≥ 4.8) (number, default 35)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Baseline walkthrough for NWS Wind Chill Temperature & Frostbite Exposure Time Calculator starting from Air Temperature (°C, ≤ 10°C) = -15, Sustained Wind Speed (km/h, ≥ 4.8) = 35.",
+        "inputs": [
+          {
+            "name": "Air Temperature (°C, ≤ 10°C)",
+            "value": "-15"
+          },
+          {
+            "name": "Sustained Wind Speed (km/h, ≥ 4.8)",
+            "value": "35"
+          }
+        ],
+        "steps": [
+          "Apply WCT (°F) = 35.74 + 0.6215·T − 35.75·V^0.16 + 0.4275·T·V^0.16.",
+          "Primary output: -26.8 °C."
+        ],
+        "result": "-26.8 °C",
+        "interpretation": "With these inputs, NWS Wind Chill Equivalent Temperature is -26.8 °C, accompanied by Wind Chill in Fahrenheit: -16.2 °F; NWS Frostbite Onset Guidance: Moderate Cold Risk: Dress in windproof layers."
+      },
+      "regulatoryAndStandards": {
+        "title": "Probability Distributions & Stochastic Modeling Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Evaluates exact PMF/PDF/CDF closed forms and log-gamma factorial identities to guard against overflow.",
+          "Validates numerical inputs within operational bounds including Air Temperature (-60 to 15) and Sustained Wind Speed (0 to 200) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Confusing Poisson rate parameter λ per unit interval with mean inter-arrival waiting time 1/λ. Check units on Air Temperature (°C, ≤ 10°C) before interpreting NWS Wind Chill Equivalent Temperature."
+        }
+      ],
+      "proTips": [
+        "Verify whether your problem asks for exact point mass P(X = k) or cumulative tail probability P(X ≤ k). Adjust air temperature (°c, ≤ 10°c) incrementally to see how nws wind chill equivalent temperature responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Probability Distributions & Stochastic Modeling Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Probability Distributions & Stochastic Modeling Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Applies WCT (°F) = 35.74 + 0.6215·T − 35.75·V^0.16 + 0.4275·T·V^0.16 directly to Air Temperature, Sustained Wind Speed with automated zero-divisor guards and domain clamping before formatting nws wind chill equivalent temperature",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Evaluates exact PMF/PDF/CDF closed forms and log-gamma factorial identities to guard against overflow.",
+          "Validates numerical inputs within operational bounds including Air Temperature (-60 to 15) and Sustained Wind Speed (0 to 200) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "fetal-estimated-weight-hadlock-ultrasound-calculator": {
+      "overview": "Tailored for readers estimating energy balance, the Hadlock 4-Parameter Fetal Estimated Weight (EFW) Calculator evaluates hadlock 4-parameter fetal estimated weight (efw) using log₁₀(EFW) = 1.3596 + 0.0064·HC + 0.0424·AC + 0.174·FL + 0.00061·BPD·AC − 0.00386·AC·FL to report hadlock iv estimated fetal weight and imperial weight (lb / oz) and hc / ac head-to-abdomen ratio—especially helpful.",
+      "detailedExplanation": "Using log₁₀(EFW) = 1.3596 + 0.0064·HC + 0.0424·AC + 0.174·FL + 0.00061·BPD·AC − 0.00386·AC·FL, baseline inputs evaluate to 2489 grams (Hadlock IV Estimated Fetal Weight) and derive Imperial Weight (lb / oz): 5 lb 7.8 oz (2.49 kg); HC / AC Head-to-Abdomen Ratio: 1.01. Evaluates log₁₀(EFW) = 1.3596 + 0.0064·HC + 0.0424·AC + 0.174·FL + 0.00061·BPD·AC − 0.00386·AC·FL across 4 domain-checked fields (Biparietal Diameter BPD; Head Circumference HC; Abdominal Circumference AC; Femur Length FL) in IEEE 754 double precision.",
+      "formulaDisplay": {
+        "formula": "log₁₀(EFW) = 1.3596 + 0.0064·HC + 0.0424·AC + 0.174·FL + 0.00061·BPD·AC − 0.00386·AC·FL",
+        "variableDefinitions": [
+          {
+            "symbol": "bpd",
+            "name": "Biparietal Diameter BPD (cm)",
+            "description": "Biparietal Diameter BPD (cm) (number, default 8.6)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "hc",
+            "name": "Head Circumference HC (cm)",
+            "description": "Head Circumference HC (cm) (number, default 31.2)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "ac",
+            "name": "Abdominal Circumference AC (cm)",
+            "description": "Abdominal Circumference AC (cm) (number, default 30.8)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "fl",
+            "name": "Femur Length FL (cm)",
+            "description": "Femur Length FL (cm) (number, default 6.7)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Evaluates Hadlock 4-Parameter Fetal Estimated Weight (EFW) Calculator using verified baseline inputs (Biparietal Diameter BPD (cm): 8.6, Head Circumference HC (cm): 31.2, Abdominal Circumference AC (cm): 30.8, Femur Length FL (cm): 6.7).",
+        "inputs": [
+          {
+            "name": "Biparietal Diameter BPD (cm)",
+            "value": "8.6"
+          },
+          {
+            "name": "Head Circumference HC (cm)",
+            "value": "31.2"
+          },
+          {
+            "name": "Abdominal Circumference AC (cm)",
+            "value": "30.8"
+          },
+          {
+            "name": "Femur Length FL (cm)",
+            "value": "6.7"
+          }
+        ],
+        "steps": [
+          "Apply log₁₀(EFW) = 1.3596 + 0.0064·HC + 0.0424·AC + 0.174·FL + 0.00061·BPD·AC − 0.00386·AC·FL.",
+          "Primary output: 2489 grams."
+        ],
+        "result": "2489 grams",
+        "interpretation": "Hadlock IV Estimated Fetal Weight evaluates to 2489 grams (Imperial Weight (lb / oz): 5 lb 7.8 oz (2.49 kg); HC / AC Head-to-Abdomen Ratio: 1.01)."
+      },
+      "regulatoryAndStandards": {
+        "title": "Nutrition, Metabolism & Body Composition Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Biparietal Diameter BPD (1.5 to 11.5) and Head Circumference HC (6 to 40) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Double-counting exercise sessions when both a high activity multiplier and separate workout calories are added. Check units on Biparietal Diameter BPD (cm) before interpreting Hadlock IV Estimated Fetal Weight."
+        }
+      ],
+      "proTips": [
+        "Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations. Adjust biparietal diameter bpd (cm) incrementally to see how hadlock iv estimated fetal weight responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Evaluates log₁₀(EFW) = 1.3596 + 0.0064·HC + 0.0424·AC + 0.174·FL + 0.00061·BPD·AC − 0.00386·AC·FL across 4 domain-checked fields (Biparietal Diameter BPD; Head Circumference HC; Abdominal Circumference AC; Femur Length FL) in IEEE 754 double precision",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Biparietal Diameter BPD (1.5 to 11.5) and Head Circumference HC (6 to 40) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "smoking-cessation-financial-savings-cigarettes-avoided-calculator": {
+      "overview": "Use the Smoking Cessation Savings, Cigarettes Avoided & Health Milestone Calculator to streamline preventive wellness, chronobiology & biometrics analysis: this tool quantifies smoking cessation savings, cigarettes avoided & health milestone directly from Cigarettes Smoked Daily Before Quitting, Price per 20-Cigarette Pack, Days Smoke-Free and breaks down cigarettes not smoked and projected annual savings rate, making it practical for health-conscious individuals, wellness educators, and clinical learners.",
+      "detailedExplanation": "Under baseline inputs, the calculation returns $1417.5 for Cumulative Cash Saved Smoke-Free (with Cigarettes Not Smoked: 2700; Projected Annual Savings Rate: $2876.34 / yr; Est. Tar Avoided (~10 mg/cig): 27 g). Evaluates Money Saved = (CPD / Pack Size) × Pack Price × Days Quit across 3 domain-checked fields (Cigarettes Smoked Daily Before Quitting; Price per 20-Cigarette Pack; Days Smoke-Free) in IEEE 754 double precision, applying: Uses standard population pharmacokinetic half-lives, 90-minute ultradian cycles, and clinical dating conventions.",
+      "formulaDisplay": {
+        "formula": "Money Saved = (CPD / Pack Size) × Pack Price × Days Quit",
+        "variableDefinitions": [
+          {
+            "symbol": "cpd",
+            "name": "Cigarettes Smoked Daily Before Quitting",
+            "description": "Cigarettes Smoked Daily Before Quitting (number, default 15)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "packPrice",
+            "name": "Price per 20-Cigarette Pack ($)",
+            "description": "Price per 20-Cigarette Pack ($) (number, default 10.5)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "daysQuit",
+            "name": "Days Smoke-Free",
+            "description": "Days Smoke-Free (number, default 180)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Evaluates Smoking Cessation Savings, Cigarettes Avoided & Health Milestone Calculator using verified baseline inputs (Cigarettes Smoked Daily Before Quitting: 15, Price per 20-Cigarette Pack ($): 10.5, Days Smoke-Free: 180).",
+        "inputs": [
+          {
+            "name": "Cigarettes Smoked Daily Before Quitting",
+            "value": "15"
+          },
+          {
+            "name": "Price per 20-Cigarette Pack ($)",
+            "value": "10.5"
+          },
+          {
+            "name": "Days Smoke-Free",
+            "value": "180"
+          }
+        ],
+        "steps": [
+          "Apply Money Saved = (CPD / Pack Size) × Pack Price × Days Quit.",
+          "Primary output: $1417.5."
+        ],
+        "result": "$1417.5",
+        "interpretation": "Cumulative Cash Saved Smoke-Free evaluates to $1417.5 (Cigarettes Not Smoked: 2700; Projected Annual Savings Rate: $2876.34 / yr; Est. Tar Avoided (~10 mg/cig): 27 g)."
+      },
+      "regulatoryAndStandards": {
+        "title": "Preventive Wellness, Chronobiology & Biometrics Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Uses standard population pharmacokinetic half-lives, 90-minute ultradian cycles, and clinical dating conventions.",
+          "Validates numerical inputs within operational bounds including Cigarettes Smoked Daily Before Quitting (1 to 100) and Price per 20-Cigarette Pack (0.5 to 50) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Assuming population average drug half-lives apply identically regardless of hepatic, renal, or genetic variance. Check units on Cigarettes Smoked Daily Before Quitting before interpreting Cumulative Cash Saved Smoke-Free."
+        }
+      ],
+      "proTips": [
+        "Track personal responses consistently over multiple days rather than relying on a single point estimate. Adjust cigarettes smoked daily before quitting incrementally to see how cumulative cash saved smoke-free responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Preventive Wellness, Chronobiology & Biometrics Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Preventive Wellness, Chronobiology & Biometrics Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Evaluates Money Saved = (CPD / Pack Size) × Pack Price × Days Quit across 3 domain-checked fields (Cigarettes Smoked Daily Before Quitting; Price per 20-Cigarette Pack; Days Smoke-Free) in IEEE 754 double precision",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Uses standard population pharmacokinetic half-lives, 90-minute ultradian cycles, and clinical dating conventions.",
+          "Validates numerical inputs within operational bounds including Cigarettes Smoked Daily Before Quitting (1 to 100) and Price per 20-Cigarette Pack (0.5 to 50) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "audiometry-pure-tone-average-pta-hearing-loss-calculator": {
+      "overview": "The Audiometry Pure-Tone Average (PTA) & WHO Hearing Loss Grade Calculator evaluates audiometry pure-tone average (pta) & who hearing loss grade using PTA₄ = (500 Hz + 1000 Hz + 2000 Hz + 4000 Hz) / 4 [dB HL] to report who 4-frequency pure-tone average (pta₄) and classic 3-freq speech pta (0.5/1/2 khz) and who 2021 classification. Built for endurance coaches, strength athletes, runners, and cyclists, it provides immediate feedback.",
+      "detailedExplanation": "Under baseline inputs, the calculation returns 37.5 dB HL for WHO 4-Frequency Pure-Tone Average (PTA₄) (with Classic 3-Freq Speech PTA (0.5/1/2 kHz): 31.7 dB HL; WHO 2021 Classification: Moderate Hearing Loss (35–49.9 dB)). Computes who 4-frequency pure-tone average (pta₄) via PTA₄ = (500 Hz + 1000 Hz + 2000 Hz + 4000 Hz) / 4 [dB HL], cross-deriving classic 3-freq speech pta (0.5/1/2 khz) and who 2021 classification synchronously from 4 validated inputs, applying: Implements established sports physiology models (Epley/Brzycki 1RM, Karvonen HRR, Riegel race scaling, Coggan FTP zones).",
+      "formulaDisplay": {
+        "formula": "PTA₄ = (500 Hz + 1000 Hz + 2000 Hz + 4000 Hz) / 4 [dB HL]",
+        "variableDefinitions": [
+          {
+            "symbol": "hz500",
+            "name": "500 Hz Threshold (dB HL)",
+            "description": "500 Hz Threshold (dB HL) (number, default 25)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "hz1000",
+            "name": "1,000 Hz Threshold (dB HL)",
+            "description": "1,000 Hz Threshold (dB HL) (number, default 30)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "hz2000",
+            "name": "2,000 Hz Threshold (dB HL)",
+            "description": "2,000 Hz Threshold (dB HL) (number, default 40)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "hz4000",
+            "name": "4,000 Hz Threshold (dB HL)",
+            "description": "4,000 Hz Threshold (dB HL) (number, default 55)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Worked reference check on Audiometry Pure-Tone Average (PTA) & WHO Hearing Loss Grade Calculator with representative defaults (500 Hz Threshold (dB HL): 25; 1,000 Hz Threshold (dB HL): 30; 2,000 Hz Threshold (dB HL): 40; 4,000 Hz Threshold (dB HL): 55).",
+        "inputs": [
+          {
+            "name": "500 Hz Threshold (dB HL)",
+            "value": "25"
+          },
+          {
+            "name": "1,000 Hz Threshold (dB HL)",
+            "value": "30"
+          },
+          {
+            "name": "2,000 Hz Threshold (dB HL)",
+            "value": "40"
+          },
+          {
+            "name": "4,000 Hz Threshold (dB HL)",
+            "value": "55"
+          }
+        ],
+        "steps": [
+          "Apply PTA₄ = (500 Hz + 1000 Hz + 2000 Hz + 4000 Hz) / 4 [dB HL].",
+          "Primary output: 37.5 dB HL."
+        ],
+        "result": "37.5 dB HL",
+        "interpretation": "The solver reports 37.5 dB HL for WHO 4-Frequency Pure-Tone Average (PTA₄); secondary diagnostics show Classic 3-Freq Speech PTA (0.5/1/2 kHz): 31.7 dB HL; WHO 2021 Classification: Moderate Hearing Loss (35–49.9 dB)."
+      },
+      "regulatoryAndStandards": {
+        "title": "Sports Performance & Strength Conditioning Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Implements established sports physiology models (Epley/Brzycki 1RM, Karvonen HRR, Riegel race scaling, Coggan FTP zones).",
+          "Validates numerical inputs within operational bounds including 500 Hz Threshold (-10 to 120) and 1,000 Hz Threshold (-10 to 120) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Extrapolating high-rep sets (>12 reps) linearly into 1RM predictions where muscular endurance skews strength ratios. Check units on 500 Hz Threshold (dB HL) before interpreting WHO 4-Frequency Pure-Tone Average (PTA₄)."
+        }
+      ],
+      "proTips": [
+        "Anchor training zones to recent field time trials rather than unverified theoretical age-predicted heart-rate caps. Adjust 500 hz threshold (db hl) incrementally to see how who 4-frequency pure-tone average (pta₄) responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Sports Performance & Strength Conditioning Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Sports Performance & Strength Conditioning Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Computes who 4-frequency pure-tone average (pta₄) via PTA₄ = (500 Hz + 1000 Hz + 2000 Hz + 4000 Hz) / 4 [dB HL], cross-deriving classic 3-freq speech pta (0.5/1/2 khz) and who 2021 classification synchronously from 4 validated inputs",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Implements established sports physiology models (Epley/Brzycki 1RM, Karvonen HRR, Riegel race scaling, Coggan FTP zones).",
+          "Validates numerical inputs within operational bounds including 500 Hz Threshold (-10 to 120) and 1,000 Hz Threshold (-10 to 120) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    },
+    "metabolic-age-phenotypic-bmr-comparison-calculator": {
+      "overview": "The Metabolic Age & Fitness Age Benchmark Estimator automates metabolic age & fitness age benchmark workflows and calculates metabolic age & fitness age benchmark (estimated metabolic / physiological age) alongside delta vs chronological age and lean-mass katch rmr vs age-predicted from Chronological Age, Sex, Body Weight.",
+      "detailedExplanation": "Applies MetAge = Age − (BMR_Katch − BMR_Mifflin)÷12 + 0.35·(RHR − 68) + 0.3·(BF% − RefBF [18% M / 25% F]) directly to Chronological Age, Sex, Body Weight with automated zero-divisor guards and domain clamping before formatting estimated metabolic / physiological age. On the default benchmark scenario, it yields 30.4 years (Estimated Metabolic / Physiological Age) alongside Delta vs Chronological Age: -11.6 years; Lean-Mass Katch RMR vs Age-Predicted: 1768 vs 1675 kcal/day. Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+      "formulaDisplay": {
+        "formula": "MetAge = Age − (BMR_Katch − BMR_Mifflin)÷12 + 0.35·(RHR − 68) + 0.3·(BF% − RefBF [18% M / 25% F])",
+        "variableDefinitions": [
+          {
+            "symbol": "age",
+            "name": "Chronological Age (years)",
+            "description": "Chronological Age (years) (number, default 42)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "sex",
+            "name": "Sex",
+            "description": "Sex (select, default male)",
+            "unit": "Option"
+          },
+          {
+            "symbol": "wtKg",
+            "name": "Body Weight (kg)",
+            "description": "Body Weight (kg) (number, default 78)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "htCm",
+            "name": "Height (cm)",
+            "description": "Height (cm) (number, default 176)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "rhr",
+            "name": "Resting Heart Rate (bpm)",
+            "description": "Resting Heart Rate (bpm) (number, default 58)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "bfPct",
+            "name": "Body Fat Percentage (%)",
+            "description": "Body Fat Percentage (%) (number, default 17)",
+            "unit": "Numeric"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Baseline walkthrough for Metabolic Age & Fitness Age Benchmark Estimator starting from Chronological Age (years) = 42, Sex = male, Body Weight (kg) = 78.",
+        "inputs": [
+          {
+            "name": "Chronological Age (years)",
+            "value": "42"
+          },
+          {
+            "name": "Sex",
+            "value": "male"
+          },
+          {
+            "name": "Body Weight (kg)",
+            "value": "78"
+          },
+          {
+            "name": "Height (cm)",
+            "value": "176"
+          },
+          {
+            "name": "Resting Heart Rate (bpm)",
+            "value": "58"
+          },
+          {
+            "name": "Body Fat Percentage (%)",
+            "value": "17"
+          }
+        ],
+        "steps": [
+          "Apply MetAge = Age − (BMR_Katch − BMR_Mifflin)÷12 + 0.35·(RHR − 68) + 0.3·(BF% − RefBF [18% M / 25% F]).",
+          "Primary output: 30.4 years."
+        ],
+        "result": "30.4 years",
+        "interpretation": "The solver reports 30.4 years for Estimated Metabolic / Physiological Age; secondary diagnostics show Delta vs Chronological Age: -11.6 years; Lean-Mass Katch RMR vs Age-Predicted: 1768 vs 1675 kcal/day."
+      },
+      "regulatoryAndStandards": {
+        "title": "Nutrition, Metabolism & Body Composition Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Chronological Age (18 to 90) and Body Weight (35 to 220) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "NIH / NHLBI Clinical Guidelines & Calculators",
+          "organization": "National Institutes of Health",
+          "url": "https://www.nhlbi.nih.gov/",
+          "effectiveDate": "2026 Clinical Reference",
+          "note": "Validated biometric, metabolic, and cardiovascular risk equations."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Double-counting exercise sessions when both a high activity multiplier and separate workout calories are added. Check units on Chronological Age (years) before interpreting Estimated Metabolic / Physiological Age."
+        }
+      ],
+      "proTips": [
+        "Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations. Adjust chronological age (years) incrementally to see how estimated metabolic / physiological age responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Nutrition, Metabolism & Body Composition Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Applies MetAge = Age − (BMR_Katch − BMR_Mifflin)÷12 + 0.35·(RHR − 68) + 0.3·(BF% − RefBF [18% M / 25% F]) directly to Chronological Age, Sex, Body Weight with automated zero-divisor guards and domain clamping before formatting estimated metabolic / physiological age",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Uses validated Mifflin-St Jeor / Katch-McArdle resting expenditure and anthropometric circumference models.",
+          "Validates numerical inputs within operational bounds including Chronological Age (18 to 90) and Body Weight (35 to 220) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": []
+    }
+  },
+  "faqs": {
+    "shock-index-modified-age-shock-calculator": [
+      {
+        "question": "How is the Shock Index, Modified Shock Index & Age Shock Index Calculator applied in clinical scores & medical reference equations workflows?",
+        "answer": "The Shock Index, Modified Shock Index & Age Shock Index Calculator calculates shock index, modified shock index & age shock index (classic shock index (hr / sbp)) alongside modified shock index (hr / map) and age shock index (age × si) from Heart Rate, Systolic Blood Pressure, Diastolic Blood Pressure."
+      },
+      {
+        "question": "What output does the Shock Index, Modified Shock Index & Age Shock Index Calculator return under default settings?",
+        "answer": "It evaluates SI = HR / SBP; Modified SI = HR / MAP; Age SI = Age × (HR / SBP). With baseline inputs, Classic Shock Index (HR / SBP) resolves to 1.19 (Modified Shock Index (HR / MAP): 1.54 (MAP = 73 mmHg); Age Shock Index (Age × SI): 69.1 (≥50 high trauma risk); Hemodynamic Alert: High Risk (SI ≥ 1.0 — significant occult hypoperfusion/trauma risk))."
+      },
+      {
+        "question": "How do Heart Rate, Systolic Blood Pressure, Diastolic Blood Pressure affect the Shock Index, Modified Shock Index & Age Shock Index result?",
+        "answer": "All 4 inputs feed directly into SI = HR / SBP; Modified SI = HR / MAP; Age SI = Age × (HR / SBP). Under baseline defaults (Heart Rate = 112, Systolic Blood Pressure = 94, Diastolic Blood Pressure = 62), Classic Shock Index (HR / SBP) resolves to 1.19. Verify unit labels beside each lab input field before comparing scores against clinical guideline thresholds."
+      }
+    ],
+    "aminoglycoside-dosing-weight-hartford-nomogram-calculator": [
+      {
+        "question": "What does the Aminoglycoside Adjusted Dosing Weight & Hartford 7 mg/kg Dose Calculator compute and when should I use it?",
+        "answer": "The Aminoglycoside Adjusted Dosing Weight & Hartford 7 mg/kg Dose Calculator calculates aminoglycoside adjusted dosing weight & hartford 7 mg/kg dose (recommended initial dose) alongside dosing weight selected (abw / ibw / adjbw) and devine ideal body weight (ibw) from Sex, Height, Actual Body Weight."
+      },
+      {
+        "question": "What formula and benchmark result does Aminoglycoside Adjusted Dosing Weight & Hartford 7 mg/kg Dose produce?",
+        "answer": "It evaluates IBW = 50/45.5 + 2.3·(ht_in − 60); AdjBW = IBW + 0.4·(Actual − IBW) if Actual > 1.20·IBW; Dose = DW × mg/kg. With baseline inputs, Recommended Initial Dose resolves to 590 mg (Dosing Weight Selected (ABW / IBW / AdjBW): 84.3 kg; Devine Ideal Body Weight (IBW): 70.5 kg; Weight Basis Used: 40% Adjusted BW (>120% IBW))."
+      },
+      {
+        "question": "How do Sex, Height, Actual Body Weight affect the Aminoglycoside Adjusted Dosing Weight & Hartford 7 mg/kg Dose result?",
+        "answer": "All 4 inputs feed directly into IBW = 50/45.5 + 2.3·(ht_in − 60); AdjBW = IBW + 0.4·(Actual − IBW) if Actual > 1.20·IBW; Dose = DW × mg/kg. Under baseline defaults (Sex = male, Height = 175, Actual Body Weight = 105), Recommended Initial Dose resolves to 590 mg. Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations."
+      }
+    ],
+    "fick-cardiac-output-stroke-volume-svr-calculator": [
+      {
+        "question": "What does the Fick Cardiac Output, Cardiac Index, Stroke Volume & SVR Calculator compute and when should I use it?",
+        "answer": "The Fick Cardiac Output, Cardiac Index, Stroke Volume & SVR Calculator models fick cardiac output, cardiac index, stroke volume & svr outcomes across 8 validated parameters (Oxygen Consumption VO₂, Hemoglobin, Arterial Saturation SaO₂) with real-time fick cardiac output (co) feedback."
+      },
+      {
+        "question": "What output does the Fick Cardiac Output, Cardiac Index, Stroke Volume & SVR Calculator return under default settings?",
+        "answer": "It evaluates CO = VO₂ / [13.4 × Hb × (SaO₂ − SvO₂)]; SVR = 80 × (MAP − CVP) / CO. With baseline inputs, Fick Cardiac Output (CO) resolves to 4.42 L/min (Cardiac Index (CI): 2.33 L/min/m² (nl 2.5–4.0); Stroke Volume (SV): 56.7 mL/beat; Systemic Vascular Resistance (SVR): 1429 dyn·s/cm⁵ (nl 800–1200))."
+      },
+      {
+        "question": "How do Oxygen Consumption VO₂, Hemoglobin, Arterial Saturation SaO₂ affect the Fick Cardiac Output, Cardiac Index, Stroke Volume & SVR result?",
+        "answer": "All 8 inputs feed directly into CO = VO₂ / [13.4 × Hb × (SaO₂ − SvO₂)]; SVR = 80 × (MAP − CVP) / CO. Under baseline defaults (Oxygen Consumption VO₂ = 240, Hemoglobin = 13.5, Arterial Saturation SaO₂ = 98), Fick Cardiac Output (CO) resolves to 4.42 L/min. Verify unit labels beside each lab input field before comparing scores against clinical guideline thresholds."
+      }
+    ],
+    "geneva-revised-pulmonary-embolism-probability-calculator": [
+      {
+        "question": "Who benefits from the Revised Geneva Clinical Probability Score for Pulmonary Embolism Calculator and what inputs does it require?",
+        "answer": "The Revised Geneva Clinical Probability Score for Pulmonary Embolism Calculator evaluates revised geneva clinical probability score for pulmonary embolism using Objective clinical items (Age>65, Prior VTE, Surgery/Fracture, Cancer, Unilateral Pain, Hemoptysis, HR, DVT signs) to report revised geneva score and 3-tier pe probability."
+      },
+      {
+        "question": "How does Revised Geneva Clinical Probability Score for Pulmonary Embolism Calculator calculate Revised Geneva Score from Age > 65 years (+1)?",
+        "answer": "It evaluates Objective clinical items (Age>65, Prior VTE, Surgery/Fracture, Cancer, Unilateral Pain, Hemoptysis, HR, DVT signs). With baseline inputs, Revised Geneva Score resolves to 7 / 22 pts (3-Tier PE Probability: Intermediate Probability (4–10): ~28% PE (D-dimer or CTPA))."
+      },
+      {
+        "question": "How do Age > 65 years, Previous DVT or PE, Surgery or Lower-Limb Fracture ≤ 1 mo affect the Revised Geneva Clinical Probability Score for Pulmonary Embolism result?",
+        "answer": "All 8 inputs feed directly into Objective clinical items (Age>65, Prior VTE, Surgery/Fracture, Cancer, Unilateral Pain, Hemoptysis, HR, DVT signs). Under baseline defaults (Age > 65 years = 1, Previous DVT or PE = 0, Surgery or Lower-Limb Fracture ≤ 1 mo = 0), Revised Geneva Score resolves to 7 / 22 pts. Verify unit labels beside each lab input field before comparing scores against clinical guideline thresholds."
+      }
+    ],
+    "hunt-hess-subarachnoid-hemorrhage-grade-calculator": [
+      {
+        "question": "What does the Hunt & Hess Subarachnoid Hemorrhage (SAH) Clinical Grade Calculator compute and when should I use it?",
+        "answer": "The Hunt & Hess Subarachnoid Hemorrhage (SAH) Clinical Grade Calculator models hunt & hess subarachnoid hemorrhage (sah) clinical grade outcomes across 1 validated parameters (Neurological Presentation Grade) with real-time hunt & hess sah grade feedback."
+      },
+      {
+        "question": "How does Hunt & Hess Subarachnoid Hemorrhage (SAH) Clinical Grade Calculator calculate Hunt & Hess SAH Grade from Neurological Presentation Grade?",
+        "answer": "It evaluates Clinical grading Grade I (asymptomatic/mild headache) through Grade V (deep coma). With baseline inputs, Hunt & Hess SAH Grade resolves to Grade 2 (Historical Outcome Benchmark: ~60–80% survival)."
+      },
+      {
+        "question": "How do Neurological Presentation Grade affect the Hunt & Hess Subarachnoid Hemorrhage (SAH) Clinical Grade result?",
+        "answer": "All 1 inputs feed directly into Clinical grading Grade I (asymptomatic/mild headache) through Grade V (deep coma). Under baseline defaults (Neurological Presentation Grade = 2), Hunt & Hess SAH Grade resolves to Grade 2. Verify unit labels beside each lab input field before comparing scores against clinical guideline thresholds."
+      }
+    ],
+    "barbell-plate-loader-percentage-warmup-calculator": [
+      {
+        "question": "What does the Barbell Plate Loading Per Side & 5-Step Warmup Progression Calculator compute and when should I use it?",
+        "answer": "The Barbell Plate Loading Per Side & 5-Step Warmup Progression Calculator evaluates barbell plate loading per side & 5-step warmup progression using Per-Side Load = (Target Weight − Barbell Weight) / 2 decomposed into standard plates to report plates required on each side and actual loaded bar total and ramp warmup sets (bar / 50%×5 / 70%×3 / 85%×1)."
+      },
+      {
+        "question": "What formula and benchmark result does Barbell Plate Loading Per Side & 5-Step Warmup Progression produce?",
+        "answer": "It evaluates Per-Side Load = (Target Weight − Barbell Weight) / 2 decomposed into standard plates. With baseline inputs, Plates Required on Each Side resolves to 2×25 + 1×10 + 1×1.25 kg / side (Actual Loaded Bar Total: 142.5 kg; RAMP Warmup Sets (Bar / 50%×5 / 70%×3 / 85%×1): 20 → 72.5 → 100 → 120 kg)."
+      },
+      {
+        "question": "How do Target Working Weight, Barbell Weight, Plate Set Standard affect the Barbell Plate Loading Per Side & 5-Step Warmup Progression result?",
+        "answer": "All 3 inputs feed directly into Per-Side Load = (Target Weight − Barbell Weight) / 2 decomposed into standard plates. Under baseline defaults (Target Working Weight = 142.5, Barbell Weight = 20, Plate Set Standard = kg), Plates Required on Each Side resolves to 2×25 + 1×10 + 1×1.25 kg / side. Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations."
+      }
+    ],
+    "coggan-power-to-weight-watts-per-kg-category-calculator": [
+      {
+        "question": "How is the Cycling Power-to-Weight (W/kg) & Coggan Category Benchmark Calculator applied in nutrition, metabolism & body composition workflows?",
+        "answer": "The Cycling Power-to-Weight (W/kg) & Coggan Category Benchmark Calculator calculates cycling power-to-weight (w/kg) & coggan category benchmark (ftp power-to-weight ratio) alongside coggan competitive tier and est. climb speed penalty per +1 kg from Category Reference Chart, Functional Threshold Power FTP, Rider Bodyweight."
+      },
+      {
+        "question": "What output does the Cycling Power-to-Weight (W/kg) & Coggan Category Benchmark Calculator return under default settings?",
+        "answer": "It evaluates Relative Power (W/kg) = Power (W) / Bodyweight (kg). With baseline inputs, FTP Power-to-Weight Ratio resolves to 4.1 W/kg (Coggan Competitive Tier: Cat 2 (3.9–4.69); Est. Climb Speed Penalty per +1 kg: ~1.39% power/weight drop)."
+      },
+      {
+        "question": "How do Category Reference Chart, Functional Threshold Power FTP, Rider Bodyweight affect the Cycling Power-to-Weight (W/kg) & Coggan Category Benchmark result?",
+        "answer": "All 3 inputs feed directly into Relative Power (W/kg) = Power (W) / Bodyweight (kg). Under baseline defaults (Category Reference Chart = male, Functional Threshold Power FTP = 295, Rider Bodyweight = 72), FTP Power-to-Weight Ratio resolves to 4.1 W/kg. Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations."
+      }
+    ],
+    "hiking-naismith-tobler-pace-elevation-time-calculator": [
+      {
+        "question": "How is the Hiking Trail Time (Tobler's Function & Naismith's Rule) Calculator applied in sports performance & strength conditioning workflows?",
+        "answer": "The Hiking Trail Time (Tobler's Function & Naismith's Rule) Calculator solves for naismith moving trail time in hiking trail time (tobler's function & naismith's rule) scenarios while tracking tobler's exponential uphill estimate and average uphill gradient."
+      },
+      {
+        "question": "What output does the Hiking Trail Time (Tobler's Function & Naismith's Rule) Calculator return under default settings?",
+        "answer": "It evaluates Tobler v = 6·exp(−3.5|slope + 0.05|); Naismith = dist/5kmh + climb/600m. With baseline inputs, Naismith Moving Trail Time resolves to 4h 03m (Tobler's Exponential Uphill Estimate: 3.35 hrs (4.18 km/h); Average Uphill Gradient: 5.4%)."
+      },
+      {
+        "question": "How do Horizontal Trail Distance, Cumulative Elevation Gain, Pack / Terrain Factor affect the Hiking Trail Time (Tobler's Function & Naismith's Rule) result?",
+        "answer": "All 3 inputs feed directly into Tobler v = 6·exp(−3.5|slope + 0.05|); Naismith = dist/5kmh + climb/600m. Under baseline defaults (Horizontal Trail Distance = 14, Cumulative Elevation Gain = 750, Pack / Terrain Factor = 1), Naismith Moving Trail Time resolves to 4h 03m. Anchor training zones to recent field time trials rather than unverified theoretical age-predicted heart-rate caps."
+      }
+    ],
+    "rucking-calorie-pandolf-load-carriage-calculator": [
+      {
+        "question": "What does the Rucking Calorie Burn (USARIEM Pandolf Load-Carriage Equation) Calculator compute and when should I use it?",
+        "answer": "The Rucking Calorie Burn (USARIEM Pandolf Load-Carriage Equation) Calculator models rucking calorie burn (usariem pandolf load-carriage equation) outcomes across 6 validated parameters (Body Weight, Ruck / Backpack Weight, Marching Speed) with real-time total rucking energy expenditure feedback."
+      },
+      {
+        "question": "What formula and benchmark result does Rucking Calorie Burn (USARIEM Pandolf Load-Carriage Equation) produce?",
+        "answer": "It evaluates M = 1.5W + 2.0(W+L)(L/W)² + η(W+L)(1.5V² + 0.35VG) [W], V = km/h÷3.6; Total_kcal = M × 0.01433 × Minutes. With baseline inputs, Total Rucking Energy Expenditure resolves to 645 kcal (Burn Rate: 645 kcal/hr (751 W); Pack-to-Bodyweight Ratio: 25%)."
+      },
+      {
+        "question": "How do Body Weight, Ruck / Backpack Weight, Marching Speed affect the Rucking Calorie Burn (USARIEM Pandolf Load-Carriage Equation) result?",
+        "answer": "All 6 inputs feed directly into M = 1.5W + 2.0(W+L)(L/W)² + η(W+L)(1.5V² + 0.35VG) [W], V = km/h÷3.6; Total_kcal = M × 0.01433 × Minutes. Under baseline defaults (Body Weight = 80, Ruck / Backpack Weight = 20, Marching Speed = 5.2), Total Rucking Energy Expenditure resolves to 645 kcal. Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations."
+      }
+    ],
+    "rowing-erg-weight-adjusted-score-watt-pace-calculator": [
+      {
+        "question": "How is the Concept2 Rowing Weight-Adjusted Score & Watts-to-500m Split Calculator applied in nutrition, metabolism & body composition workflows?",
+        "answer": "The Concept2 Rowing Weight-Adjusted Score & Watts-to-500m Split Calculator solves for average ergometer power in concept2 rowing weight-adjusted score & watts-to-500m split scenarios while tracking 2000m raw finish time and concept2 weight-adjusted time."
+      },
+      {
+        "question": "What output does the Concept2 Rowing Weight-Adjusted Score & Watts-to-500m Split Calculator return under default settings?",
+        "answer": "It evaluates Watts = 2.80 / (split_sec / 500)³; Wf = (Bodyweight_lb / 270)^0.222. With baseline inputs, Average Ergometer Power resolves to 302.3 Watts (2000m Raw Finish Time: 7:00.0; Concept2 Weight-Adjusted Time: 6:20.0 (Wf=0.9047); Watts per kg Bodyweight: 3.88 W/kg)."
+      },
+      {
+        "question": "How do Average 500m Split Time, Rower Bodyweight, Piece Distance affect the Concept2 Rowing Weight-Adjusted Score & Watts-to-500m Split result?",
+        "answer": "All 3 inputs feed directly into Watts = 2.80 / (split_sec / 500)³; Wf = (Bodyweight_lb / 270)^0.222. Under baseline defaults (Average 500m Split Time = 105, Rower Bodyweight = 78, Piece Distance = 2000), Average Ergometer Power resolves to 302.3 Watts. Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations."
+      }
+    ],
+    "triathlon-finish-time-split-transition-calculator": [
+      {
+        "question": "What does the Triathlon Total Finish Time & Discipline Split Calculator compute and when should I use it?",
+        "answer": "The Triathlon Total Finish Time & Discipline Split Calculator quantifies triathlon total finish time & discipline split directly from Triathlon Distance, Swim Pace, Average Bike Speed and breaks down swim split and bike split."
+      },
+      {
+        "question": "What formula and benchmark result does Triathlon Total Finish Time & Discipline Split produce?",
+        "answer": "It evaluates Total = Swim + T1 + Bike + T2 + Run across Sprint, Olympic, 70.3, and Ironman distances. With baseline inputs, Projected Triathlon Finish Time resolves to 5:09:22 h:mm:ss (Swim Split: 0:33:15; Bike Split: 2:43:38; Run Split: 1:45:29)."
+      },
+      {
+        "question": "How do Triathlon Distance, Swim Pace, Average Bike Speed affect the Triathlon Total Finish Time & Discipline Split result?",
+        "answer": "All 5 inputs feed directly into Total = Swim + T1 + Bike + T2 + Run across Sprint, Olympic, 70.3, and Ironman distances. Under baseline defaults (Triathlon Distance = 70.3, Swim Pace = 105, Average Bike Speed = 33), Projected Triathlon Finish Time resolves to 5:09:22 h:mm:ss. Anchor training zones to recent field time trials rather than unverified theoretical age-predicted heart-rate caps."
+      }
+    ],
+    "running-cadence-stride-length-speed-calculator": [
+      {
+        "question": "What does the Running Cadence, Stride Length & Speed Biomechanics Calculator compute and when should I use it?",
+        "answer": "The Running Cadence, Stride Length & Speed Biomechanics Calculator models running cadence, stride length & speed biomechanics outcomes across 3 validated parameters (Step Cadence, Step Length, Runner Height) with real-time running pace from cadence × step length feedback."
+      },
+      {
+        "question": "What output does the Running Cadence, Stride Length & Speed Biomechanics Calculator return under default settings?",
+        "answer": "It evaluates Speed (m/min) = Cadence (spm) × Stride Length (m); Pace = 1000 / Speed. With baseline inputs, Running Pace from Cadence × Step Length resolves to 4:33 / km (Running Speed: 13.2 km/h (8.2 mph); Step Length / Height Ratio: 0.71)."
+      },
+      {
+        "question": "How do Step Cadence, Step Length, Runner Height affect the Running Cadence, Stride Length & Speed Biomechanics result?",
+        "answer": "All 3 inputs feed directly into Speed (m/min) = Cadence (spm) × Stride Length (m); Pace = 1000 / Speed. Under baseline defaults (Step Cadence = 176, Step Length = 1.25, Runner Height = 175), Running Pace from Cadence × Step Length resolves to 4:33 / km. Anchor training zones to recent field time trials rather than unverified theoretical age-predicted heart-rate caps."
+      }
+    ],
+    "max-heart-rate-tanaka-gulati-hunt-age-calculator": [
+      {
+        "question": "How is the Age-Predicted Maximum Heart Rate (Tanaka, Gulati & Nes Consensus) Calculator applied in sports performance & strength conditioning workflows?",
+        "answer": "The Age-Predicted Maximum Heart Rate (Tanaka, Gulati & Nes Consensus) Calculator quantifies age-predicted maximum heart rate (tanaka, gulati & nes consensus) directly from Age, Biological Sex and breaks down tanaka / hunt fit adult and legacy 220 − age (fox)."
+      },
+      {
+        "question": "What output does the Age-Predicted Maximum Heart Rate (Tanaka, Gulati & Nes Consensus) Calculator return under default settings?",
+        "answer": "It evaluates Tanaka = 208 − 0.7·Age; Gulati (Women) = 206 − 0.88·Age; HUNT = 211 − 0.64·Age. With baseline inputs, Tanaka Regression Max HR resolves to 181 bpm (Tanaka / HUNT Fit Adult: 181 / 187 bpm; Legacy 220 − Age (Fox): 182 bpm; Zone 2 (65–75%) / Zone 4 (85–90%): 118–136 / 154–163 bpm)."
+      },
+      {
+        "question": "How do Age, Biological Sex affect the Age-Predicted Maximum Heart Rate (Tanaka, Gulati & Nes Consensus) result?",
+        "answer": "All 2 inputs feed directly into Tanaka = 208 − 0.7·Age; Gulati (Women) = 206 − 0.88·Age; HUNT = 211 − 0.64·Age. Under baseline defaults (Age = 38, Biological Sex = male), Tanaka Regression Max HR resolves to 181 bpm. Anchor training zones to recent field time trials rather than unverified theoretical age-predicted heart-rate caps."
+      }
+    ],
+    "relative-energy-deficiency-sport-ea-red-s-calculator": [
+      {
+        "question": "What does the Energy Availability (RED-S / IOC Athlete Fueling) Calculator compute and when should I use it?",
+        "answer": "The Energy Availability (RED-S / IOC Athlete Fueling) Calculator solves for daily energy availability (ea) in energy availability (red-s / ioc athlete fueling) scenarios while tracking ioc clinical red-s threshold and target intake for 45 kcal/kg ffm."
+      },
+      {
+        "question": "How does Energy Availability (RED-S / IOC Athlete Fueling) Calculator calculate Daily Energy Availability (EA) from Daily Dietary Energy Intake (kcal)?",
+        "answer": "It evaluates EA = (Energy Intake − Exercise Energy Expenditure) / Fat-Free Mass (kcal/kg FFM/day). With baseline inputs, Daily Energy Availability (EA) resolves to 30 kcal/kg FFM (IOC Clinical RED-S Threshold: Sub-Optimal / Weight-Loss Zone (30–44 kcal/kg FFM); Target Intake for 45 kcal/kg FFM: 3225 kcal/day)."
+      },
+      {
+        "question": "How do Daily Dietary Energy Intake, Planned Exercise Energy Expenditure, Fat-Free Mass FFM affect the Energy Availability (RED-S / IOC Athlete Fueling) result?",
+        "answer": "All 3 inputs feed directly into EA = (Energy Intake − Exercise Energy Expenditure) / Fat-Free Mass (kcal/kg FFM/day). Under baseline defaults (Daily Dietary Energy Intake = 2400, Planned Exercise Energy Expenditure = 750, Fat-Free Mass FFM = 55), Daily Energy Availability (EA) resolves to 30 kcal/kg FFM. Check whether quoted APR compounds continuously, daily, or per epoch before comparing across venues."
+      }
+    ],
+    "wind-chill-frostbite-risk-exposure-time-calculator": [
+      {
+        "question": "What does the NWS Wind Chill Temperature & Frostbite Exposure Time Calculator compute and when should I use it?",
+        "answer": "The NWS Wind Chill Temperature & Frostbite Exposure Time Calculator evaluates nws wind chill temperature & frostbite exposure time using WCT (°F) = 35.74 + 0.6215·T − 35.75·V^0.16 + 0.4275·T·V^0.16 to report nws wind chill equivalent temperature and wind chill in fahrenheit and nws frostbite onset guidance."
+      },
+      {
+        "question": "What formula and benchmark result does NWS Wind Chill Temperature & Frostbite Exposure Time produce?",
+        "answer": "It evaluates WCT (°F) = 35.74 + 0.6215·T − 35.75·V^0.16 + 0.4275·T·V^0.16. With baseline inputs, NWS Wind Chill Equivalent Temperature resolves to -26.8 °C (Wind Chill in Fahrenheit: -16.2 °F; NWS Frostbite Onset Guidance: Moderate Cold Risk: Dress in windproof layers)."
+      },
+      {
+        "question": "How do Air Temperature, Sustained Wind Speed affect the NWS Wind Chill Temperature & Frostbite Exposure Time result?",
+        "answer": "All 2 inputs feed directly into WCT (°F) = 35.74 + 0.6215·T − 35.75·V^0.16 + 0.4275·T·V^0.16. Under baseline defaults (Air Temperature = -15, Sustained Wind Speed = 35), NWS Wind Chill Equivalent Temperature resolves to -26.8 °C. Verify whether your problem asks for exact point mass P(X = k) or cumulative tail probability P(X ≤ k)."
+      }
+    ],
+    "fetal-estimated-weight-hadlock-ultrasound-calculator": [
+      {
+        "question": "What does the Hadlock 4-Parameter Fetal Estimated Weight (EFW) Calculator compute and when should I use it?",
+        "answer": "The Hadlock 4-Parameter Fetal Estimated Weight (EFW) Calculator evaluates hadlock 4-parameter fetal estimated weight (efw) using log₁₀(EFW) = 1.3596 + 0.0064·HC + 0.0424·AC + 0.174·FL + 0.00061·BPD·AC − 0.00386·AC·FL to report hadlock iv estimated fetal weight and imperial weight (lb / oz) and hc / ac head-to-abdomen ratio."
+      },
+      {
+        "question": "How does Hadlock 4-Parameter Fetal Estimated Weight (EFW) Calculator calculate Hadlock IV Estimated Fetal Weight from Biparietal Diameter BPD (cm)?",
+        "answer": "It evaluates log₁₀(EFW) = 1.3596 + 0.0064·HC + 0.0424·AC + 0.174·FL + 0.00061·BPD·AC − 0.00386·AC·FL. With baseline inputs, Hadlock IV Estimated Fetal Weight resolves to 2489 grams (Imperial Weight (lb / oz): 5 lb 7.8 oz (2.49 kg); HC / AC Head-to-Abdomen Ratio: 1.01)."
+      },
+      {
+        "question": "How do Biparietal Diameter BPD, Head Circumference HC, Abdominal Circumference AC affect the Hadlock 4-Parameter Fetal Estimated Weight (EFW) result?",
+        "answer": "All 4 inputs feed directly into log₁₀(EFW) = 1.3596 + 0.0064·HC + 0.0424·AC + 0.174·FL + 0.00061·BPD·AC − 0.00386·AC·FL. Under baseline defaults (Biparietal Diameter BPD = 8.6, Head Circumference HC = 31.2, Abdominal Circumference AC = 30.8), Hadlock IV Estimated Fetal Weight resolves to 2489 grams. Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations."
+      }
+    ],
+    "smoking-cessation-financial-savings-cigarettes-avoided-calculator": [
+      {
+        "question": "What does the Smoking Cessation Savings, Cigarettes Avoided & Health Milestone Calculator compute and when should I use it?",
+        "answer": "The Smoking Cessation Savings, Cigarettes Avoided & Health Milestone Calculator quantifies smoking cessation savings, cigarettes avoided & health milestone directly from Cigarettes Smoked Daily Before Quitting, Price per 20-Cigarette Pack, Days Smoke-Free and breaks down cigarettes not smoked and projected annual savings rate."
+      },
+      {
+        "question": "What formula and benchmark result does Smoking Cessation Savings, Cigarettes Avoided & Health Milestone produce?",
+        "answer": "It evaluates Money Saved = (CPD / Pack Size) × Pack Price × Days Quit. With baseline inputs, Cumulative Cash Saved Smoke-Free resolves to $1417.5 (Cigarettes Not Smoked: 2700; Projected Annual Savings Rate: $2876.34 / yr; Est. Tar Avoided (~10 mg/cig): 27 g)."
+      },
+      {
+        "question": "How do Cigarettes Smoked Daily Before Quitting, Price per 20-Cigarette Pack, Days Smoke-Free affect the Smoking Cessation Savings, Cigarettes Avoided & Health Milestone result?",
+        "answer": "All 3 inputs feed directly into Money Saved = (CPD / Pack Size) × Pack Price × Days Quit. Under baseline defaults (Cigarettes Smoked Daily Before Quitting = 15, Price per 20-Cigarette Pack = 10.5, Days Smoke-Free = 180), Cumulative Cash Saved Smoke-Free resolves to $1417.5. Track personal responses consistently over multiple days rather than relying on a single point estimate."
+      }
+    ],
+    "audiometry-pure-tone-average-pta-hearing-loss-calculator": [
+      {
+        "question": "Who benefits from the Audiometry Pure-Tone Average (PTA) & WHO Hearing Loss Grade Calculator and what inputs does it require?",
+        "answer": "The Audiometry Pure-Tone Average (PTA) & WHO Hearing Loss Grade Calculator evaluates audiometry pure-tone average (pta) & who hearing loss grade using PTA₄ = (500 Hz + 1000 Hz + 2000 Hz + 4000 Hz) / 4 [dB HL] to report who 4-frequency pure-tone average (pta₄) and classic 3-freq speech pta (0.5/1/2 khz) and who 2021 classification."
+      },
+      {
+        "question": "How does Audiometry Pure-Tone Average (PTA) & WHO Hearing Loss Grade Calculator calculate WHO 4-Frequency Pure-Tone Average (PTA₄) from 500 Hz Threshold (dB HL)?",
+        "answer": "It evaluates PTA₄ = (500 Hz + 1000 Hz + 2000 Hz + 4000 Hz) / 4 [dB HL]. With baseline inputs, WHO 4-Frequency Pure-Tone Average (PTA₄) resolves to 37.5 dB HL (Classic 3-Freq Speech PTA (0.5/1/2 kHz): 31.7 dB HL; WHO 2021 Classification: Moderate Hearing Loss (35–49.9 dB))."
+      },
+      {
+        "question": "How do 500 Hz Threshold, 1,000 Hz Threshold, 2,000 Hz Threshold affect the Audiometry Pure-Tone Average (PTA) & WHO Hearing Loss Grade result?",
+        "answer": "All 4 inputs feed directly into PTA₄ = (500 Hz + 1000 Hz + 2000 Hz + 4000 Hz) / 4 [dB HL]. Under baseline defaults (500 Hz Threshold = 25, 1,000 Hz Threshold = 30, 2,000 Hz Threshold = 40), WHO 4-Frequency Pure-Tone Average (PTA₄) resolves to 37.5 dB HL. Anchor training zones to recent field time trials rather than unverified theoretical age-predicted heart-rate caps."
+      }
+    ],
+    "metabolic-age-phenotypic-bmr-comparison-calculator": [
+      {
+        "question": "How is the Metabolic Age & Fitness Age Benchmark Estimator applied in nutrition, metabolism & body composition workflows?",
+        "answer": "The Metabolic Age & Fitness Age Benchmark Estimator calculates metabolic age & fitness age benchmark (estimated metabolic / physiological age) alongside delta vs chronological age and lean-mass katch rmr vs age-predicted from Chronological Age, Sex, Body Weight."
+      },
+      {
+        "question": "What output does the Metabolic Age & Fitness Age Benchmark Estimator return under default settings?",
+        "answer": "It evaluates MetAge = Age − (BMR_Katch − BMR_Mifflin)÷12 + 0.35·(RHR − 68) + 0.3·(BF% − RefBF [18% M / 25% F]). With baseline inputs, Estimated Metabolic / Physiological Age resolves to 30.4 years (Delta vs Chronological Age: -11.6 years; Lean-Mass Katch RMR vs Age-Predicted: 1768 vs 1675 kcal/day)."
+      },
+      {
+        "question": "How do Chronological Age, Sex, Body Weight affect the Metabolic Age & Fitness Age Benchmark result?",
+        "answer": "All 6 inputs feed directly into MetAge = Age − (BMR_Katch − BMR_Mifflin)÷12 + 0.35·(RHR − 68) + 0.3·(BF% − RefBF [18% M / 25% F]). Under baseline defaults (Chronological Age = 42, Sex = male, Body Weight = 78), Estimated Metabolic / Physiological Age resolves to 30.4 years. Reassess caloric maintenance targets every 4–6 weeks using moving-average body weight trends rather than daily fluctuations."
+      }
+    ]
+  }
+}

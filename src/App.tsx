@@ -1,12 +1,27 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { isIndexableCalculator, isIndexableCategory } from './config/features';
 import {
+  TOTAL_CALCULATORS,
+  TOTAL_CATEGORIES,
+  TOTAL_POSTS,
   calcCategories,
-  calculators,
   blogCategories,
-  posts,
-  getRelatedPostsForCalculator,
+  featuredCalculators,
+  postsMeta,
+  findCachedCalculator,
+  findCachedPostMeta,
+  getLoadedCategoryCalculators,
+  getLoadedCalculatorsSnapshot,
+  getRelatedPostsForCalculatorSync,
+  getRelatedPostsForCalculatorAsync,
   getRelatedCalculatorForPost,
-} from './data';
+  isAllCalculatorsLoaded,
+  loadAllCalculatorsAsync,
+  loadCalculatorBySlugAsync,
+  loadCategoryCalculatorsAsync,
+  loadFullPostBySlugAsync,
+} from './data/lightCatalog';
+import type { BlogPost } from './types';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { HeroSection } from './components/home/HeroSection';
@@ -14,8 +29,6 @@ import { FeaturedTrendingSection } from './components/home/FeaturedTrendingSecti
 import { TopUsedCalculatorsChart } from './components/home/TopUsedCalculatorsChart';
 import { PopularCalculatorsGrid } from './components/home/PopularCalculatorsGrid';
 import { CategoriesGrid } from './components/home/CategoriesGrid';
-import { CalculatorWrapper } from './components/calculators/CalculatorWrapper';
-import { GenericCalculatorEngine } from './components/calculators/GenericCalculatorEngine';
 import { SEOHead } from './components/seo/SEOHead';
 import { NotFound } from './components/legal/NotFound';
 import { ArrowRight, BookOpen } from 'lucide-react';
@@ -28,11 +41,15 @@ import {
 } from './utils/usageTracker';
 import { useGlobalShortcuts } from './hooks/useGlobalShortcuts';
 import { RoundingPrecisionProvider } from './context/RoundingPrecisionContext';
-import { CalculatorEngineRenderer } from './components/calculators/CalculatorEngineRenderer';
-import { getDefaultComparePair } from './context/ComparisonContext';
+import { ToastProvider } from './context/ToastContext';
+import { getDefaultComparePair, getDefaultComparePairAsync } from './context/ComparisonContext';
+import { OfflineIndicator } from './components/pwa/OfflineIndicator';
 
 // Route-based code-splitting via React.lazy
+const CalculatorWrapper = React.lazy(() => import('./components/calculators/CalculatorWrapper').then(m => ({ default: m.CalculatorWrapper })));
+const CalculatorEngineRenderer = React.lazy(() => import('./components/calculators/CalculatorEngineRenderer').then(m => ({ default: m.CalculatorEngineRenderer })));
 const CalculatorsDirectory = React.lazy(() => import('./components/calculators/CalculatorsDirectory').then(m => ({ default: m.CalculatorsDirectory })));
+const CategoryPageTemplate = React.lazy(() => import('./components/category/CategoryPageTemplate').then(m => ({ default: m.CategoryPageTemplate })));
 const BlogList = React.lazy(() => import('./components/blog/BlogList').then(m => ({ default: m.BlogList })));
 const BlogPostView = React.lazy(() => import('./components/blog/BlogPostView').then(m => ({ default: m.BlogPostView })));
 const SavedView = React.lazy(() => import('./components/favorites/SavedView').then(m => ({ default: m.SavedView })));
@@ -44,6 +61,8 @@ const TermsOfService = React.lazy(() => import('./components/legal/TermsOfServic
 const AboutEditorial = React.lazy(() => import('./components/legal/AboutEditorial').then(m => ({ default: m.AboutEditorial })));
 const ContactUs = React.lazy(() => import('./components/legal/ContactUs').then(m => ({ default: m.ContactUs })));
 const Disclaimer = React.lazy(() => import('./components/legal/Disclaimer').then(m => ({ default: m.Disclaimer })));
+const Methodology = React.lazy(() => import('./components/legal/Methodology').then(m => ({ default: m.Methodology })));
+const EditorialPolicy = React.lazy(() => import('./components/legal/EditorialPolicy').then(m => ({ default: m.EditorialPolicy })));
 
 export type ViewMode =
   | 'home'
@@ -57,21 +76,118 @@ export type ViewMode =
   | 'privacy'
   | 'terms'
   | 'about'
+  | 'methodology'
+  | 'editorial-policy'
   | 'contact'
   | 'disclaimer'
   | 'not-found';
 
+function resolveInitialRouteState(): {
+  view: ViewMode;
+  selectedCalcSlug: string;
+  resolvingCalcSlug: string | null;
+  compareLeftSlug: string;
+  compareRightSlug: string;
+  selectedPostSlug: string;
+  filterCategorySlug: string;
+  directorySearchQuery: string;
+} {
+  const defaults = {
+    view: 'home' as ViewMode,
+    selectedCalcSlug: 'percentage-calculator',
+    resolvingCalcSlug: null as string | null,
+    compareLeftSlug: 'loan-calculator',
+    compareRightSlug: 'savings-goal-calculator',
+    selectedPostSlug: '',
+    filterCategorySlug: 'all',
+    directorySearchQuery: '',
+  };
+  if (typeof window === 'undefined') return defaults;
+
+  const rawPathname = window.location.pathname || '/';
+  const strippedPath = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, '') : '/';
+  const path = strippedPath.toLowerCase();
+  const hash = window.location.hash.replace(/^#/, '');
+
+  if (path.startsWith('/calculator/')) {
+    const rawSlug = path.slice('/calculator/'.length);
+    if (!rawSlug) return { ...defaults, view: 'not-found' };
+    const matchedCalc = findCachedCalculator(rawSlug);
+    return matchedCalc
+      ? { ...defaults, view: 'calculator-detail', selectedCalcSlug: matchedCalc.slug, resolvingCalcSlug: null }
+      : { ...defaults, view: 'calculator-detail', selectedCalcSlug: rawSlug, resolvingCalcSlug: rawSlug };
+  }
+  if (path.startsWith('/guide/') || path.startsWith('/post/')) {
+    const rawSlug = path.replace(/^\/(guide|post)\//, '');
+    const matchedPost = findCachedPostMeta(rawSlug);
+    return matchedPost
+      ? { ...defaults, view: 'blog-detail', selectedPostSlug: matchedPost.slug }
+      : { ...defaults, view: 'not-found' };
+  }
+  if (path.startsWith('/category/')) {
+    const rawCatSlug = path.slice('/category/'.length);
+    const matchedCat = calcCategories.find((cat) => cat.slug.toLowerCase() === rawCatSlug);
+    return matchedCat
+      ? { ...defaults, view: 'calculators', filterCategorySlug: matchedCat.slug }
+      : { ...defaults, view: 'not-found' };
+  }
+  if (path === '/calculators') {
+    const q = new URLSearchParams(window.location.search).get('q') || '';
+    return { ...defaults, view: 'calculators', directorySearchQuery: q.trim() };
+  }
+  if (path === '/categories' || path === '/blog' || path === '/privacy' || path === '/terms' || path === '/about' || path === '/methodology' || path === '/editorial-policy' || path === '/contact' || path === '/disclaimer' || path === '/saved') {
+    return { ...defaults, view: path.slice(1) as ViewMode };
+  }
+  if (path === '/compare') {
+    const params = new URLSearchParams(window.location.search);
+    const qLeft = params.get('left');
+    const qRight = params.get('right');
+    const pairDefaults = getDefaultComparePair(qLeft || undefined);
+    return {
+      ...defaults,
+      view: 'compare',
+      compareLeftSlug: qLeft || pairDefaults.leftSlug,
+      compareRightSlug: qRight || pairDefaults.rightSlug,
+    };
+  }
+  if (path === '/404') {
+    return { ...defaults, view: 'not-found' };
+  }
+  if (hash.startsWith('calc=')) {
+    const slug = hash.replace('calc=', '').toLowerCase();
+    if (!slug) return { ...defaults, view: 'not-found' };
+    const matchedCalc = findCachedCalculator(slug);
+    return matchedCalc
+      ? { ...defaults, view: 'calculator-detail', selectedCalcSlug: matchedCalc.slug, resolvingCalcSlug: null }
+      : { ...defaults, view: 'calculator-detail', selectedCalcSlug: slug, resolvingCalcSlug: slug };
+  }
+  if (hash.startsWith('post=')) {
+    const slug = hash.replace('post=', '').toLowerCase();
+    const matchedPost = findCachedPostMeta(slug);
+    return matchedPost
+      ? { ...defaults, view: 'blog-detail', selectedPostSlug: matchedPost.slug }
+      : { ...defaults, view: 'not-found' };
+  }
+  if (path === '' || path === '/') return defaults;
+  return { ...defaults, view: 'not-found' };
+}
+
 export default function App() {
-  const [view, setView] = useState<ViewMode>('home');
-  const [selectedCalcSlug, setSelectedCalcSlug] = useState<string>('percentage-calculator');
-  const [compareLeftSlug, setCompareLeftSlug] = useState<string>('loan-calculator');
-  const [compareRightSlug, setCompareRightSlug] = useState<string>('savings-goal-calculator');
-  const [selectedPostSlug, setSelectedPostSlug] = useState<string>('');
-  const [filterCategorySlug, setFilterCategorySlug] = useState<string>('all');
+  const [initialRoute] = useState(() => resolveInitialRouteState());
+  const [view, setView] = useState<ViewMode>(initialRoute.view);
+  const [selectedCalcSlug, setSelectedCalcSlug] = useState<string>(initialRoute.selectedCalcSlug);
+  const [resolvingCalcSlug, setResolvingCalcSlug] = useState<string | null>(initialRoute.resolvingCalcSlug);
+  const [compareLeftSlug, setCompareLeftSlug] = useState<string>(initialRoute.compareLeftSlug);
+  const [compareRightSlug, setCompareRightSlug] = useState<string>(initialRoute.compareRightSlug);
+  const [selectedPostSlug, setSelectedPostSlug] = useState<string>(initialRoute.selectedPostSlug);
+  const [filterCategorySlug, setFilterCategorySlug] = useState<string>(initialRoute.filterCategorySlug);
+  const [directorySearchQuery, setDirectorySearchQuery] = useState<string>(initialRoute.directorySearchQuery);
+  const [catalogTick, setCatalogTick] = useState<number>(0);
+  const [isLoadingDirectory, setIsLoadingDirectory] = useState<boolean>(false);
+  const [loadedRelatedPosts, setLoadedRelatedPosts] = useState<BlogPost[] | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState<boolean>(false);
   const [shortcutAnnouncement, setShortcutAnnouncement] = useState<string>('');
-  const [lang, setLang] = useState<'en' | 'ar'>('en');
 
   // Dark mode
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -93,11 +209,6 @@ export default function App() {
     }
   }, [isDark]);
 
-  // Language & RTL
-  useEffect(() => {
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.lang = lang;
-  }, [lang]);
 
   // Saved bookmarks
   const [savedCalcs, setSavedCalcs] = useState<string[]>(() => {
@@ -139,11 +250,11 @@ export default function App() {
 
   useEffect(() => {
     if (view !== 'calculator-detail' || !selectedCalcSlug) return;
-    if (!calculators.some((c) => c.slug === selectedCalcSlug)) return;
+    if (!findCachedCalculator(selectedCalcSlug)) return;
     setRecentCalcSlugs((prev) =>
       [selectedCalcSlug, ...prev.filter((s) => s !== selectedCalcSlug)].slice(0, 5)
     );
-  }, [view, selectedCalcSlug]);
+  }, [view, selectedCalcSlug, catalogTick]);
 
   // Calculator usage frequency tracking (localStorage)
   const [calcUsage, setCalcUsage] = useState<CalcUsageMap>(() => getUsageStats());
@@ -167,53 +278,86 @@ export default function App() {
     setCalcUsage(clearUsageStats());
   };
 
-  // Comprehensive URL Parser supporting both clean HTML5 paths and hash fallbacks
+  // Comprehensive URL Parser supporting clean canonical paths, case/trailing-slash normalization, legacy /post/, and hash fallbacks
   const parseCurrentUrl = (isInitialLoad = false) => {
     if (typeof window === 'undefined') return;
 
-    const path = window.location.pathname.replace(/\/$/, '');
+    const rawPathname = window.location.pathname || '/';
+    const strippedPath = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, '') : '/';
+    const path = strippedPath.toLowerCase();
     const hash = window.location.hash.replace(/^#/, '');
+
+    const normalizeBrowserUrl = (canonicalTarget: string, preserveSearch = false) => {
+      const currentFull = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      const nextFull = `${canonicalTarget}${preserveSearch ? window.location.search : ''}`;
+      if (currentFull !== nextFull) {
+        try {
+          window.history.replaceState({}, '', nextFull);
+        } catch {
+          // Ignore restricted history updates
+        }
+      }
+    };
 
     // 1. Check clean path
     if (path.startsWith('/calculator/')) {
-      const slug = path.replace('/calculator/', '');
-      if (calculators.some((c) => c.slug === slug)) {
+      const rawSlug = path.slice('/calculator/'.length);
+      if (!rawSlug) {
+        setView('not-found');
+        return;
+      }
+      const matchedCalc = findCachedCalculator(rawSlug);
+      if (matchedCalc) {
+        normalizeBrowserUrl(`/calculator/${matchedCalc.slug}`, true);
         if (isInitialLoad && !hasRecordedInitialUrlUsageRef.current) {
           hasRecordedInitialUrlUsageRef.current = true;
-          trackCalculatorUsage(slug);
+          trackCalculatorUsage(matchedCalc.slug);
         }
-        setSelectedCalcSlug(slug);
+        setResolvingCalcSlug(null);
+        setSelectedCalcSlug(matchedCalc.slug);
         setView('calculator-detail');
         return;
       }
-      setView('not-found');
+      setSelectedCalcSlug(rawSlug);
+      setResolvingCalcSlug(rawSlug);
+      setView('calculator-detail');
       return;
     } else if (path.startsWith('/guide/') || path.startsWith('/post/')) {
-      const slug = path.replace(/^\/(guide|post)\//, '');
-      if (posts.some((p) => p.slug === slug)) {
-        setSelectedPostSlug(slug);
+      const rawSlug = path.replace(/^\/(guide|post)\//, '');
+      const matchedPost = findCachedPostMeta(rawSlug);
+      if (matchedPost) {
+        normalizeBrowserUrl(`/guide/${matchedPost.slug}`);
+        setSelectedPostSlug(matchedPost.slug);
         setView('blog-detail');
         return;
       }
       setView('not-found');
       return;
     } else if (path.startsWith('/category/')) {
-      const catSlug = path.replace('/category/', '');
-      if (calcCategories.some((cat) => cat.slug === catSlug)) {
-        setFilterCategorySlug(catSlug);
+      const rawCatSlug = path.slice('/category/'.length);
+      const matchedCat = calcCategories.find((cat) => cat.slug.toLowerCase() === rawCatSlug);
+      if (matchedCat) {
+        normalizeBrowserUrl(`/category/${matchedCat.slug}`);
+        setDirectorySearchQuery('');
+        setFilterCategorySlug(matchedCat.slug);
         setView('calculators');
         return;
       }
       setView('not-found');
       return;
     } else if (path === '/calculators') {
+      normalizeBrowserUrl('/calculators', true);
+      const q = new URLSearchParams(window.location.search).get('q') || '';
+      setDirectorySearchQuery(q.trim());
       setFilterCategorySlug('all');
       setView('calculators');
       return;
     } else if (path === '/categories') {
+      normalizeBrowserUrl('/categories');
       setView('categories');
       return;
     } else if (path === '/blog') {
+      normalizeBrowserUrl('/blog');
       setView('blog');
       return;
     } else if (path === '/compare') {
@@ -221,22 +365,21 @@ export default function App() {
       const qLeft = params.get('left');
       const qRight = params.get('right');
       const defaults = getDefaultComparePair(qLeft || undefined);
-      setCompareLeftSlug(
-        qLeft && calculators.some((c) => c.slug === qLeft) ? qLeft : defaults.leftSlug
-      );
-      setCompareRightSlug(
-        qRight && calculators.some((c) => c.slug === qRight) ? qRight : defaults.rightSlug
-      );
+      setCompareLeftSlug(qLeft || defaults.leftSlug);
+      setCompareRightSlug(qRight || defaults.rightSlug);
       setView('compare');
       return;
     } else if (
       path === '/privacy' ||
       path === '/terms' ||
       path === '/about' ||
+      path === '/methodology' ||
+      path === '/editorial-policy' ||
       path === '/contact' ||
       path === '/disclaimer' ||
       path === '/saved'
     ) {
+      normalizeBrowserUrl(path);
       setView(path.replace('/', '') as ViewMode);
       return;
     } else if (path === '/404') {
@@ -244,37 +387,50 @@ export default function App() {
       return;
     }
 
-    // 2. Check hash fallback
+    // 2. Check hash fallback (and canonicalize URL when valid)
     if (hash.startsWith('calc=')) {
-      const slug = hash.replace('calc=', '');
-      if (calculators.some((c) => c.slug === slug)) {
+      const slug = hash.replace('calc=', '').toLowerCase();
+      if (!slug) {
+        setView('not-found');
+        return;
+      }
+      const matchedCalc = findCachedCalculator(slug);
+      if (matchedCalc) {
+        normalizeBrowserUrl(`/calculator/${matchedCalc.slug}`);
         if (isInitialLoad && !hasRecordedInitialUrlUsageRef.current) {
           hasRecordedInitialUrlUsageRef.current = true;
-          trackCalculatorUsage(slug);
+          trackCalculatorUsage(matchedCalc.slug);
         }
-        setSelectedCalcSlug(slug);
+        setResolvingCalcSlug(null);
+        setSelectedCalcSlug(matchedCalc.slug);
         setView('calculator-detail');
         return;
       }
-      setView('not-found');
+      setSelectedCalcSlug(slug);
+      setResolvingCalcSlug(slug);
+      setView('calculator-detail');
       return;
     } else if (hash.startsWith('post=')) {
-      const slug = hash.replace('post=', '');
-      if (posts.some((p) => p.slug === slug)) {
-        setSelectedPostSlug(slug);
+      const slug = hash.replace('post=', '').toLowerCase();
+      const matchedPost = findCachedPostMeta(slug);
+      if (matchedPost) {
+        normalizeBrowserUrl(`/guide/${matchedPost.slug}`);
+        setSelectedPostSlug(matchedPost.slug);
         setView('blog-detail');
         return;
       }
       setView('not-found');
       return;
     } else if (hash === 'compare') {
+      normalizeBrowserUrl('/compare');
       setView('compare');
       return;
     } else if (
-      ['calculators', 'categories', 'blog', 'saved', 'privacy', 'terms', 'about', 'contact', 'disclaimer'].includes(
+      ['calculators', 'categories', 'blog', 'saved', 'privacy', 'terms', 'about', 'methodology', 'editorial-policy', 'contact', 'disclaimer'].includes(
         hash
       )
     ) {
+      normalizeBrowserUrl(`/${hash}`);
       setView(hash as ViewMode);
       return;
     }
@@ -302,10 +458,130 @@ export default function App() {
     };
   }, []);
 
+  // Hydrate any locally-recorded usage calculators missing from featured cache
+  useEffect(() => {
+    if (view !== 'home') return;
+    const missing = Object.keys(calcUsage).filter((slug) => !findCachedCalculator(slug));
+    if (missing.length === 0) return;
+    let cancelled = false;
+    Promise.all(missing.map((slug) => loadCalculatorBySlugAsync(slug))).then((loaded) => {
+      if (!cancelled && loaded.some(Boolean)) {
+        setCatalogTick((t) => t + 1);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [view, calcUsage]);
+
+  // Async resolution for deep-linked or navigated non-featured calculators + guide links
+  useEffect(() => {
+    if (view !== 'calculator-detail' || !selectedCalcSlug) return;
+    let cancelled = false;
+
+    loadCalculatorBySlugAsync(selectedCalcSlug).then((matched) => {
+      if (cancelled) return;
+      if (!matched) {
+        setResolvingCalcSlug(null);
+        setView('not-found');
+        return;
+      }
+      if (!hasRecordedInitialUrlUsageRef.current && window.location.pathname.toLowerCase().startsWith('/calculator/')) {
+        hasRecordedInitialUrlUsageRef.current = true;
+        trackCalculatorUsage(matched.slug);
+      }
+      try {
+        const nextFull = `/calculator/${matched.slug}${window.location.search || ''}`;
+        const curFull = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        if (curFull !== nextFull) {
+          window.history.replaceState({}, '', nextFull);
+        }
+      } catch {
+        // Ignore history restrictions
+      }
+      setSelectedCalcSlug(matched.slug);
+      setResolvingCalcSlug(null);
+      setCatalogTick((t) => t + 1);
+
+      getRelatedPostsForCalculatorAsync(matched.slug, matched.category_slug).then((relPosts) => {
+        if (!cancelled) setLoadedRelatedPosts(relPosts);
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [view, selectedCalcSlug]);
+
+  // Async hydration for full guide article markdown on /guide/:slug
+  useEffect(() => {
+    if (view !== 'blog-detail' || !selectedPostSlug) return;
+    let cancelled = false;
+    loadFullPostBySlugAsync(selectedPostSlug).then((loaded) => {
+      if (!cancelled && loaded) {
+        setCatalogTick((t) => t + 1);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [view, selectedPostSlug]);
+
+  // Async hydration for category & all-calculator directory views
+  useEffect(() => {
+    if (view !== 'calculators') return;
+    let cancelled = false;
+
+    if (filterCategorySlug !== 'all') {
+      if (!getLoadedCategoryCalculators(filterCategorySlug)) {
+        setIsLoadingDirectory(true);
+        loadCategoryCalculatorsAsync(filterCategorySlug).then(() => {
+          if (!cancelled) {
+            setIsLoadingDirectory(false);
+            setCatalogTick((t) => t + 1);
+          }
+        });
+      } else {
+        setIsLoadingDirectory(false);
+      }
+    } else if (!isAllCalculatorsLoaded()) {
+      setIsLoadingDirectory(true);
+      loadAllCalculatorsAsync().then(() => {
+        if (!cancelled) {
+          setIsLoadingDirectory(false);
+          setCatalogTick((t) => t + 1);
+        }
+      });
+    } else {
+      setIsLoadingDirectory(false);
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [view, filterCategorySlug]);
+
+  // Async hydration for Saved bookmarks list
+  useEffect(() => {
+    if (view !== 'saved') return;
+    const missing = savedCalcs.filter((slug) => !findCachedCalculator(slug));
+    if (missing.length === 0) return;
+    let cancelled = false;
+    Promise.all(missing.map((slug) => loadCalculatorBySlugAsync(slug))).then((loaded) => {
+      if (!cancelled && loaded.some(Boolean)) {
+        setCatalogTick((t) => t + 1);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [view, savedCalcs]);
+
   // Safe navigation with HTML5 pushState
   const navigateTo = (newView: ViewMode, path: string) => {
     if (path === '/calculators') {
       setFilterCategorySlug('all');
+      setDirectorySearchQuery('');
     }
     setView(newView);
     if (typeof window !== 'undefined') {
@@ -380,10 +656,21 @@ export default function App() {
   });
 
   // Navigation handlers
-  const handleSelectCalculator = (slug: string) => {
+  const handleSelectCalculator = (slug: string, queryString?: string) => {
     trackCalculatorUsage(slug);
+    setLoadedRelatedPosts(null);
     setSelectedCalcSlug(slug);
-    navigateTo('calculator-detail', `/calculator/${slug}`);
+    if (!findCachedCalculator(slug)) {
+      setResolvingCalcSlug(slug);
+    } else {
+      setResolvingCalcSlug(null);
+    }
+    const normalizedQuery = queryString
+      ? queryString.startsWith('?')
+        ? queryString
+        : `?${queryString}`
+      : '';
+    navigateTo('calculator-detail', `/calculator/${slug}${normalizedQuery}`);
   };
 
   const handleSelectPost = (slug: string) => {
@@ -399,16 +686,19 @@ export default function App() {
   const handleOpenCompare = (sourceSlug?: string, explicitRightSlug?: string) => {
     const pair = getDefaultComparePair(sourceSlug);
     const nextLeft = pair.leftSlug;
-    const nextRight =
-      explicitRightSlug && calculators.some((c) => c.slug === explicitRightSlug)
-        ? explicitRightSlug
-        : pair.rightSlug;
+    const nextRight = explicitRightSlug || pair.rightSlug;
     setCompareLeftSlug(nextLeft);
     setCompareRightSlug(nextRight);
     navigateTo(
       'compare',
       `/compare?left=${encodeURIComponent(nextLeft)}&right=${encodeURIComponent(nextRight)}`
     );
+    if (sourceSlug && !explicitRightSlug) {
+      getDefaultComparePairAsync(sourceSlug).then((asyncPair) => {
+        setCompareLeftSlug(asyncPair.leftSlug);
+        setCompareRightSlug(asyncPair.rightSlug);
+      });
+    }
   };
 
   const syncCompareUrl = (left: string, right: string) => {
@@ -424,47 +714,64 @@ export default function App() {
     }
   };
 
-  const currentCalculator = calculators.find((c) => c.slug === selectedCalcSlug) || calculators[0];
-  const currentPost = posts.find((p) => p.slug === selectedPostSlug);
+  void catalogTick;
+  const cachedCatalogSnapshot = getLoadedCalculatorsSnapshot();
+  const currentCalculator =
+    findCachedCalculator(selectedCalcSlug) ||
+    (view === 'calculator-detail' ? undefined : featuredCalculators[0]);
+  const currentPost = findCachedPostMeta(selectedPostSlug);
   const activeCategory = filterCategorySlug !== 'all'
     ? calcCategories.find((c) => c.slug === filterCategorySlug)
     : undefined;
+  const directoryCalculators =
+    filterCategorySlug !== 'all'
+      ? getLoadedCategoryCalculators(filterCategorySlug) ||
+        cachedCatalogSnapshot.filter((c) => c.category_slug === filterCategorySlug)
+      : cachedCatalogSnapshot;
 
   // Render specific interactive calculator body
   const renderCalculatorBody = () => {
-    return <CalculatorEngineRenderer calculator={currentCalculator} />;
+    if (!currentCalculator) return null;
+    return <CalculatorEngineRenderer key={currentCalculator.slug} calculator={currentCalculator} />;
   };
 
   return (
     <RoundingPrecisionProvider>
+      <ToastProvider>
       <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
       {/* Dynamic SEO Head with OpenGraph and Schema.org Structured Data */}
       {view === 'calculator-detail' && currentCalculator ? (
-        <SEOHead calculator={currentCalculator} type="calculator" canonicalPath={`/calculator/${currentCalculator.slug}`} />
+        <SEOHead
+          calculator={currentCalculator}
+          type="calculator"
+          canonicalPath={`/calculator/${currentCalculator.slug}`}
+          isNoindex={!isIndexableCalculator(currentCalculator.slug, currentCalculator.category_slug)}
+        />
       ) : view === 'blog-detail' && currentPost ? (
         <SEOHead post={currentPost} type="article" canonicalPath={`/guide/${currentPost.slug}`} />
       ) : view === 'calculators' && activeCategory ? (
         <SEOHead
           category={activeCategory}
-          description={`Browse ${calculators.filter((c) => c.category_slug === activeCategory.slug).length} free verified ${activeCategory.name} calculators on Numeriq. Double-precision formulas and worked examples for ${activeCategory.description}`}
+          description={`Browse ${activeCategory.calculator_count} ${activeCategory.name} calculators available on Numeriq. Double-precision formulas and worked examples for ${activeCategory.description}`}
           canonicalPath={`/category/${activeCategory.slug}`}
+          isNoindex={!isIndexableCategory(activeCategory.slug)}
         />
       ) : view === 'calculators' ? (
         <SEOHead
-          title={`All ${calculators.length} Online Calculators Directory – Numeriq`}
-          description={`Browse our curated directory of ${calculators.length} free verified online calculators for mortgage, loans, tax, math, statistics, unit conversions, and health.`}
+          title={`All ${TOTAL_CALCULATORS} Online Calculators Directory – Numeriq`}
+          description={`Browse our curated directory of ${TOTAL_CALCULATORS} free online calculators for mortgage, loans, tax, math, statistics, unit conversions, and health.`}
           canonicalPath="/calculators"
         />
       ) : view === 'blog' ? (
         <SEOHead
-          title={`Knowledge Hub – ${posts.length} Calculation Guides & Formulas | Numeriq`}
-          description={`Understand the mathematics, scientific formulas, and financial strategies behind Numeriq calculators with ${posts.length} step-by-step guides.`}
+          title={`Knowledge Hub – ${TOTAL_POSTS} Calculation Guides & Formulas | Numeriq`}
+          description={`Understand the mathematics, scientific formulas, and financial strategies behind Numeriq calculators with ${TOTAL_POSTS} step-by-step guides.`}
           canonicalPath="/blog"
         />
       ) : view === 'categories' ? (
         <SEOHead
-          title={`All ${calcCategories.length} Calculator Categories – Numeriq`}
-          description={`Explore ${calcCategories.length} focused domains covering finance, business tax, algebra, statistics, geometry, health, science, and unit conversions.`}
+          title={`All ${TOTAL_CATEGORIES} Calculator Categories – Numeriq`}
+          description={`Explore ${TOTAL_CATEGORIES} focused domains covering finance, business tax, algebra, statistics, geometry, health, science, and unit conversions.`}
           canonicalPath="/categories"
         />
       ) : view === 'privacy' ? (
@@ -482,8 +789,20 @@ export default function App() {
       ) : view === 'about' ? (
         <SEOHead
           title="About & Editorial Standards – Numeriq"
-          description="Learn about Numeriq editorial principles, double-precision formulas, verification methodology, and mission."
+          description="Learn about Numeriq editorial principles, double-precision formulas, and reference standards."
           canonicalPath="/about"
+        />
+      ) : view === 'methodology' ? (
+        <SEOHead
+          title="Calculation Methodology & Reference Standards – Numeriq"
+          description="How Numeriq structures published equations, 64-bit IEEE 754 floating-point arithmetic, boundary handling, and primary reference sources."
+          canonicalPath="/methodology"
+        />
+      ) : view === 'editorial-policy' ? (
+        <SEOHead
+          title="Editorial Policy – Numeriq"
+          description="How Numeriq writes, checks, and updates calculators and guides, our citation standards, advertising independence, and non-advice boundaries."
+          canonicalPath="/editorial-policy"
         />
       ) : view === 'contact' ? (
         <SEOHead
@@ -532,12 +851,11 @@ export default function App() {
           }
           navigateTo(newView, newView === 'home' ? '/' : `/${newView}`);
         }}
+        onSelectCategory={handleSelectCategory}
         onOpenSearch={() => setIsSearchOpen(true)}
         isDark={isDark}
         onToggleTheme={() => setIsDark(!isDark)}
         savedCount={savedCalcs.length + savedPosts.length}
-        lang={lang}
-        onToggleLang={() => setLang(lang === 'en' ? 'ar' : 'en')}
       />
 
       {/* Main Content Router */}
@@ -549,30 +867,27 @@ export default function App() {
             <HeroSection
               onOpenSearch={() => setIsSearchOpen(true)}
               onSelectCalculator={handleSelectCalculator}
-              lang={lang}
             />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-16 sm:space-y-20">
               {/* Featured & Trending Calculators (localStorage usage tracking + curated featured) */}
               <FeaturedTrendingSection
-                calculators={calculators}
+                calculators={cachedCatalogSnapshot}
                 usageStats={calcUsage}
                 onSelectCalculator={handleSelectCalculator}
                 onClearUsage={handleClearCalcUsage}
-                lang={lang}
               />
 
               {/* Recharts Top 5 Most Used Calculators Visualization */}
               <TopUsedCalculatorsChart
-                calculators={calculators}
+                calculators={cachedCatalogSnapshot}
                 usageStats={calcUsage}
                 onSelectCalculator={handleSelectCalculator}
-                lang={lang}
               />
 
               {/* Popular Calculators Showcase */}
               <PopularCalculatorsGrid
-                calculators={calculators}
+                calculators={featuredCalculators}
                 onSelectCalculator={handleSelectCalculator}
                 onViewAll={() => navigateTo('calculators', '/calculators')}
               />
@@ -589,27 +904,30 @@ export default function App() {
                   <div>
                     <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">
                       <BookOpen className="w-3.5 h-3.5" />
-                      <span>{lang === 'ar' ? 'أدلة إرشادية ومعادلات مفصلة' : 'Formula Guides & Deep Dives'}</span>
+                      <span>Formula Guides &amp; Deep Dives</span>
                     </div>
                     <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                      {lang === 'ar' ? 'من مركز المعرفة التعليمي' : 'From the Knowledge Hub'}
+                      From the Knowledge Hub
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
                       Understand the principles and math behind every calculation
                     </p>
                   </div>
-
-                  <button
-                    onClick={() => navigateTo('blog', '/blog')}
+                  <a
+                    href="/blog"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('blog', '/blog');
+                    }}
                     className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 inline-flex items-center gap-1 cursor-pointer transition-colors"
                   >
-                    <span>{lang === 'ar' ? `عرض جميع المقالات (${posts.length})` : `Browse All ${posts.length} Guides`}</span>
+                    <span>{`Browse All ${TOTAL_POSTS} Guides`}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  </a>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {posts.slice(0, 3).map((post) => (
+                  {postsMeta.slice(0, 3).map((post) => (
                     <a
                       key={post.id}
                       href={`/guide/${post.slug}`}
@@ -645,13 +963,34 @@ export default function App() {
           </div>
         )}
 
-        {/* VIEW 2: CALCULATORS DIRECTORY */}
-        {view === 'calculators' && (
+        {/* VIEW 2: CATEGORY PAGE TEMPLATE (Gate 2) OR ALL-CALCULATORS DIRECTORY */}
+        {view === 'calculators' && activeCategory ? (
+          <CategoryPageTemplate
+            category={activeCategory}
+            categories={calcCategories}
+            calculators={directoryCalculators}
+            isLoading={isLoadingDirectory}
+            onSelectCalculator={handleSelectCalculator}
+            onSelectCategory={(slug) => {
+              setFilterCategorySlug(slug);
+              if (slug === 'all') {
+                navigateTo('calculators', '/calculators');
+              } else {
+                navigateTo('calculators', `/category/${slug}`);
+              }
+            }}
+            onNavigateHome={() => navigateTo('home', '/')}
+            onNavigateCategories={() => navigateTo('categories', '/categories')}
+            onOpenCompare={() => handleOpenCompare()}
+          />
+        ) : view === 'calculators' ? (
           <CalculatorsDirectory
-            calculators={calculators}
+            calculators={directoryCalculators}
             categories={calcCategories}
             onSelectCalculator={handleSelectCalculator}
             selectedCategorySlug={filterCategorySlug}
+            initialSearchQuery={directorySearchQuery}
+            isLoading={isLoadingDirectory}
             onSelectCategory={(slug) => {
               setFilterCategorySlug(slug);
               if (slug === 'all') {
@@ -662,7 +1001,7 @@ export default function App() {
             }}
             onOpenCompare={() => handleOpenCompare()}
           />
-        )}
+        ) : null}
 
         {/* VIEW 2B: SIDE-BY-SIDE COMPARISON */}
         {view === 'compare' && (
@@ -672,7 +1011,6 @@ export default function App() {
             onBack={() => navigateTo('calculators', '/calculators')}
             onOpenCalculator={handleSelectCalculator}
             onSyncUrl={syncCompareUrl}
-            lang={lang}
           />
         )}
 
@@ -698,10 +1036,13 @@ export default function App() {
         )}
 
         {/* VIEW 4: CALCULATOR DETAIL */}
-        {view === 'calculator-detail' && currentCalculator && (
+        {view === 'calculator-detail' && currentCalculator ? (
           <CalculatorWrapper
             calculator={currentCalculator}
-            relatedPosts={getRelatedPostsForCalculator(currentCalculator.slug)}
+            relatedPosts={
+              loadedRelatedPosts ??
+              getRelatedPostsForCalculatorSync(currentCalculator.slug, currentCalculator.category_slug)
+            }
             recentCalculatorSlugs={recentCalcSlugs}
             onBack={() => navigateTo('calculators', '/calculators')}
             onNavigateHome={() => navigateTo('home', '/')}
@@ -714,12 +1055,16 @@ export default function App() {
           >
             {renderCalculatorBody()}
           </CalculatorWrapper>
-        )}
+        ) : view === 'calculator-detail' && resolvingCalcSlug ? (
+          <div className="min-h-[45vh] flex items-center justify-center text-sm text-slate-500">
+            Loading calculator workspace...
+          </div>
+        ) : null}
 
         {/* VIEW 5: KNOWLEDGE HUB (BLOG LIST) */}
         {view === 'blog' && (
           <BlogList
-            posts={posts}
+            posts={postsMeta}
             categories={blogCategories}
             onSelectPost={handleSelectPost}
           />
@@ -727,15 +1072,52 @@ export default function App() {
 
         {/* VIEW 6: BLOG DETAIL (POST READER) */}
         {view === 'blog-detail' && currentPost && (
-          <BlogPostView
-            post={currentPost}
-            onBack={() => navigateTo('blog', '/blog')}
-            onSelectCalculator={handleSelectCalculator}
-            onSelectPost={handleSelectPost}
-            relatedPosts={posts.filter((p) => p.categories === currentPost.categories && p.id !== currentPost.id)}
-            isSaved={savedPosts.includes(currentPost.slug)}
-            onToggleSave={() => toggleSavePost(currentPost.slug)}
-          />
+          currentPost.content ? (
+            <BlogPostView
+              post={currentPost}
+              onBack={() => navigateTo('blog', '/blog')}
+              onSelectCalculator={handleSelectCalculator}
+              onSelectPost={handleSelectPost}
+              onNavigatePath={(path) => {
+                if (path === '/about') navigateTo('about', '/about');
+                else if (path === '/disclaimer') navigateTo('disclaimer', '/disclaimer');
+                else if (path === '/privacy') navigateTo('privacy', '/privacy');
+              }}
+              relatedPosts={(() => {
+                const curCalc = getRelatedCalculatorForPost(currentPost.slug)?.slug;
+                const curTags = new Set(
+                  String(currentPost.tags || '')
+                    .toLowerCase()
+                    .split(',')
+                    .map((t) => t.trim())
+                    .filter(Boolean)
+                );
+                return postsMeta
+                  .filter((p) => p.id !== currentPost.id)
+                  .map((p) => {
+                    let score = 0;
+                    if (curCalc && getRelatedCalculatorForPost(p.slug)?.slug === curCalc) score += 10;
+                    if (p.categories === currentPost.categories) score += 4;
+                    const pTags = String(p.tags || '')
+                      .toLowerCase()
+                      .split(',')
+                      .map((t) => t.trim())
+                      .filter(Boolean);
+                    for (const t of pTags) if (curTags.has(t)) score += 2;
+                    return { p, score };
+                  })
+                  .filter((x) => x.score > 0)
+                  .sort((a, b) => b.score - a.score)
+                  .map((x) => x.p);
+              })()}
+              isSaved={savedPosts.includes(currentPost.slug)}
+              onToggleSave={() => toggleSavePost(currentPost.slug)}
+            />
+          ) : (
+            <div className="min-h-[45vh] flex items-center justify-center text-sm text-slate-500">
+              Loading guide article...
+            </div>
+          )
         )}
 
         {/* VIEW 7: SAVED BOOKMARKS */}
@@ -743,8 +1125,8 @@ export default function App() {
           <SavedView
             savedCalculatorSlugs={savedCalcs}
             savedPostSlugs={savedPosts}
-            allCalculators={calculators}
-            allPosts={posts}
+            allCalculators={cachedCatalogSnapshot}
+            allPosts={postsMeta}
             onSelectCalculator={handleSelectCalculator}
             onSelectPost={handleSelectPost}
             onRemoveCalculator={(slug) => toggleSaveCalc(slug)}
@@ -774,6 +1156,22 @@ export default function App() {
         {/* VIEW 10: ABOUT & EDITORIAL STANDARDS */}
         {view === 'about' && (
           <AboutEditorial
+            onBack={() => navigateTo('home', '/')}
+            onNavigate={(v) => navigateTo(v as ViewMode, v === 'home' ? '/' : `/${v}`)}
+          />
+        )}
+
+        {/* VIEW 10B: METHODOLOGY */}
+        {view === 'methodology' && (
+          <Methodology
+            onBack={() => navigateTo('home', '/')}
+            onNavigate={(v) => navigateTo(v as ViewMode, v === 'home' ? '/' : `/${v}`)}
+          />
+        )}
+
+        {/* VIEW 10C: EDITORIAL POLICY */}
+        {view === 'editorial-policy' && (
+          <EditorialPolicy
             onBack={() => navigateTo('home', '/')}
             onNavigate={(v) => navigateTo(v as ViewMode, v === 'home' ? '/' : `/${v}`)}
           />
@@ -812,8 +1210,8 @@ export default function App() {
           <QuickSearchModal
             isOpen={isSearchOpen}
             onClose={() => setIsSearchOpen(false)}
-            calculators={calculators}
-            posts={posts}
+            calculators={cachedCatalogSnapshot}
+            posts={postsMeta}
             onSelectCalculator={handleSelectCalculator}
             onSelectPost={handleSelectPost}
             onOpenShortcuts={() => setIsShortcutsOpen(true)}
@@ -827,10 +1225,12 @@ export default function App() {
           <KeyboardShortcutsModal
             isOpen={isShortcutsOpen}
             onClose={() => setIsShortcutsOpen(false)}
-            lang={lang}
           />
         </React.Suspense>
       )}
+
+      {/* Offline Mode Status */}
+      <OfflineIndicator />
 
       {/* Footer */}
       <Footer
@@ -840,6 +1240,7 @@ export default function App() {
         onOpenShortcuts={() => setIsShortcutsOpen(true)}
       />
       </div>
+      </ToastProvider>
     </RoundingPrecisionProvider>
   );
 }

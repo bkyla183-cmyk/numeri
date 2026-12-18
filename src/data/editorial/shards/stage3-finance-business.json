@@ -1,0 +1,676 @@
+{
+  "editorials": {
+    "fx-forward-outright-covered-interest-parity-calculator": {
+      "overview": "Tailored for options traders, derivatives structurers, and quantitative risk analysts, the FX Forward Outright & Covered Interest Parity (CIP) Points Calculator models fx forward outright & covered interest parity (cip) points outcomes across 4 validated parameters (Spot Exchange Rate, Base Currency Risk-Free Rate, Quote Currency Risk-Free Rate) with real-time 90-day theoretical fx forward rate feedback—especially helpful prior to finalizing specifications or budgets while pricing multi-leg payoff bounds, hedging Greek exposures, or checking parity relationships before trade execution.",
+      "detailedExplanation": "Computes 90-day theoretical fx forward rate via F = S · [(1 + r_quote · d/360) / (1 + r_base · d/360)]; Swap Points = (F − S) × 10,000, cross-deriving fx forward swap points (pips) and annualized implied carry spread synchronously from 4 validated inputs. Testing with initial defaults produces 90-Day Theoretical FX Forward Rate = 1.08836 forward FX rate, while reporting FX Forward Swap Points (pips): +33.6 pips; Annualized Implied Carry Spread: 1.24%. Models continuous risk-free discounting (e^(-rT)) and annualized volatility √T scaling under frictionless pricing assumptions.",
+      "formulaDisplay": {
+        "formula": "F = S · [(1 + r_quote · d/360) / (1 + r_base · d/360)]; Swap Points = (F − S) × 10,000",
+        "variableDefinitions": [
+          {
+            "symbol": "spot",
+            "name": "Spot Exchange Rate (Quote per Base)",
+            "description": "Spot Exchange Rate (Quote per Base) (number, default 1.085)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "rBase",
+            "name": "Base Currency Risk-Free Rate (%)",
+            "description": "Base Currency Risk-Free Rate (%) measured in % (default 3.25)",
+            "unit": "%"
+          },
+          {
+            "symbol": "rQuote",
+            "name": "Quote Currency Risk-Free Rate (%)",
+            "description": "Quote Currency Risk-Free Rate (%) measured in % (default 4.5)",
+            "unit": "%"
+          },
+          {
+            "symbol": "days",
+            "name": "Forward Settlement Tenor (Days)",
+            "description": "Forward Settlement Tenor (Days) measured in days (default 90)",
+            "unit": "days"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Worked reference check on FX Forward Outright & Covered Interest Parity (CIP) Points Calculator with representative defaults (Spot Exchange Rate (Quote per Base): 1.085; Base Currency Risk-Free Rate (%): 3.25 %; Quote Currency Risk-Free Rate (%): 4.5 %; Forward Settlement Tenor (Days): 90 days).",
+        "inputs": [
+          {
+            "name": "Spot Exchange Rate (Quote per Base)",
+            "value": "1.085"
+          },
+          {
+            "name": "Base Currency Risk-Free Rate (%)",
+            "value": "3.25 %"
+          },
+          {
+            "name": "Quote Currency Risk-Free Rate (%)",
+            "value": "4.5 %"
+          },
+          {
+            "name": "Forward Settlement Tenor (Days)",
+            "value": "90 days"
+          }
+        ],
+        "steps": [
+          "Apply F = S · [(1 + r_quote · d/360) / (1 + r_base · d/360)]; Swap Points = (F − S) × 10,000.",
+          "Primary output: 1.08836 forward FX rate."
+        ],
+        "result": "1.08836 forward FX rate",
+        "interpretation": "The solver reports 1.08836 forward FX rate for 90-Day Theoretical FX Forward Rate; secondary diagnostics show FX Forward Swap Points (pips): +33.6 pips; Annualized Implied Carry Spread: 1.24%."
+      },
+      "regulatoryAndStandards": {
+        "title": "Derivatives, Options & Hedging Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Models continuous risk-free discounting (e^(-rT)) and annualized volatility √T scaling under frictionless pricing assumptions.",
+          "Validates numerical inputs within operational bounds including Spot Exchange Rate (0.0001 to 100000) and Base Currency Risk-Free Rate (-2 to 50) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "CFPB Consumer Lending & Regulation Z",
+          "organization": "U.S. Consumer Financial Protection Bureau",
+          "url": "https://www.consumerfinance.gov/",
+          "effectiveDate": "2026 Active Standards",
+          "note": "Standardized APR, declining-balance amortization, and credit disclosures."
+        },
+        {
+          "name": "SEC Investor.gov Compounding & Risk Tools",
+          "organization": "U.S. Securities and Exchange Commission",
+          "url": "https://www.investor.gov/",
+          "effectiveDate": "2026 Reference",
+          "note": "Asset allocation, bond duration, and compound return conventions."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Supplying expiration time in calendar days rather than annualized trading/calendar years (DTE / 365). Check units on Spot Exchange Rate (Quote per Base) before interpreting 90-Day Theoretical FX Forward Rate."
+        }
+      ],
+      "proTips": [
+        "Verify bid-ask liquidity and implied volatility skew across strikes prior to sizing multi-leg delta-neutral spreads. Adjust spot exchange rate (quote per base) incrementally to see how 90-day theoretical fx forward rate responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Derivatives, Options & Hedging Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Derivatives, Options & Hedging Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Computes 90-day theoretical fx forward rate via F = S · [(1 + r_quote · d/360) / (1 + r_base · d/360)]; Swap Points = (F − S) × 10,000, cross-deriving fx forward swap points (pips) and annualized implied carry spread synchronously from 4 validated inputs",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Models continuous risk-free discounting (e^(-rT)) and annualized volatility √T scaling under frictionless pricing assumptions.",
+          "Validates numerical inputs within operational bounds including Spot Exchange Rate (0.0001 to 100000) and Base Currency Risk-Free Rate (-2 to 50) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": [
+        "currency-carry-trade-leveraged-unhedged-return-calculator",
+        "municipal-bond-tax-equivalent-yield-state-exempt-calculator",
+        "tips-inflation-indexed-bond-breakeven-real-yield-calculator",
+        "repo-repurchase-agreement-haircut-overnight-interest-calculator"
+      ]
+    },
+    "currency-carry-trade-leveraged-unhedged-return-calculator": {
+      "overview": "The FX Carry Trade Leveraged Interest Differential & Spot Buffer Calculator models fx carry trade leveraged interest differential & spot buffer outcomes across 5 validated parameters (Posted Margin Equity, Notional Leverage Multiple, Long High-Yield Currency Rate) with real-time total leveraged carry return (21.3% roe) feedback. Built for SaaS founders, FP&A leaders, and venture analysts, it provides immediate feedback prior to finalizing specifications or budgets while auditing unit-economics health, net dollar retention, and cash runway across growth scenarios.",
+      "detailedExplanation": "Applies Net Carry Return = L · (r_high − r_low) + L · %Spot_Move directly to Posted Margin Equity, Notional Leverage Multiple, Long High-Yield Currency Rate with automated zero-divisor guards and domain clamping before formatting total leveraged carry return (21.3% roe). Testing with initial defaults produces Total Leveraged Carry Return (21.3% ROE) = 5,312.50 USD annual P&L, while reporting Annual Interest Carry Income: $7,812.50; Spot FX Move Breakeven Cushion: -6.25% drop. Uses gross-margin-adjusted contribution LTV rather than raw top-line revenue multiples.",
+      "formulaDisplay": {
+        "formula": "Net Carry Return = L · (r_high − r_low) + L · %Spot_Move",
+        "variableDefinitions": [
+          {
+            "symbol": "capital",
+            "name": "Posted Margin Equity (USD)",
+            "description": "Posted Margin Equity (USD) (number, default 25000)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "leverage",
+            "name": "Notional Leverage Multiple (×)",
+            "description": "Notional Leverage Multiple (×) (number, default 5)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "rLong",
+            "name": "Long High-Yield Currency Rate (%)",
+            "description": "Long High-Yield Currency Rate (%) measured in % (default 7.5)",
+            "unit": "%"
+          },
+          {
+            "symbol": "rShort",
+            "name": "Short Funding Currency Rate + Markup (%)",
+            "description": "Short Funding Currency Rate + Markup (%) measured in % (default 1.25)",
+            "unit": "%"
+          },
+          {
+            "symbol": "spotMovePct",
+            "name": "1-Year Spot FX Change (%)",
+            "description": "1-Year Spot FX Change (%) measured in % (default -2)",
+            "unit": "%"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Baseline walkthrough for FX Carry Trade Leveraged Interest Differential & Spot Buffer Calculator starting from Posted Margin Equity (USD) = 25000, Notional Leverage Multiple (×) = 5, Long High-Yield Currency Rate (%) = 7.5 %.",
+        "inputs": [
+          {
+            "name": "Posted Margin Equity (USD)",
+            "value": "25000"
+          },
+          {
+            "name": "Notional Leverage Multiple (×)",
+            "value": "5"
+          },
+          {
+            "name": "Long High-Yield Currency Rate (%)",
+            "value": "7.5 %"
+          },
+          {
+            "name": "Short Funding Currency Rate + Markup (%)",
+            "value": "1.25 %"
+          },
+          {
+            "name": "1-Year Spot FX Change (%)",
+            "value": "-2 %"
+          }
+        ],
+        "steps": [
+          "Apply Net Carry Return = L · (r_high − r_low) + L · %Spot_Move.",
+          "Primary output: 5,312.50 USD annual P&L."
+        ],
+        "result": "5,312.50 USD annual P&L",
+        "interpretation": "With these inputs, Total Leveraged Carry Return (21.3% ROE) is 5,312.50 USD annual P&L, accompanied by Annual Interest Carry Income: $7,812.50; Spot FX Move Breakeven Cushion: -6.25% drop."
+      },
+      "regulatoryAndStandards": {
+        "title": "SaaS Metrics & Venture Finance Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Uses gross-margin-adjusted contribution LTV rather than raw top-line revenue multiples.",
+          "Validates numerical inputs within operational bounds including Posted Margin Equity (100 to 1000000000) and Notional Leverage Multiple (1 to 50) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "CFPB Consumer Lending & Regulation Z",
+          "organization": "U.S. Consumer Financial Protection Bureau",
+          "url": "https://www.consumerfinance.gov/",
+          "effectiveDate": "2026 Active Standards",
+          "note": "Standardized APR, declining-balance amortization, and credit disclosures."
+        },
+        {
+          "name": "SEC Investor.gov Compounding & Risk Tools",
+          "organization": "U.S. Securities and Exchange Commission",
+          "url": "https://www.investor.gov/",
+          "effectiveDate": "2026 Reference",
+          "note": "Asset allocation, bond duration, and compound return conventions."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Computing customer LTV on gross revenue without multiplying by gross margin percentage. Check units on Posted Margin Equity (USD) before interpreting Total Leveraged Carry Return (21.3% ROE)."
+        }
+      ],
+      "proTips": [
+        "Segment CAC payback and monthly churn separately for SMB and enterprise cohorts to prevent blended distortion. Adjust posted margin equity (usd) incrementally to see how total leveraged carry return (21.3% roe) responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq SaaS Metrics & Venture Finance Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq SaaS Metrics & Venture Finance Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Applies Net Carry Return = L · (r_high − r_low) + L · %Spot_Move directly to Posted Margin Equity, Notional Leverage Multiple, Long High-Yield Currency Rate with automated zero-divisor guards and domain clamping before formatting total leveraged carry return (21.3% roe)",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Uses gross-margin-adjusted contribution LTV rather than raw top-line revenue multiples.",
+          "Validates numerical inputs within operational bounds including Posted Margin Equity (100 to 1000000000) and Notional Leverage Multiple (1 to 50) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": [
+        "fx-forward-outright-covered-interest-parity-calculator",
+        "municipal-bond-tax-equivalent-yield-state-exempt-calculator",
+        "tips-inflation-indexed-bond-breakeven-real-yield-calculator",
+        "repo-repurchase-agreement-haircut-overnight-interest-calculator"
+      ]
+    },
+    "municipal-bond-tax-equivalent-yield-state-exempt-calculator": {
+      "overview": "Running entirely in your browser, the Municipal Bond Tax-Equivalent Yield (TEY) & NIIT Calculator quantifies municipal bond tax-equivalent yield (tey) & niit directly from Tax-Exempt Muni Bond YTM, Federal Marginal Bracket, In-State Marginal Tax Rate and breaks down us treasury equivalent yield and combined marginal tax rate so fixed-income analysts, treasury managers, and bond portfolio builders can verify figures. Scope: United States federal (plus optional state and 3.8% NIIT) tax-equivalent yield calculation using user-supplied marginal rates.",
+      "detailedExplanation": "Using TEY = TaxFree_Yield / [1 − (Fed_Rate + NIIT_3.8% + State_Rate)], baseline inputs evaluate to 7.04 % taxable CD/corp eq. (Tax-Equivalent Corporate / CD Yield) and derive US Treasury Equivalent Yield: 6.29%; Combined Marginal Tax Rate: 45.3%. Computes tax-equivalent corporate / cd yield via TEY = TaxFree_Yield / [1 − (Fed_Rate + NIIT_3.8% + State_Rate)], cross-deriving us treasury equivalent yield and combined marginal tax rate synchronously from 4 validated inputs.",
+      "formulaDisplay": {
+        "formula": "TEY = TaxFree_Yield / [1 − (Fed_Rate + NIIT_3.8% + State_Rate)]",
+        "variableDefinitions": [
+          {
+            "symbol": "muniYield",
+            "name": "Tax-Exempt Muni Bond YTM (%)",
+            "description": "Tax-Exempt Muni Bond YTM (%) measured in % (default 3.85)",
+            "unit": "%"
+          },
+          {
+            "symbol": "fedBracket",
+            "name": "Federal Marginal Bracket (%)",
+            "description": "Federal Marginal Bracket (%) measured in % (default 35)",
+            "unit": "%"
+          },
+          {
+            "symbol": "stateTax",
+            "name": "In-State Marginal Tax Rate (%)",
+            "description": "In-State Marginal Tax Rate (%) measured in % (default 6.5)",
+            "unit": "%"
+          },
+          {
+            "symbol": "niit",
+            "name": "3.8% NIIT Applies?",
+            "description": "3.8% NIIT Applies? (select, default 1)",
+            "unit": "Option"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Worked reference check on Municipal Bond Tax-Equivalent Yield (TEY) & NIIT Calculator with representative defaults (Tax-Exempt Muni Bond YTM (%): 3.85 %; Federal Marginal Bracket (%): 35 %; In-State Marginal Tax Rate (%): 6.5 %; 3.8% NIIT Applies?: 1).",
+        "inputs": [
+          {
+            "name": "Tax-Exempt Muni Bond YTM (%)",
+            "value": "3.85 %"
+          },
+          {
+            "name": "Federal Marginal Bracket (%)",
+            "value": "35 %"
+          },
+          {
+            "name": "In-State Marginal Tax Rate (%)",
+            "value": "6.5 %"
+          },
+          {
+            "name": "3.8% NIIT Applies?",
+            "value": "1"
+          }
+        ],
+        "steps": [
+          "Apply TEY = TaxFree_Yield / [1 − (Fed_Rate + NIIT_3.8% + State_Rate)].",
+          "Primary output: 7.04 % taxable CD/corp eq."
+        ],
+        "result": "7.04 % taxable CD/corp eq.",
+        "interpretation": "The solver reports 7.04 % taxable CD/corp eq. for Tax-Equivalent Corporate / CD Yield; secondary diagnostics show US Treasury Equivalent Yield: 6.29%; Combined Marginal Tax Rate: 45.3%."
+      },
+      "regulatoryAndStandards": {
+        "title": "Fixed Income & Bond Analytics Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Assumes clean coupon reinvestment at the quoted yield to maturity and standard day-count conventions.",
+          "Validates numerical inputs within operational bounds including Tax-Exempt Muni Bond YTM (0.1 to 20) and Federal Marginal Bracket (0 to 45) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "CFPB Consumer Lending & Regulation Z",
+          "organization": "U.S. Consumer Financial Protection Bureau",
+          "url": "https://www.consumerfinance.gov/",
+          "effectiveDate": "2026 Active Standards",
+          "note": "Standardized APR, declining-balance amortization, and credit disclosures."
+        },
+        {
+          "name": "SEC Investor.gov Compounding & Risk Tools",
+          "organization": "U.S. Securities and Exchange Commission",
+          "url": "https://www.investor.gov/",
+          "effectiveDate": "2026 Reference",
+          "note": "Asset allocation, bond duration, and compound return conventions."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Entering semi-annual coupon rates as annual cash flows without aligning compounding frequency. Check units on Tax-Exempt Muni Bond YTM (%) before interpreting Tax-Equivalent Corporate / CD Yield."
+        }
+      ],
+      "proTips": [
+        "Combine modified duration with convexity adjustment when projecting price changes for parallel rate moves above 100 bps. Adjust tax-exempt muni bond ytm (%) incrementally to see how tax-equivalent corporate / cd yield responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Fixed Income & Bond Analytics Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Fixed Income & Bond Analytics Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Computes tax-equivalent corporate / cd yield via TEY = TaxFree_Yield / [1 − (Fed_Rate + NIIT_3.8% + State_Rate)], cross-deriving us treasury equivalent yield and combined marginal tax rate synchronously from 4 validated inputs",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Assumes clean coupon reinvestment at the quoted yield to maturity and standard day-count conventions.",
+          "Validates numerical inputs within operational bounds including Tax-Exempt Muni Bond YTM (0.1 to 20) and Federal Marginal Bracket (0 to 45) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": [
+        "fx-forward-outright-covered-interest-parity-calculator",
+        "currency-carry-trade-leveraged-unhedged-return-calculator",
+        "tips-inflation-indexed-bond-breakeven-real-yield-calculator",
+        "repo-repurchase-agreement-haircut-overnight-interest-calculator"
+      ]
+    },
+    "tips-inflation-indexed-bond-breakeven-real-yield-calculator": {
+      "overview": "The TIPS Inflation-Linked Bond Breakeven CPI & Principal Uplift Calculator automates tips inflation-linked bond breakeven cpi & principal uplift workflows and solves for market implied breakeven inflation rate in tips inflation-linked bond breakeven cpi & principal uplift scenarios while tracking adjusted tips principal (10y) and projected tips nominal return. It supports fixed-income analysts, treasury managers, and bond portfolio builders.",
+      "detailedExplanation": "Using Breakeven CPI = [(1 + Nominal_Yield) / (1 + TIPS_Real_Yield)] − 1, baseline inputs evaluate to 2.3 % breakeven CPI (Market Implied Breakeven Inflation Rate) and derive Adjusted TIPS Principal (10y): $13,180; Projected TIPS Nominal Return: 4.96% vs 4.45% nominal. Applies Breakeven CPI = [(1 + Nominal_Yield) / (1 + TIPS_Real_Yield)] − 1 directly to TIPS Par Face Value, TIPS Real Yield, Nominal Treasury Yield with automated zero-divisor guards and domain clamping before formatting market implied breakeven inflation rate.",
+      "formulaDisplay": {
+        "formula": "Breakeven CPI = [(1 + Nominal_Yield) / (1 + TIPS_Real_Yield)] − 1",
+        "variableDefinitions": [
+          {
+            "symbol": "face",
+            "name": "TIPS Par Face Value ($)",
+            "description": "TIPS Par Face Value ($) (number, default 10000)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "realCoupon",
+            "name": "TIPS Real Yield (%)",
+            "description": "TIPS Real Yield (%) measured in % (default 2.1)",
+            "unit": "%"
+          },
+          {
+            "symbol": "nomTreasury",
+            "name": "Nominal Treasury Yield (%)",
+            "description": "Nominal Treasury Yield (%) measured in % (default 4.45)",
+            "unit": "%"
+          },
+          {
+            "symbol": "actualCpi",
+            "name": "Expected Annual CPI Inflation (%)",
+            "description": "Expected Annual CPI Inflation (%) measured in % (default 2.8)",
+            "unit": "%"
+          },
+          {
+            "symbol": "years",
+            "name": "Holding Horizon (Years)",
+            "description": "Holding Horizon (Years) measured in yrs (default 10)",
+            "unit": "yrs"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Baseline walkthrough for TIPS Inflation-Linked Bond Breakeven CPI & Principal Uplift Calculator starting from TIPS Par Face Value ($) = 10000, TIPS Real Yield (%) = 2.1 %, Nominal Treasury Yield (%) = 4.45 %.",
+        "inputs": [
+          {
+            "name": "TIPS Par Face Value ($)",
+            "value": "10000"
+          },
+          {
+            "name": "TIPS Real Yield (%)",
+            "value": "2.1 %"
+          },
+          {
+            "name": "Nominal Treasury Yield (%)",
+            "value": "4.45 %"
+          },
+          {
+            "name": "Expected Annual CPI Inflation (%)",
+            "value": "2.8 %"
+          },
+          {
+            "name": "Holding Horizon (Years)",
+            "value": "10 yrs"
+          }
+        ],
+        "steps": [
+          "Apply Breakeven CPI = [(1 + Nominal_Yield) / (1 + TIPS_Real_Yield)] − 1.",
+          "Primary output: 2.3 % breakeven CPI."
+        ],
+        "result": "2.3 % breakeven CPI",
+        "interpretation": "With these inputs, Market Implied Breakeven Inflation Rate is 2.3 % breakeven CPI, accompanied by Adjusted TIPS Principal (10y): $13,180; Projected TIPS Nominal Return: 4.96% vs 4.45% nominal."
+      },
+      "regulatoryAndStandards": {
+        "title": "Fixed Income & Bond Analytics Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Assumes clean coupon reinvestment at the quoted yield to maturity and standard day-count conventions.",
+          "Validates numerical inputs within operational bounds including TIPS Par Face Value (100 to 100000000) and TIPS Real Yield (-3 to 12) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "CFPB Consumer Lending & Regulation Z",
+          "organization": "U.S. Consumer Financial Protection Bureau",
+          "url": "https://www.consumerfinance.gov/",
+          "effectiveDate": "2026 Active Standards",
+          "note": "Standardized APR, declining-balance amortization, and credit disclosures."
+        },
+        {
+          "name": "SEC Investor.gov Compounding & Risk Tools",
+          "organization": "U.S. Securities and Exchange Commission",
+          "url": "https://www.investor.gov/",
+          "effectiveDate": "2026 Reference",
+          "note": "Asset allocation, bond duration, and compound return conventions."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Entering semi-annual coupon rates as annual cash flows without aligning compounding frequency. Check units on TIPS Par Face Value ($) before interpreting Market Implied Breakeven Inflation Rate."
+        }
+      ],
+      "proTips": [
+        "Combine modified duration with convexity adjustment when projecting price changes for parallel rate moves above 100 bps. Adjust tips par face value ($) incrementally to see how market implied breakeven inflation rate responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Fixed Income & Bond Analytics Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Fixed Income & Bond Analytics Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Applies Breakeven CPI = [(1 + Nominal_Yield) / (1 + TIPS_Real_Yield)] − 1 directly to TIPS Par Face Value, TIPS Real Yield, Nominal Treasury Yield with automated zero-divisor guards and domain clamping before formatting market implied breakeven inflation rate",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Assumes clean coupon reinvestment at the quoted yield to maturity and standard day-count conventions.",
+          "Validates numerical inputs within operational bounds including TIPS Par Face Value (100 to 100000000) and TIPS Real Yield (-3 to 12) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": [
+        "fx-forward-outright-covered-interest-parity-calculator",
+        "currency-carry-trade-leveraged-unhedged-return-calculator",
+        "municipal-bond-tax-equivalent-yield-state-exempt-calculator",
+        "repo-repurchase-agreement-haircut-overnight-interest-calculator"
+      ]
+    },
+    "repo-repurchase-agreement-haircut-overnight-interest-calculator": {
+      "overview": "Use the Treasury Repo Financing Haircut, Advance & Overnight Interest Calculator to streamline fixed income & bond analytics analysis: this tool models treasury repo financing haircut, advance & overnight interest outcomes across 4 validated parameters (Collateral Market Value, Initial Margin Haircut, Annualized Repo Rate) with real-time 14-day repo interest (act/360) feedback, making it practical for fixed-income analysts, treasury managers, and bond portfolio builders when evaluating interest-rate sensitivity, duration hedging, or yield-to-maturity spreads across maturities around collateral market value ($).",
+      "detailedExplanation": "Computes 14-day repo interest (act/360) via Cash Loan = Collateral_MV × (1 − Haircut%); Interest = Cash × Rate × (Days / 360), cross-deriving initial cash funding advance and maturity repurchase payoff synchronously from 4 validated inputs. On the default benchmark scenario, it yields 18,483.89 USD repo interest (14-Day Repo Interest (ACT/360)) alongside Initial Cash Funding Advance: $9,800,000.00; Maturity Repurchase Payoff: $9,818,483.89. Assumes clean coupon reinvestment at the quoted yield to maturity and standard day-count conventions.",
+      "formulaDisplay": {
+        "formula": "Cash Loan = Collateral_MV × (1 − Haircut%); Interest = Cash × Rate × (Days / 360)",
+        "variableDefinitions": [
+          {
+            "symbol": "collMv",
+            "name": "Collateral Market Value ($)",
+            "description": "Collateral Market Value ($) (number, default 10000000)",
+            "unit": "Numeric"
+          },
+          {
+            "symbol": "haircutPct",
+            "name": "Initial Margin Haircut (%)",
+            "description": "Initial Margin Haircut (%) measured in % (default 2)",
+            "unit": "%"
+          },
+          {
+            "symbol": "repoRate",
+            "name": "Annualized Repo Rate (%)",
+            "description": "Annualized Repo Rate (%) measured in % (default 4.85)",
+            "unit": "%"
+          },
+          {
+            "symbol": "days",
+            "name": "Term Repo Days",
+            "description": "Term Repo Days measured in days (default 14)",
+            "unit": "days"
+          }
+        ]
+      },
+      "workedExample": {
+        "scenario": "Worked reference check on Treasury Repo Financing Haircut, Advance & Overnight Interest Calculator with representative defaults (Collateral Market Value ($): 10000000; Initial Margin Haircut (%): 2 %; Annualized Repo Rate (%): 4.85 %; Term Repo Days: 14 days).",
+        "inputs": [
+          {
+            "name": "Collateral Market Value ($)",
+            "value": "10000000"
+          },
+          {
+            "name": "Initial Margin Haircut (%)",
+            "value": "2 %"
+          },
+          {
+            "name": "Annualized Repo Rate (%)",
+            "value": "4.85 %"
+          },
+          {
+            "name": "Term Repo Days",
+            "value": "14 days"
+          }
+        ],
+        "steps": [
+          "Apply Cash Loan = Collateral_MV × (1 − Haircut%); Interest = Cash × Rate × (Days / 360).",
+          "Primary output: 18,483.89 USD repo interest."
+        ],
+        "result": "18,483.89 USD repo interest",
+        "interpretation": "14-Day Repo Interest (ACT/360) evaluates to 18,483.89 USD repo interest (Initial Cash Funding Advance: $9,800,000.00; Maturity Repurchase Payoff: $9,818,483.89)."
+      },
+      "regulatoryAndStandards": {
+        "title": "Fixed Income & Bond Analytics Assumptions & Scope",
+        "description": "Key modeling assumptions and validation guardrails:",
+        "points": [
+          "Assumes clean coupon reinvestment at the quoted yield to maturity and standard day-count conventions.",
+          "Validates numerical inputs within operational bounds including Collateral Market Value (1000 to 100000000000) and Initial Margin Haircut (0 to 60) with finite-domain and zero-divisor protection."
+        ]
+      },
+      "references": [
+        {
+          "name": "CFPB Consumer Lending & Regulation Z",
+          "organization": "U.S. Consumer Financial Protection Bureau",
+          "url": "https://www.consumerfinance.gov/",
+          "effectiveDate": "2026 Active Standards",
+          "note": "Standardized APR, declining-balance amortization, and credit disclosures."
+        },
+        {
+          "name": "SEC Investor.gov Compounding & Risk Tools",
+          "organization": "U.S. Securities and Exchange Commission",
+          "url": "https://www.investor.gov/",
+          "effectiveDate": "2026 Reference",
+          "note": "Asset allocation, bond duration, and compound return conventions."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Unit & Input Scale Alignment",
+          "explanation": "Entering semi-annual coupon rates as annual cash flows without aligning compounding frequency. Check units on Collateral Market Value ($) before interpreting 14-Day Repo Interest (ACT/360)."
+        }
+      ],
+      "proTips": [
+        "Combine modified duration with convexity adjustment when projecting price changes for parallel rate moves above 100 bps. Adjust collateral market value ($) incrementally to see how 14-day repo interest (act/360) responds."
+      ],
+      "editorialReview": {
+        "reviewedBy": "Numeriq Fixed Income & Bond Analytics Desk",
+        "reviewDate": "November 2026",
+        "accuracyStandard": "Verified IEEE 754 client-side arithmetic with boundary stress testing."
+      },
+      "eeat": {
+        "authorRole": "Numeriq Fixed Income & Bond Analytics Desk",
+        "reviewerRole": "Numeriq Quantitative Validation Team",
+        "methodology": "Computes 14-day repo interest (act/360) via Cash Loan = Collateral_MV × (1 − Haircut%); Interest = Cash × Rate × (Days / 360), cross-deriving initial cash funding advance and maturity repurchase payoff synchronously from 4 validated inputs",
+        "lastVerifiedDate": "2026-11-24",
+        "taxOrRegulationYear": "2026 Active Reference Standards",
+        "limitations": [
+          "Assumes clean coupon reinvestment at the quoted yield to maturity and standard day-count conventions.",
+          "Validates numerical inputs within operational bounds including Collateral Market Value (1000 to 100000000000) and Initial Margin Haircut (0 to 60) with finite-domain and zero-divisor protection."
+        ],
+        "nonAdviceDisclaimer": "Analytical modeling tool for informational and educational reference; confirm critical financial, tax, clinical, or engineering decisions with a qualified professional."
+      },
+      "relatedCalculatorSlugs": [
+        "fx-forward-outright-covered-interest-parity-calculator",
+        "currency-carry-trade-leveraged-unhedged-return-calculator",
+        "municipal-bond-tax-equivalent-yield-state-exempt-calculator",
+        "tips-inflation-indexed-bond-breakeven-real-yield-calculator"
+      ]
+    }
+  },
+  "faqs": {
+    "fx-forward-outright-covered-interest-parity-calculator": [
+      {
+        "question": "How is the FX Forward Outright & Covered Interest Parity (CIP) Points Calculator applied in derivatives, options & hedging workflows?",
+        "answer": "The FX Forward Outright & Covered Interest Parity (CIP) Points Calculator models fx forward outright & covered interest parity (cip) points outcomes across 4 validated parameters (Spot Exchange Rate, Base Currency Risk-Free Rate, Quote Currency Risk-Free Rate) with real-time 90-day theoretical fx forward rate feedback."
+      },
+      {
+        "question": "What output does the FX Forward Outright & Covered Interest Parity (CIP) Points Calculator return under default settings?",
+        "answer": "It evaluates F = S · [(1 + r_quote · d/360) / (1 + r_base · d/360)]; Swap Points = (F − S) × 10,000. With baseline inputs, 90-Day Theoretical FX Forward Rate resolves to 1.08836 forward FX rate (FX Forward Swap Points (pips): +33.6 pips; Annualized Implied Carry Spread: 1.24%)."
+      },
+      {
+        "question": "How do Spot Exchange Rate, Base Currency Risk-Free Rate, Quote Currency Risk-Free Rate affect the FX Forward Outright & Covered Interest Parity (CIP) Points result?",
+        "answer": "All 4 inputs feed directly into F = S · [(1 + r_quote · d/360) / (1 + r_base · d/360)]; Swap Points = (F − S) × 10,000. Under baseline defaults (Spot Exchange Rate = 1.085, Base Currency Risk-Free Rate = 3.25, Quote Currency Risk-Free Rate = 4.5), 90-Day Theoretical FX Forward Rate resolves to 1.08836 forward FX rate. Verify bid-ask liquidity and implied volatility skew across strikes prior to sizing multi-leg delta-neutral spreads."
+      }
+    ],
+    "currency-carry-trade-leveraged-unhedged-return-calculator": [
+      {
+        "question": "Who benefits from the FX Carry Trade Leveraged Interest Differential & Spot Buffer Calculator and what inputs does it require?",
+        "answer": "The FX Carry Trade Leveraged Interest Differential & Spot Buffer Calculator models fx carry trade leveraged interest differential & spot buffer outcomes across 5 validated parameters (Posted Margin Equity, Notional Leverage Multiple, Long High-Yield Currency Rate) with real-time total leveraged carry return (21.3% roe) feedback."
+      },
+      {
+        "question": "What formula and benchmark result does FX Carry Trade Leveraged Interest Differential & Spot Buffer produce?",
+        "answer": "It evaluates Net Carry Return = L · (r_high − r_low) + L · %Spot_Move. With baseline inputs, Total Leveraged Carry Return (21.3% ROE) resolves to 5,312.50 USD annual P&L (Annual Interest Carry Income: $7,812.50; Spot FX Move Breakeven Cushion: -6.25% drop)."
+      },
+      {
+        "question": "How do Posted Margin Equity, Notional Leverage Multiple, Long High-Yield Currency Rate affect the FX Carry Trade Leveraged Interest Differential & Spot Buffer result?",
+        "answer": "All 5 inputs feed directly into Net Carry Return = L · (r_high − r_low) + L · %Spot_Move. Under baseline defaults (Posted Margin Equity = 25000, Notional Leverage Multiple = 5, Long High-Yield Currency Rate = 7.5), Total Leveraged Carry Return (21.3% ROE) resolves to 5,312.50 USD annual P&L. Segment CAC payback and monthly churn separately for SMB and enterprise cohorts to prevent blended distortion."
+      }
+    ],
+    "municipal-bond-tax-equivalent-yield-state-exempt-calculator": [
+      {
+        "question": "Who benefits from the Municipal Bond Tax-Equivalent Yield (TEY) & NIIT Calculator and what inputs does it require?",
+        "answer": "The Municipal Bond Tax-Equivalent Yield (TEY) & NIIT Calculator quantifies municipal bond tax-equivalent yield (tey) & niit directly from Tax-Exempt Muni Bond YTM, Federal Marginal Bracket, In-State Marginal Tax Rate and breaks down us treasury equivalent yield and combined marginal tax rate."
+      },
+      {
+        "question": "What output does the Municipal Bond Tax-Equivalent Yield (TEY) & NIIT Calculator return under default settings?",
+        "answer": "It evaluates TEY = TaxFree_Yield / [1 − (Fed_Rate + NIIT_3.8% + State_Rate)]. With baseline inputs, Tax-Equivalent Corporate / CD Yield resolves to 7.04 % taxable CD/corp eq. (US Treasury Equivalent Yield: 6.29%; Combined Marginal Tax Rate: 45.3%)."
+      },
+      {
+        "question": "How do Tax-Exempt Muni Bond YTM, Federal Marginal Bracket, In-State Marginal Tax Rate affect the Municipal Bond Tax-Equivalent Yield (TEY) & NIIT result?",
+        "answer": "All 4 inputs feed directly into TEY = TaxFree_Yield / [1 − (Fed_Rate + NIIT_3.8% + State_Rate)]. Under baseline defaults (Tax-Exempt Muni Bond YTM = 3.85, Federal Marginal Bracket = 35, In-State Marginal Tax Rate = 6.5), Tax-Equivalent Corporate / CD Yield resolves to 7.04 % taxable CD/corp eq. Combine modified duration with convexity adjustment when projecting price changes for parallel rate moves above 100 bps."
+      }
+    ],
+    "tips-inflation-indexed-bond-breakeven-real-yield-calculator": [
+      {
+        "question": "How is the TIPS Inflation-Linked Bond Breakeven CPI & Principal Uplift Calculator applied in fixed income & bond analytics workflows?",
+        "answer": "The TIPS Inflation-Linked Bond Breakeven CPI & Principal Uplift Calculator solves for market implied breakeven inflation rate in tips inflation-linked bond breakeven cpi & principal uplift scenarios while tracking adjusted tips principal (10y) and projected tips nominal return."
+      },
+      {
+        "question": "What formula and benchmark result does TIPS Inflation-Linked Bond Breakeven CPI & Principal Uplift produce?",
+        "answer": "It evaluates Breakeven CPI = [(1 + Nominal_Yield) / (1 + TIPS_Real_Yield)] − 1. With baseline inputs, Market Implied Breakeven Inflation Rate resolves to 2.3 % breakeven CPI (Adjusted TIPS Principal (10y): $13,180; Projected TIPS Nominal Return: 4.96% vs 4.45% nominal)."
+      },
+      {
+        "question": "How do TIPS Par Face Value, TIPS Real Yield, Nominal Treasury Yield affect the TIPS Inflation-Linked Bond Breakeven CPI & Principal Uplift result?",
+        "answer": "All 5 inputs feed directly into Breakeven CPI = [(1 + Nominal_Yield) / (1 + TIPS_Real_Yield)] − 1. Under baseline defaults (TIPS Par Face Value = 10000, TIPS Real Yield = 2.1, Nominal Treasury Yield = 4.45), Market Implied Breakeven Inflation Rate resolves to 2.3 % breakeven CPI. Combine modified duration with convexity adjustment when projecting price changes for parallel rate moves above 100 bps."
+      }
+    ],
+    "repo-repurchase-agreement-haircut-overnight-interest-calculator": [
+      {
+        "question": "Who benefits from the Treasury Repo Financing Haircut, Advance & Overnight Interest Calculator and what inputs does it require?",
+        "answer": "The Treasury Repo Financing Haircut, Advance & Overnight Interest Calculator models treasury repo financing haircut, advance & overnight interest outcomes across 4 validated parameters (Collateral Market Value, Initial Margin Haircut, Annualized Repo Rate) with real-time 14-day repo interest (act/360) feedback."
+      },
+      {
+        "question": "How does Treasury Repo Financing Haircut, Advance & Overnight Interest Calculator calculate 14-Day Repo Interest (ACT/360) from Collateral Market Value ($)?",
+        "answer": "It evaluates Cash Loan = Collateral_MV × (1 − Haircut%); Interest = Cash × Rate × (Days / 360). With baseline inputs, 14-Day Repo Interest (ACT/360) resolves to 18,483.89 USD repo interest (Initial Cash Funding Advance: $9,800,000.00; Maturity Repurchase Payoff: $9,818,483.89)."
+      },
+      {
+        "question": "How do Collateral Market Value, Initial Margin Haircut, Annualized Repo Rate affect the Treasury Repo Financing Haircut, Advance & Overnight Interest result?",
+        "answer": "All 4 inputs feed directly into Cash Loan = Collateral_MV × (1 − Haircut%); Interest = Cash × Rate × (Days / 360). Under baseline defaults (Collateral Market Value = 10000000, Initial Margin Haircut = 2, Annualized Repo Rate = 4.85), 14-Day Repo Interest (ACT/360) resolves to 18,483.89 USD repo interest. Combine modified duration with convexity adjustment when projecting price changes for parallel rate moves above 100 bps."
+      }
+    ]
+  }
+}

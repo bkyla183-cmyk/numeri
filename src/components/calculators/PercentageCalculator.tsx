@@ -1,22 +1,56 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Copy, Check, RotateCcw } from 'lucide-react';
 import { FormulaHoverHighlight } from './FormulaHoverHighlight';
 import { useRoundingPrecision } from '../../context/RoundingPrecisionContext';
 import { formatNumberWithPrecision } from '../../utils/roundingPrecision';
+import {
+  getParamEnum,
+  getParamNumberString,
+  useCalculatorShare,
+  useReportShareParams,
+} from '../../context/CalculatorShareContext';
+import { InfoTooltip } from '../ui/InfoTooltip';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 export const PercentageCalculator: React.FC = () => {
   const { precision } = useRoundingPrecision();
-  const [m1Percent, setM1Percent] = useState<string>('15');
-  const [m1Number, setM1Number] = useState<string>('240');
+  const { readSearchParams, urlSearchVersion } = useCalculatorShare();
+  const initialSp = readSearchParams();
 
-  const [m2Part, setM2Part] = useState<string>('45');
-  const [m2Whole, setM2Whole] = useState<string>('180');
+  const [m1Percent, setM1Percent] = useState<string>(() => getParamNumberString(initialSp, 'p', '15'));
+  const [m1Number, setM1Number] = useState<string>(() => getParamNumberString(initialSp, 'n', '240'));
 
-  const [m3Initial, setM3Initial] = useState<string>('50');
-  const [m3Final, setM3Final] = useState<string>('65');
+  const [m2Part, setM2Part] = useState<string>(() => getParamNumberString(initialSp, 'part', '45'));
+  const [m2Whole, setM2Whole] = useState<string>(() => getParamNumberString(initialSp, 'whole', '180'));
 
-  const [activeTab, setActiveTab] = useState<'percentOf' | 'isWhatPercent' | 'change'>('percentOf');
+  const [m3Initial, setM3Initial] = useState<string>(() => getParamNumberString(initialSp, 'init', '50'));
+  const [m3Final, setM3Final] = useState<string>(() => getParamNumberString(initialSp, 'fin', '65'));
+
+  const [activeTab, setActiveTab] = useState<'percentOf' | 'isWhatPercent' | 'change'>(() =>
+    getParamEnum(initialSp, 'tab', ['percentOf', 'isWhatPercent', 'change'] as const, 'percentOf')
+  );
   const [copied, setCopied] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (urlSearchVersion === 0) return;
+    const sp = readSearchParams();
+    if (!sp) return;
+    setActiveTab(getParamEnum(sp, 'tab', ['percentOf', 'isWhatPercent', 'change'] as const, 'percentOf'));
+    setM1Percent(getParamNumberString(sp, 'p', '15'));
+    setM1Number(getParamNumberString(sp, 'n', '240'));
+    setM2Part(getParamNumberString(sp, 'part', '45'));
+    setM2Whole(getParamNumberString(sp, 'whole', '180'));
+    setM3Initial(getParamNumberString(sp, 'init', '50'));
+    setM3Final(getParamNumberString(sp, 'fin', '65'));
+  }, [urlSearchVersion, readSearchParams]);
+
+  useReportShareParams(
+    activeTab === 'percentOf'
+      ? { tab: 'percentOf', p: m1Percent, n: m1Number }
+      : activeTab === 'isWhatPercent'
+        ? { tab: 'isWhatPercent', part: m2Part, whole: m2Whole }
+        : { tab: 'change', init: m3Initial, fin: m3Final }
+  );
 
   const m1Result = (() => {
     const p = parseFloat(m1Percent);
@@ -63,7 +97,7 @@ export const PercentageCalculator: React.FC = () => {
     precision === 'auto'
       ? Number.isInteger(val)
         ? String(val)
-        : val.toFixed(4).replace(/\.?0+$/, '')
+        :formatFixedHalfUp(val, 4).replace(/\.?0+$/, '')
       : formatNumberWithPrecision(val, precision);
 
   const formatFixed = (val: number, autoDecimals = 2) =>
@@ -302,8 +336,8 @@ export const PercentageCalculator: React.FC = () => {
               </FormulaHoverHighlight>
 
               <div className="text-xs text-slate-500 dark:text-slate-400 space-y-1 bg-slate-100/50 dark:bg-slate-800/30 p-3 rounded-lg font-mono">
-                <div>Step 1: Divide Part by Whole → {m2Part} ÷ {m2Whole} = {(parseFloat(m2Part) / parseFloat(m2Whole)).toFixed(4)}</div>
-                <div>Step 2: Multiply by 100 → {(parseFloat(m2Part) / parseFloat(m2Whole)).toFixed(4)} × 100 = {formatFixed(m2Result.value, 2)}%</div>
+                <div>Step 1: Divide Part by Whole → {m2Part} ÷ {m2Whole} = {formatFixedHalfUp(parseFloat(m2Part) / parseFloat(m2Whole), 4)}</div>
+                <div>Step 2: Multiply by 100 → {formatFixedHalfUp(parseFloat(m2Part) / parseFloat(m2Whole), 4)} × 100 = {formatFixed(m2Result.value, 2)}%</div>
               </div>
             </>
           )}
@@ -314,9 +348,15 @@ export const PercentageCalculator: React.FC = () => {
         <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="pct-m3-initial" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-                Initial Value (Old)
-              </label>
+              <div className="flex items-center gap-1.5 mb-2">
+                <label htmlFor="pct-m3-initial" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                  Initial Value (Old)
+                </label>
+                <InfoTooltip
+                  title="Baseline Denominator"
+                  content="Must be non-zero because percentage change divides (New − Old) by |Old|. Negative baselines use absolute magnitude in the denominator."
+                />
+              </div>
               <input
                 id="pct-m3-initial"
                 type="number"

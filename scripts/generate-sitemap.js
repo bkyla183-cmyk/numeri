@@ -7,7 +7,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
-const DEFAULT_PRODUCTION_URL = 'https://numeriq.github.io';
 const PLACEHOLDER_HOSTS = new Set([
   'numeriq.example',
   'example.com',
@@ -29,10 +28,10 @@ function resolveSitemapBaseUrl() {
   if (!raw) {
     if (isStrict) {
       throw new Error(
-        'SITE_URL is unset during PRODUCTION_BUILD=1. Set SITE_URL=https://numeriq.github.io (or your custom domain) before running build:production.'
+        'SITE_URL is unset during PRODUCTION_BUILD=1. Set SITE_URL=https://<your-domain> before running build:production.'
       );
     }
-    return DEFAULT_PRODUCTION_URL;
+    return null;
   }
 
   let parsed;
@@ -94,28 +93,87 @@ async function loadDataExports() {
   }
 }
 
+const COMPLETED_CATEGORY_SLUGS = new Set([
+  'finance',
+  'business-tax',
+  'health-fitness',
+  'math',
+  'unit-converters',
+  'home-tech',
+  'science',
+  'geometry',
+  'statistics-probability',
+]);
+
 async function main() {
   const baseUrl = resolveSitemapBaseUrl();
-  const { calculators, posts, calcCategories } = await loadDataExports();
+  const raw = await loadDataExports();
+  const holdSlugsPath = path.resolve(rootDir, 'src/config/holdSlugs.json');
+  const heldSlugs = new Set(
+    fs.existsSync(holdSlugsPath)
+      ? JSON.parse(fs.readFileSync(holdSlugsPath, 'utf8')).map((s) => String(s).trim().toLowerCase())
+      : []
+  );
+  const launchSetPath = path.resolve(rootDir, 'src/config/launchIndexSet.json');
+  let activeLaunchSet = null;
+  if (fs.existsSync(launchSetPath)) {
+    const lt = JSON.parse(fs.readFileSync(launchSetPath, 'utf8'));
+    if (lt && lt.enabled) {
+      const batchN = Math.max(0, Math.floor(Number(lt.activeBatch || 0)));
+      activeLaunchSet = new Set([
+        ...(lt.launchIndexSet || []).map((s) => String(s).trim().toLowerCase()).filter(Boolean),
+        ...(lt.releaseBatches || [])
+          .slice(0, batchN)
+          .flat()
+          .map((s) => String(s).trim().toLowerCase())
+          .filter(Boolean),
+      ]);
+    }
+  }
+  const calcCategories = raw.calcCategories.filter((c) => COMPLETED_CATEGORY_SLUGS.has(String(c.slug)));
+  const calculators = raw.calculators.filter((c) => {
+    const slug = String(c.slug || '').trim().toLowerCase();
+    return (
+      COMPLETED_CATEGORY_SLUGS.has(String(c.category_slug)) &&
+      !heldSlugs.has(slug) &&
+      (!activeLaunchSet || activeLaunchSet.has(slug))
+    );
+  });
+  const posts = raw.posts;
   const currentDate = new Date().toISOString().split('T')[0];
 
   console.log('====================================================');
   console.log('🗺️  NUMERIQ SITEMAP XML GENERATOR (generate-sitemap.js)');
   console.log('====================================================\n');
+
+  if (!baseUrl) {
+    const emptyXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n`;
+    const publicSitemapPath = path.resolve(rootDir, 'public/sitemap.xml');
+    fs.mkdirSync(path.dirname(publicSitemapPath), { recursive: true });
+    fs.writeFileSync(publicSitemapPath, emptyXml, 'utf8');
+    console.warn('⚠️  SITE_URL is unset. Wrote empty public/sitemap.xml without domain URLs.');
+    console.warn('   Set SITE_URL=https://<your-domain> to generate full absolute sitemap URLs.\n');
+    console.log('====================================================\n');
+    return;
+  }
+
   console.log(`Base URL: ${baseUrl}`);
   console.log(`Timestamp: ${currentDate}`);
-  console.log(`Scanned ${calculators.length} Calculators, ${posts.length} Guides, ${calcCategories.length} Categories`);
+  console.log(
+    `Scanned ${calculators.length} indexable Calculators (of ${raw.calculators.length}), ${posts.length} Guides, ${calcCategories.length} indexable Categories (of ${raw.calcCategories.length})`
+  );
 
+  const MAX_URLS_PER_SHARD = 2000;
   const emittedUrls = new Set();
 
-  const formatUrlEntry = (routePath, lastmod, changefreq, priority) => {
+  const buildEntry = (routePath, lastmod, changefreq, priority) => {
     const normalizedPath = routePath === '/' ? '/' : `/${routePath.replace(/^\/+/, '')}`;
     const absoluteUrl = `${baseUrl}${normalizedPath}`;
 
     if (!absoluteUrl.startsWith('https://') || /\s/.test(absoluteUrl)) {
       throw new Error(`Invalid sitemap URL detected: "${absoluteUrl}"`);
     }
-    if (normalizedPath === '/saved' || normalizedPath === '/404') {
+    if (normalizedPath === '/saved' || normalizedPath === '/compare' || normalizedPath === '/404') {
       throw new Error(`Noindex route must not be included in sitemap: "${absoluteUrl}"`);
     }
     if (emittedUrls.has(absoluteUrl)) {
@@ -133,8 +191,6 @@ async function main() {
     );
   };
 
-  let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-
   // 1. Core & Legal Indexable Static Pages (excludes noindex routes /saved and /404)
   const coreRoutes = [
     { path: '/', changefreq: 'daily', priority: '1.0' },
@@ -142,55 +198,94 @@ async function main() {
     { path: '/categories', changefreq: 'weekly', priority: '0.9' },
     { path: '/blog', changefreq: 'daily', priority: '0.9' },
     { path: '/about', changefreq: 'monthly', priority: '0.7' },
+    { path: '/methodology', changefreq: 'monthly', priority: '0.7' },
+    { path: '/editorial-policy', changefreq: 'monthly', priority: '0.7' },
     { path: '/privacy', changefreq: 'monthly', priority: '0.5' },
     { path: '/terms', changefreq: 'monthly', priority: '0.5' },
     { path: '/disclaimer', changefreq: 'monthly', priority: '0.5' },
     { path: '/contact', changefreq: 'monthly', priority: '0.6' },
   ];
 
+  const coreAndCategoryEntries = [];
   for (const route of coreRoutes) {
-    xml += formatUrlEntry(route.path, currentDate, route.changefreq, route.priority);
+    coreAndCategoryEntries.push(buildEntry(route.path, currentDate, route.changefreq, route.priority));
   }
-
-  // 2. Category Directories
   for (const cat of calcCategories) {
     const catDate = String(cat.updated_at || currentDate).split('T')[0];
-    xml += formatUrlEntry(`/category/${cat.slug}`, catDate, 'weekly', '0.85');
+    coreAndCategoryEntries.push(buildEntry(`/category/${cat.slug}`, catDate, 'weekly', '0.85'));
   }
 
-  // 3. Dedicated Calculator Pages
+  // 2. Dedicated Calculator Pages
+  const calculatorEntries = [];
   for (const calc of calculators) {
     const calcDate = String(calc.updated_at || currentDate).split('T')[0];
     const priority = calc.is_popular ? '0.9' : '0.8';
-    xml += formatUrlEntry(`/calculator/${calc.slug}`, calcDate, 'weekly', priority);
+    calculatorEntries.push(buildEntry(`/calculator/${calc.slug}`, calcDate, 'weekly', priority));
   }
 
-  // 4. Knowledge Hub Editorial Guides
+  // 3. Knowledge Hub Editorial Guides
   const publishedPosts = posts.filter((post) => post.published !== false && post.published !== 'false');
+  const guideEntries = [];
   for (const post of publishedPosts) {
     const rawDate = post.updated_at || post.published_at || post.created_at || currentDate;
     const postDate = String(rawDate).split('T')[0];
-    xml += formatUrlEntry(`/guide/${post.slug}`, postDate, 'weekly', '0.8');
+    guideEntries.push(buildEntry(`/guide/${post.slug}`, postDate, 'weekly', '0.8'));
   }
-
-  xml += '</urlset>\n';
 
   const expectedCount = coreRoutes.length + calcCategories.length + calculators.length + publishedPosts.length;
   if (emittedUrls.size !== expectedCount) {
     throw new Error(`Expected ${expectedCount} sitemap URLs, generated ${emittedUrls.size}.`);
   }
 
-  const publicSitemapPath = path.resolve(rootDir, 'public/sitemap.xml');
-  fs.mkdirSync(path.dirname(publicSitemapPath), { recursive: true });
-  fs.writeFileSync(publicSitemapPath, xml, 'utf8');
-  console.log(`\n✅ Generated ${publicSitemapPath} (${emittedUrls.size} URLs)`);
+  const wrapUrlset = (entries) =>
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('')}</urlset>\n`;
 
+  const publicDir = path.resolve(rootDir, 'public');
   const distDir = path.resolve(rootDir, 'dist');
-  if (process.argv.includes('--sync-dist') || fs.existsSync(distDir)) {
-    fs.mkdirSync(distDir, { recursive: true });
-    fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), xml, 'utf8');
-    fs.writeFileSync(path.resolve(distDir, 'sitemap-main.xml'), xml, 'utf8');
-    console.log(`✅ Synced dist/sitemap.xml and dist/sitemap-main.xml (${emittedUrls.size} URLs)`);
+  const syncDist = process.argv.includes('--sync-dist') || fs.existsSync(distDir);
+
+  const writeArtifact = (filename, contents) => {
+    fs.mkdirSync(publicDir, { recursive: true });
+    fs.writeFileSync(path.resolve(publicDir, filename), contents, 'utf8');
+    if (syncDist) {
+      fs.mkdirSync(distDir, { recursive: true });
+      fs.writeFileSync(path.resolve(distDir, filename), contents, 'utf8');
+    }
+  };
+
+  if (emittedUrls.size <= MAX_URLS_PER_SHARD) {
+    const xml = wrapUrlset([...coreAndCategoryEntries, ...calculatorEntries, ...guideEntries]);
+    writeArtifact('sitemap.xml', xml);
+    if (syncDist) {
+      fs.writeFileSync(path.resolve(distDir, 'sitemap-main.xml'), xml, 'utf8');
+    }
+    console.log(`\n✅ Generated public/sitemap.xml (${emittedUrls.size} URLs)`);
+  } else {
+    const shardNames = ['sitemap-core.xml', 'sitemap-guides.xml'];
+    writeArtifact('sitemap-core.xml', wrapUrlset(coreAndCategoryEntries));
+    writeArtifact('sitemap-guides.xml', wrapUrlset(guideEntries));
+
+    for (let i = 0; i < calculatorEntries.length; i += MAX_URLS_PER_SHARD) {
+      const shardIdx = Math.floor(i / MAX_URLS_PER_SHARD) + 1;
+      const shardName = `sitemap-calculators-${shardIdx}.xml`;
+      shardNames.push(shardName);
+      writeArtifact(shardName, wrapUrlset(calculatorEntries.slice(i, i + MAX_URLS_PER_SHARD)));
+    }
+
+    const indexXml =
+      `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+      shardNames
+        .map(
+          (name) =>
+            `  <sitemap>\n    <loc>${escapeXml(`${baseUrl}/${name}`)}</loc>\n    <lastmod>${escapeXml(currentDate)}</lastmod>\n  </sitemap>\n`
+        )
+        .join('') +
+      `</sitemapindex>\n`;
+
+    writeArtifact('sitemap.xml', indexXml);
+    console.log(
+      `\n✅ Generated sharded sitemap index public/sitemap.xml (${shardNames.length} child sitemaps, ${emittedUrls.size} total URLs)`
+    );
   }
 
   console.log('====================================================\n');

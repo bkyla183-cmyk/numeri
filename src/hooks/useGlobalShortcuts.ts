@@ -5,88 +5,22 @@ export interface ShortcutDefinition {
   keys: string[];
   arKeys?: string[];
   label: string;
-  arLabel: string;
+  arLabel?: string;
   group: 'search' | 'navigation' | 'workspace';
 }
 
 export const GLOBAL_SHORTCUTS: ShortcutDefinition[] = [
-  {
-    id: 'search-alt',
-    keys: ['Alt', 'S'],
-    label: 'Open & focus global search',
-    arLabel: 'فتح والتركيز على البحث الشامل',
-    group: 'search',
-  },
-  {
-    id: 'search-mod',
-    keys: ['Ctrl / ⌘', 'K'],
-    label: 'Toggle quick search palette',
-    arLabel: 'فتح أو إغلاق نافذة البحث السريع',
-    group: 'search',
-  },
-  {
-    id: 'search-slash',
-    keys: ['/'],
-    label: 'Quick search (outside text fields)',
-    arLabel: 'بحث سريع (خارج حقول الإدخال)',
-    group: 'search',
-  },
-  {
-    id: 'nav-calculators',
-    keys: ['Alt', 'C'],
-    label: 'Go to Calculators directory',
-    arLabel: 'الانتقال إلى دليل الحاسبات',
-    group: 'navigation',
-  },
-  {
-    id: 'nav-home',
-    keys: ['Alt', 'H'],
-    label: 'Go to Home page',
-    arLabel: 'الانتقال إلى الصفحة الرئيسية',
-    group: 'navigation',
-  },
-  {
-    id: 'nav-categories',
-    keys: ['Alt', 'K'],
-    label: 'Browse Categories',
-    arLabel: 'تصفح التصنيفات',
-    group: 'navigation',
-  },
-  {
-    id: 'nav-guides',
-    keys: ['Alt', 'G'],
-    label: 'Open Knowledge Hub guides',
-    arLabel: 'فتح مركز المعرفة والمقالات',
-    group: 'navigation',
-  },
-  {
-    id: 'nav-saved',
-    keys: ['Alt', 'B'],
-    label: 'Open Saved bookmarks',
-    arLabel: 'فتح الحاسبات والمقالات المحفوظة',
-    group: 'navigation',
-  },
-  {
-    id: 'workspace-theme',
-    keys: ['Alt', 'D'],
-    label: 'Toggle light / dark theme',
-    arLabel: 'تبديل الوضع الفاتح / الداكن',
-    group: 'workspace',
-  },
-  {
-    id: 'workspace-help',
-    keys: ['?'],
-    label: 'Show keyboard shortcuts guide',
-    arLabel: 'عرض دليل اختصارات لوحة المفاتيح',
-    group: 'workspace',
-  },
-  {
-    id: 'workspace-esc',
-    keys: ['Esc'],
-    label: 'Close open search or dialog',
-    arLabel: 'إغلاق نافذة البحث أو الحوار',
-    group: 'workspace',
-  },
+  { id: 'search-alt', keys: ['Alt', 'S'], label: 'Open & focus global search', group: 'search' },
+  { id: 'search-mod', keys: ['Ctrl / ⌘', 'K'], label: 'Toggle quick search palette', group: 'search' },
+  { id: 'search-slash', keys: ['/'], label: 'Quick search (outside text fields)', group: 'search' },
+  { id: 'nav-calculators', keys: ['Alt', 'C'], label: 'Go to Calculators directory', group: 'navigation' },
+  { id: 'nav-home', keys: ['Alt', 'H'], label: 'Go to Home page', group: 'navigation' },
+  { id: 'nav-categories', keys: ['Alt', 'K'], label: 'Browse Categories', group: 'navigation' },
+  { id: 'nav-guides', keys: ['Alt', 'G'], label: 'Open Knowledge Hub guides', group: 'navigation' },
+  { id: 'nav-saved', keys: ['Alt', 'B'], label: 'Open Saved bookmarks', group: 'navigation' },
+  { id: 'workspace-theme', keys: ['Alt', 'D'], label: 'Toggle light / dark theme', group: 'workspace' },
+  { id: 'workspace-help', keys: ['?'], label: 'Show keyboard shortcuts guide', group: 'workspace' },
+  { id: 'workspace-esc', keys: ['Esc'], label: 'Close open search or dialog', group: 'workspace' },
 ];
 
 interface GlobalShortcutHandlers {

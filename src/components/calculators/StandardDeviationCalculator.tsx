@@ -1,15 +1,42 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Copy, Check, RotateCcw } from 'lucide-react';
 import { FormulaHoverHighlight } from './FormulaHoverHighlight';
 import { calculateDescriptiveStats } from '../../utils/calculatorFormulas';
 import { useRoundingPrecision } from '../../context/RoundingPrecisionContext';
 import { formatNumberWithPrecision } from '../../utils/roundingPrecision';
+import {
+  getParamEnum,
+  getParamString,
+  useCalculatorShare,
+  useReportShareParams,
+} from '../../context/CalculatorShareContext';
+import { InfoTooltip } from '../ui/InfoTooltip';
 
 export const StandardDeviationCalculator: React.FC = () => {
-  const [inputData, setInputData] = useState<string>('72, 85, 90, 68, 95');
-  const [mode, setMode] = useState<'sample' | 'population'>('sample');
+  const { readSearchParams, urlSearchVersion } = useCalculatorShare();
+  const initialSp = readSearchParams();
+
+  const [inputData, setInputData] = useState<string>(() =>
+    getParamString(initialSp, 'data', '72, 85, 90, 68, 95', 2000)
+  );
+  const [mode, setMode] = useState<'sample' | 'population'>(() =>
+    getParamEnum(initialSp, 'mode', ['sample', 'population'] as const, 'sample')
+  );
   const [copied, setCopied] = useState<boolean>(false);
   const { precision } = useRoundingPrecision();
+
+  useEffect(() => {
+    if (urlSearchVersion === 0) return;
+    const sp = readSearchParams();
+    if (!sp) return;
+    setInputData(getParamString(sp, 'data', '72, 85, 90, 68, 95', 2000));
+    setMode(getParamEnum(sp, 'mode', ['sample', 'population'] as const, 'sample'));
+  }, [urlSearchVersion, readSearchParams]);
+
+  useReportShareParams({
+    data: inputData,
+    mode,
+  });
 
   const calc = (() => {
     const tokens = inputData
@@ -108,9 +135,16 @@ export const StandardDeviationCalculator: React.FC = () => {
 
       <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
         <div>
-          <label htmlFor="sd-dataset-input" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-            Dataset Numbers (separated by commas or spaces)
-          </label>
+          <div className="flex items-center gap-1.5 mb-2">
+            <label htmlFor="sd-dataset-input" className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+              Dataset Numbers (separated by commas or spaces)
+            </label>
+            <InfoTooltip
+              title="Numeric Dataset Format"
+              content="Paste or type at least 2 real numbers separated by commas, spaces, or newlines. Negative numbers and decimals are supported; non-numeric symbols are rejected."
+              example="Example: 72, 85, 90, 68, 95"
+            />
+          </div>
           <textarea
             id="sd-dataset-input"
             rows={3}
@@ -122,16 +156,22 @@ export const StandardDeviationCalculator: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-700 dark:text-slate-300">
-            <input
-              type="radio"
-              name="sd_mode"
-              checked={mode === 'sample'}
-              onChange={() => setMode('sample')}
-              className="text-indigo-600 focus:ring-indigo-500"
+          <div className="flex items-center gap-1.5">
+            <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-700 dark:text-slate-300">
+              <input
+                type="radio"
+                name="sd_mode"
+                checked={mode === 'sample'}
+                onChange={() => setMode('sample')}
+                className="text-indigo-600 focus:ring-indigo-500"
+              />
+              <span>Sample Standard Deviation (s) — Divisor N − 1</span>
+            </label>
+            <InfoTooltip
+              title="Sample (N − 1) vs Population (N)"
+              content="Choose Sample (s) when your data is a subset drawn from a larger group (uses Bessel's N − 1 correction). Choose Population (σ) only when your dataset contains every member of the entire group."
             />
-            <span>Sample Standard Deviation (s) — Divisor N − 1</span>
-          </label>
+          </div>
 
           <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-700 dark:text-slate-300">
             <input

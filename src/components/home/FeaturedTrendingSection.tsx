@@ -12,7 +12,6 @@ interface Props {
   usageStats: CalcUsageMap;
   onSelectCalculator: (slug: string) => void;
   onClearUsage: () => void;
-  lang?: 'en' | 'ar';
 }
 
 type FilterMode = 'all' | 'trending' | 'featured';
@@ -22,7 +21,6 @@ export const FeaturedTrendingSection: React.FC<Props> = ({
   usageStats,
   onSelectCalculator,
   onClearUsage,
-  lang = 'en',
 }) => {
   const [filterMode, setFilterMode] = useState<FilterMode>('all');
 
@@ -47,27 +45,21 @@ export const FeaturedTrendingSection: React.FC<Props> = ({
           <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400 mb-1">
             <TrendingUp className="w-3.5 h-3.5" />
             <span>
-              {lang === 'ar'
-                ? 'نشاطك الشخصي وأبرز الأدوات المختارة'
-                : hasPersonalHistory
-                  ? 'Personalized Activity · Curated Picks'
-                  : 'Curated Highlights · Local Activity Tracker'}
+              {hasPersonalHistory
+                ? 'Personalized Activity · Curated Picks'
+                : 'Curated Highlights · Local Activity Tracker'}
             </span>
           </div>
           <h2
             id="featured-trending-heading"
             className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100"
           >
-            {lang === 'ar' ? 'المميزة والأكثر استخداماً' : 'Featured & Trending'}
+            Featured & Trending
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            {lang === 'ar'
-              ? hasPersonalHistory
-                ? `مرتبة حسب أكثر الحاسبات استخداماً على هذا المتصفح (${totalUses} عملية فتح مسجلة محلياً)`
-                : 'أبرز الحاسبات المختارة — سيتم ترتيب الحاسبات التي تستخدمها تلقائياً هنا عبر التخزين المحلي'
-              : hasPersonalHistory
-                ? `Ranked by your most frequently used calculators on this device (${totalUses} local ${totalUses === 1 ? 'visit' : 'visits'} recorded)`
-                : 'Curated flagship calculators — your most frequently used tools automatically rise to the top'}
+            {hasPersonalHistory
+              ? `Ranked by your most frequently used calculators on this device (${totalUses} local ${totalUses === 1 ? 'visit' : 'visits'} recorded)`
+              : 'Curated flagship calculators — your most frequently used tools automatically rise to the top'}
           </p>
         </div>
 
@@ -87,7 +79,7 @@ export const FeaturedTrendingSection: React.FC<Props> = ({
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
-                {lang === 'ar' ? 'الكل' : 'All'}
+                All
               </button>
               <button
                 type="button"
@@ -98,7 +90,7 @@ export const FeaturedTrendingSection: React.FC<Props> = ({
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
-                {lang === 'ar' ? `الأكثر استخداماً (${trendingEntries.length})` : `Most Used (${trendingEntries.length})`}
+                {`Most Used (${trendingEntries.length})`}
               </button>
               <button
                 type="button"
@@ -109,7 +101,7 @@ export const FeaturedTrendingSection: React.FC<Props> = ({
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
-                {lang === 'ar' ? 'المميزة' : 'Featured'}
+                Featured
               </button>
             </div>
           )}
@@ -125,7 +117,7 @@ export const FeaturedTrendingSection: React.FC<Props> = ({
               title="Clear locally stored usage history"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>{lang === 'ar' ? 'إعادة ضبط السجل' : 'Reset activity'}</span>
+              <span>Reset activity</span>
             </button>
           )}
         </div>
@@ -166,13 +158,9 @@ export const FeaturedTrendingSection: React.FC<Props> = ({
                     }`}
                   >
                     {isUserTrending
-                      ? lang === 'ar'
-                        ? `${usageCount} استخدام`
-                        : `Used ${usageCount} ${usageCount === 1 ? 'time' : 'times'}`
+                      ? `Used ${usageCount} ${usageCount === 1 ? 'time' : 'times'}`
                       : source === 'featured'
-                        ? lang === 'ar'
-                          ? 'أداة مميزة'
-                          : 'Featured'
+                        ? 'Featured'
                         : 'Popular'}
                   </span>
                 </div>
@@ -187,7 +175,7 @@ export const FeaturedTrendingSection: React.FC<Props> = ({
               </div>
 
               <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-teal-600 dark:text-teal-400">
-                <span>{lang === 'ar' ? 'فتح الحاسبة' : 'Open Calculator'}</span>
+                <span>Open Calculator</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </a>

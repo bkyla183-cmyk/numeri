@@ -1,5 +1,6 @@
 import { CalculatorSpec, InputDef } from '../data/calculatorRegistry/types';
 import { AngleMode, evaluateScientificExpression } from './scientificParser';
+import { roundHalfUp, formatFixedHalfUp } from './decimalRounding';
 
 export function isChartEligibleCalculator(slug: string, categorySlug: string): boolean {
   return (
@@ -61,10 +62,10 @@ function formatAxisTick(val: number): string {
   if (!Number.isFinite(val)) return '0';
   const abs = Math.abs(val);
   if (abs === 0) return '0';
-  if (abs >= 1_000_000) return `${(val / 1_000_000).toFixed(2)}M`;
-  if (abs >= 10_000) return `${(val / 1_000).toFixed(1)}k`;
+  if (abs >= 1_000_000) return `${formatFixedHalfUp(val / 1_000_000, 2)}M`;
+  if (abs >= 10_000) return `${formatFixedHalfUp(val / 1_000, 1)}k`;
   if (abs < 0.01) return val.toExponential(2);
-  return Number(val.toFixed(2)).toString();
+  return roundHalfUp(val, 2).toString();
 }
 
 export function buildSpecSensitivitySeries(
@@ -146,7 +147,7 @@ export function buildSpecSensitivitySeries(
         ? i === closestIdx
           ? currentX
           : Math.round(sampleX)
-        : Number(sampleX.toFixed(6));
+        : roundHalfUp(sampleX, 6);
 
     try {
       const simRes = spec.calculate({ ...inputs, [activeInput.id]: roundedX });
@@ -281,7 +282,7 @@ export function buildScientificPlotSeries(
   const points: ScientificPlotPoint[] = [];
   for (let i = 0; i < samples.length; i++) {
     const xVal = samples[i];
-    const exprWithSample = `${prefix}(${Number(xVal.toFixed(6))})${suffix}`;
+    const exprWithSample = `${prefix}(${roundHalfUp(xVal, 6)})${suffix}`;
     try {
       const yVal = evaluateScientificExpression(exprWithSample, angleMode, ans);
       // Clip tan() asymptotes cleanly

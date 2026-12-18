@@ -1,16 +1,13 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 2): number => {
   if (!Number.isFinite(n)) return 0;
-  const r = Number(n.toFixed(d));
-  return Object.is(r, -0) ? 0 : r;
+  return roundHalfUp(n, d);
 };
 
-const money = (n: number): string => {
-  const v = fmt(n, 2);
-  return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-};
+const money = (n: number): string => formatNumberHalfUp(n, 2, { minDecimals: 2 });
 
 const normalCdf = (z: number): number => {
   const t = 1 / (1 + 0.2316419 * Math.abs(z));
@@ -1671,7 +1668,7 @@ export const batch4BusinessTaxSpecs: CalculatorSpec[] = [
     slug: 'contractor-vs-w2-employee-rate-calculator',
     title: '1099 Contractor vs W-2 Employee Equivalent Rate Calculator',
     category: 'business-tax',
-    formulaDisplay: '1099 Equivalent = (W2 Salary + Benefits + Employer FICA) / (Billable Hrs × (1 − NonBillable))',
+    formulaDisplay: '1099 Equivalent = (W2 Salary + Benefits + Employer FICA [6.2% ≤$184.5k + 1.45%] + Overhead) ÷ ((260 − PTO_Days) × 8 hrs)',
     inputs: [
       { id: 'w2Salary', label: 'Target W-2 Annual Base Salary', type: 'number', prefix: '$', defaultValue: 110000, min: 1000, max: 1e8, step: 2500 },
       { id: 'annualBenefits', label: 'Health Insurance, 401(k) Match & Perks Value', type: 'number', prefix: '$', defaultValue: 18000, min: 0, max: 500000, step: 1000 },

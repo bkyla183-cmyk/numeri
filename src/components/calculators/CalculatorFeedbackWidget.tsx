@@ -30,7 +30,7 @@ interface Props {
 }
 
 const FEEDBACK_STORAGE_KEY = 'numeriq_editorial_feedback';
-const EDITORIAL_EMAIL = 'editorial@numeriq.app';
+const EDITORIAL_EMAIL = (import.meta.env.VITE_EDITORIAL_EMAIL || '').trim();
 
 export const CalculatorFeedbackWidget: React.FC<Props> = ({
   calculatorSlug,
@@ -119,11 +119,12 @@ export const CalculatorFeedbackWidget: React.FC<Props> = ({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const mailtoHref = submittedReport
-    ? `mailto:${EDITORIAL_EMAIL}?subject=${encodeURIComponent(
-        `[${feedbackType === 'incorrect_result' ? 'Result Audit' : 'Feature Idea'}] ${calculatorName}`
-      )}&body=${encodeURIComponent(submittedReport)}`
-    : undefined;
+  const mailtoHref =
+    submittedReport && EDITORIAL_EMAIL
+      ? `mailto:${EDITORIAL_EMAIL}?subject=${encodeURIComponent(
+          `[${feedbackType === 'incorrect_result' ? 'Result Audit' : 'Feature Idea'}] ${calculatorName}`
+        )}&body=${encodeURIComponent(submittedReport)}`
+      : undefined;
 
   return (
     <div
@@ -139,9 +140,9 @@ export const CalculatorFeedbackWidget: React.FC<Props> = ({
           {/* Header */}
           <div className="px-4 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">
+              <p className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">
                 Calculator Feedback
-              </h3>
+              </p>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                 {calculatorName}
               </p>
@@ -165,7 +166,9 @@ export const CalculatorFeedbackWidget: React.FC<Props> = ({
                     Feedback formatted for editorial review
                   </span>
                   <span className="text-[11px] text-emerald-700 dark:text-emerald-400 leading-relaxed block mt-0.5">
-                    Saved locally on this device. Send it via your email app or copy the structured note below.
+                    {EDITORIAL_EMAIL
+                      ? 'Saved locally on this device. Send it via your email app or copy the structured note below.'
+                      : 'Saved locally on this device. Copy the formatted diagnostic note below for your records or editorial submission.'}
                   </span>
                 </div>
               </div>
@@ -291,7 +294,7 @@ export const CalculatorFeedbackWidget: React.FC<Props> = ({
                 className="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
                 <Send className="w-3.5 h-3.5 shrink-0" />
-                <span>Send to Editorial Team</span>
+                <span>Format &amp; Save Feedback</span>
               </button>
             </form>
           )}

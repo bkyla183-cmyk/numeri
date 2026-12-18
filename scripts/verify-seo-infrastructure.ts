@@ -38,22 +38,57 @@ function extractJsonLdObjects(html: string): any[] {
 }
 
 // ----------------------------------------------------
-// TEST 1: GitHub Pages & Static Hosting Configuration
+// TEST 1: Standard SEO Compliance (public/ Directory)
 // ----------------------------------------------------
-console.log('🚀 1. GitHub Pages & Static Hosting Configuration');
-assert(!fs.existsSync(path.resolve(rootDir, 'firebase.json')), 'firebase.json removed from root');
-assert(!fs.existsSync(path.resolve(rootDir, '.firebaserc')), '.firebaserc removed from root');
-const ghPagesWorkflowPath = path.resolve(rootDir, '.github/workflows/deploy-github-pages.yml');
-assert(fs.existsSync(ghPagesWorkflowPath), 'GitHub Pages deploy workflow exists');
-if (fs.existsSync(ghPagesWorkflowPath)) {
-  const wf = fs.readFileSync(ghPagesWorkflowPath, 'utf8');
+console.log('🚀 1. Standard SEO Compliance (public/ Directory)');
+const publicDir = path.resolve(rootDir, 'public');
+
+const publicRobotsPath = path.resolve(publicDir, 'robots.txt');
+assert(fs.existsSync(publicRobotsPath), 'public/robots.txt exists');
+if (fs.existsSync(publicRobotsPath)) {
+  const pubRobots = fs.readFileSync(publicRobotsPath, 'utf8');
   assert(
-    wf.includes('actions/upload-pages-artifact') && wf.includes('actions/deploy-pages'),
-    'GitHub Pages workflow packages dist/ and deploys with actions/deploy-pages'
+    /^User-agent:\s*\*/m.test(pubRobots) && /^Allow:\s*\//m.test(pubRobots),
+    'public/robots.txt declares standard User-agent and Allow directives'
   );
-  assert(!/firebase/i.test(wf), 'GitHub Pages workflow contains 0 Firebase references');
 }
-assert(fs.existsSync(path.resolve(distDir, '.nojekyll')), 'dist/.nojekyll exists for GitHub Pages static serving');
+
+const publicSitemapPath = path.resolve(publicDir, 'sitemap.xml');
+assert(fs.existsSync(publicSitemapPath), 'public/sitemap.xml exists');
+if (fs.existsSync(publicSitemapPath)) {
+  const pubSitemap = fs.readFileSync(publicSitemapPath, 'utf8');
+  assert(
+    pubSitemap.includes('<?xml version="1.0" encoding="UTF-8"?>') &&
+      pubSitemap.includes('http://www.sitemaps.org/schemas/sitemap/0.9'),
+    'public/sitemap.xml uses standard Sitemaps 0.9 XML schema'
+  );
+}
+
+const publicAdsPath = path.resolve(publicDir, 'ads.txt');
+assert(fs.existsSync(publicAdsPath), 'public/ads.txt exists');
+if (fs.existsSync(publicAdsPath)) {
+  const pubAds = fs.readFileSync(publicAdsPath, 'utf8');
+  assert(!pubAds.includes('pub-') && pubAds.includes('Numeriq'), 'public/ads.txt is clean with Numeriq header');
+}
+
+const publicFaviconPath = path.resolve(publicDir, 'favicon.svg');
+assert(
+  fs.existsSync(publicFaviconPath) && fs.readFileSync(publicFaviconPath, 'utf8').includes('<svg'),
+  'public/favicon.svg exists and is a valid SVG'
+);
+
+const publicOgImagePath = path.resolve(publicDir, 'og-image.jpg');
+assert(
+  fs.existsSync(publicOgImagePath) && fs.statSync(publicOgImagePath).size > 10000,
+  'public/og-image.jpg exists and is a valid raster image (>10 KB)'
+);
+
+const publicGscPath = path.resolve(publicDir, 'google67a32af1e25185f1.html');
+assert(
+  fs.existsSync(publicGscPath) && fs.readFileSync(publicGscPath, 'utf8').includes('google-site-verification:'),
+  'public/google67a32af1e25185f1.html exists for Google Search Console verification'
+);
+
 const redirectsJsonPath = path.resolve(rootDir, 'scripts/legacy-redirects.json');
 assert(fs.existsSync(redirectsJsonPath), 'scripts/legacy-redirects.json exists for consolidated slug checks');
 
@@ -66,7 +101,7 @@ const allCalcs = JSON.parse(fs.readFileSync(path.resolve(rootDir, 'src/data/allC
 const allPosts = JSON.parse(fs.readFileSync(path.resolve(rootDir, 'src/data/postsData.json'), 'utf8'));
 const allCategories = JSON.parse(fs.readFileSync(path.resolve(rootDir, 'src/data/calcCategoriesData.json'), 'utf8'));
 
-assert(allCalcs.length === 500, `Active calculators count verified: 500 (found ${allCalcs.length})`);
+assert(allCalcs.length === 4000, `Active calculators count verified: 4000 (found ${allCalcs.length})`);
 assert(allPosts.length === 45, `Posts count verified: 45 (found ${allPosts.length})`);
 assert(allCategories.length === 11, `Active categories count verified: 11 (found ${allCategories.length})`);
 
@@ -191,11 +226,13 @@ for (const coreFile of [
   'categories/index.html',
   'blog/index.html',
   'about/index.html',
+  'methodology/index.html',
   'privacy/index.html',
   'terms/index.html',
   'disclaimer/index.html',
   'contact/index.html',
   'saved/index.html',
+  'compare/index.html',
 ]) {
   assert(fs.existsSync(path.resolve(distDir, coreFile)), `dist/${coreFile} exists`);
 }
@@ -208,6 +245,7 @@ for (const indexableCore of [
   'categories/index.html',
   'blog/index.html',
   'about/index.html',
+  'methodology/index.html',
   'privacy/index.html',
   'terms/index.html',
   'disclaimer/index.html',
@@ -222,8 +260,8 @@ for (const indexableCore of [
     coreOgMissing++;
   }
 }
-assert(thinCorePages === 0, 'All 9 indexable core & legal pages have full substantive HTML (>=120 words, 0 stubs)');
-assert(coreOgMissing === 0, 'All 9 indexable core & legal pages emit og:image');
+assert(thinCorePages === 0, 'All 10 indexable core & legal pages have full substantive HTML (>=120 words, 0 stubs)');
+assert(coreOgMissing === 0, 'All 10 indexable core & legal pages emit og:image');
 
 // ----------------------------------------------------
 // TEST 3: Metadata, Canonical, Branding & Schema.org Quality
@@ -265,10 +303,10 @@ console.log('\n🏷️  3. Metadata, Canonical, Branding & JSON-LD Inspection');
   assert(html.includes('"@type": "CollectionPage"'), 'Finance Category: Schema.org CollectionPage present');
 }
 
-for (const noindexFile of ['404.html', 'saved/index.html']) {
+for (const noindexFile of ['404.html', 'saved/index.html', 'compare/index.html']) {
   const html = fs.readFileSync(path.resolve(distDir, noindexFile), 'utf8');
   assert(html.includes('<meta name="robots" content="noindex, follow" />'), `${noindexFile}: has noindex, follow directive`);
-  assert(!html.includes('<link rel="canonical"'), `${noindexFile}: no canonical tag emitted`);
+  assert(!html.includes('<link rel="canonical"') && !html.includes('property="og:url"'), `${noindexFile}: no canonical or og:url tag emitted`);
 }
 
 // ----------------------------------------------------
@@ -278,12 +316,24 @@ console.log('\n🔒 4. Uniqueness & Zero Placeholder/Legacy Leak Check Across Di
 
 const canonicalSet = new Set<string>();
 const titleSet = new Set<string>();
+const descSet = new Set<string>();
+const routeLinks = new Map<string, Set<string>>();
 let duplicateCanonicals = 0;
 let duplicateTitles = 0;
+let duplicateDescriptions = 0;
+let invalidH1Pages = 0;
 let legacyBrandLeaks = 0;
 let placeholderDomainLeaks = 0;
 let objectObjectLeaks = 0;
 let stubTextLeaks = 0;
+
+function routeFromDistHtml(fullPath: string): string {
+  const rel = path.relative(distDir, fullPath).replace(/\\/g, '/');
+  if (rel === 'index.html') return '/';
+  if (rel === '404.html') return '/404';
+  if (rel.endsWith('/index.html')) return '/' + rel.slice(0, -'/index.html'.length);
+  return '/' + rel;
+}
 
 function scanDir(dir: string) {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -302,6 +352,9 @@ function scanDir(dir: string) {
         console.error(`Placeholder numeriq.example string found in: ${fullPath}`);
       }
       if (entry.name.endsWith('.html')) {
+        const route = routeFromDistHtml(fullPath);
+        if (route.startsWith('/google')) continue;
+
         if (content.includes('[object Object]')) {
           objectObjectLeaks++;
           console.error(`[object Object] found in: ${fullPath}`);
@@ -330,6 +383,30 @@ function scanDir(dir: string) {
             titleSet.add(title);
           }
         }
+        const descMatch = content.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+        if (descMatch?.[1]) {
+          const desc = descMatch[1];
+          if (descSet.has(desc)) {
+            duplicateDescriptions++;
+            console.error(`Duplicate description found in ${fullPath}`);
+          } else {
+            descSet.add(desc);
+          }
+        }
+        const h1Count = (content.match(/<h1[\s>]/gi) || []).length;
+        if (h1Count !== 1) {
+          invalidH1Pages++;
+          console.error(`Expected 1 <h1>, found ${h1Count} in ${fullPath}`);
+        }
+        const hrefSet = new Set<string>();
+        for (const m of content.matchAll(/<a\s+[^>]*href="([^"]+)"/gi)) {
+          const href = m[1].trim();
+          if (href.startsWith('/') && !href.startsWith('//')) {
+            const clean = href.split('#')[0].split('?')[0].replace(/\/$/, '') || '/';
+            hrefSet.add(clean);
+          }
+        }
+        routeLinks.set(route, hrefSet);
       }
     }
   }
@@ -337,23 +414,74 @@ function scanDir(dir: string) {
 
 scanDir(distDir);
 
-const expectedSitemapCount = 9 + allCategories.length + allCalcs.length + allPosts.length; // 565
+const expectedSitemapCount = 10 + allCategories.length + allCalcs.length + allPosts.length; // 1066
 assert(duplicateCanonicals === 0, `0 duplicate canonical URLs found across ${canonicalSet.size} indexable HTML files`);
 assert(duplicateTitles === 0, `0 duplicate titles found across ${titleSet.size} HTML files`);
+assert(duplicateDescriptions === 0, `0 duplicate meta descriptions found across ${descSet.size} HTML files`);
+assert(invalidH1Pages === 0, `Every single one of ${routeLinks.size} HTML files contains strictly 1 <h1> heading`);
 assert(canonicalSet.size === expectedSitemapCount, `Total unique canonical URLs match exact ${expectedSitemapCount} sitemap URLs (found ${canonicalSet.size})`);
 assert(legacyBrandLeaks === 0, `0 occurrences of legacy CalcUniverse branding across dist/`);
 assert(placeholderDomainLeaks === 0, `0 occurrences of placeholder numeriq.example across dist/`);
 assert(objectObjectLeaks === 0, `0 occurrences of [object Object] across all HTML files in dist/`);
 assert(stubTextLeaks === 0, `0 occurrences of "Interactive workspace ready." stub text across dist/`);
 
+let brokenInternalLinks = 0;
+for (const [route, links] of routeLinks) {
+  for (const target of links) {
+    if (
+      !routeLinks.has(target) &&
+      !fs.existsSync(path.resolve(distDir, target.replace(/^\/+/, '')))
+    ) {
+      brokenInternalLinks++;
+      console.error(`Broken internal link from ${route} -> ${target}`);
+    }
+  }
+}
+assert(brokenInternalLinks === 0, `0 broken internal <a href> links across all ${routeLinks.size} HTML pages`);
+
+const visited = new Set<string>(['/']);
+const bfsQueue: string[] = ['/'];
+while (bfsQueue.length > 0) {
+  const cur = bfsQueue.shift()!;
+  for (const nxt of routeLinks.get(cur) || []) {
+    if (routeLinks.has(nxt) && !visited.has(nxt)) {
+      visited.add(nxt);
+      bfsQueue.push(nxt);
+    }
+  }
+}
+const orphanIndexableRoutes = [...routeLinks.keys()].filter(
+  (r) => r !== '/404' && r !== '/saved' && r !== '/compare' && !visited.has(r)
+);
+assert(
+  orphanIndexableRoutes.length === 0,
+  `0 orphan indexable pages — all ${expectedSitemapCount} indexable routes reachable via HTML links from /`
+);
+
 // ----------------------------------------------------
-// TEST 5: Sitemap Synchronization (dist/sitemap.xml)
+// TEST 5: Sitemap Synchronization (dist/sitemap.xml + shards)
 // ----------------------------------------------------
 console.log('\n🗺️  5. Sitemap URL Coverage (dist/sitemap.xml)');
 const distSitemapPath = path.resolve(distDir, 'sitemap.xml');
 assert(fs.existsSync(distSitemapPath), 'dist/sitemap.xml exists');
 const sitemapContent = fs.existsSync(distSitemapPath) ? fs.readFileSync(distSitemapPath, 'utf8') : '';
-const sitemapUrls = (sitemapContent.match(/<loc>[^<]+<\/loc>/g) || []).map((m) => m.replace(/<\/?loc>/g, ''));
+let sitemapUrls: string[] = [];
+if (sitemapContent.includes('<sitemapindex')) {
+  const shardLocs = (sitemapContent.match(/<loc>[^<]+<\/loc>/g) || []).map((m) => m.replace(/<\/?loc>/g, ''));
+  for (const shardLoc of shardLocs) {
+    const shardRel = shardLoc.replace(baseUrl, '').replace(/^\/+/, '');
+    const shardPath = path.resolve(distDir, shardRel);
+    if (fs.existsSync(shardPath)) {
+      const shardXml = fs.readFileSync(shardPath, 'utf8');
+      const locs = (shardXml.match(/<loc>[^<]+<\/loc>/g) || []).map((m) => m.replace(/<\/?loc>/g, ''));
+      sitemapUrls.push(...locs);
+    } else {
+      console.error(`Missing sitemap shard file: ${shardPath}`);
+    }
+  }
+} else {
+  sitemapUrls = (sitemapContent.match(/<loc>[^<]+<\/loc>/g) || []).map((m) => m.replace(/<\/?loc>/g, ''));
+}
 assert(sitemapUrls.length === expectedSitemapCount, `Sitemap contains exact ${expectedSitemapCount} URLs (found ${sitemapUrls.length})`);
 
 let missingSitemapUrls = 0;

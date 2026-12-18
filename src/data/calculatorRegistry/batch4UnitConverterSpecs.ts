@@ -1,10 +1,10 @@
 import { CalculatorSpec } from './types';
 import { parseNum, calcError } from './validation';
+import { roundHalfUp, formatFixedHalfUp, formatNumberHalfUp } from '../../utils/decimalRounding';
 
 const fmt = (n: number, d = 4): number => {
   if (!Number.isFinite(n)) return 0;
-  const r = Number(n.toFixed(d));
-  return Object.is(r, -0) ? 0 : r;
+  return roundHalfUp(n, d);
 };
 
 const sci = (n: number): string => {
@@ -16,8 +16,8 @@ const sci = (n: number): string => {
 export const batch4UnitConverterSpecs: CalculatorSpec[] = [
   // 839. Length & Distance Precision Converter
   {
-    slug: 'length-distance-precision-converter',
-    title: 'Precision Length & Distance Converter (Metric, Imperial, Nautical, Astronomical)',
+    slug: 'length-distance-converter',
+    title: 'Length & Distance Converter (Metric, Imperial, Nautical, Astronomical)',
     category: 'unit-converters',
     formulaDisplay: '1 ft = 0.3048 m (exact) | 1 NM = 1,852 m | 1 ly = 9.46073×10¹⁵ m',
     inputs: [

@@ -156,7 +156,7 @@ export const batch2TaxBusinessEditorial: Record<string, EditorialSection> = {
 
   'canada-income-tax-calculator': {
     overview:
-      'The Canada Income Tax & Payroll Calculator (2026) computes net after-tax take-home pay across Ontario, British Columbia, Alberta, and Quebec—integrating CRA 2026 Federal Tax brackets (14.0% lowest tier), the phased 2026 Basic Personal Amount (C$16,452 → C$14,829), 2026 CPP + CPP2 (C$74,600 / C$85,000 ceilings), and 2026 EI (1.63% up to C$68,900).',
+      'The Canada Income Tax & Payroll Calculator (2026) computes net after-tax take-home pay across Ontario, British Columbia, Alberta, and Quebec—integrating 2026 Canadian Federal Tax brackets (14.0% lowest tier), the phased 2026 Basic Personal Amount (C$16,452 → C$14,829), 2026 CPP + CPP2 (C$74,600 / C$85,000 ceilings), and 2026 EI (1.63% up to C$68,900).',
     detailedExplanation:
       'Canadian payroll combines federal progressive tax, provincial income tax, non-refundable tax credits, and two-tier Canada Pension Plan deductions. Notice two important 2026 updates: the lowest federal rate stands at 14.0%, CPP covers earnings from C$3,500 to C$74,600 (5.95%), and CPP2 adds 4.0% between C$74,600 and C$85,000 as an income tax deduction rather than a credit.',
     formulaDisplay: {
@@ -181,8 +181,8 @@ export const batch2TaxBusinessEditorial: Record<string, EditorialSection> = {
       interpretation: 'RRSP deductions reduce BOTH federal and Ontario income tax at your combined marginal bracket (~31.48%), turning a C$5,000 contribution into ~C$1,574 of immediate tax relief.',
     },
     regulatoryAndStandards: {
-      title: 'CRA 2026 Statutory Tax Brackets, CPP/CPP2 & EI Limits',
-      description: 'Aligned with official 2026 Canada Revenue Agency indexation and payroll ceilings:',
+      title: '2026 Canadian Statutory Tax Brackets, CPP/CPP2 & EI Limits',
+      description: 'Aligned with official 2026 Canadian federal tax authority indexation and payroll ceilings:',
       points: [
         '2026 Federal Brackets: 14.0% (to C$58,523), 20.5% (to C$117,045), 26.0% (to C$181,440), 29.0% (to C$258,482), 33.0% (>C$258,482).',
         '2026 CPP & CPP2 Ceilings: YMPE = C$74,600 (max C$4,230.45); YAMPE = C$85,000 (max C$416.00); EI MIE = C$68,900 (1.63%, max C$1,123.07).',
@@ -196,7 +196,7 @@ export const batch2TaxBusinessEditorial: Record<string, EditorialSection> = {
       ],
     },
     references: [
-      { name: 'Tax Rates and Income Brackets for Individuals (2026)', organization: 'Canada Revenue Agency (CRA)', url: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html', effectiveDate: '2026', note: 'Official CRA federal and provincial tax brackets and Basic Personal Amount.' },
+      { name: 'Tax Rates and Income Brackets for Individuals (2026)', organization: 'Canadian federal tax authority', url: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html', effectiveDate: '2026', note: 'Official CRA federal and provincial tax brackets and Basic Personal Amount.' },
       { name: 'CPP Contribution Rates, Maximums and Exemptions', organization: 'CRA', url: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html', effectiveDate: '2026', note: '2026 YMPE C$74,600, YAMPE C$85,000, and 5.95%/4.0% statutory rates.' },
     ],
     commonMistakes: {
@@ -229,7 +229,7 @@ export const batch2TaxBusinessEditorial: Record<string, EditorialSection> = {
 
   'australia-income-tax-calculator': {
     overview:
-      'The Australia Income Tax & HECS-HELP Calculator computes FY 2026–27 resident take-home pay using ATO’s reduced 15% tax bracket (1 July 2026), Low Income Tax Offset (LITO), 2% Medicare Levy (+ MLS check), and ATO’s new marginal HECS-HELP repayment tiers.',
+      'The Australia Income Tax & HECS-HELP Calculator computes FY 2026–27 resident take-home pay using Australia’s reduced 15% tax bracket (1 July 2026), Low Income Tax Offset (LITO), 2% Medicare Levy (+ MLS check), and Australia’s new marginal HECS-HELP repayment tiers.',
     detailedExplanation:
       'Beginning 1 July 2026 (FY 2026–27), Australia lowers the second tax bracket rate from 16% to 15% (A$18,201–A$45,000) while applying a marginal HECS-HELP repayment scale above A$69,528—eliminating the old sudden "cliff jumps" across middle incomes. Meanwhile, mandatory employer 12% Superannuation Guarantee sits on top of base salary.',
     formulaDisplay: {
@@ -247,7 +247,7 @@ export const batch2TaxBusinessEditorial: Record<string, EditorialSection> = {
         { name: 'HECS-HELP / Private Hospital Cover', value: 'Yes (Marginal Scale) / Yes (No MLS)' },
       ],
       steps: [
-        'FY 2026–27 ATO Tax: 0% to A$18.2k + 15% (A$18.2k–A$45k = A$4,020) + 30% (A$45k–A$115k = A$21,000) = A$25,020.00 (LITO = $0).',
+        'FY 2026–27 Australian Tax: 0% to A$18.2k + 15% (A$18.2k–A$45k = A$4,020) + 30% (A$45k–A$115k = A$21,000) = A$25,020.00 (LITO = $0).',
         '2% Medicare Levy = A$115,000 × 2% = A$2,300.00.',
         'FY 2026–27 Marginal HECS-HELP = (A$115,000 − A$69,528) × 15% = A$6,820.80.',
         'Annual Net Take-Home = A$80,859.20 (A$6,738.27/mo or A$3,109.97/fortnight), plus A$13,800.00 employer 12% SG Super.',
@@ -256,7 +256,7 @@ export const batch2TaxBusinessEditorial: Record<string, EditorialSection> = {
       interpretation: 'Notice how the FY 2026–27 marginal HELP formula taxes only the A$45,472 slice above A$69,528 at 15% (A$6,820.80) rather than charging a flat percentage against all A$115,000.',
     },
     regulatoryAndStandards: {
-      title: 'ATO FY 2026–27 Individual Income Tax & Marginal HELP Repayment Tiers',
+      title: 'Australia FY 2026–27 Individual Income Tax & Marginal HELP Repayment Tiers',
       description: 'Reflects official Australian Taxation Office statutory schedules effective 1 July 2026:',
       points: [
         'FY 2026–27 Resident Brackets: $0–$18,200 (0%), $18,201–$45,000 (15%), $45,001–$135,000 (30%), $135,001–$190,000 (37%), >$190,000 (45%).',
@@ -502,7 +502,7 @@ export const batch2TaxBusinessEditorial: Record<string, EditorialSection> = {
     ],
     commonMistakes: {
       title: 'Pricing Using 2,080 Hours/Year (100% Billable Assumption)',
-      explanation: 'Assuming you can bill 40 hours every single week for 52 weeks guarantees either chronic burnout or a 30% income shortfall below target.',
+      explanation: 'Assuming you can bill 40 hours every single week for 52 weeks supports either chronic burnout or a 30% income shortfall below target.',
     },
     proTips: [
       'Use your calculated Day Rate ($827+) to quote fixed-scope project retainers rather than hourly time sheets wherever client ROI justifies value pricing.',
@@ -530,7 +530,7 @@ export const batch2TaxBusinessEditorial: Record<string, EditorialSection> = {
 
   'overtime-bonus-paycheck-calculator': {
     overview:
-      'The Overtime & Bonus Paycheck Calculator separates Regular Pay, Time-and-a-Half Overtime (1.5×), Double-Time (2.0×), and Cash Bonuses—applying IRS Publication 15’s statutory 22% flat supplemental withholding rate (37% above $1M) alongside regular tax withholding, 7.65% FICA, and state payroll taxes.',
+      'The Overtime & Bonus Paycheck Calculator separates Regular Pay, Time-and-a-Half Overtime (1.5×), Double-Time (2.0×), and Cash Bonuses—applying IRS Publication 15’s statutory 22% flat supplemental withholding rate (37% above $1M) alongside regular tax withholding, 7.65% FICA, and state payroll taxes. Scope: United States FLSA overtime and IRS supplemental bonus withholding estimation (2025/2026 tax year).',
     detailedExplanation:
       'Employees often think bonuses are "taxed at a higher rate" because employers withhold a mandatory 22% federal flat rate on supplemental cash bonuses (per IRS Publication 15) rather than your lower effective W-4 rate. Remember: withholding is only a prepayment—any excess withheld on a bonus is refunded when you file your annual return.',
     formulaDisplay: {
@@ -898,7 +898,7 @@ export const batch2TaxBusinessEditorial: Record<string, EditorialSection> = {
 
   'tax-loss-harvesting-calculator': {
     overview:
-      'The Tax-Loss Harvesting Savings Calculator computes immediate current-year tax savings from selling unrealized loss positions under IRS IRC §1211/§1212 netting rules—offsetting Short-Term Gains first, then Long-Term Gains, then up to $3,000 ($1,500 MFS) of ordinary income, and projecting indefinite loss carryforwards.',
+      'The Tax-Loss Harvesting Savings Calculator computes immediate current-year tax savings from selling unrealized loss positions under IRS IRC §1211/§1212 netting rules—offsetting Short-Term Gains first, then Long-Term Gains, then up to $3,000 ($1,500 MFS) of ordinary income, and projecting indefinite loss carryforwards. Scope: United States federal IRC §1091 wash-sale and $3,000 net capital loss deduction rules (2025/2026 tax year).',
     detailedExplanation:
       'Tax-loss harvesting turns temporary portfolio pullbacks into immediate tax alpha by offsetting high-taxed short-term gains (taxed up to 37% ordinary rates) and up to $3,000 of W-2 wages each year while carrying remaining losses forward indefinitely. To preserve the deduction, investors must avoid the 61-day Wash-Sale window (±30 days around the loss sale).',
     formulaDisplay: {

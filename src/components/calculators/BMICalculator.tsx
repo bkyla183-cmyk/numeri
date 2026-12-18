@@ -1,23 +1,53 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Copy, Check, RotateCcw } from 'lucide-react';
 import { calculateBmiMetrics } from '../../utils/calculatorFormulas';
 import { FormulaHoverHighlight } from './FormulaHoverHighlight';
 import { AutoUnitConversionSuggestions } from './AutoUnitConversionSuggestions';
 import { useRoundingPrecision } from '../../context/RoundingPrecisionContext';
 import { formatNumberWithPrecision } from '../../utils/roundingPrecision';
+import {
+  getParamEnum,
+  getParamNumberString,
+  useCalculatorShare,
+  useReportShareParams,
+} from '../../context/CalculatorShareContext';
+import { roundHalfUp, formatFixedHalfUp } from '../../utils/decimalRounding';
 
 export const BMICalculator: React.FC = () => {
   const { precision } = useRoundingPrecision();
-  const [unitSystem, setUnitSystem] = useState<'metric' | 'imperial'>('metric');
+  const { readSearchParams, urlSearchVersion } = useCalculatorShare();
+  const initialSp = readSearchParams();
 
-  const [weightKg, setWeightKg] = useState<string>('70');
-  const [heightCm, setHeightCm] = useState<string>('175');
+  const [unitSystem, setUnitSystem] = useState<'metric' | 'imperial'>(() =>
+    getParamEnum(initialSp, 'unit', ['metric', 'imperial'] as const, 'metric')
+  );
 
-  const [weightLbs, setWeightLbs] = useState<string>('154');
-  const [heightFt, setHeightFt] = useState<string>('5');
-  const [heightIn, setHeightIn] = useState<string>('9');
+  const [weightKg, setWeightKg] = useState<string>(() => getParamNumberString(initialSp, 'wKg', '70', 0.1));
+  const [heightCm, setHeightCm] = useState<string>(() => getParamNumberString(initialSp, 'hCm', '175', 1));
+
+  const [weightLbs, setWeightLbs] = useState<string>(() => getParamNumberString(initialSp, 'wLbs', '154', 0.1));
+  const [heightFt, setHeightFt] = useState<string>(() => getParamNumberString(initialSp, 'hFt', '5', 0));
+  const [heightIn, setHeightIn] = useState<string>(() => getParamNumberString(initialSp, 'hIn', '9', 0));
 
   const [copied, setCopied] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (urlSearchVersion === 0) return;
+    const sp = readSearchParams();
+    if (!sp) return;
+    setUnitSystem(getParamEnum(sp, 'unit', ['metric', 'imperial'] as const, 'metric'));
+    setWeightKg(getParamNumberString(sp, 'wKg', '70', 0.1));
+    setHeightCm(getParamNumberString(sp, 'hCm', '175', 1));
+    setWeightLbs(getParamNumberString(sp, 'wLbs', '154', 0.1));
+    setHeightFt(getParamNumberString(sp, 'hFt', '5', 0));
+    setHeightIn(getParamNumberString(sp, 'hIn', '9', 0));
+  }, [urlSearchVersion, readSearchParams]);
+
+  useReportShareParams(
+    unitSystem === 'metric'
+      ? { unit: 'metric', wKg: weightKg, hCm: heightCm }
+      : { unit: 'imperial', wLbs: weightLbs, hFt: heightFt, hIn: heightIn }
+  );
 
   const result = (() => {
     let weightInKg = 0;
@@ -337,7 +367,7 @@ export const BMICalculator: React.FC = () => {
               }
               activeStep={
                 unitSystem === 'metric'
-                  ? `${weightKg} / (${(Number(heightCm || 0) / 100).toFixed(2)})² = ${calculation.bmi} kg/m² (${calculation.category})`
+                  ? `${weightKg} / (${formatFixedHalfUp(Number(heightCm || 0) / 100, 2)})² = ${calculation.bmi} kg/m² (${calculation.category})`
                   : `(${weightLbs} × 703) / ${(parseFloat(heightFt) || 0) * 12 + (parseFloat(heightIn) || 0)}² = ${calculation.bmi} (${calculation.category})`
               }
               accent="teal"
