@@ -1586,5 +1586,13 @@
   "https://www.canada.ca/en/employment-social-development/programs/canada-education-savings.html": {
     "code": 200,
     "title": "About the Canada Education Savings Program"
+  },
+  "https://www.originalstyle.com/media/Advice-guides/Odyssey_Fixing_Guide_V1_04_23_1.pdf": {
+    "code": 200,
+    "title": "How many tiles will you need? (Fixing Guide)"
+  },
+  "https://www.plumbworld.co.uk/documents/plumbworld-tile-installation-guide.pdf": {
+    "code": 200,
+    "title": "Plumbworld Tile Installation Guide"
   }
 }
