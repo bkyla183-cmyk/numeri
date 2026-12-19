@@ -1594,5 +1594,25 @@
   "https://www.plumbworld.co.uk/documents/plumbworld-tile-installation-guide.pdf": {
     "code": 200,
     "title": "Plumbworld Tile Installation Guide"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/": {
+    "code": 200,
+    "title": "What is the difference between a loan interest rate and the APR?"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/": {
+    "code": 200,
+    "title": "What is amortization and how could it affect my auto loan?"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/what-is-a-truth-in-lending-disclosure-for-an-auto-loan-en-787/": {
+    "code": 200,
+    "title": "What is a Truth-in-Lending disclosure for an auto loan?"
+  },
+  "https://studentaid.gov/manage-loans/repayment/plans": {
+    "code": 200,
+    "title": "Repayment Plans"
+  },
+  "https://studentaid.gov/articles/repayment-calculator/": {
+    "code": 200,
+    "title": "Compare Repayment Plans With Our Repayment Calculator"
   }
 }
