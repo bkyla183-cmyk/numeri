@@ -3,8 +3,8 @@
   "totalCalculators": 1000,
   "counts": {
     "hand-written": 177,
-    "plain-generated": 781,
-    "custom-safety": 42
+    "plain-generated": 782,
+    "custom-safety": 41
   },
   "byCategory": {
     "finance": {
@@ -45,8 +45,8 @@
     },
     "unit-converters": {
       "hand-written": 2,
-      "plain-generated": 97,
-      "custom-safety": 1,
+      "plain-generated": 98,
+      "custom-safety": 0,
       "total": 100
     },
     "date-time": {
@@ -6382,10 +6382,10 @@
     },
     "fabric-weight-gsm-oz-yd2-momme-converter": {
       "category": "unit-converters",
-      "faqOrigin": "custom-safety",
-      "gateStatus": "custom-safety",
+      "faqOrigin": "plain-generated",
+      "gateStatus": "plain-generated-passed",
       "source": "p3FaqOverrides-plain",
-      "formulaAudit": "skipped-clinical"
+      "formulaAudit": "pass"
     },
     "leather-thickness-oz-mm-iron-gauge-converter": {
       "category": "unit-converters",
