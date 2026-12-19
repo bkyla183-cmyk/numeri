@@ -7,6 +7,7 @@ import faqOriginLedgerData from '../src/data/editorial/faqOriginLedger.json';
 import launchIndexSetData from '../src/config/launchIndexSet.json';
 import { isIndexableCalculator } from '../src/config/features.ts';
 import { buildFallbackEditorial } from '../src/data/editorialFallback.ts';
+import { enrichCoreEditorial } from '../src/data/editorial/core75EeatEnrichment.ts';
 
 interface CalcRow {
   slug: string;
@@ -30,6 +31,30 @@ const fallbackReviewMetadataViolations = FALLBACK_REVIEW_GUARD
     reviewDate: ed.editorialReview.reviewDate,
     accuracyStandard: ed.editorialReview.accuracyStandard,
   }));
+const enrichedEeatGuard = enrichCoreEditorial('__quality_eeat_guard__', 'finance', {
+  overview: 'Quality assurance fixture.',
+  detailedExplanation: 'Quality assurance fixture.',
+  formulaDisplay: { formula: 'x', variableDefinitions: [] },
+  workedExample: { scenario: 'Fixture', inputs: [], steps: [], result: '1', interpretation: 'Fixture.' },
+  regulatoryAndStandards: { title: 'Fixture', description: 'Fixture', points: [] },
+  commonMistakes: { title: 'Fixture', explanation: 'Fixture' },
+  proTips: [],
+  editorialReview: { reviewedBy: 'Fixture', reviewDate: 'Fixture', accuracyStandard: 'Fixture' },
+} as any);
+const eeatMetadataViolations = [
+  ...(enrichedEeatGuard.editorialReview?.reviewedBy !== 'Not independently reviewed'
+    ? ['editorialReview.reviewedBy must not imply independent review']
+    : []),
+  ...(enrichedEeatGuard.eeat?.reviewerRole !== 'Not independently reviewed'
+    ? ['eeat.reviewerRole must state that no independent review occurred']
+    : []),
+  ...(enrichedEeatGuard.eeat?.lastVerifiedDate !== 'Not independently verified'
+    ? ['eeat.lastVerifiedDate must not assert an unsupported verification date']
+    : []),
+  ...(enrichedEeatGuard.eeat?.authorRole !== 'Numeriq content publisher'
+    ? ['eeat.authorRole must identify the publisher without inventing a reviewer desk']
+    : []),
+];
 
 const MIN_FAQ_ANSWER_LEN = 100;
 const MIN_FAQ_COUNT = 2;
@@ -954,6 +979,7 @@ const strayFenceRadicalHits: string[] = [];
 
 const totalErrors =
   fallbackReviewMetadataViolations.length +
+  eeatMetadataViolations.length +
   emptyFaqAnswers.length +
   yesNoFaqAnswers.length +
   shortFaqAnswers.length +
@@ -994,6 +1020,8 @@ const summary = {
   totalCalculatorsChecked: (allCalcs as CalcRow[]).length,
   fallbackReviewMetadataViolations: fallbackReviewMetadataViolations.length,
   fallbackReviewMetadataViolationDetails: fallbackReviewMetadataViolations,
+  eeatMetadataViolations: eeatMetadataViolations.length,
+  eeatMetadataViolationDetails: eeatMetadataViolations,
   minFaqAnswerLen: MIN_FAQ_ANSWER_LEN,
   allowedFaqCountRange: `${MIN_FAQ_COUNT}-${MAX_FAQ_COUNT}`,
   minOverviewLen: MIN_OVERVIEW_LEN,
