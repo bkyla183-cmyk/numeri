@@ -312,13 +312,13 @@ function finTopicTokens(str: string): string[] {
 }
 
 const FINANCE_CURATED_REF_ALLOWLIST: Record<string, string[]> = {
-  'loan-calculator': ['https://en.wikipedia.org/wiki/Amortization_calculator'],
+  'loan-calculator': ['https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/'],
   'mortgage-calculator': ['https://www.consumerfinance.gov/owning-a-home/'],
   'retirement-calculator': ['https://www.investor.gov/introduction-investing/investing-basics/investment-products/annuities'],
   'credit-card-payoff-calculator': ['https://www.consumerfinance.gov/consumer-tools/credit-cards/'],
-  'car-loan-calculator': ['https://en.wikipedia.org/wiki/Amortization_calculator'],
+  'car-loan-calculator': ['https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/'],
   'inflation-calculator': ['https://www.investor.gov/introduction-investing/investing-basics/glossary/inflation'],
-  'student-loan-calculator': ['https://en.wikipedia.org/wiki/Amortization_calculator'],
+  'student-loan-calculator': ['https://studentaid.gov/manage-loans/repayment/plans'],
   '401k-calculator': ['https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits'],
   'emergency-fund-calculator': ['https://www.fdic.gov/resources/deposit-insurance/brochures/deposits-at-a-glance'],
   'savings-goal-calculator': ['https://www.fdic.gov/resources/deposit-insurance/'],
