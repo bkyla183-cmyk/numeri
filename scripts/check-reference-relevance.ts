@@ -534,8 +534,8 @@ if (
   process.exit(1);
 }
 // Missing country-specific authority on held/noindex records is reported for remediation,
- // but must not block launch while those records remain excluded from search.
- // Any indexable country-specific calculator without an approved local authority is a blocker.
+// but must not block launch while those records remain excluded from search.
+// Any indexable country-specific calculator without an approved local authority is a blocker.
 const missingAuthorityIndexable = missingAuthority.filter((item) => item.indexable);
 
 if (ymylIndexableNoAuthCount > 0) {
