@@ -39,11 +39,10 @@ async function filterLaunch1000Map<T>(
   source: Record<string, T>,
   shard: CategoryShardId
 ): Promise<Record<string, T>> {
-  const { launch1000MathSpecs } = await import('../data/calculatorRegistry/launch1000MathSpecs');
-  const categoryBySlug = new Map(launch1000MathSpecs.map((spec) => [spec.slug, spec.category]));
+  const { launch1000CategoryMap } = await import('../data/calculatorRegistry/launch1000CategoryMap');
   return Object.fromEntries(
     Object.entries(source).filter(([slug]) => {
-      const category = categoryBySlug.get(slug);
+      const category = launch1000CategoryMap[slug];
       return Boolean(category && getShardForCategory(category) === shard);
     })
   );
