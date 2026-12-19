@@ -6,6 +6,7 @@ import p3FaqOverridesData from '../src/data/editorial/p3FaqOverrides.json';
 import faqOriginLedgerData from '../src/data/editorial/faqOriginLedger.json';
 import launchIndexSetData from '../src/config/launchIndexSet.json';
 import { isIndexableCalculator } from '../src/config/features.ts';
+import { buildFallbackEditorial } from '../src/data/editorialFallback.ts';
 
 interface CalcRow {
   slug: string;
@@ -13,6 +14,22 @@ interface CalcRow {
   category_slug: string;
   formula?: string;
 }
+
+const FALLBACK_REVIEW_GUARD = [
+  getCalculatorEditorial('__quality_fallback_review_guard__', 'Quality Fallback Calculator', 'math', 'f(x)'),
+  buildFallbackEditorial('Quality Fallback Calculator', 'math', 'f(x)'),
+];
+const fallbackReviewMetadataViolations = FALLBACK_REVIEW_GUARD
+  .filter((ed) =>
+    ed.editorialReview.reviewedBy !== 'Automated fallback — not independently reviewed' ||
+    ed.editorialReview.reviewDate !== 'Not reviewed' ||
+    !ed.editorialReview.accuracyStandard.includes('not an independent accuracy review')
+  )
+  .map((ed) => ({
+    reviewedBy: ed.editorialReview.reviewedBy,
+    reviewDate: ed.editorialReview.reviewDate,
+    accuracyStandard: ed.editorialReview.accuracyStandard,
+  }));
 
 const MIN_FAQ_ANSWER_LEN = 100;
 const MIN_FAQ_COUNT = 2;
@@ -936,6 +953,7 @@ const strayFenceRadicalHits: string[] = [];
 }
 
 const totalErrors =
+  fallbackReviewMetadataViolations.length +
   emptyFaqAnswers.length +
   yesNoFaqAnswers.length +
   shortFaqAnswers.length +
@@ -974,6 +992,8 @@ const totalErrors =
 
 const summary = {
   totalCalculatorsChecked: (allCalcs as CalcRow[]).length,
+  fallbackReviewMetadataViolations: fallbackReviewMetadataViolations.length,
+  fallbackReviewMetadataViolationDetails: fallbackReviewMetadataViolations,
   minFaqAnswerLen: MIN_FAQ_ANSWER_LEN,
   allowedFaqCountRange: `${MIN_FAQ_COUNT}-${MAX_FAQ_COUNT}`,
   minOverviewLen: MIN_OVERVIEW_LEN,
