@@ -8,6 +8,42 @@ import { Q3_SECOND_REFERENCES } from './q3SecondReferences.ts';
  * Every URL in this file was live-checked for HTTP 200 and matches the calculator's governing formula.
  */
 export const EXACT_SLUG_REFERENCES: Record<string, EditorialReference[]> = {
+  'loan-calculator': [
+    {
+      name: 'What Is the Difference Between a Loan Interest Rate and the APR? — CFPB',
+      organization: 'Consumer Financial Protection Bureau',
+      url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/',
+      note: 'Explains loan interest cost, APR, fees, and required consumer loan disclosures; use alongside the calculator’s stated amortization formula.',
+    },
+  ],
+  'car-loan-calculator': [
+    {
+      name: 'What Is Amortization and How Could It Affect My Auto Loan? — CFPB',
+      organization: 'Consumer Financial Protection Bureau',
+      url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/',
+      note: 'Explains principal-and-interest allocation over an amortizing auto-loan schedule and the effect of loan term.',
+    },
+    {
+      name: 'What Is a Truth-in-Lending Disclosure for an Auto Loan? — CFPB',
+      organization: 'Consumer Financial Protection Bureau',
+      url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-a-truth-in-lending-disclosure-for-an-auto-loan-en-787/',
+      note: 'Defines the auto-loan APR, finance charge, amount financed, and payment disclosures.',
+    },
+  ],
+  'student-loan-calculator': [
+    {
+      name: 'Federal Student Loan Repayment Plans — Federal Student Aid',
+      organization: 'U.S. Department of Education, Federal Student Aid',
+      url: 'https://studentaid.gov/manage-loans/repayment/plans',
+      note: 'Current federal student-loan repayment plan structures, eligibility, fixed-payment terms, and repayment estimates; eligibility depends on loan type and disbursement date.',
+    },
+    {
+      name: 'Compare Repayment Plans With Our Repayment Calculator — Federal Student Aid',
+      organization: 'U.S. Department of Education, Federal Student Aid',
+      url: 'https://studentaid.gov/articles/repayment-calculator/',
+      note: 'Official repayment calculator context and estimate limitations for federal student loans.',
+    },
+  ],
   // Batch 2 hand-curated finance references (HTTP 200 verified)
   'rule-of-72-calculator': [
     {
