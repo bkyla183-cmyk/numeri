@@ -1469,7 +1469,7 @@ const CalculatorWrapperInner: React.FC<Props> = ({
               </div>
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
                 <span>
-                  Updated: {editorial.eeat?.lastVerifiedDate || editorial.editorialReview.reviewDate}
+                  Verification status: {editorial.eeat?.lastVerifiedDate || editorial.editorialReview.reviewDate}
                 </span>
                 {editorial.eeat?.taxOrRegulationYear && (
                   <>
