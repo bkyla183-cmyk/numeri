@@ -41,10 +41,10 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
       },
     ],
     eeat: {
-      authorRole: 'Numeriq Personal Finance & Banking Desk',
-      reviewerRole: 'Numeriq Quantitative Validation Desk',
+      authorRole: 'Numeriq content publisher',
+      reviewerRole: 'Not independently reviewed',
       methodology: 'Evaluates standard declining-balance amortization, geometric compounding, and net yield formulas in 64-bit IEEE 754 floating-point precision.',
-      lastVerifiedDate: '2026-11-20',
+      lastVerifiedDate: 'Not independently verified',
       taxOrRegulationYear: '2026 US / Global Lending & IRS Standards',
       limitations: [
         'Assumes constant periodic interest rates and on-time scheduled payments unless extra prepayments are explicitly modeled.',
@@ -71,10 +71,10 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
       },
     ],
     eeat: {
-      authorRole: 'Numeriq Tax & Commercial Finance Desk',
-      reviewerRole: 'Numeriq Quantitative Validation Desk',
+      authorRole: 'Numeriq content publisher',
+      reviewerRole: 'Not independently reviewed',
       methodology: 'Implements progressive statutory marginal bracket lookups, payroll wage-base caps, and gross-margin accounting identities cleanly in browser memory.',
-      lastVerifiedDate: '2026-11-20',
+      lastVerifiedDate: 'Not independently verified',
       taxOrRegulationYear: '2026–2027 Tax & Accounting Schedules',
       limitations: [
         'Illustrative estimates exclude itemized deductions, state-specific surtaxes, or custom local municipal sales/VAT exemptions unless entered.',
@@ -101,10 +101,10 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
       },
     ],
     eeat: {
-      authorRole: 'Numeriq Applied Mathematics Desk',
-      reviewerRole: 'Numeriq Quantitative Validation Desk',
+      authorRole: 'Numeriq content publisher',
+      reviewerRole: 'Not independently reviewed',
       methodology: 'Executes closed-form algebraic, logarithmic, proportional, and percentage equations directly in IEEE 754 double precision.',
-      lastVerifiedDate: '2026-11-20',
+      lastVerifiedDate: 'Not independently verified',
       taxOrRegulationYear: 'IEEE 754 / NIST Mathematical Reference',
       limitations: [
         'Floating-point representation provides ~15–17 significant decimal digits; extreme magnitudes (>10^15) may show standard rounding noise.',
@@ -124,10 +124,10 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
       },
     ],
     eeat: {
-      authorRole: 'Numeriq Statistical Modeling Desk',
-      reviewerRole: 'Numeriq Quantitative Validation Desk',
+      authorRole: 'Numeriq content publisher',
+      reviewerRole: 'Not independently reviewed',
       methodology: 'Applies exact combinatorial identities, Bessel-corrected (n − 1) sample variance, and normal CDF/quantile approximations.',
-      lastVerifiedDate: '2026-11-20',
+      lastVerifiedDate: 'Not independently verified',
       taxOrRegulationYear: 'NIST/SEMATECH Statistical Standard',
       limitations: [
         'Parametric intervals assume random independent sampling and approximate normality where noted.',
@@ -147,10 +147,10 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
       },
     ],
     eeat: {
-      authorRole: 'Numeriq Geometry & Spatial Design Desk',
-      reviewerRole: 'Numeriq Quantitative Validation Desk',
+      authorRole: 'Numeriq content publisher',
+      reviewerRole: 'Not independently reviewed',
       methodology: 'Evaluates closed-form 2D planar and 3D solid mensuration formulas using Math.PI double precision.',
-      lastVerifiedDate: '2026-11-20',
+      lastVerifiedDate: 'Not independently verified',
       taxOrRegulationYear: 'Euclidean Geometry Standard',
       limitations: [
         'Assumes idealized flat Euclidean shapes and uniform thickness/wall geometry.',
@@ -177,10 +177,10 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
       },
     ],
     eeat: {
-      authorRole: 'Numeriq Health & Clinical Metrics Desk',
-      reviewerRole: 'Numeriq Quantitative Validation Desk',
+      authorRole: 'Numeriq content publisher',
+      reviewerRole: 'Not independently reviewed',
       methodology: 'Implements published clinical equations (Quetelet BMI, Mifflin-St Jeor BMR, US Navy body fat, Tanaka/Karvonen HR, Naegele gestational dating).',
-      lastVerifiedDate: '2026-11-20',
+      lastVerifiedDate: 'Not independently verified',
       taxOrRegulationYear: '2026 CDC / WHO / NIH Clinical Consensus',
       limitations: [
         'Population formulas cannot directly separate lean skeletal muscle from visceral adipose tissue or account for individual metabolic conditions.',
@@ -200,10 +200,10 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
       },
     ],
     eeat: {
-      authorRole: 'Numeriq Metrology & Units Desk',
-      reviewerRole: 'Numeriq Quantitative Validation Desk',
+      authorRole: 'Numeriq content publisher',
+      reviewerRole: 'Not independently reviewed',
       methodology: 'Applies exact legal SI and International Yard/Pound conversion constants without intermediate rounding loss.',
-      lastVerifiedDate: '2026-11-20',
+      lastVerifiedDate: 'Not independently verified',
       taxOrRegulationYear: 'NIST SP 811 / BIPM SI Brochure 9th Ed.',
       limitations: [
         'Culinary volume conversions depend on ingredient density when converting volume to weight; US vs UK Imperial pints/gallons differ.',
@@ -223,10 +223,10 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
       },
     ],
     eeat: {
-      authorRole: 'Numeriq Chronology & Calendar Desk',
-      reviewerRole: 'Numeriq Quantitative Validation Desk',
+      authorRole: 'Numeriq content publisher',
+      reviewerRole: 'Not independently reviewed',
       methodology: 'Evaluates UTC-normalized date timestamps to avoid local Daylight Saving Time 23-hour/25-hour day skew.',
-      lastVerifiedDate: '2026-11-20',
+      lastVerifiedDate: 'Not independently verified',
       taxOrRegulationYear: 'ISO 8601 / IANA Time Zone Standards',
       limitations: [
         'Business-day counts exclude weekends by default and do not automatically remove regional public bank holidays unless specified.',
@@ -246,10 +246,10 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
       },
     ],
     eeat: {
-      authorRole: 'Numeriq Academic & Grading Standards Desk',
-      reviewerRole: 'Numeriq Quantitative Validation Desk',
+      authorRole: 'Numeriq content publisher',
+      reviewerRole: 'Not independently reviewed',
       methodology: 'Computes exact credit-weighted quality-point averages, syllabus target exam scores, and WPM reading/text metrics.',
-      lastVerifiedDate: '2026-11-20',
+      lastVerifiedDate: 'Not independently verified',
       taxOrRegulationYear: '2026 Institutional Academic Standards',
       limitations: [
         'Universities and high schools vary on A+ weighting (4.0 vs 4.3), plus/minus increments, and AP/IB honors boosts.',
@@ -269,10 +269,10 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
       },
     ],
     eeat: {
-      authorRole: 'Numeriq Physics & Chemistry Desk',
-      reviewerRole: 'Numeriq Quantitative Validation Desk',
+      authorRole: 'Numeriq content publisher',
+      reviewerRole: 'Not independently reviewed',
       methodology: 'Implements classical Newtonian mechanics, Ohm’s law, IUPAC pH = −log₁₀[H⁺], and molar concentration stoichiometry cleanly in SI units.',
-      lastVerifiedDate: '2026-11-20',
+      lastVerifiedDate: 'Not independently verified',
       taxOrRegulationYear: 'CODATA / IUPAC SI Standards',
       limitations: [
         'Idealized laboratory conditions assumed (ideal dilute solutions for pH, zero air drag for basic kinematics, linear ohmic resistance).',
@@ -299,10 +299,10 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
       },
     ],
     eeat: {
-      authorRole: 'Numeriq Home, Energy & Network Engineering Desk',
-      reviewerRole: 'Numeriq Quantitative Validation Desk',
+      authorRole: 'Numeriq content publisher',
+      reviewerRole: 'Not independently reviewed',
       methodology: 'Evaluates residential volumetric/material estimates, kWh utility cost identities, solar PV output assumptions, and 32-bit IPv4 bitwise CIDR math.',
-      lastVerifiedDate: '2026-11-20',
+      lastVerifiedDate: 'Not independently verified',
       taxOrRegulationYear: '2026 DOE / IETF / Building Estimating Conventions',
       limitations: [
         'Concrete and paint estimates include basic waste factors; uneven slabs, porous surfaces, or irregular openings require extra buffer.',
@@ -566,9 +566,9 @@ export function enrichCoreEditorial(
     references: baseRefs,
     eeat: editorial.eeat || {
       ...domain.eeat,
-      authorRole: 'Numeriq',
-      reviewerRole: '',
-      lastVerifiedDate: '2026-11-20',
+      authorRole: 'Numeriq content publisher',
+      reviewerRole: 'Not independently reviewed',
+      lastVerifiedDate: 'Not independently verified',
     },
   };
 
@@ -623,15 +623,15 @@ export function enrichCoreEditorial(
       editorialReview: result.editorialReview
         ? {
             ...result.editorialReview,
-            reviewedBy: 'Numeriq',
+            reviewedBy: 'Not independently reviewed',
             accuracyStandard: sanitizeClaimWording(result.editorialReview.accuracyStandard),
           }
         : result.editorialReview,
       eeat: result.eeat
         ? {
             ...result.eeat,
-            authorRole: 'Numeriq',
-            reviewerRole: '',
+            authorRole: 'Numeriq content publisher',
+            reviewerRole: 'Not independently reviewed',
             methodology: sanitizeClaimWording(result.eeat.methodology),
             limitations: (result.eeat.limitations || []).map(sanitizeClaimWording),
             nonAdviceDisclaimer: sanitizeClaimWording(result.eeat.nonAdviceDisclaimer),
@@ -720,15 +720,15 @@ export function enrichCoreEditorial(
     editorialReview: result.editorialReview
       ? {
           ...result.editorialReview,
-          reviewedBy: 'Numeriq',
+          reviewedBy: 'Not independently reviewed',
           accuracyStandard: sanitizeClaimWording(result.editorialReview.accuracyStandard),
         }
       : result.editorialReview,
     eeat: result.eeat
       ? {
           ...result.eeat,
-          authorRole: 'Numeriq',
-          reviewerRole: '',
+          authorRole: 'Numeriq content publisher',
+          reviewerRole: 'Not independently reviewed',
           methodology: sanitizeClaimWording(result.eeat.methodology),
           limitations: (result.eeat.limitations || []).map(sanitizeClaimWording),
           nonAdviceDisclaimer: sanitizeClaimWording(result.eeat.nonAdviceDisclaimer),
