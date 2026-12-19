@@ -1,5 +1,7 @@
 import allCalculatorsData from '../src/data/allCalculatorsData.json';
 import calcCategoriesData from '../src/data/calcCategoriesData.json';
+import { launch1000MathSpecs } from '../src/data/calculatorRegistry/launch1000MathSpecs.ts';
+import { launch1000CategoryMap } from '../src/data/calculatorRegistry/launch1000CategoryMap.ts';
 import {
   COMPLETED_CALCULATOR_COUNT,
   INDEXABLE_CALCULATOR_COUNT,
@@ -59,6 +61,24 @@ check(badTitles.length === 0, `Meta titles remain within 25–60 characters (${b
 
 const badDescriptions = calculators.filter((c) => c.meta_description.length < 120 || c.meta_description.length > 160);
 check(badDescriptions.length === 0, `Meta descriptions remain within 120–160 characters (${badDescriptions.length} out of range).`);
+
+const launch1000CategoryEntries = Object.entries(launch1000CategoryMap);
+const launch1000CatalogRows = new Map(calculators.map((calc) => [calc.slug, calc]));
+check(
+  launch1000CategoryEntries.length === launch1000MathSpecs.length,
+  `Launch-1000 lightweight category map covers every launch calculator (${launch1000CategoryEntries.length} mappings / ${launch1000MathSpecs.length} specs).`
+);
+for (const spec of launch1000MathSpecs) {
+  const catalogRow = launch1000CatalogRows.get(spec.slug);
+  check(
+    Boolean(catalogRow) && launch1000CategoryMap[spec.slug] === spec.category && catalogRow?.category_slug === spec.category,
+    `Launch-1000 category mapping matches spec and catalog for ${spec.slug}.`
+  );
+}
+check(
+  launch1000CategoryEntries.every(([slug]) => launch1000MathSpecs.some((spec) => spec.slug === slug)),
+  'Launch-1000 category map contains no stale or unknown calculator slugs.'
+);
 
 const categoryCounts = new Map<string, number>();
 for (const calc of calculators) {
