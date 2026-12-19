@@ -5,6 +5,7 @@ import { getCalculatorSpec } from '../src/data/calculatorRegistry/index.ts';
 import p3FaqOverridesData from '../src/data/editorial/p3FaqOverrides.json';
 import faqOriginLedgerData from '../src/data/editorial/faqOriginLedger.json';
 import launchIndexSetData from '../src/config/launchIndexSet.json';
+import { isIndexableCalculator } from '../src/config/features.ts';
 
 interface CalcRow {
   slug: string;
@@ -783,6 +784,16 @@ const k1LaunchSetFormulaViolations: Array<{ slug: string; formulaAudit: string }
       faqOriginLedgerCoverageViolations.push(`Missing FAQ origin classification: ${row.slug}`);
     } else {
       originCounts.set(entry.faqOrigin, (originCounts.get(entry.faqOrigin) || 0) + 1);
+    }
+    if (entry.formulaAudit === 'skipped-clinical') {
+      if (entry.category !== 'health-fitness' || entry.faqOrigin !== 'custom-safety') {
+        faqOriginLedgerCoverageViolations.push(`Invalid clinical-skip classification: ${row.slug}`);
+      }
+      if (isIndexableCalculator(row.slug, row.category_slug)) {
+        faqOriginLedgerCoverageViolations.push(`Unaudited clinical calculator must remain noindex: ${row.slug}`);
+      }
+    } else if (entry.formulaAudit !== 'pass') {
+      faqOriginLedgerCoverageViolations.push(`Missing or invalid formula audit status: ${row.slug} (${entry.formulaAudit || 'missing'})`);
     }
   }
 
