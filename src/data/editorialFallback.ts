@@ -90,9 +90,9 @@ export function buildFallbackEditorial(
     },
     proTips: ['Test edge values to verify sensitivity before applying figures to formal budgets or reports.'],
     editorialReview: {
-      reviewedBy: `Numeriq ${categoryName} Desk`,
-      reviewDate: 'November 2026',
-      accuracyStandard: 'Verified against deterministic IEEE 754 implementation.',
+      reviewedBy: 'Automated fallback — not independently reviewed',
+      reviewDate: 'Not reviewed',
+      accuracyStandard: 'Generated from calculator metadata for defensive runtime fallback only. This is not an independent accuracy review and is not a human or clinical endorsement.',
     },
   };
 }
