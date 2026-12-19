@@ -762,6 +762,7 @@ const k1LaunchSetFormulaViolations: Array<{ slug: string; formulaAudit: string }
   const ledger = faqOriginLedgerData as {
     totalCalculators?: number;
     counts?: Record<string, number>;
+    formulaAuditCounts?: Record<string, number>;
     byCategory?: Record<string, { total?: number }>;
     entries?: Record<string, { category?: string; faqOrigin?: string; gateStatus?: string; formulaAudit?: string }>;
   };
@@ -769,6 +770,7 @@ const k1LaunchSetFormulaViolations: Array<{ slug: string; formulaAudit: string }
   const catalogSlugs = new Set(rows.map((row) => row.slug));
   const categoryCounts = new Map<string, number>();
   const originCounts = new Map<string, number>();
+  const formulaAuditCounts = new Map<string, number>();
 
   for (const row of rows) {
     categoryCounts.set(row.category_slug, (categoryCounts.get(row.category_slug) || 0) + 1);
@@ -785,6 +787,8 @@ const k1LaunchSetFormulaViolations: Array<{ slug: string; formulaAudit: string }
     } else {
       originCounts.set(entry.faqOrigin, (originCounts.get(entry.faqOrigin) || 0) + 1);
     }
+    const formulaStatus = entry.formulaAudit || 'missing';
+    formulaAuditCounts.set(formulaStatus, (formulaAuditCounts.get(formulaStatus) || 0) + 1);
     if (entry.formulaAudit === 'skipped-clinical') {
       if (entry.category !== 'health-fitness' || entry.faqOrigin !== 'custom-safety') {
         faqOriginLedgerCoverageViolations.push(`Invalid clinical-skip classification: ${row.slug}`);
@@ -819,6 +823,17 @@ const k1LaunchSetFormulaViolations: Array<{ slug: string; formulaAudit: string }
   for (const [origin, count] of Object.entries(ledger.counts || {})) {
     if ((originCounts.get(origin) || 0) !== count) {
       faqOriginLedgerCoverageViolations.push(`FAQ origin aggregate mismatch for ${origin}: ledger=${count}, entries=${originCounts.get(origin) || 0}`);
+    }
+  }
+
+  for (const [status, count] of formulaAuditCounts) {
+    if (ledger.formulaAuditCounts?.[status] !== count) {
+      faqOriginLedgerCoverageViolations.push(`Formula audit count mismatch for ${status}: expected ${count}, found ${ledger.formulaAuditCounts?.[status] ?? 'missing'}`);
+    }
+  }
+  for (const [status, count] of Object.entries(ledger.formulaAuditCounts || {})) {
+    if ((formulaAuditCounts.get(status) || 0) !== count) {
+      faqOriginLedgerCoverageViolations.push(`Formula audit aggregate mismatch for ${status}: ledger=${count}, entries=${formulaAuditCounts.get(status) || 0}`);
     }
   }
 
