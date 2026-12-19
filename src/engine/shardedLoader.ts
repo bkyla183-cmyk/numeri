@@ -3,9 +3,6 @@ import type { FAQItem } from '../data/calculatorFaqs';
 import { buildFallbackEditorial, buildFallbackFaqs } from '../data/editorialFallback';
 import { getShardForCategory } from './runtime';
 import type { CalculatorSpec, CategoryShardId } from './types';
-import { launch1000MathSpecs } from '../data/calculatorRegistry/launch1000MathSpecs';
-import { launch1000Editorial } from '../data/editorial/launch1000Editorial';
-import { launch1000Faqs } from '../data/editorial/launch1000Faqs';
 
 const specCache = new Map<string, CalculatorSpec>();
 const rawEditorialCache = new Map<string, EditorialSection>();
@@ -31,27 +28,24 @@ function registerSpecs(list: CalculatorSpec[]) {
   }
 }
 
-const launch1000CategoryBySlug = new Map(
-  launch1000MathSpecs.map((spec) => [spec.slug, spec.category])
-);
-
-function belongsToLaunch1000Shard(slug: string, shard: CategoryShardId): boolean {
-  const category = launch1000CategoryBySlug.get(slug);
-  return Boolean(category && getShardForCategory(category) === shard);
-}
-
-function registerLaunch1000Specs(shard: CategoryShardId): void {
+async function registerLaunch1000Specs(shard: CategoryShardId): Promise<void> {
+  const { launch1000MathSpecs } = await import('../data/calculatorRegistry/launch1000MathSpecs');
   registerSpecs(
     launch1000MathSpecs.filter((spec) => getShardForCategory(spec.category) === shard)
   );
 }
 
-function filterLaunch1000Map<T>(
+async function filterLaunch1000Map<T>(
   source: Record<string, T>,
   shard: CategoryShardId
-): Record<string, T> {
+): Promise<Record<string, T>> {
+  const { launch1000MathSpecs } = await import('../data/calculatorRegistry/launch1000MathSpecs');
+  const categoryBySlug = new Map(launch1000MathSpecs.map((spec) => [spec.slug, spec.category]));
   return Object.fromEntries(
-    Object.entries(source).filter(([slug]) => belongsToLaunch1000Shard(slug, shard))
+    Object.entries(source).filter(([slug]) => {
+      const category = categoryBySlug.get(slug);
+      return Boolean(category && getShardForCategory(category) === shard);
+    })
   );
 }
 
@@ -205,7 +199,7 @@ async function loadSpecShard(shard: CategoryShardId): Promise<void> {
       registerSpecs(s4sc.stage4ScienceSpecs);
       registerSpecs(s4ht.stage4HomeTechSpecs);
     }
-    registerLaunch1000Specs(shard);
+    await registerLaunch1000Specs(shard);
     loadedSpecShards.add(shard);
   })().finally(() => {
     pendingSpecShards.delete(shard);
@@ -320,7 +314,8 @@ async function loadEditorialShard(shard: CategoryShardId): Promise<void> {
       registerMap(s3.default.editorials as unknown as Record<string, EditorialSection>);
       registerMap(s4.default.editorials as unknown as Record<string, EditorialSection>);
     }
-    registerMap(filterLaunch1000Map(launch1000Editorial, shard));
+    const { launch1000Editorial } = await import('../data/editorial/launch1000Editorial');
+    registerMap(await filterLaunch1000Map(launch1000Editorial, shard));
     loadedEditorialShards.add(shard);
   })().finally(() => {
     pendingEditorialShards.delete(shard);
@@ -428,7 +423,8 @@ async function loadFaqShard(shard: CategoryShardId): Promise<void> {
       registerFaqs(s3.default.faqs as Record<string, FAQItem[]>);
       registerFaqs(s4.default.faqs as Record<string, FAQItem[]>);
     }
-    registerFaqs(filterLaunch1000Map(launch1000Faqs, shard));
+    const { launch1000Faqs } = await import('../data/editorial/launch1000Faqs');
+    registerFaqs(await filterLaunch1000Map(launch1000Faqs, shard));
     loadedFaqShards.add(shard);
   })().finally(() => {
     pendingFaqShards.delete(shard);
