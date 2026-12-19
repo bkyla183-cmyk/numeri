@@ -752,12 +752,76 @@ for (const row of allCalcs as CalcRow[]) {
   }
 }
 
-// J4 LAUNCH-TIER FAQ ORIGIN GATE + K1 FORMULA AUDIT GATE
+// J4 FAQ ORIGIN LEDGER COVERAGE + LAUNCH-TIER ORIGIN + K1 FORMULA AUDIT GATES
+const faqOriginLedgerCoverageViolations: string[] = [];
 const j4LaunchSetOriginViolations: Array<{ slug: string; gateStatus: string }> = [];
 const k1LaunchSetFormulaViolations: Array<{ slug: string; formulaAudit: string }> = [];
 {
   const lt = launchIndexSetData as { enabled?: boolean; launchIndexSet?: string[]; releaseBatches?: string[][]; activeBatch?: number };
-  const ledger = faqOriginLedgerData as { entries?: Record<string, { gateStatus?: string; formulaAudit?: string }> };
+  const ledger = faqOriginLedgerData as {
+    totalCalculators?: number;
+    counts?: Record<string, number>;
+    byCategory?: Record<string, { total?: number }>;
+    entries?: Record<string, { category?: string; faqOrigin?: string; gateStatus?: string; formulaAudit?: string }>;
+  };
+  const rows = allCalcs as CalcRow[];
+  const catalogSlugs = new Set(rows.map((row) => row.slug));
+  const categoryCounts = new Map<string, number>();
+  const originCounts = new Map<string, number>();
+
+  for (const row of rows) {
+    categoryCounts.set(row.category_slug, (categoryCounts.get(row.category_slug) || 0) + 1);
+    const entry = ledger.entries?.[row.slug];
+    if (!entry) {
+      faqOriginLedgerCoverageViolations.push(`Missing FAQ origin ledger entry: ${row.slug}`);
+      continue;
+    }
+    if (entry.category !== row.category_slug) {
+      faqOriginLedgerCoverageViolations.push(`FAQ origin category mismatch: ${row.slug} (catalog=${row.category_slug}, ledger=${entry.category || 'missing'})`);
+    }
+    if (!entry.faqOrigin) {
+      faqOriginLedgerCoverageViolations.push(`Missing FAQ origin classification: ${row.slug}`);
+    } else {
+      originCounts.set(entry.faqOrigin, (originCounts.get(entry.faqOrigin) || 0) + 1);
+    }
+  }
+
+  for (const slug of Object.keys(ledger.entries || {})) {
+    if (!catalogSlugs.has(slug)) {
+      faqOriginLedgerCoverageViolations.push(`Stale FAQ origin ledger slug: ${slug}`);
+    }
+  }
+
+  const entryCount = Object.keys(ledger.entries || {}).length;
+  if (ledger.totalCalculators !== rows.length) {
+    faqOriginLedgerCoverageViolations.push(`FAQ origin ledger totalCalculators mismatch: expected ${rows.length}, found ${ledger.totalCalculators ?? 'missing'}`);
+  }
+  if (entryCount !== rows.length) {
+    faqOriginLedgerCoverageViolations.push(`FAQ origin ledger entry count mismatch: expected ${rows.length}, found ${entryCount}`);
+  }
+
+  for (const [origin, count] of originCounts) {
+    if (ledger.counts?.[origin] !== count) {
+      faqOriginLedgerCoverageViolations.push(`FAQ origin count mismatch for ${origin}: expected ${count}, found ${ledger.counts?.[origin] ?? 'missing'}`);
+    }
+  }
+  for (const [origin, count] of Object.entries(ledger.counts || {})) {
+    if ((originCounts.get(origin) || 0) !== count) {
+      faqOriginLedgerCoverageViolations.push(`FAQ origin aggregate mismatch for ${origin}: ledger=${count}, entries=${originCounts.get(origin) || 0}`);
+    }
+  }
+
+  for (const [category, count] of categoryCounts) {
+    if (ledger.byCategory?.[category]?.total !== count) {
+      faqOriginLedgerCoverageViolations.push(`FAQ origin category total mismatch for ${category}: expected ${count}, found ${ledger.byCategory?.[category]?.total ?? 'missing'}`);
+    }
+  }
+  for (const [category, stats] of Object.entries(ledger.byCategory || {})) {
+    if ((categoryCounts.get(category) || 0) !== stats.total) {
+      faqOriginLedgerCoverageViolations.push(`FAQ origin stale category total for ${category}: ledger=${stats.total ?? 'missing'}, catalog=${categoryCounts.get(category) || 0}`);
+    }
+  }
+
   if (lt.enabled) {
     const openSlugs: string[] = [
       ...(lt.launchIndexSet || []),
@@ -874,6 +938,7 @@ const totalErrors =
   k4BadDivisorClaimInLimits.length +
   k4BadUnitClaimInLimits.length +
   k4GenericDiffHits.length +
+  faqOriginLedgerCoverageViolations.length +
   j4LaunchSetOriginViolations.length +
   k1LaunchSetFormulaViolations.length +
   staleWhatIfCategoryLabels.length +
@@ -913,6 +978,8 @@ const summary = {
   k4BadDivisorClaimInLimits: k4BadDivisorClaimInLimits.length,
   k4BadUnitClaimInLimits: k4BadUnitClaimInLimits.length,
   k4GenericDiffHits: k4GenericDiffHits.length,
+  faqOriginLedgerCoverageViolations: faqOriginLedgerCoverageViolations.length,
+  faqOriginLedgerCoverageSamples: faqOriginLedgerCoverageViolations.slice(0, 20),
   j4LaunchSetOriginViolations: j4LaunchSetOriginViolations.length,
   k1LaunchSetFormulaViolations: k1LaunchSetFormulaViolations.length,
   staleWhatIfCategoryLabels: staleWhatIfCategoryLabels.length,
