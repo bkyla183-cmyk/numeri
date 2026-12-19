@@ -44,6 +44,8 @@ jobs:
       - name: Formula, regression, and pre-launch QA
         run: npm run qa:prelaunch
 
+      # Strict mode blocks indexable country-specific calculators without local authority.
+      # The reference script also always blocks indexable YMYL calculators without authority.
       - name: Content, reference, and claim-quality gates
         run: npm run check:content-integrity && npm run check:references -- --strict && npm run check:claim-words
 
