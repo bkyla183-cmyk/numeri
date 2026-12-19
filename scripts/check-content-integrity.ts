@@ -20,17 +20,29 @@ const FALLBACK_REVIEW_GUARD = [
   getCalculatorEditorial('__quality_fallback_review_guard__', 'Quality Fallback Calculator', 'math', 'f(x)'),
   buildFallbackEditorial('Quality Fallback Calculator', 'math', 'f(x)'),
 ];
-const fallbackReviewMetadataViolations = FALLBACK_REVIEW_GUARD
-  .filter((ed) =>
-    ed.editorialReview.reviewedBy !== 'Automated fallback — not independently reviewed' ||
-    ed.editorialReview.reviewDate !== 'Not reviewed' ||
-    !ed.editorialReview.accuracyStandard.includes('not an independent accuracy review')
-  )
-  .map((ed) => ({
-    reviewedBy: ed.editorialReview.reviewedBy,
-    reviewDate: ed.editorialReview.reviewDate,
-    accuracyStandard: ed.editorialReview.accuracyStandard,
-  }));
+const fallbackNoSpecGuard = getCalculatorEditorial(
+  '__quality_fallback_no_spec_guard__',
+  'Quality Fallback Calculator',
+  'math',
+  'f(x)',
+);
+const fallbackReviewMetadataViolations = [
+  ...FALLBACK_REVIEW_GUARD
+    .filter((ed) =>
+      ed.editorialReview.reviewedBy !== 'Automated fallback — not independently reviewed' ||
+      ed.editorialReview.reviewDate !== 'Not reviewed' ||
+      !ed.editorialReview.accuracyStandard.includes('not an independent accuracy review')
+    )
+    .map((ed) => ({
+      reviewedBy: ed.editorialReview.reviewedBy,
+      reviewDate: ed.editorialReview.reviewDate,
+      accuracyStandard: ed.editorialReview.accuracyStandard,
+    })),
+  ...(fallbackNoSpecGuard.workedExample.result !== 'Unavailable' ||
+      !fallbackNoSpecGuard.workedExample.interpretation.includes('No numeric result')
+    ? [{ fallbackResult: fallbackNoSpecGuard.workedExample.result, interpretation: fallbackNoSpecGuard.workedExample.interpretation }]
+    : []),
+];
 const enrichedEeatGuard = enrichCoreEditorial('__quality_eeat_guard__', 'finance', {
   overview: 'Quality assurance fixture.',
   detailedExplanation: 'Quality assurance fixture.',
