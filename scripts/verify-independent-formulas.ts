@@ -3058,6 +3058,57 @@ const checks: CheckSpec[] = [
     expected: 2200 * 20 * (10 / 8) * 1.2 * 0.88 + Math.max(0, 4 - 2) * 600 + 4000,
     tolerance: 1,
   },
+  // =========================================================================
+  // 8. RECENTLY COMPLETED MATH, STATISTICS & UTILITY CALCULATORS (5 checks)
+  // =========================================================================
+  {
+    domain: 'Statistics & Probability',
+    slug: 'geometric-mean-calculator',
+    formulaLabel: 'GM = exp(Σln(xᵢ)/n)',
+    sourceMethod: 'Independent geometric-mean identity: cube root of 2×8×32',
+    inputs: { values: '2, 8, 32' },
+    expected: 8,
+    tolerance: 0.000001,
+  },
+  {
+    domain: 'Statistics & Probability',
+    slug: 'harmonic-mean-calculator',
+    formulaLabel: 'HM = n / Σ(1/xᵢ)',
+    sourceMethod: 'Independent harmonic-mean reciprocal identity for 30 and 60',
+    inputs: { values: '30, 60' },
+    expected: 40,
+    tolerance: 0.000001,
+  },
+  {
+    domain: 'Complex Math & Geometry',
+    slug: 'aspect-ratio-calculator',
+    formulaLabel: 'Normalized ratio = width/min(width,height) : height/min(width,height)',
+    sourceMethod: 'Independent 1920×1080 normalization benchmark (16:9)',
+    inputs: { width: 1920, height: 1080 },
+    expected: 16 / 9,
+    tolerance: 0.0001,
+  },
+  {
+    domain: 'Engineering & Science',
+    slug: 'fuel-cost-calculator',
+    formulaLabel: 'Cost = distance × consumption / 100 × price per litre',
+    sourceMethod: 'Independent trip fuel arithmetic: 350 km at 7.5 L/100 km and 2.15 per litre',
+    inputs: { distance: 350, consumption: 7.5, price: 2.15, currency: 'SAR' },
+    expected: 56.44,
+    tolerance: 0.01,
+    expectedPrimaryLabel: 'Estimated trip fuel cost',
+  },
+  {
+    domain: 'Statistics & Probability',
+    slug: 'relative-error-calculator',
+    formulaLabel: 'Absolute percent error = |measured − reference| / |reference| × 100%',
+    sourceMethod: 'Independent reference-error benchmark: |9.8−10|/10×100',
+    inputs: { measured: 9.8, reference: 10 },
+    expected: 2,
+    tolerance: 0.000001,
+    expectedPrimaryLabel: 'Absolute percent error',
+  },
+
 ];
 
 let passed = 0;

@@ -9,8 +9,13 @@ on:
     branches:
       - main
 
+# CI validates code only. It must never write back to repository branches.
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: numeriq-quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   quality:
@@ -18,26 +23,18 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
+          cache: npm
 
-      - name: Synchronize npm lockfile with package.json
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-
-      - name: Commit lockfile repair when needed
-        run: |
-          if ! git diff --quiet -- package-lock.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json
-            git commit -m "chore(deps): sync npm lockfile with package manifest"
-            git push
-          fi
-
+      # npm ci fails safely when package.json and package-lock.json drift.
+      # Dependency lockfile changes must be reviewed and committed by a maintainer.
       - name: Install locked dependencies
         run: npm ci
 
@@ -47,5 +44,13 @@ jobs:
       - name: Formula, regression, and pre-launch QA
         run: npm run qa:prelaunch
 
-      - name: Static build (without domain publication)
-        run: npm run build
+      # Strict mode blocks indexable country-specific calculators without local authority.
+      # The reference script also always blocks indexable YMYL calculators without authority.
+      - name: Content, reference, and claim-quality gates
+        run: npm run check:content-integrity && npm run check:references -- --strict && npm run check:claim-words
+
+      - name: Static production-mode render and SEO verification (reserved test hostname only)
+        env:
+          SITE_URL: https://numeriq.test
+          ALLOW_RESERVED_TEST_SITE_URL: '1'
+        run: npm run build:production && npx tsx scripts/verify-seo-infrastructure.ts

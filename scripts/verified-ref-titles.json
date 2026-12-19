@@ -653,7 +653,7 @@
   },
   "https://www.consumerfinance.gov/consumer-tools/credit-cards/": {
     "code": 200,
-    "title": "Credit cards | Consumer Financial Protection Bureau"
+    "title": "Credit Cards"
   },
   "https://www.consumerfinance.gov/consumer-tools/auto-loans/": {
     "code": 200,
@@ -1414,5 +1414,185 @@
   "https://www.optionseducation.org/videolibrary/calculating-intrinsic-and-extrinsic-value": {
     "code": 200,
     "title": "Calculating Intrinsic and Extrinsic Value"
+  },
+  "https://www.canada.ca/en/financial-consumer-agency/services/savings-investments/setting-up-emergency-funds.html": {
+    "code": 200,
+    "title": "Setting up an emergency fund"
+  },
+  "https://moneysmart.gov.au/how-super-works/superannuation-calculator": {
+    "code": 200,
+    "title": "Superannuation calculator"
+  },
+  "https://selling-guide.fanniemae.com/sel/b3-6-02/debt-income-ratios": {
+    "code": 200,
+    "title": "B3-6-02, Debt-to-Income Ratios"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-fixed-rate-and-adjustable-rate-mortgage-arm-loan-en-100/": {
+    "code": 200,
+    "title": "What is the difference between a fixed-rate and adjustable-rate mortgage (ARM) loan?"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/what-should-i-know-about-leasing-versus-buying-a-car-en-815/": {
+    "code": 200,
+    "title": "What should I know about leasing versus buying a car?"
+  },
+  "https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/geommean.htm": {
+    "code": 200,
+    "title": "GEOMETRIC MEAN"
+  },
+  "https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/harmmean.htm": {
+    "code": 200,
+    "title": "HARMONIC MEAN"
+  },
+  "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology": {
+    "code": 200,
+    "title": "NIST TN 1297: Appendix D1. Terminology"
+  },
+  "https://www.federalreserve.gov/releases/H10/": {
+    "code": 200,
+    "title": "Foreign Exchange Rates - H.10"
+  },
+  "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html": {
+    "code": 200,
+    "title": "Euro foreign exchange reference rates"
+  },
+  "https://www.consumerfinance.gov/ask-cfpb/what-fees-or-charges-are-paid-when-closing-on-a-mortgage-and-who-pays-them-en-1845/": {
+    "code": 200,
+    "title": "What fees or charges are paid when closing on a mortgage and who pays them?"
+  },
+  "https://www.consumerfinance.gov/owning-a-home/prepare/figure-out-how-much-you-want-to-spend/": {
+    "code": 200,
+    "title": "Figure out how much you want to spend"
+  },
+  "https://www.kbb.com/car-advice/how-to-beat-car-depreciation/": {
+    "code": 200,
+    "title": "How to Beat Car Depreciation"
+  },
+  "https://exchange.aaa.com/automotive/car-buying-and-selling/car-resale-value/": {
+    "code": 200,
+    "title": "Car Resale Value"
+  },
+  "https://afdc.energy.gov/calc/": {
+    "code": 200,
+    "title": "Alternative Fuels Data Center: Vehicle Cost Calculator"
+  },
+  "https://afdc.energy.gov/vehicles/electric-consumers": {
+    "code": 200,
+    "title": "Alternative Fuels Data Center: Electric Vehicles for Consumers"
+  },
+  "https://www.gov.uk/individual-savings-accounts": {
+    "code": 200,
+    "title": "Individual Savings Accounts (ISAs): Overview"
+  },
+  "https://www.moneyhelper.org.uk/en/savings/types-of-savings/cash-isas": {
+    "code": 200,
+    "title": "What are Cash ISAs?"
+  },
+  "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme": {
+    "code": 200,
+    "title": "About the FHSS scheme"
+  },
+  "https://firsthomebuyers.gov.au/first-home-super-saver-scheme": {
+    "code": 200,
+    "title": "First Home Super Saver Scheme"
+  },
+  "https://www.investor.gov/introduction-investing/investing-basics/investment-accounts/tax-advantaged-accounts/retirement-savings/individual-retirement-accounts-iras": {
+    "code": 200,
+    "title": "Individual Retirement Accounts (IRAs)"
+  },
+  "https://www.morningstar.com/retirement/morningstars-retirement-income-research-finding-your-safe-withdrawal-rate": {
+    "code": 200,
+    "title": "Morningstar’s Retirement-Income Research: Finding Your Safe Withdrawal Rate"
+  },
+  "https://www.investor.gov/introduction-investing": {
+    "code": 200,
+    "title": "Introduction to Investing | Investor.gov"
+  },
+  "https://www.bls.gov/data/inflation_calculator.htm": {
+    "code": 200,
+    "title": "CPI Inflation Calculator"
+  },
+  "https://rpc.cfainstitute.org/-/media/documents/code/gips/sharpe-ratio-and-the-information-ratio.pdf": {
+    "code": 200,
+    "title": "Investment Performance Measurement: The Sharpe Ratio and the Information Ratio"
+  },
+  "https://rpc.cfainstitute.org/-/media/documents/code/gips/the-sortino-ratio.pdf": {
+    "code": 200,
+    "title": "The Sortino Ratio"
+  },
+  "https://www.accaglobal.com/gb/en/student/exam-support-resources/fundamentals-exams-study-resources/f9/technical-articles/capm-part1.html": {
+    "code": 200,
+    "title": "The capital asset pricing model – part 1"
+  },
+  "https://www.investopedia.com/terms/b/beta.asp": {
+    "code": 200,
+    "title": "Beta: Definition, Calculation, and Explanation"
+  },
+  "https://developers.uniswap.org/docs/protocols/v2/concepts/understanding-returns": {
+    "code": 200,
+    "title": "Understanding Returns"
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/canada-education-savings-programs-cesp/canada-education-savings-grant-cesg.html": {
+    "code": 200,
+    "title": "Canada Education Savings Grant"
+  },
+  "https://en.wikipedia.org/wiki/Internal_rate_of_return": {
+    "code": 200,
+    "title": "Internal Rate of Return - Wikipedia"
+  },
+  "https://guide-selling.fanniemae.com/sel/b5-3.1-02/conversion-construction-permanent-financing-single-closing-transactions": {
+    "code": 200,
+    "title": "B5-3.1-02, Conversion of Construction-to-Permanent Financing: Single-Closing Transactions"
+  },
+  "https://www.newyorkfed.org/medialibrary/media/research/current_issues/ci15-6_appendix.pdf": {
+    "code": 200,
+    "title": "The Global Financial Crisis and Offshore Dollar Markets — Appendix: Measuring the Foreign Exchange Basis"
+  },
+  "https://dlmf.nist.gov/4": {
+    "code": 200,
+    "title": "Elementary Functions"
+  },
+  "https://corporatefinanceinstitute.com/resources/accounting/return-on-investment-roi-formula/": {
+    "code": 200,
+    "title": "Return on Investment: Formula, Meaning, and How to Calculate It"
+  },
+  "https://www.sba.gov/counseling/manage-your-business/": {
+    "code": 200,
+    "title": "Manage your business"
+  },
+  "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/laboratory-evaluation/estimated-gfr-calculators/adults-pediatrics": {
+    "code": 200,
+    "title": "eGFR Calculators for Adults & Pediatrics"
+  },
+  "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations": {
+    "code": 200,
+    "title": "Glomerular Filtration Rate Equations"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/7235349/": {
+    "code": 200,
+    "title": "Athletic records and human endurance"
+  },
+  "https://worldathletics.org/disciplines/road-running/marathon": {
+    "code": 200,
+    "title": "Marathon | What is it, Rules, Records & Athletes | World Athletics"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/16937972/": {
+    "code": 200,
+    "title": "Prediction of one repetition maximum strength from multiple repetition maximum testing and anthropometry"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/12741856/": {
+    "code": 200,
+    "title": "Validation of submaximal prediction equations for the 1 repetition maximum bench press test on a group of collegiate football players"
+  },
+  "https://www.canada.ca/en/employment-social-development/programs/canada-education-savings.html": {
+    "code": 200,
+    "title": "About the Canada Education Savings Program"
+  },
+  "https://www.originalstyle.com/media/Advice-guides/Odyssey_Fixing_Guide_V1_04_23_1.pdf": {
+    "code": 200,
+    "title": "How many tiles will you need? (Fixing Guide)"
+  },
+  "https://www.plumbworld.co.uk/documents/plumbworld-tile-installation-guide.pdf": {
+    "code": 200,
+    "title": "Plumbworld Tile Installation Guide"
   }
 }

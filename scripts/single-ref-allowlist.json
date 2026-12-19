@@ -31,6 +31,8 @@
     "germany-gewerbesteuer-trade-tax-hebesatz-calculator": "Single governing German federal statute § 11 GewStG (gesetze-im-internet.de).",
     "germany-kurzarbeitergeld-short-time-work-allowance-calculator": "Single governing German federal statute § 105 SGB III (gesetze-im-internet.de).",
     "hong-kong-two-tiered-profits-tax-calculator": "Single governing Hong Kong IRD Two-Tiered Profits Tax Rates page.",
-    "dividend-yield-payout-calculator": "Single authoritative SEC Investor.gov Dividends glossary reference (off-topic Capital Gains reference removed)."
+    "dividend-yield-payout-calculator": "Single authoritative SEC Investor.gov Dividends glossary reference (off-topic Capital Gains reference removed).",
+    "discount-calculator": "One canonical mathematical source covers the percentage discount equation; the calculator performs deterministic arithmetic with no external rates or regulated assumptions.",
+    "tip-calculator": "One canonical mathematical source covers percentage and proportion arithmetic; the gratuity calculator is a simple deterministic percentage calculation."
   }
 }

@@ -44,12 +44,12 @@
     "slug": "investment-calculator",
     "description": "Project future value of investment portfolios with expected returns and contributions.",
     "category_slug": "finance",
-    "formula": "FV = PV(1+r)^t + PMT[...]",
+    "formula": "B₀ = P; Bₖ₊₁ = (Bₖ + A)(1+r) for beginning-of-period additions, or Bₖ(1+r)+A for end-of-period additions; for fractional year f, apply A×f and (1+r)^f; inflation-adjusted value = Bₜ/(1+π)^t.",
     "is_featured": false,
     "is_popular": true,
     "sort_order": 31,
     "meta_title": "Investment Calculator – Free Online Tool | Numeriq",
-    "meta_description": "Calculate with the free Investment Calculator using FV = PV(1+r)^t + PMT[...]. Get instant browser results, step-by-step math, and practical FAQs on Numeriq."
+    "meta_description": "Project investment growth with annual deposits, beginning- or end-of-year timing, fractional years, and optional inflation adjustment, with clear assumptions."
   },
   {
     "id": "33",

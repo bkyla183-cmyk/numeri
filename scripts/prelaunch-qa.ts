@@ -151,6 +151,19 @@ async function main() {
     asyncFaqMisses
   );
 
+  // Textile fabric-weight conversion is non-clinical and must have an explicit numeric regression.
+  const fabricWeightSpec = getCalculatorSpec('fabric-weight-gsm-oz-yd2-momme-converter');
+  const fabricOzYd2ToGsm = fabricWeightSpec?.calculate({ amount: 12, from: 'ozyd2', to: 'gsm' });
+  const fabricMommeToGsm = fabricWeightSpec?.calculate({ amount: 12, from: 'momme', to: 'gsm' });
+  check(
+    Boolean(fabricOzYd2ToGsm) && Math.abs(Number(fabricOzYd2ToGsm?.primaryValue) - 406.869) < 1e-9,
+    'Fabric weight: 12 oz/yd² converts to 406.869 GSM'
+  );
+  check(
+    Boolean(fabricMommeToGsm) && Math.abs(Number(fabricMommeToGsm?.primaryValue) - 52.08) < 1e-9,
+    'Silk weight: 12 momme converts to 52.08 GSM'
+  );
+
   // 3. Knowledge Hub bidirectional link parity via getRelatedPostsForCalculator & getRelatedCalculatorForPost
   const brokenGuideRefs = allCalcs
     .filter((c) => getRelatedPostsForCalculator(c.slug).length === 0)

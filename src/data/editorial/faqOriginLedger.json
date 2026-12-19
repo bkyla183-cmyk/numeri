@@ -1,10 +1,10 @@
 {
   "version": "2026-12-07-final-3d",
-  "totalCalculators": 995,
+  "totalCalculators": 1000,
   "counts": {
-    "hand-written": 172,
-    "plain-generated": 781,
-    "custom-safety": 42
+    "hand-written": 177,
+    "plain-generated": 782,
+    "custom-safety": 41
   },
   "byCategory": {
     "finance": {
@@ -20,16 +20,16 @@
       "total": 120
     },
     "math": {
-      "hand-written": 10,
+      "hand-written": 11,
       "plain-generated": 99,
       "custom-safety": 0,
-      "total": 109
+      "total": 110
     },
     "statistics-probability": {
-      "hand-written": 41,
+      "hand-written": 44,
       "plain-generated": 24,
       "custom-safety": 0,
-      "total": 65
+      "total": 68
     },
     "geometry": {
       "hand-written": 3,
@@ -45,8 +45,8 @@
     },
     "unit-converters": {
       "hand-written": 2,
-      "plain-generated": 97,
-      "custom-safety": 1,
+      "plain-generated": 98,
+      "custom-safety": 0,
       "total": 100
     },
     "date-time": {
@@ -68,10 +68,10 @@
       "total": 80
     },
     "home-tech": {
-      "hand-written": 11,
+      "hand-written": 12,
       "plain-generated": 74,
       "custom-safety": 0,
-      "total": 85
+      "total": 86
     }
   },
   "entries": {
@@ -6382,10 +6382,10 @@
     },
     "fabric-weight-gsm-oz-yd2-momme-converter": {
       "category": "unit-converters",
-      "faqOrigin": "custom-safety",
-      "gateStatus": "custom-safety",
+      "faqOrigin": "plain-generated",
+      "gateStatus": "plain-generated-passed",
       "source": "p3FaqOverrides-plain",
-      "formulaAudit": "skipped-clinical"
+      "formulaAudit": "pass"
     },
     "leather-thickness-oz-mm-iron-gauge-converter": {
       "category": "unit-converters",
@@ -7044,11 +7044,45 @@
       "gateStatus": "plain-generated-passed",
       "source": "p3FaqOverrides-plain",
       "formulaAudit": "pass"
+    },
+    "geometric-mean-calculator": {
+      "category": "statistics-probability",
+      "faqOrigin": "hand-written",
+      "gateStatus": "hand-written",
+      "source": "launch1000-faqs",
+      "formulaAudit": "pass"
+    },
+    "harmonic-mean-calculator": {
+      "category": "statistics-probability",
+      "faqOrigin": "hand-written",
+      "gateStatus": "hand-written",
+      "source": "launch1000-faqs",
+      "formulaAudit": "pass"
+    },
+    "aspect-ratio-calculator": {
+      "category": "math",
+      "faqOrigin": "hand-written",
+      "gateStatus": "hand-written",
+      "source": "launch1000-faqs",
+      "formulaAudit": "pass"
+    },
+    "fuel-cost-calculator": {
+      "category": "home-tech",
+      "faqOrigin": "hand-written",
+      "gateStatus": "hand-written",
+      "source": "launch1000-faqs",
+      "formulaAudit": "pass"
+    },
+    "relative-error-calculator": {
+      "category": "statistics-probability",
+      "faqOrigin": "hand-written",
+      "gateStatus": "hand-written",
+      "source": "launch1000-faqs",
+      "formulaAudit": "pass"
     }
   },
   "formulaAuditCounts": {
-    "pass": 953,
-    "skipped-clinical": 42,
-    "fail": 0
+    "pass": 959,
+    "skipped-clinical": 41
   }
 }

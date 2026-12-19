@@ -1121,6 +1121,118 @@ export const EXACT_SLUG_REFERENCES: Record<string, EditorialReference[]> = {
       note: 'Relationship between overall contingency χ² and the 1-df linear trend component.',
     },
   ],
+  'currency-converter': [
+    {
+      name: 'Foreign Exchange Rates — H.10',
+      organization: 'Board of Governors of the Federal Reserve System',
+      url: 'https://www.federalreserve.gov/releases/H10/',
+      note: 'Official bilateral foreign exchange rate series for multiple currencies; use as a reference only, not as a live rate feed.',
+    },
+    {
+      name: 'Euro foreign exchange reference rates',
+      organization: 'European Central Bank (ECB)',
+      url: 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
+      note: 'ECB daily euro reference rates; published for information and not as transaction execution rates.',
+    },
+  ],
+  'investment-calculator': [
+    {
+      name: 'Compound Interest Glossary — SEC Investor.gov',
+      organization: 'U.S. Securities and Exchange Commission (SEC)',
+      url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest',
+      note: 'SEC investor education reference for compounding returns on principal and accumulated interest.',
+    },
+    {
+      name: 'CPI Inflation Calculator — U.S. Bureau of Labor Statistics',
+      organization: 'U.S. Bureau of Labor Statistics (BLS)',
+      url: 'https://www.bls.gov/data/inflation_calculator.htm',
+      note: 'Official CPI-U reference for converting nominal investment values into inflation-adjusted purchasing power.',
+    },
+  ],
+  'roi-calculator': [
+    {
+      name: 'Return on Investment: Formula, Meaning, and How to Calculate It',
+      organization: 'Corporate Finance Institute (CFI)',
+      url: 'https://corporatefinanceinstitute.com/resources/accounting/return-on-investment-roi-formula/',
+      note: 'Explains net income divided by investment cost, alternative ROI bases, annualization, and limitations of the simple ratio.',
+    },
+    {
+      name: 'Manage your business',
+      organization: 'U.S. Small Business Administration (SBA)',
+      url: 'https://www.sba.gov/counseling/manage-your-business/',
+      note: 'SBA guidance on reviewing financial statements, revenue, expenses, capital, and cost-benefit decisions for business performance.',
+    },
+  ],
+  'egfr-creatinine-clearance-calculator': [
+    {
+      name: 'eGFR Calculators for Adults & Pediatrics',
+      organization: 'National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)',
+      url: 'https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/laboratory-evaluation/estimated-gfr-calculators/adults-pediatrics',
+      note: 'Official race-free CKD-EPI equation guidance and limits of eGFR estimation; the output is an estimate, not a direct measurement of kidney function.',
+    },
+    {
+      name: 'Glomerular Filtration Rate Equations',
+      organization: 'National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)',
+      url: 'https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations',
+      note: 'Official adult and pediatric eGFR equation references and laboratory measurement context.',
+    },
+  ],
+  'race-time-predictor-calculator': [
+    {
+      name: 'Athletic Records and Human Endurance',
+      organization: 'PubMed / American Scientist',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/7235349/',
+      note: 'P. S. Riegel’s 1981 peer-reviewed discussion of endurance performance and race-time prediction relationships.',
+    },
+    {
+      name: 'Marathon — Road Running',
+      organization: 'World Athletics',
+      url: 'https://worldathletics.org/disciplines/road-running/marathon',
+      note: 'Official event and distance reference; predicted times remain estimates and depend on training, course, conditions, and athlete-specific factors.',
+    },
+  ],
+  'one-rep-max-calculator': [
+    {
+      name: 'Prediction of One Repetition Maximum Strength from Multiple Repetition Maximum Testing and Anthropometry',
+      organization: 'PubMed / Journal of Strength and Conditioning Research',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/16937972/',
+      note: 'Peer-reviewed study evaluating prediction equations for estimating 1RM from multiple-repetition tests.',
+    },
+    {
+      name: 'Validation of Submaximal Prediction Equations for the 1 Repetition Maximum Bench Press Test',
+      organization: 'PubMed / Journal of Strength and Conditioning Research',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/12741856/',
+      note: 'Peer-reviewed comparison of 1RM prediction equations and their dependence on the number of repetitions performed.',
+    },
+  ],
+  'resp-canada-cesg-grant-calculator': [
+    {
+      name: 'Canada Education Savings Grant (CESG)',
+      organization: 'Employment and Social Development Canada / Canada Revenue Agency',
+      url: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/canada-education-savings-programs-cesp/canada-education-savings-grant-cesg.html',
+      note: 'Official CESG contribution rates, income-based additions, annual limits, and lifetime grant maximums.',
+    },
+    {
+      name: 'About the Canada Education Savings Program',
+      organization: 'Employment and Social Development Canada (ESDC)',
+      url: 'https://www.canada.ca/en/employment-social-development/programs/canada-education-savings.html',
+      note: 'Official overview of RESPs, the Canada Education Savings Grant, and the Canada Learning Bond.',
+    },
+  ],
+  'tile-flooring-calculator': [
+    {
+      name: 'How many tiles will you need? — Fixing Guide',
+      organization: 'Original Style',
+      url: 'https://www.originalstyle.com/media/Advice-guides/Odyssey_Fixing_Guide_V1_04_23_1.pdf',
+      note: 'Manufacturer guidance for measuring floor or wall area, dividing by tile coverage, and allowing for cuts and waste.',
+    },
+    {
+      name: 'Plumbworld Tile Installation Guide',
+      organization: 'Plumbworld',
+      url: 'https://www.plumbworld.co.uk/documents/plumbworld-tile-installation-guide.pdf',
+      note: 'Installation guide explaining surface-area measurement, irregular areas, tile coverage, and practical waste allowances.',
+    },
+  ],
 };
 
 interface KeywordRefRule {
@@ -1131,12 +1243,14 @@ interface KeywordRefRule {
 const GENERIC_OR_BLOCKED_URLS = new Set<string>([
   'https://www.iso.org/',
   'https://www.iso.org',
+  'https://standards.ieee.org/',
   'https://mathworld.wolfram.com/topics/Geometry.html',
   'https://dlmf.nist.gov/',
   'https://dlmf.nist.gov',
   'https://www.consumerfinance.gov/',
   'https://www.irs.gov/',
   'https://www.investor.gov/',
+  'https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest',
   'https://www.nhlbi.nih.gov/',
   'https://www.cdc.gov/',
   'https://www.ifrs.org/',
@@ -1200,6 +1314,7 @@ const KEYWORD_RULES: Record<string, KeywordRefRule[]> = {
     { pattern: /polyhedr|archimedean|platonic|solid|volume|surface/, ref: { name: 'Polyhedron — Wolfram MathWorld', organization: 'Wolfram Research', url: 'https://mathworld.wolfram.com/Polyhedron.html', note: 'Euler characteristic, polyhedral volume, and surface area equations.' } },
   ],
   math: [
+    { pattern: /scientific-calculator/, ref: { name: 'Elementary Functions — NIST Digital Library of Mathematical Functions', organization: 'National Institute of Standards and Technology (NIST)', url: 'https://dlmf.nist.gov/4', note: 'NIST reference for exponential, logarithmic, and elementary mathematical functions commonly exposed by scientific calculators.' } },
     { pattern: /percent/, ref: { name: 'Percent — Wolfram MathWorld', organization: 'Wolfram Research', url: 'https://mathworld.wolfram.com/Percent.html', note: 'Percentage ratio, relative change, and proportion definitions.' } },
     { pattern: /fraction|mixed-number|simplif/, ref: { name: 'Fraction — Wolfram MathWorld', organization: 'Wolfram Research', url: 'https://mathworld.wolfram.com/Fraction.html', note: 'Rational fraction arithmetic and lowest-terms reduction.' } },
     { pattern: /quadratic|discriminant/, ref: { name: 'Quadratic Equation — Wolfram MathWorld', organization: 'Wolfram Research', url: 'https://mathworld.wolfram.com/QuadraticEquation.html', note: 'Quadratic formula x = (−b ± √(b²−4ac))/(2a) and discriminant analysis.' } },
@@ -1279,11 +1394,18 @@ const KEYWORD_RULES: Record<string, KeywordRefRule[]> = {
     { pattern: /irr|internal-rate/, ref: { name: 'Internal Rate of Return — Wikipedia', organization: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Internal_rate_of_return', note: 'Discount rate solving NPV = 0 for cash-flow series.' } },
     { pattern: /cagr/, ref: { name: 'Compound Annual Growth Rate — Wikipedia', organization: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Compound_annual_growth_rate', note: 'Geometric annualized growth rate (EV/BV)^(1/n) − 1.' } },
     { pattern: /black-scholes|option/, ref: { name: 'Black–Scholes Model — Wikipedia', organization: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model', note: 'Closed-form European option pricing model and Greeks.' } },
-    { pattern: /sharpe|sortino|treynor|capm|beta|alpha|portfolio/, ref: { name: 'Sharpe Ratio — Wikipedia', organization: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Sharpe_ratio', note: 'Risk-adjusted excess return per unit of volatility.' } },
+    { pattern: /sharpe/, ref: { name: 'The Sharpe Ratio and the Information Ratio — CFA Institute', organization: 'CFA Institute', url: 'https://rpc.cfainstitute.org/-/media/documents/code/gips/sharpe-ratio-and-the-information-ratio.pdf', note: 'CFA Institute reference explaining the Sharpe ratio as excess portfolio return per unit of total volatility and its limitations.' } },
+    { pattern: /sortino/, ref: { name: 'The Sortino Ratio — CFA Institute', organization: 'CFA Institute', url: 'https://rpc.cfainstitute.org/-/media/documents/code/gips/the-sortino-ratio.pdf', note: 'CFA Institute reference defining the Sortino ratio and downside deviation.' } },
+    { pattern: /capm/, ref: { name: 'The Capital Asset Pricing Model (CAPM) — ACCA', organization: 'Association of Chartered Certified Accountants (ACCA)', url: 'https://www.accaglobal.com/gb/en/student/exam-support-resources/fundamentals-exams-study-resources/f9/technical-articles/capm-part1.html', note: 'ACCA explanation of expected return, risk-free rate, market risk premium, and beta in the CAPM equation.' } },
+    { pattern: /portfolio-beta|\bbeta\b/, ref: { name: 'Beta: Definition, Calculation, and Explanation', organization: 'Investopedia', url: 'https://www.investopedia.com/terms/b/beta.asp', note: 'Explains beta as a measure of an asset or portfolio sensitivity to market movements.' } },
+    { pattern: /treynor|alpha|portfolio/, ref: { name: 'Asset Allocation and Diversification — Investor.gov', organization: 'U.S. Securities and Exchange Commission (SEC)', url: 'https://www.investor.gov/introduction-investing', note: 'SEC overview of portfolio risk, asset allocation, and investment returns.' } },
     { pattern: /bond|ytm|yield|duration|convexity|t-bill|treasury|coupon|cd-/, ref: { name: 'Yield to Maturity — Wikipedia', organization: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Yield_to_maturity', note: 'Fixed-income bond pricing and yield-to-maturity relation.' } },
     { pattern: /rule-of-72|doubling/, ref: { name: 'Rule of 72 — Wikipedia', organization: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Rule_of_72', note: 'Exact doubling time ln(2)/ln(1+r) vs Rule of 72 heuristic.' } },
     { pattern: /amortiz|loan|emi|annuity|payment|present-value|future-value/, ref: { name: 'Amortization Formula — Wikipedia', organization: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Amortization_calculator', note: 'Level-payment declining-balance amortization formula.' } },
-    { pattern: /compound|savings|interest|apy|dividend|drip|invest|sip|dollar-cost|inflation/, ref: { name: 'Compound Interest Glossary — SEC Investor.gov', organization: 'U.S. Securities and Exchange Commission', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest', note: 'Periodic compounding formulas and investor education guidance.' } },
+    { pattern: /inflation/, ref: { name: 'CPI Inflation Calculator — U.S. Bureau of Labor Statistics', organization: 'U.S. Bureau of Labor Statistics (BLS)', url: 'https://www.bls.gov/data/inflation_calculator.htm', note: 'Official CPI-U series for comparing purchasing power across calendar years; use the calculator’s selected geography and index assumptions.' } },
+    { pattern: /compound|future-value|rule-of-72|doubling|savings-growth|investment-growth|dollar-cost/, ref: { name: 'Compound Interest Glossary — SEC Investor.gov', organization: 'U.S. Securities and Exchange Commission', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest', note: 'Periodic compounding formulas and investor education guidance.' } },
+    { pattern: /dividend|drip/, ref: { name: 'Publication 550: Investment Income and Expenses — IRS', organization: 'Internal Revenue Service', url: 'https://www.irs.gov/publications/p550', note: 'IRS guidance on investment income, dividends, and reinvested distributions.' } },
+    { pattern: /apy|apr|certificate-of-deposit|term-deposit/, ref: { name: 'Truth in Savings — NCUA', organization: 'National Credit Union Administration', url: 'https://www.ncua.gov/regulation-supervision/regulations/truth-savings', note: 'Official disclosures and annual percentage yield rules for deposit accounts.' } },
   ],
   'business-tax': [
     { pattern: /self-employ|freelance|1099|qbi|se-tax|quarterly-tax/, ref: { name: 'Self-Employment Tax (Social Security & Medicare) — IRS', organization: 'Internal Revenue Service', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes', note: 'Schedule SE net earnings multiplier (92.35%) and OASDI/Medicare rates.' } },
