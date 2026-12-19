@@ -45,7 +45,7 @@ jobs:
         run: npm run qa:prelaunch
 
       - name: Content, reference, and claim-quality gates
-        run: npm run check:content-integrity && npm run check:references && npm run check:claim-words
+        run: npm run check:content-integrity && npm run check:references -- --strict && npm run check:claim-words
 
       - name: Static production-mode render and SEO verification (reserved test hostname only)
         env:
