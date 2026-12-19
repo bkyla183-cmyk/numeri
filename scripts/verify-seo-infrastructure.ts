@@ -518,6 +518,25 @@ assert(
   `0 orphan indexable pages — all ${indexableRoutePaths.size} canonical routes reachable via internal HTML links from / (sample: ${orphanIndexableRoutes.slice(0, 5).join(', ') || 'none'})`
 );
 
+const nonIndexableCalculatorPaths = new Set(
+  allCalcs
+    .filter((calc: any) => !isIndexableCalculator(calc.slug, calc.category_slug))
+    .map((calc: any) => `/calculator/${calc.slug}`)
+);
+const linksToNonIndexableCalculators: Array<{ from: string; to: string }> = [];
+for (const route of indexableRoutePaths) {
+  for (const target of routeLinks.get(route) || []) {
+    if (nonIndexableCalculatorPaths.has(target)) {
+      linksToNonIndexableCalculators.push({ from: route, to: target });
+    }
+  }
+}
+assert(
+  linksToNonIndexableCalculators.length === 0,
+  `0 internal links from indexable pages to held or unfinished calculators (found ${linksToNonIndexableCalculators.length})`,
+  linksToNonIndexableCalculators.slice(0, 20)
+);
+
 // ----------------------------------------------------
 // TEST 5: Sitemap Synchronization (dist/sitemap.xml + shards)
 // ----------------------------------------------------
