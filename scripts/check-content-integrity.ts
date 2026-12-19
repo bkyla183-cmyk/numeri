@@ -45,6 +45,9 @@ const eeatMetadataViolations = [
   ...(enrichedEeatGuard.editorialReview?.reviewedBy !== 'Not independently reviewed'
     ? ['editorialReview.reviewedBy must not imply independent review']
     : []),
+  ...(enrichedEeatGuard.editorialReview?.reviewDate !== 'Not reviewed'
+    ? ['editorialReview.reviewDate must not imply a completed review']
+    : []),
   ...(enrichedEeatGuard.eeat?.reviewerRole !== 'Not independently reviewed'
     ? ['eeat.reviewerRole must state that no independent review occurred']
     : []),
