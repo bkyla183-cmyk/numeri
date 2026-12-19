@@ -494,6 +494,8 @@ console.log(
       crossDomainMismatchesCount: crossDomainMismatches.length,
       crossDomainMismatches,
       countryTaggedMissingAuthorityCount: missingAuthority.length,
+      countryTaggedMissingAuthorityIndexableCount: missingAuthority.filter((item) => item.indexable).length,
+      countryTaggedMissingAuthorityIndexableDetails: missingAuthority.filter((item) => item.indexable),
       countryTaggedMissingAuthorityDetails: missingAuthority,
       lt2RefsAllCount,
       singleRefAllowlistEntries: Object.keys(singleRefAllowlist).length,
@@ -531,6 +533,21 @@ if (
 ) {
   process.exit(1);
 }
-if (strict && missingAuthority.length > 0) {
+// Missing country-specific authority on held/noindex records is reported for remediation,
+ // but must not block launch while those records remain excluded from search.
+ // Any indexable country-specific calculator without an approved local authority is a blocker.
+const missingAuthorityIndexable = missingAuthority.filter((item) => item.indexable);
+
+if (ymylIndexableNoAuthCount > 0) {
+  console.error(
+    `Reference gate failed: ${ymylIndexableNoAuthCount} indexable YMYL calculators lack an authoritative source.`
+  );
+  process.exit(1);
+}
+
+if (strict && missingAuthorityIndexable.length > 0) {
+  console.error(
+    `Strict reference gate failed: ${missingAuthorityIndexable.length} indexable country-specific calculators lack an approved local authority.`
+  );
   process.exit(1);
 }
