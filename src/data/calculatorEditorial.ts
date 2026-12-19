@@ -140,8 +140,9 @@ export const bespokeEditorials: Record<string, EditorialSection> = Object.fromEn
 );
 
 /**
- * Returns bespoke, domain-reviewed editorial documentation for Numeriq calculators.
- * Retains a minimal deterministic fallback only for defensive runtime safety if an unknown slug is passed.
+ * Returns calculator-specific editorial documentation for Numeriq calculators.
+ * Editorial content and review status are separate: generated or fallback content is never represented
+ * as independently reviewed. A defensive fallback never invents a calculated numeric result.
  */
 export function getCalculatorEditorial(
   slug: string,
@@ -173,17 +174,25 @@ export function getCalculatorEditorial(
     }
   }
 
-  let calcResult: any = { primaryValue: 0, primaryUnit: 'Unit' };
-  try {
-    if (spec) {
+  let calcResult: any = null;
+  let calculationStatus: 'success' | 'missing-spec' | 'failed' = spec ? 'success' : 'missing-spec';
+  if (spec) {
+    try {
       calcResult = spec.calculate(defaultInputs);
+      if (!calcResult || typeof calcResult !== 'object') calculationStatus = 'failed';
+    } catch {
+      calculationStatus = 'failed';
     }
-  } catch {
-    calcResult = { primaryValue: 'Verified', primaryUnit: '' };
   }
 
-  const primaryValue = calcResult.primaryValue ?? calcResult.primaryOutput ?? 0;
-  const primaryUnit = calcResult.primaryUnit ?? calcResult.primaryLabel ?? 'Result';
+  const hasNumericResult = calculationStatus === 'success' &&
+    (typeof calcResult?.primaryValue === 'number' || typeof calcResult?.primaryOutput === 'number');
+  const primaryValue = hasNumericResult
+    ? (calcResult.primaryValue ?? calcResult.primaryOutput)
+    : calculationStatus === 'missing-spec' ? 'Unavailable' : 'Calculation unavailable';
+  const primaryUnit = hasNumericResult
+    ? (calcResult.primaryUnit ?? calcResult.primaryLabel ?? '')
+    : '';
 
   const variableDefinitions = spec?.inputs
     ? spec.inputs.map((inp) => ({
@@ -204,19 +213,26 @@ export function getCalculatorEditorial(
       variableDefinitions,
     },
     workedExample: {
-      scenario: `Baseline evaluation of the ${name} with default inputs.`,
+      scenario: hasNumericResult
+        ? `Baseline evaluation of the ${name} with default inputs.`
+        : `No worked numeric example is available for the ${name} fallback.`,
       inputs: spec?.inputs
         ? spec.inputs.map((inp) => ({
             name: inp.label,
             value: `${inp.defaultValue}${inp.unit ? ' ' + inp.unit : ''}`,
           }))
-        : [{ name: 'Parameter', value: 'Default' }],
-      steps:
-        calcResult.steps && calcResult.steps.length > 0
-          ? calcResult.steps
-          : [`Apply governing equation: ${effectiveFormula}.`, `Evaluated result: ${primaryValue} ${primaryUnit}.`],
-      result: `${primaryValue} ${primaryUnit}`.trim(),
-      interpretation: `Computed primary output equals ${primaryValue} ${primaryUnit}.`,
+        : [{ name: 'Parameter', value: 'Not available' }],
+      steps: hasNumericResult && Array.isArray(calcResult.steps) && calcResult.steps.length > 0
+        ? calcResult.steps
+        : calculationStatus === 'missing-spec'
+          ? ['No registered calculator specification is available; no numeric example is shown.']
+          : calculationStatus === 'failed'
+            ? ['The registered calculation could not be evaluated; no numeric result is shown.']
+            : [`Apply governing equation: ${effectiveFormula}.`, `Evaluated result: ${primaryValue} ${primaryUnit}.`],
+      result: hasNumericResult ? `${primaryValue} ${primaryUnit}`.trim() : primaryValue,
+      interpretation: hasNumericResult
+        ? `Computed primary output equals ${primaryValue} ${primaryUnit}.`
+        : 'No numeric result is presented because the calculator specification is unavailable or its calculation failed.',
     },
     regulatoryAndStandards: {
       title: `${categoryName} Calculation Conventions`,
