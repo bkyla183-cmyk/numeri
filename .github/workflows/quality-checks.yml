@@ -9,8 +9,13 @@ on:
     branches:
       - main
 
+# CI validates code only. It must never write back to repository branches.
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: numeriq-quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   quality:
@@ -24,20 +29,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      - name: Synchronize npm lockfile with package.json
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-
-      - name: Commit lockfile repair when needed
-        run: |
-          if ! git diff --quiet -- package-lock.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json
-            git commit -m "chore(deps): sync npm lockfile with package manifest"
-            git push
-          fi
-
+      # npm ci fails safely when package.json and package-lock.json drift.
+      # Dependency lockfile changes must be reviewed and committed by a maintainer.
       - name: Install locked dependencies
         run: npm ci
 
