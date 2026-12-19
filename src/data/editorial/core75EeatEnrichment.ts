@@ -624,6 +624,7 @@ export function enrichCoreEditorial(
         ? {
             ...result.editorialReview,
             reviewedBy: 'Not independently reviewed',
+            reviewDate: 'Not reviewed',
             accuracyStandard: sanitizeClaimWording(result.editorialReview.accuracyStandard),
           }
         : result.editorialReview,
@@ -632,6 +633,7 @@ export function enrichCoreEditorial(
             ...result.eeat,
             authorRole: 'Numeriq content publisher',
             reviewerRole: 'Not independently reviewed',
+            lastVerifiedDate: 'Not independently verified',
             methodology: sanitizeClaimWording(result.eeat.methodology),
             limitations: (result.eeat.limitations || []).map(sanitizeClaimWording),
             nonAdviceDisclaimer: sanitizeClaimWording(result.eeat.nonAdviceDisclaimer),
@@ -721,6 +723,7 @@ export function enrichCoreEditorial(
       ? {
           ...result.editorialReview,
           reviewedBy: 'Not independently reviewed',
+          reviewDate: 'Not reviewed',
           accuracyStandard: sanitizeClaimWording(result.editorialReview.accuracyStandard),
         }
       : result.editorialReview,
@@ -729,6 +732,7 @@ export function enrichCoreEditorial(
           ...result.eeat,
           authorRole: 'Numeriq content publisher',
           reviewerRole: 'Not independently reviewed',
+          lastVerifiedDate: 'Not independently verified',
           methodology: sanitizeClaimWording(result.eeat.methodology),
           limitations: (result.eeat.limitations || []).map(sanitizeClaimWording),
           nonAdviceDisclaimer: sanitizeClaimWording(result.eeat.nonAdviceDisclaimer),
