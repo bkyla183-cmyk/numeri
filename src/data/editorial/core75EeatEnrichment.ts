@@ -56,11 +56,11 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
   'business-tax': {
     references: [
       {
-        name: 'IRS Revenue Procedure 2025-32 & Federal Tax Withholding Schedules',
+        name: 'IRS Revenue Procedure 2025-32 — 2026 Federal Tax Inflation Adjustments',
         organization: 'Internal Revenue Service (IRS)',
-        url: 'https://www.irs.gov/',
-        effectiveDate: 'Check the official source for the applicable tax year',
-        note: '2026 federal marginal brackets, standard deductions ($16,100 single / $32,200 MFJ), and FICA thresholds.',
+        url: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf',
+        effectiveDate: 'Tax year 2026; recheck for each tax year',
+        note: 'Official 2026 inflation-adjusted federal tax amounts, including standard deductions. Payroll-tax wage bases and withholding calculations require their own current IRS or Social Security Administration references.'
       },
       {
         name: 'UK HMRC & International VAT / Payroll Rate Guidance',
@@ -316,11 +316,11 @@ const DOMAIN_EEAT: Record<string, DomainEeatTemplate> = {
 const SLUG_SPECIFIC_REFS: Record<string, EditorialReference[]> = {
   '401k-calculator': [
     {
-      name: 'IRS Notice 2025-67: 2026 401(k) Contribution Limits ($24,500)',
+      name: 'IRS 401(k) and Profit-Sharing Plan Contribution Limits — 2026',
       organization: 'Internal Revenue Service (IRS)',
       url: 'https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits',
-      effectiveDate: 'Check the official source for the applicable tax year',
-      note: '2026 elective deferral limit ($24,500), age 50+ catch-up ($8,000), and SECURE 2.0 ages 60–63 super catch-up ($11,250).',
+      effectiveDate: '2026 limits; recheck annually and confirm plan-specific terms',
+      note: 'IRS-published 2026 elective deferral limit ($24,500), age-50 catch-up limit ($8,000), and age-60–63 higher catch-up limit ($11,250). Individual plan terms may impose lower limits.'
     },
   ],
   'mortgage-calculator': [
