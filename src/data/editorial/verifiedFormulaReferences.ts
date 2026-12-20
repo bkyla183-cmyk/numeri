@@ -15,6 +15,12 @@ export const EXACT_SLUG_REFERENCES: Record<string, EditorialReference[]> = {
       url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/',
       note: 'Explains loan interest cost, APR, fees, and required consumer loan disclosures; use alongside the calculator’s stated amortization formula.',
     },
+    {
+      name: 'Comment for 1026.18(g) — Payment Schedule — CFPB',
+      organization: 'Consumer Financial Protection Bureau',
+      url: 'https://www.consumerfinance.gov/rules-policy/regulations/1026/interp-18/',
+      note: 'Official Regulation Z interpretation describing the repayment schedule and the inclusion of principal, interest, and applicable finance charges; cited for U.S. disclosure context, not as a universal pricing rule.',
+    },
   ],
   'car-loan-calculator': [
     {
