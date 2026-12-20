@@ -537,7 +537,8 @@ export async function loadCalculatorFaqsAsync(
 
 export function prefetchCategoryShard(categorySlug: string): void {
   const shard = getShardForCategory(categorySlug);
-  void loadSpecShard(shard);
-  void loadEditorialShard(shard);
-  void loadFaqShard(shard);
+  // Prefetch is opportunistic: failures are handled by the awaited loaders at point of use.
+  void loadSpecShard(shard).catch(() => undefined);
+  void loadEditorialShard(shard).catch(() => undefined);
+  void loadFaqShard(shard).catch(() => undefined);
 }
