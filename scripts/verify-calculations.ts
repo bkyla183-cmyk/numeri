@@ -57,6 +57,11 @@ assert(
   'Charts are suppressed when a calculation reports an error'
 );
 assert(
+  genericEngineSource.includes('{(calculation.error || calculation.isError) && (') &&
+    genericEngineSource.includes('calculation.error || calculation.errorMessage ||'),
+  'All calculation error flags render an accessible notice with a safe fallback message'
+);
+assert(
   genericEngineSource.includes(".catch(() => {\n          if (!cancelled) {\n            setSpec(undefined);\n            setIsSpecLoading(false);"),
   'Rejected calculator shard loads end the loading state and show the unavailable state'
 );
