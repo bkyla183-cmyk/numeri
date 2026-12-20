@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Search, Calculator, BookOpen, X, ArrowRight } from 'lucide-react';
 import { CalculatorItem, BlogPost } from '../../types';
+import { scoreSearchEntry } from '../../utils/calculatorSearch';
 
 interface SearchIndexCalculatorEntry {
   id: string;
@@ -162,19 +163,7 @@ export const QuickSearchModal: React.FC<Props> = ({
 
     const scored: Array<{ item: SearchIndexCalculatorEntry; score: number }> = [];
     for (const c of indexedCalcs) {
-      const titleLower = c.title.toLowerCase();
-      const catLower = c.category.toLowerCase();
-      const catSlugLower = c.categorySlug.toLowerCase();
-      const slugLower = c.slug.toLowerCase();
-      const descLower = c.description.toLowerCase();
-
-      let score = 0;
-      if (titleLower.startsWith(q)) score = 100;
-      else if (titleLower.includes(q)) score = 80;
-      else if (slugLower.includes(q)) score = 65;
-      else if (catLower.includes(q) || catSlugLower.includes(q)) score = 50;
-      else if (descLower.includes(q)) score = 30;
-
+      let score = scoreSearchEntry(q, c);
       if (score > 0) {
         if (c.isPopular) score += 5;
         scored.push({ item: c, score });
@@ -192,17 +181,7 @@ export const QuickSearchModal: React.FC<Props> = ({
 
     const scored: Array<{ item: SearchIndexPostEntry; score: number }> = [];
     for (const p of indexedPosts) {
-      const titleLower = p.title.toLowerCase();
-      const catLower = p.category.toLowerCase();
-      const slugLower = p.slug.toLowerCase();
-      const tagsLower = p.tags.toLowerCase();
-
-      let score = 0;
-      if (titleLower.startsWith(q)) score = 100;
-      else if (titleLower.includes(q)) score = 80;
-      else if (slugLower.includes(q)) score = 60;
-      else if (catLower.includes(q) || tagsLower.includes(q)) score = 45;
-
+      const score = scoreSearchEntry(q, p);
       if (score > 0) {
         scored.push({ item: p, score });
       }
