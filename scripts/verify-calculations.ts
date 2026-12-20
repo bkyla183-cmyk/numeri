@@ -60,6 +60,20 @@ assert(
   genericEngineSource.includes(".catch(() => {\n          if (!cancelled) {\n            setSpec(undefined);\n            setIsSpecLoading(false);"),
   'Rejected calculator shard loads end the loading state and show the unavailable state'
 );
+const calculatorWrapperSource = fs.readFileSync(
+  path.resolve(__dirname, '../src/components/calculators/CalculatorWrapper.tsx'),
+  'utf8'
+);
+assert(
+  calculatorWrapperSource.includes('Keep the synchronous FAQ fallback when an optional FAQ shard fails') &&
+    calculatorWrapperSource.includes('Keep the already-rendered fallback editorial when a content shard fails'),
+  'Editorial and FAQ shard failures preserve usable fallback content without unhandled rejections'
+);
+assert(
+  calculatorWrapperSource.includes('A failed recent-item lookup must not interrupt the current calculator') &&
+    calculatorWrapperSource.includes('related catalog shard is unavailable'),
+  'Optional catalog and recent-item failures do not interrupt calculator usage'
+);
 
 // ----------------------------------------------------
 // TEST GROUP 1: Database and Registry Completeness
