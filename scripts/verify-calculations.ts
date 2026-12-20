@@ -48,6 +48,14 @@ assert(
   genericEngineSource.includes('Numeriq has not generated a substitute result'),
   'Missing calculator specs produce a clear unavailable state instead of a numeric placeholder'
 );
+assert(
+  genericEngineSource.includes("calculation.primaryOutput ?? calculation.primaryValue ?? 'Unavailable'"),
+  'Failed calculations never fall back to a fabricated zero result'
+);
+assert(
+  genericEngineSource.includes("resultViewMode === 'chart' && !calculation.error && !calculation.isError"),
+  'Charts are suppressed when a calculation reports an error'
+);
 
 // ----------------------------------------------------
 // TEST GROUP 1: Database and Registry Completeness
