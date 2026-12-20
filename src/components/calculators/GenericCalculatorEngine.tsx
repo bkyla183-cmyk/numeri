@@ -472,15 +472,15 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
         )}
 
         {/* Inline Validation / Domain Error Banner */}
-        {calculation.error && (
+        {(calculation.error || calculation.isError) && (
           <div
             role="alert"
             className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 flex items-start gap-3 text-xs text-rose-800 dark:text-rose-200"
           >
             <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
             <div>
-              <strong className="font-semibold block">Input Validation Notice</strong>
-              <span>{calculation.error}</span>
+              <strong className="font-semibold block">Calculation Notice</strong>
+              <span>{calculation.error || calculation.errorMessage || 'The calculation could not be completed. Please review the inputs.'}</span>
             </div>
           </div>
         )}
@@ -593,7 +593,7 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
                   </div>
                 </div>
 
-                {!calculation.error && (
+                {!calculation.error && !calculation.isError && (
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
