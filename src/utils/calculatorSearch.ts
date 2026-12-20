@@ -70,9 +70,17 @@ export function scoreSearchEntry(query: string, entry: SearchableEntry): number 
 
   const aliases = synonymPhrases(q);
   if (aliases.length) {
-    const aliasMatch = aliases.find((phrase) => phrase !== q && (
-      title.includes(phrase) || slug.includes(phrase) || description.includes(phrase) || tags.includes(phrase)
-    ));
+    const queryPhrase = aliases.find((phrase) =>
+      q === phrase || q.startsWith(`${phrase} `) || q.endsWith(` ${phrase}`) || q.includes(` ${phrase} `)
+    );
+    const remainingTerms = queryPhrase
+      ? q.replace(queryPhrase, ' ').split(' ').filter(Boolean)
+      : [];
+    const aliasMatch = aliases.find((phrase) =>
+      phrase !== queryPhrase &&
+      remainingTerms.every((term) => all.includes(term)) &&
+      (title.includes(phrase) || slug.includes(phrase) || description.includes(phrase) || tags.includes(phrase))
+    );
     if (aliasMatch) return title.includes(aliasMatch) ? 108 : 88;
   }
 
