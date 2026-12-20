@@ -38,6 +38,17 @@ function assert(condition: boolean, testName: string, details?: any) {
   }
 }
 
+const genericEnginePath = path.resolve(__dirname, '../src/components/calculators/GenericCalculatorEngine.tsx');
+const genericEngineSource = fs.readFileSync(genericEnginePath, 'utf8');
+assert(
+  !/if\\s*\\(!spec\\)\\s*\\{\\s*const v1 = Number\\(inputs\\.val1\\)/.test(genericEngineSource),
+  'Generic calculator never substitutes arbitrary arithmetic when its registered spec is missing'
+);
+assert(
+  genericEngineSource.includes('Numeriq has not generated a substitute result'),
+  'Missing calculator specs produce a clear unavailable state instead of a numeric placeholder'
+);
+
 // ----------------------------------------------------
 // TEST GROUP 1: Database and Registry Completeness
 // ----------------------------------------------------
