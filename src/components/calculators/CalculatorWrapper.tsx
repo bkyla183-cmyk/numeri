@@ -212,15 +212,23 @@ const CalculatorWrapperInner: React.FC<Props> = ({
     let cancelled = false;
     prefetchCategoryShard(calculator.category_slug);
 
-    loadCategoryCalculatorsAsync(calculator.category_slug).then(() => {
-      if (!cancelled) setCatalogRevision((v) => v + 1);
-    });
+    loadCategoryCalculatorsAsync(calculator.category_slug)
+      .then(() => {
+        if (!cancelled) setCatalogRevision((v) => v + 1);
+      })
+      .catch(() => {
+        // The current calculator remains usable if its related catalog shard is unavailable.
+      });
 
     for (const rSlug of trackedRecentSlugs) {
       if (!findCachedCalculator(rSlug)) {
-        loadCalculatorBySlugAsync(rSlug).then((loaded) => {
-          if (!cancelled && loaded) setCatalogRevision((v) => v + 1);
-        });
+        loadCalculatorBySlugAsync(rSlug)
+          .then((loaded) => {
+            if (!cancelled && loaded) setCatalogRevision((v) => v + 1);
+          })
+          .catch(() => {
+            // A failed recent-item lookup must not interrupt the current calculator.
+          });
       }
     }
 
@@ -230,9 +238,13 @@ const CalculatorWrapperInner: React.FC<Props> = ({
       const rel = cachedEd.relatedCalculatorSlugs || [];
       Promise.all(
         rel.filter((s) => !findCachedCalculator(s)).map((s) => loadCalculatorBySlugAsync(s))
-      ).then((results) => {
-        if (!cancelled && results.some(Boolean)) setCatalogRevision((v) => v + 1);
-      });
+      )
+        .then((results) => {
+          if (!cancelled && results.some(Boolean)) setCatalogRevision((v) => v + 1);
+        })
+        .catch(() => {
+          // Related links are optional; retain the current calculator if a lookup fails.
+        });
     } else {
       setEditorial(
         buildFallbackEditorial(calculator.name, calculator.category_slug, calculator.formula)
