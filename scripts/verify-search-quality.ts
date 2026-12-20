@@ -15,6 +15,7 @@ function check(condition: boolean, label: string): void {
 check(normalizeSearchText('  Crème Brûlée & Fees ') === 'creme brulee and fees', 'Search normalization removes accents and normalizes punctuation');
 check(scoreSearchEntry('bmi', { title: 'Body Mass Index Calculator', slug: 'body-mass-index-calculator' }) > 0, 'BMI finds Body Mass Index');
 check(scoreSearchEntry('bmi calculator', { title: 'Body Mass Index Calculator', slug: 'body-mass-index-calculator' }) > 0, 'BMI calculator finds Body Mass Index Calculator');
+check(scoreSearchEntry('bmi unrelated', { title: 'Body Mass Index Calculator', slug: 'body-mass-index-calculator' }) === 0, 'Synonym matching does not ignore unrelated extra terms');
 check(scoreSearchEntry('car loan', { title: 'Auto Loan Calculator', slug: 'auto-loan-calculator' }) > 0, 'Car loan finds auto loan');
 check(scoreSearchEntry('car loan calculator', { title: 'Auto Loan Calculator', slug: 'auto-loan-calculator' }) > 0, 'Car loan calculator finds auto loan calculator');
 check(scoreSearchEntry('mortgage', { title: 'Home Loan Calculator', slug: 'home-loan-calculator' }) > 0, 'Mortgage finds home loan');
