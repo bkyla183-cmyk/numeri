@@ -40,7 +40,13 @@ export function normalizeSearchText(value: string): string {
 function synonymPhrases(query: string): string[] {
   const normalized = normalizeSearchText(query);
   const group = SYNONYM_GROUPS.find((items) =>
-    items.some((item) => normalizeSearchText(item) === normalized)
+    items.some((item) => {
+      const phrase = normalizeSearchText(item);
+      return normalized === phrase ||
+        normalized.startsWith(`${phrase} `) ||
+        normalized.endsWith(` ${phrase}`) ||
+        normalized.includes(` ${phrase} `);
+    })
   );
   return group ? group.map(normalizeSearchText) : [];
 }
