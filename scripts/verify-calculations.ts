@@ -89,6 +89,18 @@ assert(
     shardLoaderSource.includes('void loadFaqShard(shard).catch(() => undefined)'),
   'Opportunistic category prefetch handles rejected shard imports safely'
 );
+const lightCatalogSource = fs.readFileSync(
+  path.resolve(__dirname, '../src/data/lightCatalog.ts'),
+  'utf8'
+);
+assert(
+  lightCatalogSource.includes('categoryLoadPromises.delete(categorySlug)') &&
+    lightCatalogSource.includes('allLoadPromise = null') &&
+    lightCatalogSource.includes('slugCatMapPromise = null') &&
+    lightCatalogSource.includes('fullPostsPromise = null') &&
+    lightCatalogSource.includes('calcGuideLinksPromise = null'),
+  'Failed lazy catalog imports clear rejected promise caches so a later retry can recover'
+);
 
 // ----------------------------------------------------
 // TEST GROUP 1: Database and Registry Completeness
