@@ -486,11 +486,11 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
 
         {/* Primary Output Display or Live Interactive Chart */}
         {(() => {
-          const displayValue = calculation.primaryOutput ?? calculation.primaryValue ?? 0;
+          const displayValue = calculation.primaryOutput ?? calculation.primaryValue ?? 'Unavailable';
           const displayUnit = calculation.primaryUnit ?? calculation.primaryLabel ?? 'Calculated Result';
           const formattedValue = formatGenericOutputWithPrecision(displayValue, precision, 6);
 
-          if (isChartEligible && resultViewMode === 'chart') {
+          if (isChartEligible && resultViewMode === 'chart' && !calculation.error && !calculation.isError) {
             return (
               <GenericInteractiveChart
                 spec={spec}
