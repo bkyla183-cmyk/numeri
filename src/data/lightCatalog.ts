@@ -196,14 +196,21 @@ export async function loadCategoryCalculatorsAsync(categorySlug: string): Promis
   const importer = categoryModuleImporters[categorySlug];
   if (!importer) return [];
 
-  const p = importer().then((mod) => {
-    const raw = mod.default || [];
-    for (const c of raw) cachedCalculatorsBySlug.set(c.slug.toLowerCase(), c);
-    const list = raw.filter((c) => !isHeldCalculator(c.slug));
-    loadedCategoryCache.set(categorySlug, list);
-    categoryLoadPromises.delete(categorySlug);
-    return list;
-  });
+  const p = importer()
+    .then((mod) => {
+      const raw = mod.default || [];
+      for (const c of raw) cachedCalculatorsBySlug.set(c.slug.toLowerCase(), c);
+      const list = raw.filter((c) => !isHeldCalculator(c.slug));
+      loadedCategoryCache.set(categorySlug, list);
+      return list;
+    })
+    .catch((error) => {
+      categoryLoadPromises.delete(categorySlug);
+      throw error;
+    })
+    .finally(() => {
+      categoryLoadPromises.delete(categorySlug);
+    });
   categoryLoadPromises.set(categorySlug, p);
   return p;
 }
@@ -212,24 +219,34 @@ export async function loadAllCalculatorsAsync(): Promise<CalculatorItem[]> {
   if (cachedAllCalculators) return cachedAllCalculators;
   if (allLoadPromise) return allLoadPromise;
 
-  allLoadPromise = import('./allCalculatorsData.json').then((mod) => {
-    const rawList = (mod.default as unknown as CalculatorItem[]) || [];
-    for (const c of rawList) cachedCalculatorsBySlug.set(c.slug.toLowerCase(), c);
-    const list = rawList.filter((c) => isIndexableCalculator(c.slug, c.category_slug));
-    cachedAllCalculators = list;
-    allLoaded = true;
-    return list;
-  });
+  allLoadPromise = import('./allCalculatorsData.json')
+    .then((mod) => {
+      const rawList = (mod.default as unknown as CalculatorItem[]) || [];
+      for (const c of rawList) cachedCalculatorsBySlug.set(c.slug.toLowerCase(), c);
+      const list = rawList.filter((c) => isIndexableCalculator(c.slug, c.category_slug));
+      cachedAllCalculators = list;
+      allLoaded = true;
+      return list;
+    })
+    .catch((error) => {
+      allLoadPromise = null;
+      throw error;
+    });
   return allLoadPromise;
 }
 
 async function loadSlugCategoryMapAsync(): Promise<Record<string, string>> {
   if (cachedSlugCatMap) return cachedSlugCatMap;
   if (!slugCatMapPromise) {
-    slugCatMapPromise = import('./catalog/slugCategoryMap.json').then((mod) => {
-      cachedSlugCatMap = (mod.default as Record<string, string>) || {};
-      return cachedSlugCatMap;
-    });
+    slugCatMapPromise = import('./catalog/slugCategoryMap.json')
+      .then((mod) => {
+        cachedSlugCatMap = (mod.default as Record<string, string>) || {};
+        return cachedSlugCatMap;
+      })
+      .catch((error) => {
+        slugCatMapPromise = null;
+        throw error;
+      });
   }
   return slugCatMapPromise;
 }
@@ -284,6 +301,9 @@ export async function loadFullPostBySlugAsync(slug: string): Promise<BlogPost | 
       });
       for (const hp of hydrated) fullPostBySlug.set(hp.slug.toLowerCase(), hp);
       return hydrated;
+    }).catch((error) => {
+      fullPostsPromise = null;
+      throw error;
     });
   }
 
@@ -335,10 +355,15 @@ export async function getRelatedPostsForCalculatorAsync(
 ): Promise<BlogPost[]> {
   if (!cachedCalcGuideLinks) {
     if (!calcGuideLinksPromise) {
-      calcGuideLinksPromise = import('./catalog/calculatorGuideLinks.json').then((mod) => {
-        cachedCalcGuideLinks = (mod.default as Record<string, string[]>) || {};
-        return cachedCalcGuideLinks;
-      });
+      calcGuideLinksPromise = import('./catalog/calculatorGuideLinks.json')
+        .then((mod) => {
+          cachedCalcGuideLinks = (mod.default as Record<string, string[]>) || {};
+          return cachedCalcGuideLinks;
+        })
+        .catch((error) => {
+          calcGuideLinksPromise = null;
+          throw error;
+        });
     }
     await calcGuideLinksPromise;
   }
