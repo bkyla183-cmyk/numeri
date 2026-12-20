@@ -56,6 +56,10 @@ assert(
   genericEngineSource.includes("resultViewMode === 'chart' && !calculation.error && !calculation.isError"),
   'Charts are suppressed when a calculation reports an error'
 );
+assert(
+  genericEngineSource.includes(".catch(() => {\n          if (!cancelled) {\n            setSpec(undefined);\n            setIsSpecLoading(false);"),
+  'Rejected calculator shard loads end the loading state and show the unavailable state'
+);
 
 // ----------------------------------------------------
 // TEST GROUP 1: Database and Registry Completeness
