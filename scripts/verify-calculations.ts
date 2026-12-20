@@ -74,6 +74,16 @@ assert(
     calculatorWrapperSource.includes('related catalog shard is unavailable'),
   'Optional catalog and recent-item failures do not interrupt calculator usage'
 );
+const shardLoaderSource = fs.readFileSync(
+  path.resolve(__dirname, '../src/engine/shardedLoader.ts'),
+  'utf8'
+);
+assert(
+  shardLoaderSource.includes('void loadSpecShard(shard).catch(() => undefined)') &&
+    shardLoaderSource.includes('void loadEditorialShard(shard).catch(() => undefined)') &&
+    shardLoaderSource.includes('void loadFaqShard(shard).catch(() => undefined)'),
+  'Opportunistic category prefetch handles rejected shard imports safely'
+);
 
 // ----------------------------------------------------
 // TEST GROUP 1: Database and Registry Completeness
