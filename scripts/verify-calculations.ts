@@ -41,7 +41,7 @@ function assert(condition: boolean, testName: string, details?: any) {
 const genericEnginePath = path.resolve(__dirname, '../src/components/calculators/GenericCalculatorEngine.tsx');
 const genericEngineSource = fs.readFileSync(genericEnginePath, 'utf8');
 assert(
-  !/if\\s*\\(!spec\\)\\s*\\{\\s*const v1 = Number\\(inputs\\.val1\\)/.test(genericEngineSource),
+  !/if\s*\(!spec\)\s*\{\s*const v1 = Number\(inputs\.val1\)/.test(genericEngineSource),
   'Generic calculator never substitutes arbitrary arithmetic when its registered spec is missing'
 );
 assert(
