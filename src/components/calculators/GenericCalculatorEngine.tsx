@@ -70,12 +70,19 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
     } else {
       setSpec(undefined);
       setIsSpecLoading(true);
-      loadCalculatorSpecAsync(calculator.slug, calculator.category_slug).then((loaded) => {
-        if (!cancelled) {
-          setSpec(loaded);
-          setIsSpecLoading(false);
-        }
-      });
+      loadCalculatorSpecAsync(calculator.slug, calculator.category_slug)
+        .then((loaded) => {
+          if (!cancelled) {
+            setSpec(loaded);
+            setIsSpecLoading(false);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setSpec(undefined);
+            setIsSpecLoading(false);
+          }
+        });
     }
 
     const cachedEd = getCachedCalculatorEditorial(calculator.slug);
@@ -87,9 +94,13 @@ export const GenericCalculatorEngine: React.FC<Props> = ({ calculator }) => {
         calculator.name,
         calculator.category_slug,
         calculator.formula
-      ).then((loadedEd) => {
-        if (!cancelled) setEditorial(loadedEd);
-      });
+      )
+        .then((loadedEd) => {
+          if (!cancelled) setEditorial(loadedEd);
+        })
+        .catch(() => {
+          // The synchronous fallback editorial remains available if a shard fails to load.
+        });
     }
 
     return () => {
