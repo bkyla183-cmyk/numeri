@@ -242,17 +242,25 @@ const CalculatorWrapperInner: React.FC<Props> = ({
         calculator.name,
         calculator.category_slug,
         calculator.formula
-      ).then((loaded) => {
-        if (!cancelled) {
-          setEditorial(loaded);
-          const rel = loaded.relatedCalculatorSlugs || [];
-          Promise.all(
-            rel.filter((s) => !findCachedCalculator(s)).map((s) => loadCalculatorBySlugAsync(s))
-          ).then((results) => {
-            if (!cancelled && results.some(Boolean)) setCatalogRevision((v) => v + 1);
-          });
-        }
-      });
+      )
+        .then((loaded) => {
+          if (!cancelled) {
+            setEditorial(loaded);
+            const rel = loaded.relatedCalculatorSlugs || [];
+            Promise.all(
+              rel.filter((s) => !findCachedCalculator(s)).map((s) => loadCalculatorBySlugAsync(s))
+            )
+              .then((results) => {
+                if (!cancelled && results.some(Boolean)) setCatalogRevision((v) => v + 1);
+              })
+              .catch(() => {
+                // Editorial content remains available even if optional related links fail.
+              });
+          }
+        })
+        .catch(() => {
+          // Keep the already-rendered fallback editorial when a content shard fails.
+        });
     }
 
     const cachedFaqs = getCachedCalculatorFaqs(calculator.slug);
@@ -265,9 +273,13 @@ const CalculatorWrapperInner: React.FC<Props> = ({
         calculator.name,
         calculator.category_slug,
         calculator.formula
-      ).then((loadedFaqs) => {
-        if (!cancelled) setFaqs(loadedFaqs);
-      });
+      )
+        .then((loadedFaqs) => {
+          if (!cancelled) setFaqs(loadedFaqs);
+        })
+        .catch(() => {
+          // Keep the synchronous FAQ fallback when an optional FAQ shard fails.
+        });
     }
 
     return () => {
