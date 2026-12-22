@@ -989,6 +989,7 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
     title: 'College GPA Calculator',
     description: 'Calculate semester or cumulative Grade Point Average (GPA) based on credit hours and grade points.',
     category: 'education',
+    formulaDisplay: 'GPA = Σ(grade points × course credits) ÷ Σ(course credits); cumulative GPA includes prior quality points and credits.',
     inputs: [
       { id: 'course1_credits', label: 'Course 1 Credits', type: 'number', defaultValue: 3, min: 0, max: 20, step: 0.5 },
       { id: 'course1_grade', label: 'Course 1 Grade Points (4.0 Scale)', type: 'number', defaultValue: 4.0, min: 0, max: 4.33, step: 0.1 },
@@ -1041,6 +1042,8 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
     slug: 'final-grade-calculator',
     title: 'Final Exam Grade Needed',
     description: 'Calculate the minimum score required on your final examination to earn your desired course grade.',
+    category: 'education',
+    formulaDisplay: 'Required final score = (target overall grade − current grade × (1 − final exam weight)) ÷ final exam weight.',
     inputs: [
       { id: 'current_grade', label: 'Current Grade in Class (%)', type: 'number', defaultValue: 84, min: 0, max: 150, step: 0.1, unit: '%' },
       { id: 'target_grade', label: 'Target Overall Grade (%)', type: 'number', defaultValue: 90, min: 0, max: 150, step: 0.1, unit: '%' },
@@ -1080,6 +1083,8 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
     slug: 'grade-calculator',
     title: 'Grade Percentage to Letter',
     description: 'Convert percentage scores or earned points into letter grades, standard 4.0 GPA points, and performance tier.',
+    category: 'education',
+    formulaDisplay: 'Percentage = earned points ÷ possible points × 100; map the percentage to the selected letter-grade and GPA scale.',
     inputs: [
       {
         id: 'inputMode',
@@ -1184,6 +1189,8 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
     slug: 'reading-speed-calculator',
     title: 'Reading Speed (WPM)',
     description: 'Calculate your reading speed in Words Per Minute (WPM) and estimate reading time for books and articles.',
+    category: 'education',
+    formulaDisplay: 'Reading speed (WPM) = words read ÷ elapsed minutes; estimated reading time = target word count ÷ WPM.',
     inputs: [
       { id: 'words', label: 'Total Words Read', type: 'number', defaultValue: 750, min: 1, max: 500000, step: 10 },
       { id: 'minutes', label: 'Time Spent (Minutes)', type: 'number', defaultValue: 3, min: 0, max: 1440, step: 0.1, unit: 'min' },
@@ -1224,6 +1231,8 @@ export const activeUtilityDomainSpecs: CalculatorSpec[] = [
     slug: 'word-counter',
     title: 'Word & Character Counter',
     description: 'Count exact words, characters (with and without spaces), sentences, paragraphs, unique words, and reading duration from real text.',
+    category: 'education',
+    formulaDisplay: 'Word count = Unicode-aware whitespace token count; character counts measure the original text with and without whitespace.',
     inputs: [
       {
         id: 'text',
