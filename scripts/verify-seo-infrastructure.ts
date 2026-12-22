@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import { resolveSiteUrl } from './siteUrl.ts';
 import { getRelatedCalculatorForPost } from '../src/data/index.ts';
 import { COMPLETED_CATEGORY_SLUGS, HELD_CALCULATOR_SLUGS, isIndexableCalculator } from '../src/config/features.ts';
+import { TOTAL_CALCULATORS, TOTAL_CATEGORIES } from '../src/data/lightCatalog.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -121,6 +122,8 @@ assert(mismatchCats.length === 0, `All ${allCategories.length} category counts m
 assert(indexableCategories.length === COMPLETED_CATEGORY_SLUGS.size, 'All completed categories are represented in the category catalog');
 assert(indexableCalcs.every((calc: any) => !HELD_CALCULATOR_SLUGS.has(calc.slug)), 'Held calculators are excluded from indexable calculator routes');
 console.log(`Catalog: ${allCalcs.length} total calculators; ${indexableCalcs.length} indexable; ${allCalcs.length - indexableCalcs.length} held or unfinished. ${publishedPosts.length} published guides.`);
+assert(TOTAL_CALCULATORS === indexableCalcs.length, `Homepage calculator metric matches the actual indexable set (${indexableCalcs.length})`);
+assert(TOTAL_CATEGORIES === indexableCategories.length, `Homepage category metric matches the actual indexable categories (${indexableCategories.length})`);
 
 function countVisibleWords(html: string): number {
   const body = html.match(/<div id="root">([\s\S]*?)<\/div>\s*<script/i)?.[1] || html;
