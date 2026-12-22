@@ -3,6 +3,8 @@ import path from 'path';
 import http from 'http';
 import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
+import allCalculatorsData from '../src/data/allCalculatorsData.json';
+import { COMPLETED_CATEGORY_SLUGS } from '../src/config/features.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -450,7 +452,10 @@ async function main() {
   // Sitemap URL count + Hold-slug isolation check + Orphan BFS check
   const sitemapPaths = extractSitemapPaths(distDir);
   const calcUrls = sitemapPaths.filter((p) => p.startsWith('/calculator/'));
-  const expectedCalcCount = 890 - activeHoldSlugs.length;
+  const activeHoldSet = new Set(activeHoldSlugs);
+  const expectedCalcCount = allCalculatorsData.filter(
+    (calc) => COMPLETED_CATEGORY_SLUGS.has(calc.category_slug) && !activeHoldSet.has(calc.slug)
+  ).length;
   console.log(`✅ Sitemap URLs: ${sitemapPaths.length} total (${calcUrls.length} indexable calculators, ${activeHoldSlugs.length} held).`);
   if (calcUrls.length !== expectedCalcCount) {
     console.error(`❌ Expected ${expectedCalcCount} indexable calculators in sitemap, got ${calcUrls.length}`);
