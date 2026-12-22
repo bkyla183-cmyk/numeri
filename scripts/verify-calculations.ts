@@ -454,6 +454,9 @@ console.log('\n⚙️  Test Group 9: Shared Formula Engine & Upgraded Spec Modes
 {
   const bfMale = calculateUsNavyBodyFat({ gender: 'male', heightCm: 178, weightKg: 75, neckCm: 38, waistCm: 84 });
   assert(!('error' in bfMale) && Math.abs(bfMale.bodyFatPct - 15.7) < 0.15, 'US Navy Body Fat male default yields ~15.7%');
+  assert(!('error' in bfMale) && bfMale.category === 'Fitness (ACE reference)', 'US Navy Body Fat uses non-diagnostic ACE reference wording');
+  const bfHigh = calculateUsNavyBodyFat({ gender: 'male', heightCm: 178, weightKg: 90, neckCm: 38, waistCm: 110 });
+  assert(!('error' in bfHigh) && bfHigh.category === 'Above ACE reference range', 'US Navy Body Fat avoids diagnostic obesity labels for high estimates');
 
   const cmpDaily = calculateCompoundInterest({ principal: 10000, monthlyContribution: 100, annualRatePct: 8, years: 10.5, compoundingFreq: 365, timing: 'beginning', inflationRatePct: 2.5 });
   assert(!('error' in cmpDaily) && cmpDaily.futureValue > cmpDaily.realFutureValue && cmpDaily.schedule.length === 11, 'Compound Interest handles 10.5 fractional yrs, daily compounding, beginning timing & inflation');
