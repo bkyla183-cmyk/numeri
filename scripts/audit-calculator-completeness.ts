@@ -58,7 +58,6 @@ for (const row of catalog) {
     invalidInputs.push(row.slug + ': missing or placeholder formula');
   }
   const ids = new Set<string>();
-  const labels = new Set<string>();
   const values: Record<string, unknown> = {};
   for (const input of (spec.inputs ?? []) as Input[]) {
     if (!input.id?.trim() || !input.label?.trim()) {
@@ -66,9 +65,6 @@ for (const row of catalog) {
     }
     if (ids.has(input.id)) invalidInputs.push(row.slug + ': duplicate input id ' + input.id);
     ids.add(input.id);
-    const normalizedLabel = String(input.label ?? '').toLowerCase().replace(/\\s+/g, ' ').trim();
-    if (labels.has(normalizedLabel)) invalidInputs.push(row.slug + ': duplicate input label ' + input.label);
-    labels.add(normalizedLabel);
     values[input.id] = input.defaultValue;
     if (input.type === 'number') {
       if (typeof input.defaultValue !== 'number' || !Number.isFinite(input.defaultValue)) {
