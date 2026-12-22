@@ -68,17 +68,17 @@ export function calculateUsNavyBodyFat(input: BodyFatInput): BodyFatResult | { e
 
   let category: string;
   if (gender === 'male') {
-    if (bodyFatPct < 6) category = 'Essential Fat';
-    else if (bodyFatPct < 14) category = 'Athletes';
-    else if (bodyFatPct < 18) category = 'Fitness';
-    else if (bodyFatPct < 25) category = 'Acceptable';
-    else category = 'Obese';
+    if (bodyFatPct < 6) category = 'Essential fat (ACE reference)';
+    else if (bodyFatPct < 14) category = 'Athlete (ACE reference)';
+    else if (bodyFatPct < 18) category = 'Fitness (ACE reference)';
+    else if (bodyFatPct < 25) category = 'Average (ACE reference)';
+    else category = 'Above ACE reference range';
   } else {
-    if (bodyFatPct < 14) category = 'Essential Fat';
-    else if (bodyFatPct < 21) category = 'Athletes';
-    else if (bodyFatPct < 25) category = 'Fitness';
-    else if (bodyFatPct < 32) category = 'Acceptable';
-    else category = 'Obese';
+    if (bodyFatPct < 14) category = 'Essential fat (ACE reference)';
+    else if (bodyFatPct < 21) category = 'Athlete (ACE reference)';
+    else if (bodyFatPct < 25) category = 'Fitness (ACE reference)';
+    else if (bodyFatPct < 32) category = 'Average (ACE reference)';
+    else category = 'Above ACE reference range';
   }
 
   return {
