@@ -107,7 +107,7 @@ export const HeroSection: React.FC<Props> = ({ onOpenSearch, onSelectCalculator 
               100%
             </div>
             <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Client-Side Precision
+              Browser-Based Calculations
             </div>
           </div>
         </div>
