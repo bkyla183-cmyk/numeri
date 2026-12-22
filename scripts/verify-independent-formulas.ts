@@ -2275,7 +2275,7 @@ const checks: CheckSpec[] = [
     slug: 'permeability-darcy-millidarcy-m2-hydraulic-converter',
     formulaLabel: 'Small Darcy -> m² uses scientific notation (never rounds to 0)',
     sourceMethod: 'ISO/SPE: 1 Darcy = 9.869233e-13 m²',
-    inputs: { amount: 250, from: 'md', to: 'm2' },
+    inputs: { amount: 250, from: 'mdarcy', to: 'm2' },
     expected: 'e-',
   },
   {
@@ -2302,7 +2302,7 @@ const checks: CheckSpec[] = [
     slug: 'isochron-rb-sr-k-ar-geochronology-rock-age-calculator',
     formulaLabel: 'Rb-Sr default ratio 0.05 yields plausible terrestrial age (~3.491 Gyr < 4.54 Gyr)',
     sourceMethod: 't = ln(1 + 0.05) / 1.3972e-11 = 3.491 Gyr',
-    inputs: { system: 'rbsr', daughterParentRatio: 0.05 },
+    inputs: { system: 'rb87', daughterParentRatio: 0.05 },
     expected: 3.491,
     tolerance: 0.05,
   },
