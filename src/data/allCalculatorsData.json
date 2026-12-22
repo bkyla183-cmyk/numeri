@@ -549,14 +549,14 @@
     "id": "58",
     "name": "Body Fat Calculator",
     "slug": "body-fat-calculator",
-    "description": "Estimate body fat percentage using the US Navy circumference method.",
+    "description": "Estimate body fat percentage with the US Navy circumference method. Displays estimated fat and lean mass plus an ACE reference category; not a medical diagnosis.",
     "category_slug": "health-fitness",
     "formula": "US Navy Body Fat Equations",
     "is_featured": true,
     "is_popular": true,
     "sort_order": 58,
-    "meta_title": "Body Fat Calculator – Free Online Tool | Numeriq",
-    "meta_description": "Free Body Fat Calculator on Numeriq. Enter Gender, Body Weight, Height for instant double-precision health and fitness results, steps, and worked examples."
+    "meta_title": "US Navy Body Fat Estimator – Free Tool | Numeriq",
+    "meta_description": "Estimate body fat percentage from circumference measurements using the US Navy method. Results are estimates, not a medical diagnosis."
   },
   {
     "id": "59",
