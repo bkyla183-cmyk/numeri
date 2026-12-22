@@ -39,15 +39,37 @@ export function normalizeSpecInputs(
     }
 
     if (def.type === 'select' && Array.isArray(def.options) && def.options.length > 0) {
-      const strVal = String(incoming);
-      const exists = def.options.some((opt) => String(opt.value) === strVal);
-      normalized[def.id] = exists ? strVal : def.defaultValue;
+      normalized[def.id] = String(incoming);
       continue;
     }
 
     normalized[def.id] = incoming;
   }
   return normalized;
+}
+
+function validateInputContract(spec: CalculatorSpec, values: Record<string, unknown>): string | null {
+  for (const def of spec.inputs) {
+    const value = values[def.id];
+    const type = def.type || (typeof def.defaultValue === 'number' ? 'number' : 'text');
+
+    if (type === 'number') {
+      const numeric = parseNum(value);
+      if (!Number.isFinite(numeric)) return `Enter a valid finite number for ${def.label}.`;
+      if (typeof def.min === 'number' && numeric < def.min) {
+        return `${def.label} must be at least ${def.min} ${def.unit || ''}.`.trim();
+      }
+      if (typeof def.max === 'number' && numeric > def.max) {
+        return `${def.label} must be no more than ${def.max} ${def.unit || ''}.`.trim();
+      }
+    }
+
+    if (type === 'select' && Array.isArray(def.options) && def.options.length > 0) {
+      const valid = def.options.some((option) => String(option.value) === String(value));
+      if (!valid) return `Choose a valid option for ${def.label}.`;
+    }
+  }
+  return null;
 }
 
 export function executeCalculatorSpec(
@@ -57,6 +79,19 @@ export function executeCalculatorSpec(
   const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
   const safeInputs = normalizeSpecInputs(spec, rawInputs);
   const shard = getShardForCategory(spec.category);
+  const inputError = validateInputContract(spec, safeInputs);
+  if (inputError) {
+    return {
+      ...calcError(inputError),
+      engineMeta: {
+        slug: spec.slug,
+        shard,
+        executionMs: 0,
+        formulaUsed: spec.formulaDisplay || '',
+        inputCount: spec.inputs.length,
+      },
+    };
+  }
 
   try {
     const rawResult = spec.calculate(safeInputs);
