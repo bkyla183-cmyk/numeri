@@ -604,6 +604,15 @@ const heroSrc = fs.readFileSync(path.resolve(rootDir, 'src/components/home/HeroS
 assert(heroSrc.includes('TOTAL_CALCULATORS') && heroSrc.includes('TOTAL_CATEGORIES') && !heroSrc.includes('470'), 'HeroSection uses current indexable catalog totals without outdated hard-coded counts');
 assert(heroSrc.includes('Browser-Based Calculations') && !heroSrc.includes('Client-Side Precision'), 'HeroSection describes browser execution without implying perfect mathematical precision');
 
+const launchSrc = fs.readFileSync(path.resolve(rootDir, 'scripts/launch.ts'), 'utf8');
+assert(
+  launchSrc.includes('allCalculatorsData.filter(') &&
+    launchSrc.includes('COMPLETED_CATEGORY_SLUGS.has(calc.category_slug)') &&
+    launchSrc.includes('!activeHoldSet.has(calc.slug)') &&
+    !/890\\s*-\\s*activeHoldSlugs\\.length/.test(launchSrc),
+  'Launch pipeline derives sitemap calculator count from the active catalog and hold rules'
+);
+
 console.log('\n====================================================');
 console.log(`TOTAL TESTS: ${passCount + failCount}`);
 console.log(`PASSED: ${passCount}`);
