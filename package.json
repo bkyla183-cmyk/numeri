@@ -21,7 +21,7 @@
     "verify-calculations": "tsx scripts/verify-calculations.ts",
     "verify-independent-formulas": "tsx scripts/verify-independent-formulas.ts",
     "audit": "tsx scripts/audit-expansion-quality.ts",
-    "qa:prelaunch": "tsx scripts/verify-catalog-integrity.ts && tsx scripts/verify-calculations.ts && tsx scripts/verify-independent-formulas.ts && tsx scripts/verify-launch1000.ts && tsx scripts/verify-search-quality.ts && tsx scripts/audit-expansion-quality.ts && tsx scripts/prelaunch-qa.ts",
+    "qa:prelaunch": "tsx scripts/verify-catalog-integrity.ts && tsx scripts/verify-calculations.ts && tsx scripts/verify-independent-formulas.ts && tsx scripts/verify-launch1000.ts && tsx scripts/verify-search-quality.ts && tsx scripts/audit-expansion-quality.ts && tsx scripts/audit-guide-overlap.ts && tsx scripts/prelaunch-qa.ts",
     "verify-launch1000": "tsx scripts/verify-launch1000.ts",
     "verify-search-quality": "tsx scripts/verify-search-quality.ts"
   },
