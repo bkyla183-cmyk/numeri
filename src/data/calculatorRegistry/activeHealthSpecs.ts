@@ -21,7 +21,7 @@ function formatDuration(totalMinutes: number): string {
 export const activeHealthSpecs: CalculatorSpec[] = [
   {
     slug: 'bmi-calculator',
-    title: 'Body Mass Index (BMI) Calculator',
+    title: 'Adult Body Mass Index (BMI) Calculator',
     category: 'health-fitness',
     formulaDisplay: 'BMI = weight (kg) / [height (m)]²',
     inputs: [
@@ -39,14 +39,14 @@ export const activeHealthSpecs: CalculatorSpec[] = [
       return {
         primaryValue: roundHalfUp(res.bmi, 1),
         primaryUnit: 'kg/m²',
-        primaryLabel: `BMI Index (${res.category})`,
+        primaryLabel: `Adult BMI Index (${res.category})`,
         secondaryOutputs: [
-          { label: 'WHO Category', value: res.category },
-          { label: 'Healthy Weight Range (BMI 18.5 - 24.9)', value: `${formatFixedHalfUp(res.healthyMinKg, 1)} - ${formatFixedHalfUp(res.healthyMaxKg, 1)} kg` },
+          { label: 'Adult BMI Screening Category (Not Diagnostic)', value: res.category },
+          { label: 'Adult BMI Reference Weight Range (BMI 18.5 - 24.9)', value: `${formatFixedHalfUp(res.healthyMinKg, 1)} - ${formatFixedHalfUp(res.healthyMaxKg, 1)} kg` },
           { label: 'BMI Prime (BMI / 25)', value:formatFixedHalfUp(res.bmiPrime, 2) },
           { label: 'Ponderal Index (kg/m³)', value:formatFixedHalfUp(res.ponderalIndex, 1) },
         ],
-        steps: [`BMI = ${w} kg / (${formatFixedHalfUp(hCm / 100, 2)} m)² = ${formatFixedHalfUp(res.bmi, 2)}`],
+        steps: ['Adult screening categories only; children and teens require age- and sex-specific BMI percentiles.', `BMI = ${w} kg / (${formatFixedHalfUp(hCm / 100, 2)} m)² = ${formatFixedHalfUp(res.bmi, 2)}`],
         formulaUsed: 'Quetelet Body Mass Index (WHO Standard)',
       };
     },
