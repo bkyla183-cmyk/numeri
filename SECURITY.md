@@ -32,6 +32,11 @@ The relevant chain is:
 
 `vite-plugin-pwa@2.0.0 → workbox-build@7.4.1 → glob@11.1.0 → minimatch@10.2.6`
 
+The current audit report identifies these moderate advisories:
+- [GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4) — glob cancellation handling.
+- [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) — minimatch pattern-amplification denial of service.
+- [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) — minimatch escaping behavior.
+
 The upstream Workbox 7.4.1 dependency range currently resolves the affected `glob` and `minimatch` versions. See the upstream tracking issue:
 https://github.com/GoogleChrome/workbox/issues/3599
 
