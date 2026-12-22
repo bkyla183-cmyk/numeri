@@ -609,7 +609,7 @@ assert(
   launchSrc.includes('allCalculatorsData.filter(') &&
     launchSrc.includes('COMPLETED_CATEGORY_SLUGS.has(calc.category_slug)') &&
     launchSrc.includes('!activeHoldSet.has(calc.slug)') &&
-    !/890\\s*-\\s*activeHoldSlugs\\.length/.test(launchSrc),
+    !/890\s*-\s*activeHoldSlugs\.length/.test(launchSrc),
   'Launch pipeline derives sitemap calculator count from the active catalog and hold rules'
 );
 
