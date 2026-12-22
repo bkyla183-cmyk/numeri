@@ -5,6 +5,8 @@ import {
 } from '../src/data/calculatorRegistry/index.ts';
 import { bespokeEditorials } from '../src/data/calculatorEditorial.ts';
 import { bespokeCalculatorFaqs } from '../src/data/calculatorFaqs.ts';
+import { executeCalculatorSpec } from '../src/engine/runtime.ts';
+import type { CalculatorSpec } from '../src/data/calculatorRegistry/types.ts';
 
 type CatalogRow = {
   slug: string; name: string; category_slug: string; description: string;
@@ -90,7 +92,7 @@ for (const row of catalog) {
     }
   }
   try {
-    const result = spec.calculate(values);
+    const result = executeCalculatorSpec(spec, values);
     const primary = result?.primaryValue ?? result?.primaryOutput;
     if (!result || result.isError || result.error || primary === undefined || primary === null ||
         (typeof primary === 'number' && !Number.isFinite(primary)) ||
@@ -135,6 +137,26 @@ for (const row of catalog) {
 }
 
 const exactDuplicateSignatures = [...duplicateSignatures.values()].filter((slugs) => slugs.length > 1);
+const contractProbe: CalculatorSpec = {
+  slug: 'calculator-input-contract-probe',
+  title: 'Input Contract Probe',
+  category: 'math',
+  formulaDisplay: 'result = amount',
+  inputs: [
+    { id: 'amount', label: 'Amount', type: 'number', defaultValue: 5, min: 1, max: 10 },
+    { id: 'mode', label: 'Mode', type: 'select', defaultValue: 'a', options: [{ label: 'A', value: 'a' }, { label: 'B', value: 'b' }] },
+  ],
+  calculate: (values) => ({ primaryValue: Number(values.amount) }),
+};
+for (const [label, inputs] of [
+  ['below-minimum', { amount: 0, mode: 'a' }],
+  ['above-maximum', { amount: 11, mode: 'a' }],
+  ['invalid-select', { amount: 5, mode: 'not-an-option' }],
+] as const) {
+  const result = executeCalculatorSpec(contractProbe, inputs);
+  if (!result.error && !result.isError) errors.push('Engine accepted invalid input contract case: ' + label);
+}
+
 const uniqueCatalogSlugs = new Set(catalog.map((row) => row.slug)).size;
 const duplicateCatalogSlugs = catalog.length - uniqueCatalogSlugs;
 
