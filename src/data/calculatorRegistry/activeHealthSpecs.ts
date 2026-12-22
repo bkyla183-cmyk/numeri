@@ -134,7 +134,7 @@ export const activeHealthSpecs: CalculatorSpec[] = [
         { label: 'Clean Muscle Gain (+250 kcal)', value: `${Math.round(res.mildGain)} kcal/day` },
       ];
       if (res.leanMassKg !== null) {
-        secondaryOutputs.push({ label: 'Lean Body Mass', value: `${formatFixedHalfUp(res.leanMassKg, 1)} kg` });
+        secondaryOutputs.push({ label: 'Estimated Lean Mass', value: `${formatFixedHalfUp(res.leanMassKg, 1)} kg` });
       }
 
       return {
@@ -198,7 +198,7 @@ export const activeHealthSpecs: CalculatorSpec[] = [
         primaryLabel: 'Estimated Body Fat Percentage',
         secondaryOutputs: [
           { label: 'ACE Reference Category (Not Diagnostic)', value: res.category },
-          { label: 'Fat Mass', value: `${formatFixedHalfUp(res.fatMassKg, 1)} kg` },
+          { label: 'Estimated Fat Mass', value: `${formatFixedHalfUp(res.fatMassKg, 1)} kg` },
           { label: 'Lean Body Mass', value: `${formatFixedHalfUp(res.leanMassKg, 1)} kg` },
           { label: 'Waist-to-Height Ratio (WHtR)', value:formatFixedHalfUp(res.whtr, 2) },
           { label: 'Normalized FFMI', value:formatFixedHalfUp(res.normalizedFfmi, 1) },
