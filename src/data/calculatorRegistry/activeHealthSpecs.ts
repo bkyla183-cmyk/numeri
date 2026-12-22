@@ -197,7 +197,7 @@ export const activeHealthSpecs: CalculatorSpec[] = [
         primaryUnit: '%',
         primaryLabel: 'Estimated Body Fat Percentage',
         secondaryOutputs: [
-          { label: 'ACE Body Fat Category', value: res.category },
+          { label: 'ACE Reference Category (Not Diagnostic)', value: res.category },
           { label: 'Fat Mass', value: `${formatFixedHalfUp(res.fatMassKg, 1)} kg` },
           { label: 'Lean Body Mass', value: `${formatFixedHalfUp(res.leanMassKg, 1)} kg` },
           { label: 'Waist-to-Height Ratio (WHtR)', value:formatFixedHalfUp(res.whtr, 2) },
