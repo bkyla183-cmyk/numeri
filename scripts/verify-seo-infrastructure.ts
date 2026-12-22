@@ -602,6 +602,7 @@ assert(footerSrc.includes('href="/calculator/scientific-calculator"'), 'Footer l
 
 const heroSrc = fs.readFileSync(path.resolve(rootDir, 'src/components/home/HeroSection.tsx'), 'utf8');
 assert(heroSrc.includes('TOTAL_CALCULATORS') && heroSrc.includes('TOTAL_CATEGORIES') && !heroSrc.includes('470'), 'HeroSection uses current indexable catalog totals without outdated hard-coded counts');
+assert(heroSrc.includes('Browser-Based Calculations') && !heroSrc.includes('Client-Side Precision'), 'HeroSection describes browser execution without implying perfect mathematical precision');
 
 console.log('\n====================================================');
 console.log(`TOTAL TESTS: ${passCount + failCount}`);
