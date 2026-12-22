@@ -18,7 +18,7 @@ const distDir = path.resolve(rootDir, 'dist');
 const strictMode = process.argv.includes('--strict') || process.env.PRODUCTION_BUILD === '1';
 const baseUrl = resolveSiteUrl(strictMode);
 
-// Load source calculator catalog (currently 995 records; public indexing is gated to completed Templates 1–9)
+// Load the complete source catalog; public indexing is gated by completed categories and per-calculator holds.
 const allCalcs: any[] = JSON.parse(
   fs.readFileSync(path.resolve(rootDir, 'src/data/allCalculatorsData.json'), 'utf8')
 );
@@ -653,7 +653,7 @@ export async function runPrerender() {
   // ----------------------------------------------------
   console.log('📄 Prerendering Core & Legal Pages...');
 
-  // Home Page (indexable Templates 1–9 only: 9 categories, 864 calculators after 31 held slugs)
+  // Home Page (indexable completed categories and calculators only; counts are derived from the active launch rules).
   {
     const homeDesc = `Use ${indexableCalcs.length} double-precision online calculators across ${indexableCategories.length} categories — backed by transparent formulas, worked examples, and ${allPosts.length} guides.`;
     const popularTop = indexableCalcs.filter((c) => c.is_popular).slice(0, 12);
