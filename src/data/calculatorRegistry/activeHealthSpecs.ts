@@ -417,6 +417,7 @@ export const activeHealthSpecs: CalculatorSpec[] = [
     title: 'Pregnancy Due Date Calculator',
     description: 'Calculate your estimated date of delivery (EDD) using Naegele rule based on last menstrual period or conception date.',
     category: 'health-fitness',
+    formulaDisplay: 'EDD = LMP + 280 days + (average cycle length − 28 days); from conception date, estimated EDD = conception + 266 days.',
     inputs: [
       {
         id: 'method',
@@ -476,6 +477,8 @@ export const activeHealthSpecs: CalculatorSpec[] = [
     slug: 'ovulation-calculator',
     title: 'Ovulation & Fertility Window',
     description: 'Predict your most fertile days and estimated ovulation window based on cycle regularity.',
+    category: 'health-fitness',
+    formulaDisplay: 'Estimated ovulation cycle day = cycle length − luteal phase length; estimated fertile window = ovulation day − 5 through ovulation day + 1.',
     inputs: [
       { id: 'cycle_length', label: 'Average Menstrual Cycle Length (Days)', type: 'number', defaultValue: 28, min: 20, max: 45, step: 1, unit: 'days' },
       { id: 'current_cycle_day', label: 'Current Day of Cycle (Day 1 = Period Starts)', type: 'number', defaultValue: 10, min: 1, max: 45, step: 1, unit: 'day' },
