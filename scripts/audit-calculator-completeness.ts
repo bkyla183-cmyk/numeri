@@ -27,6 +27,8 @@ for (const spec of allSpecs) bySlug.set(spec.slug, [...(bySlug.get(spec.slug) ??
 const missingSpecs: string[] = [];
 const duplicateSpecs: Array<{ slug: string; count: number }> = [];
 const noInput: string[] = [];
+const categoryMismatches: Array<{ slug: string; expected: string; actual: string }> = [];
+const missingSpecTitles: string[] = [];
 const invalidInputs: string[] = [];
 const invalidDefaults: string[] = [];
 const failedDefaults: string[] = [];
@@ -52,6 +54,8 @@ for (const row of catalog) {
   if (matches.length > 1) duplicateSpecs.push({ slug: row.slug, count: matches.length });
   const spec = getCalculatorSpec(row.slug);
   if (!spec) { missingSpecs.push(row.slug); continue; }
+  if (spec.category !== row.category_slug) categoryMismatches.push({ slug: row.slug, expected: row.category_slug, actual: String(spec.category ?? '(missing)') });
+  if (!spec.title?.trim()) missingSpecTitles.push(row.slug);
   if (!Array.isArray(spec.inputs) || spec.inputs.length === 0) noInput.push(row.slug);
   if (!spec.formulaDisplay || !spec.formulaDisplay.trim() ||
       /placeholder|tbd|coming soon|formula unavailable|to be added/i.test(spec.formulaDisplay)) {
@@ -169,6 +173,8 @@ if (duplicateCatalogSlugs) errors.push('Catalog contains ' + duplicateCatalogSlu
 if (missingSpecs.length) errors.push(missingSpecs.length + ' calculators have no executable specification.');
 if (duplicateSpecs.length) errors.push(duplicateSpecs.length + ' calculators have multiple registered specifications.');
 if (noInput.length) errors.push(noInput.length + ' calculators have no user inputs.');
+if (categoryMismatches.length) errors.push(categoryMismatches.length + ' registry category mismatches.');
+if (missingSpecTitles.length) errors.push(missingSpecTitles.length + ' calculator specs have no title.');
 if (invalidInputs.length) errors.push(invalidInputs.length + ' input/formula definition problems.');
 if (invalidDefaults.length) errors.push(invalidDefaults.length + ' invalid input defaults.');
 if (failedDefaults.length) errors.push(failedDefaults.length + ' default calculations fail.');
@@ -185,6 +191,8 @@ const report = {
   calculatorsWithMultipleSpecs: duplicateSpecs,
   calculatorsMissingSpecs: missingSpecs,
   calculatorsWithoutInputs: noInput,
+  registryCategoryMismatches: categoryMismatches,
+  calculatorSpecsMissingTitles: missingSpecTitles,
   invalidInputDefinitions: invalidInputs.slice(0, 100),
   invalidDefaults: invalidDefaults.slice(0, 100),
   failedDefaultCalculations: failedDefaults.slice(0, 100),
