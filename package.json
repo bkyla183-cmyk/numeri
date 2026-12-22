@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "tsx scripts/generate-catalog-splits.ts && tsx scripts/generate-search-index.ts && tsx scripts/generate-sitemap.js && vite build && tsx scripts/prerender.ts",
-    "build:production": "PRODUCTION_BUILD=1 tsx scripts/require-site-url.ts && tsx scripts/check-content-integrity.ts && tsx scripts/check-reference-relevance.ts --strict && tsx scripts/check-claim-words.ts --strict && tsx scripts/generate-catalog-splits.ts && tsx scripts/generate-search-index.ts && PRODUCTION_BUILD=1 tsx scripts/generate-sitemap.js && PRODUCTION_BUILD=1 vite build && PRODUCTION_BUILD=1 tsx scripts/prerender.ts --strict && PRODUCTION_BUILD=1 tsx scripts/generate-sitemap.js --sync-dist && tsx scripts/check-no-placeholders.ts",
+    "build:production": "PRODUCTION_BUILD=1 tsx scripts/require-site-url.ts && tsx scripts/check-content-integrity.ts && tsx scripts/check-reference-relevance.ts --strict && tsx scripts/check-claim-words.ts --strict && tsx scripts/audit-guide-overlap.ts && tsx scripts/generate-catalog-splits.ts && tsx scripts/generate-search-index.ts && PRODUCTION_BUILD=1 tsx scripts/generate-sitemap.js && PRODUCTION_BUILD=1 vite build && PRODUCTION_BUILD=1 tsx scripts/prerender.ts --strict && PRODUCTION_BUILD=1 tsx scripts/generate-sitemap.js --sync-dist && tsx scripts/check-no-placeholders.ts",
     "launch": "tsx scripts/launch.ts",
     "check:content-integrity": "tsx scripts/check-content-integrity.ts",
     "check:references": "tsx scripts/check-reference-relevance.ts",
