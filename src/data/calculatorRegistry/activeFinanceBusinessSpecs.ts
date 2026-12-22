@@ -851,6 +851,7 @@ export const activeFinanceBusinessSpecs: CalculatorSpec[] = [
     slug: 'student-loan-calculator',
     title: 'Student Loan Payoff Calculator',
     description: 'Calculate monthly payments, total interest paid, and payoff schedule for college student loans.',
+    category: 'finance',
     formulaDisplay: 'Monthly payment = P × r(1+r)^n / ((1+r)^n − 1); total interest = total payments − principal; extra payments reduce principal faster.',
     inputs: [
       { id: 'loan_balance', label: 'Total Student Loan Balance ($)', type: 'number', defaultValue: 32000, min: 0, max: 10000000, step: 500, unit: '$' },
