@@ -597,19 +597,44 @@ export function enrichCoreEditorial(
             explanation: sanitizeClaimWording(result.commonMistakes.explanation),
           }
         : result.commonMistakes;
+
+    const cleanWorkedExample = result.workedExample
+      ? {
+          ...result.workedExample,
+          scenario: sanitizeClaimWording(result.workedExample.scenario),
+          steps: (result.workedExample.steps || []).map(sanitizeClaimWording),
+          result: sanitizeClaimWording(result.workedExample.result),
+          interpretation: sanitizeClaimWording(result.workedExample.interpretation),
+        }
+      : result.workedExample;
+    if (cleanWorkedExample) {
+      const finalSteps = [...(cleanWorkedExample.steps || [])];
+      if (finalSteps.length < 3) {
+        const inputsSummary = (cleanWorkedExample.inputs || [])
+          .map((input) => `${input.name} = ${input.value}`)
+          .join(', ');
+        if (inputsSummary && finalSteps.length < 3) {
+          finalSteps.unshift(sanitizeClaimWording(`Identify the example inputs: ${inputsSummary}.`));
+        }
+        if (finalSteps.length < 3 && result.formulaDisplay?.formula) {
+          finalSteps.splice(
+            1,
+            0,
+            sanitizeClaimWording(`Substitute the example inputs into the stated formula: ${result.formulaDisplay.formula}.`)
+          );
+        }
+        if (finalSteps.length < 3 && cleanWorkedExample.result) {
+          finalSteps.push(sanitizeClaimWording(`Evaluate the expression to obtain the documented example result: ${cleanWorkedExample.result}.`));
+        }
+      }
+      cleanWorkedExample.steps = finalSteps;
+    }
+
     return {
       ...result,
       overview: sanitizeClaimWording(result.overview),
       detailedExplanation: sanitizeClaimWording(result.detailedExplanation),
-      workedExample: result.workedExample
-        ? {
-            ...result.workedExample,
-            scenario: sanitizeClaimWording(result.workedExample.scenario),
-            steps: (result.workedExample.steps || []).map(sanitizeClaimWording),
-            result: sanitizeClaimWording(result.workedExample.result),
-            interpretation: sanitizeClaimWording(result.workedExample.interpretation),
-          }
-        : result.workedExample,
+      workedExample: cleanWorkedExample,
       commonMistakes: cleanMistakes,
       proTips: (result.proTips || []).map(sanitizeClaimWording),
       regulatoryAndStandards: result.regulatoryAndStandards
