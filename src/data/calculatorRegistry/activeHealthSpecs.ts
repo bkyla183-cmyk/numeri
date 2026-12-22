@@ -39,7 +39,7 @@ export const activeHealthSpecs: CalculatorSpec[] = [
       return {
         primaryValue: roundHalfUp(res.bmi, 1),
         primaryUnit: 'kg/m²',
-        primaryLabel: `Adult BMI Index (${res.category})`,
+        primaryLabel: 'Adult BMI Index',
         secondaryOutputs: [
           { label: 'Adult BMI Screening Category (Not Diagnostic)', value: res.category },
           { label: 'Adult BMI Reference Weight Range (BMI 18.5 - 24.9)', value: `${formatFixedHalfUp(res.healthyMinKg, 1)} - ${formatFixedHalfUp(res.healthyMaxKg, 1)} kg` },
