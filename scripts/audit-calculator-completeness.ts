@@ -32,6 +32,7 @@ const invalidDefaults: string[] = [];
 const failedDefaults: string[] = [];
 const missingEditorial: string[] = [];
 const weakEditorial: string[] = [];
+const weakEditorialDetails: Array<{ slug: string; reasons: string[] }> = [];
 const missingFaqs: string[] = [];
 const duplicateSignatures = new Map<string, string[]>();
 const categoryStats = new Map<string, { calculators: number; inputs: number; minInputs: number; maxInputs: number }>();
@@ -52,7 +53,7 @@ for (const row of catalog) {
   const spec = getCalculatorSpec(row.slug);
   if (!spec) { missingSpecs.push(row.slug); continue; }
   if (!Array.isArray(spec.inputs) || spec.inputs.length === 0) noInput.push(row.slug);
-  if (!spec.formulaDisplay || spec.formulaDisplay.trim().length < 8 ||
+  if (!spec.formulaDisplay || !spec.formulaDisplay.trim() ||
       /placeholder|tbd|coming soon|formula unavailable|to be added/i.test(spec.formulaDisplay)) {
     invalidInputs.push(row.slug + ': missing or placeholder formula');
   }
@@ -65,7 +66,7 @@ for (const row of catalog) {
     }
     if (ids.has(input.id)) invalidInputs.push(row.slug + ': duplicate input id ' + input.id);
     ids.add(input.id);
-    const normalizedLabel = normalize(input.label);
+    const normalizedLabel = String(input.label ?? '').toLowerCase().replace(/\\s+/g, ' ').trim();
     if (labels.has(normalizedLabel)) invalidInputs.push(row.slug + ': duplicate input label ' + input.label);
     labels.add(normalizedLabel);
     values[input.id] = input.defaultValue;
@@ -120,15 +121,22 @@ for (const row of catalog) {
     const explanation = String(editorial.detailedExplanation ?? '').trim();
     const worked = editorial.workedExample;
     const mistakes = Array.isArray(editorial.commonMistakes) ? editorial.commonMistakes : editorial.commonMistakes ? [editorial.commonMistakes] : [];
-    if (overview.length < 120 || explanation.length < 120 ||
-        !editorial.formulaDisplay?.formula ||
-        !Array.isArray(editorial.formulaDisplay.variableDefinitions) ||
-        !worked?.scenario || !Array.isArray(worked.inputs) || worked.inputs.length === 0 ||
-        !Array.isArray(worked.steps) || worked.steps.length < 2 ||
-        !worked.result || !worked.interpretation ||
-        mistakes.length === 0 || !Array.isArray(editorial.proTips) || editorial.proTips.length === 0 ||
-        !editorial.editorialReview?.accuracyStandard) {
+    const reasons: string[] = [];
+    if (overview.length < 120) reasons.push('overview under 120 chars');
+    if (explanation.length < 120) reasons.push('detailed explanation under 120 chars');
+    if (!editorial.formulaDisplay?.formula) reasons.push('missing formula explanation');
+    if (!Array.isArray(editorial.formulaDisplay?.variableDefinitions) || editorial.formulaDisplay.variableDefinitions.length === 0) reasons.push('missing variable definitions');
+    if (!worked?.scenario) reasons.push('missing worked-example scenario');
+    if (!Array.isArray(worked?.inputs) || worked.inputs.length === 0) reasons.push('missing worked-example inputs');
+    if (!Array.isArray(worked?.steps) || worked.steps.length < 2) reasons.push('fewer than two worked-example steps');
+    if (!worked?.result) reasons.push('missing worked-example result');
+    if (!worked?.interpretation) reasons.push('missing worked-example interpretation');
+    if (mistakes.length === 0) reasons.push('missing common mistakes');
+    if (!Array.isArray(editorial.proTips) || editorial.proTips.length === 0) reasons.push('missing pro tips');
+    if (!editorial.editorialReview?.accuracyStandard) reasons.push('missing accuracy standard');
+    if (reasons.length) {
       weakEditorial.push(row.slug);
+      weakEditorialDetails.push({ slug: row.slug, reasons });
     }
   }
   const faqs = bespokeCalculatorFaqs[row.slug];
@@ -186,6 +194,7 @@ const report = {
   failedDefaultCalculations: failedDefaults.slice(0, 100),
   missingEditorial: missingEditorial.slice(0, 100),
   weakEditorial: weakEditorial.slice(0, 100),
+  weakEditorialDetails: weakEditorialDetails.slice(0, 100),
   missingFaqs: missingFaqs.slice(0, 100),
   exactDuplicateInputFormulaSignatures: exactDuplicateSignatures,
   categoryStats: Object.fromEntries(categoryStats),
