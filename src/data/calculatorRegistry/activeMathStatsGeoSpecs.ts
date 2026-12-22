@@ -425,6 +425,7 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
     title: 'Discount & Sale Price Calculator',
     description: 'Calculate final discounted price, stacked second markdowns, optional sales tax, and total money saved.',
     category: 'math',
+    formulaDisplay: 'Sale price = Original × (1 − d₁/100) × (1 − d₂/100); final price = Sale price × (1 + tax/100).',
     inputs: [
       { id: 'original_price', label: 'Original Price ($)', type: 'number', defaultValue: 89.99, min: 0, max: 10000000, step: 0.01, unit: '$' },
       { id: 'discount_pct', label: 'Discount Percentage (%)', type: 'number', defaultValue: 25, min: 0, max: 100, step: 0.5, unit: '%' },
@@ -475,6 +476,8 @@ export const activeMathStatsGeoSpecs: CalculatorSpec[] = [
     slug: 'tip-calculator',
     title: 'Tip & Bill Split Calculator',
     description: 'Calculate restaurant tip on pre-tax subtotal, optional tax add-on, and per-person bill split.',
+    category: 'math',
+    formulaDisplay: 'Tip = Pre-tax bill × tip rate; per-person total = (bill + tax + tip) ÷ number of people.',
     inputs: [
       { id: 'bill_amount', label: 'Pre-Tax Subtotal Bill ($)', type: 'number', defaultValue: 95, min: 0, max: 1000000, step: 1, unit: '$' },
       { id: 'tip_pct', label: 'Tip Percentage (%)', type: 'number', defaultValue: 20, min: 0, max: 200, step: 1, unit: '%' },
