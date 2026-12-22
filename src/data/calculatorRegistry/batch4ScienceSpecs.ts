@@ -304,8 +304,8 @@ export const batch4ScienceSpecs: CalculatorSpec[] = [
     category: 'science',
     formulaDisplay: '1/f = 1/d_o + 1/d_i   |   M = −d_i / d_o',
     inputs: [
-      { id: 'focalLengthCm', label: 'Focal Length f (+Converging / −Diverging)', type: 'number', unit: 'cm', defaultValue: 15, min: -1e5, max: 1e5, step: 1 },
-      { id: 'objectDistCm', label: 'Object Distance (d_o > 0)', type: 'number', unit: 'cm', defaultValue: 40, min: 0.01, max: 1e6, step: 1 },
+      { id: 'focalLengthCm', label: 'Focal Length f (+Converging / −Diverging)', type: 'number', unit: 'cm', defaultValue: 15, min: -1e12, max: 1e12, step: 1 },
+      { id: 'objectDistCm', label: 'Object Distance (d_o > 0)', type: 'number', unit: 'cm', defaultValue: 40, min: 0.01, max: 1e12, step: 1 },
     ],
     calculate: (v) => {
       const f = parseNum(v.focalLengthCm);
