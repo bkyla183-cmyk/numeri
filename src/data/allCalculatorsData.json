@@ -521,16 +521,16 @@
   },
   {
     "id": "56",
-    "name": "BMI Calculator",
+    "name": "Adult BMI Calculator",
     "slug": "bmi-calculator",
-    "description": "Calculate your Body Mass Index (BMI) with WHO weight categories and standard reference ranges.",
+    "description": "Estimate adult Body Mass Index (BMI) from height and weight. Includes standard adult screening categories and a reference weight range; not a diagnosis.",
     "category_slug": "health-fitness",
     "formula": "BMI = weight (kg) ÷ height (m)²",
     "is_featured": true,
     "is_popular": true,
     "sort_order": 56,
-    "meta_title": "BMI Calculator – Free Online Tool | Numeriq",
-    "meta_description": "Free BMI Calculator on Numeriq. Enter Weight, Height for instant double-precision health and fitness results, steps, and worked examples."
+    "meta_title": "Adult BMI Calculator – Free Online Tool | Numeriq",
+    "meta_description": "Calculate adult BMI from height and weight, view standard screening categories and a reference weight range. Not intended for children or teens."
   },
   {
     "id": "57",
